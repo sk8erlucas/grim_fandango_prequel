@@ -1,0 +1,297 @@
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+// Adaptador: viste el esqueleto y los clips de un personaje (.glb) con una malla externa (.fbx + texturas).
+// No supone nada de la malla salvo que es un humanoide de pie: la voxeliza, estima las articulaciones,
+// coloca ahí los huesos, calcula los pesos por distancia interior y adapta los clips a sus proporciones.
+
+const LADOS = [['L', 1], ['R', -1]];
+const FILAS = 60; // vóxeles de alto
+
+export async function cargarMalla({ carpeta, giro = 0 }) {
+  const tl = new THREE.TextureLoader(), tex = n => tl.loadAsync(`${carpeta}/${n}.png`);
+  const [fbx, map, normalMap, roughnessMap, metalnessMap] = await Promise.all(
+    [new FBXLoader().loadAsync(`${carpeta}/modelo.fbx`), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
+  map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  fbx.rotation.y += giro;
+  return { objeto: fbx, material: new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, metalnessMap, roughness: 1, metalness: 1 }) };
+}
+
+/** Une todas las mallas en una geometría con los pies en y=0, centrada y con la altura pedida. */
+function unir(objeto, altura) {
+  objeto.updateMatrixWorld(true);
+  const pos = [], nor = [], uv = [], v = new THREE.Vector3(), nm = new THREE.Matrix3();
+  objeto.traverse(o => {
+    if (!o.isMesh) return;
+    let g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+    if (!g.attributes.normal) { g = g.clone(); g.computeVertexNormals(); }
+    const { position: p, normal: n, uv: t } = g.attributes; nm.getNormalMatrix(o.matrixWorld);
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); pos.push(v.x, v.y, v.z);
+      v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); nor.push(v.x, v.y, v.z);
+      uv.push(t ? t.getX(i) : 0, t ? t.getY(i) : 0);
+    }
+  });
+  if (!pos.length) throw new Error('el modelo no contiene mallas');
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.computeBoundingBox(); const b = geo.boundingBox, k = altura / (b.max.y - b.min.y);
+  geo.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); geo.scale(k, k, k);
+  geo.computeBoundingBox();
+  return geo;
+}
+
+const suave = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+/** Distancia horizontal (m) a la línea que separa brazo y torso: positiva hacia el brazo. */
+function aLaLinea(x, y, linea, H) {
+  const f = y / H; let i = 1; while (i < linea.length - 1 && f > linea[i][0]) i++;
+  const [[a, b], [c, d]] = [linea[i - 1], linea[i]], t = Math.min(1, Math.max(0, (f - a) / (c - a)));
+  return Math.abs(x) - (b + (d - b) * t) * H;
+}
+
+/** Corta la malla por la línea brazo/torso, tapa los dos lados y anota en `parte` (1 brazo, 0 torso) a cuál pertenece cada vértice. */
+function separarBrazos(geo, H, { hombro, linea }) {
+  const { position: P, normal: N, uv: U } = geo.attributes, sal = { pos: [], nor: [], uv: [], parte: [] }, bordes = { 1: [], '-1': [] };
+  const leer = i => { const p = [P.getX(i), P.getY(i), P.getZ(i)]; return { p, n: [N.getX(i), N.getY(i), N.getZ(i)], u: [U.getX(i), U.getY(i)], d: aLaLinea(p[0], p[1], linea, H) }; };
+  const mezcla = (a, b) => { const t = a.d / (a.d - b.d), m = k => a[k].map((v, i) => v + (b[k][i] - v) * t); return { p: m('p'), n: m('n'), u: m('u'), d: 0 }; };
+  const tri = (vs, parte) => { for (const v of vs) { sal.pos.push(...v.p); sal.nor.push(...v.n); sal.uv.push(...v.u); sal.parte.push(parte); } };
+  for (let i = 0; i < P.count; i += 3) {
+    const t = [leer(i), leer(i + 1), leer(i + 2)], brazo = t.map(v => v.d > 0), n = brazo.filter(Boolean).length;
+    if (n % 3 === 0) { tri(t, n ? 1 : 0); continue; }
+    const k = brazo.indexOf(n === 1), a = t[k], b = t[(k + 1) % 3], c = t[(k + 2) % 3], ab = mezcla(a, b), ac = mezcla(a, c), solo = n === 1 ? 1 : 0;
+    tri([a, ab, ac], solo); tri([ab, b, c], 1 - solo); tri([ab, c, ac], 1 - solo);
+    if (Math.min(ab.p[1], ac.p[1]) < hombro * H) bordes[Math.sign(a.p[0])].push([ab, ac]);
+  }
+  for (const s of [1, -1]) { // tapas: abanico desde el centro del corte
+    const b = bordes[s]; if (!b.length) continue;
+    const c = [0, 1, 2].map(i => b.reduce((a, [p, q]) => a + p.p[i] + q.p[i], 0) / b.length / 2);
+    const arriba = b.flat().filter(v => v.p[1] > (hombro - .012) * H).sort((p, q) => p.p[2] - q.p[2]);
+    for (const [p, q] of arriba.length > 1 ? [...b, [arriba[0], arriba.at(-1)]] : b) for (const parte of [0, 1]) {
+      const n = [parte ? -s : s, 0, 0], v = x => ({ p: x, n, u: p.u }), t = [v(p.p), v(q.p), v(c)];
+      const cruz = (q.p[1] - p.p[1]) * (c[2] - p.p[2]) - (q.p[2] - p.p[2]) * (c[1] - p.p[1]);
+      tri(cruz * n[0] > 0 ? t : t.reverse(), parte);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  for (const [k, a, n] of [['position', sal.pos, 3], ['normal', sal.nor, 3], ['uv', sal.uv, 2], ['parte', sal.parte, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
+  g.computeBoundingBox(); return g;
+}
+
+/** Rejilla sólida: 1 = superficie o interior, 0 = aire. */
+function voxelizar(geo, altura) {
+  const h = altura / FILAS, b = geo.boundingBox, p = geo.attributes.position.array;
+  const o = b.min.clone().addScalar(-1.5 * h), n = ['x', 'y', 'z'].map(e => Math.ceil((b.max[e] - b.min[e]) / h) + 3);
+  const [nx, ny, nz] = n, total = nx * ny * nz, solido = new Uint8Array(total).fill(2);
+  const id = (i, j, k) => i + nx * (j + ny * k);
+  const lim = (v, m) => Math.min(m - 1, Math.max(0, v));
+  const celda = (x, y, z) => id(lim(Math.floor((x - o.x) / h), nx), lim(Math.floor((y - o.y) / h), ny), lim(Math.floor((z - o.z) / h), nz));
+  const centro = c => new THREE.Vector3(o.x + (c % nx + .5) * h, o.y + (Math.floor(c / nx) % ny + .5) * h, o.z + (Math.floor(c / (nx * ny)) + .5) * h);
+  for (let t = 0; t < p.length; t += 9) {
+    let l = 0; for (const [a, c] of [[0, 3], [3, 6], [6, 0]]) l = Math.max(l, Math.hypot(p[t + a] - p[t + c], p[t + a + 1] - p[t + c + 1], p[t + a + 2] - p[t + c + 2]));
+    const m = Math.max(1, Math.ceil(l / (h * .5)));
+    for (let i = 0; i <= m; i++) for (let j = 0; j <= m - i; j++) {
+      const u = i / m, v = j / m, w = 1 - u - v, e = a => p[t + a] * w + p[t + 3 + a] * u + p[t + 6 + a] * v;
+      solido[celda(e(0), e(1), e(2))] = 1;
+    }
+  }
+  const pila = [0]; solido[0] = 0; // inunda el exterior; lo que no se alcanza es interior
+  while (pila.length) {
+    const c = pila.pop(), i = c % nx, j = Math.floor(c / nx) % ny, k = Math.floor(c / (nx * ny));
+    const ir = (ok, q) => { if (ok && solido[q] === 2) { solido[q] = 0; pila.push(q); } };
+    ir(i > 0, c - 1); ir(i < nx - 1, c + 1); ir(j > 0, c - nx); ir(j < ny - 1, c + nx); ir(k > 0, c - nx * ny); ir(k < nz - 1, c + nx * ny);
+  }
+  for (let c = 0; c < total; c++) if (solido[c]) solido[c] = 1;
+  const vecinos = [];
+  for (let k = -1; k <= 1; k++) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++)
+    if (i || j || k) vecinos.push([i, j, k, id(i, j, k), [0, 10, 14, 17][Math.abs(i) + Math.abs(j) + Math.abs(k)]]);
+  /** Distancia en metros desde las semillas por dentro del cuerpo. Cruzar aire es posible (piezas sueltas) pero cuesta 20 veces más. */
+  function distancias(semillas) {
+    const d = new Int32Array(total).fill(1e9), cubos = [];
+    const poner = (c, v) => { if (v < d[c]) { d[c] = v; (cubos[v] ??= []).push(c); } };
+    for (const s of semillas) poner(s, 0);
+    for (let v = 0; v < cubos.length; v++) {
+      const cubo = cubos[v]; if (!cubo) continue; cubos[v] = undefined;
+      for (const c of cubo) {
+        if (d[c] !== v) continue;
+        const i = c % nx, j = Math.floor(c / nx) % ny, k = Math.floor(c / (nx * ny));
+        for (const [a, b2, e, salto, coste] of vecinos) {
+          const x = i + a, y = j + b2, z = k + e;
+          if (x < 0 || y < 0 || z < 0 || x >= nx || y >= ny || z >= nz) continue;
+          poner(c + salto, v + (solido[c + salto] ? coste : coste * 20));
+        }
+      }
+    }
+    return Float32Array.from(d, v => v * h / 10);
+  }
+  return { h, o, n, total, solido, id, celda, centro, vecinos, distancias };
+}
+
+/** Altura de la entrepierna: el corte más bajo de la malla con planos verticales entre las piernas (exacto, sin vóxeles). */
+function buscarEntrepierna(geo, cx, H) {
+  const p = geo.attributes.position.array; let mejor = 0;
+  for (let k = -4; k <= 4; k++) {
+    const x = cx + k * .008 * H; let y = H;
+    for (let t = 0; t < p.length; t += 9) for (const [a, b] of [[0, 3], [3, 6], [6, 0]]) {
+      const xa = p[t + a] - x, xb = p[t + b] - x; if (xa * xb > 0 || xa === xb) continue;
+      const yy = p[t + a + 1] + (p[t + b + 1] - p[t + a + 1]) * xa / (xa - xb); if (yy > .12 * H && yy < y) y = yy;
+    }
+    mejor = Math.max(mejor, y / H);
+  }
+  return mejor;
+}
+
+/** Estima las articulaciones. `ajuste` corrige cualquiera a mano, en fracciones de la altura. */
+function medir(geo, vx, H, ajuste = {}) {
+  const { h, n: [nx, ny, nz], solido, celda, centro, total, vecinos, distancias } = vx, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const solidos = []; for (let c = 0; c < total; c++) if (solido[c]) solidos.push(centro(c));
+  const media = (f, si) => { const s = solidos.filter(f); return s.length ? s.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(s.length) : si; };
+  const recentrar = p => media(q => q.distanceTo(p) < 2.2 * h, p);
+  const xs = solidos.map(p => p.x).sort((a, b) => a - b), cx = xs[xs.length >> 1];
+  const eje = y => V(cx, y, media(p => Math.abs(p.y - y) < 2 * h && Math.abs(p.x - cx) < .08 * H, V(0, 0, 0)).z);
+
+  // silueta frontal: cuello = fila central más angosta
+  const frente = new Set(solidos.map(p => Math.round((p.x - cx) / h) + ',' + Math.round(p.y / h - .5))), hay = (i, j) => frente.has(i + ',' + j);
+  let entre = buscarEntrepierna(geo, cx, H);
+  if (entre < .2 || entre > .55) entre = .45; // túnica o piernas pegadas
+  let cuello = .8, minimo = 1e9;
+  for (let j = Math.ceil(.6 * FILAS); j < .9 * FILAS; j++) {
+    if (!hay(0, j)) continue;
+    let a = 0, b = 0; while (hay(a - 1, j)) a--; while (hay(b + 1, j)) b++;
+    if (b - a < minimo) { minimo = b - a; cuello = (j + .5) / FILAS; }
+  }
+  entre = ajuste.entrepierna ?? entre; cuello = ajuste.cuello ?? cuello;
+
+  const J = {}, yc = (entre + .03) * H, yn = cuello * H;
+  J.hips = eje(yc); J.neck = eje(yn - .02 * H); J.head = eje(yn + .02 * H); J.coronilla = V(cx, H * .97, J.head.z);
+  J.spine = eje(yc + (yn - yc) * .2); J.chest = eje(yc + (yn - yc) * .58);
+  const pecho = eje(yn - .09 * H), dPecho = distancias([celda(pecho.x, pecho.y, pecho.z)]), dCabeza = distancias([celda(cx, H * .95, J.head.z)]);
+
+  for (const [S, s] of LADOS) {
+    const lado = p => s * (p.x - cx) > 0;
+    // pierna
+    const tob = media(p => lado(p) && Math.abs(p.y - .07 * H) < 1.5 * h && s * (p.x - cx) < .22 * H, V(cx + s * .08 * H, .07 * H, 0));
+    const cad = V(cx + s * Math.min(.085 * H, Math.max(.04 * H, s * (tob.x - cx))), yc, J.hips.z);
+    J['thigh' + S] = cad; J['foot' + S] = tob; J['shin' + S] = recentrar(cad.clone().lerp(tob, .5));
+    J['punta' + S] = V(tob.x, .03 * H, tob.z + .1 * H);
+    // brazo: la mano es el punto que más se aparta del camino cabeza-pie
+    const dPie = distancias([celda(tob.x, tob.y, tob.z)]); let mano = -1, mejor = -1;
+    for (let c = 0; c < total; c++) if (solido[c] && lado(centro(c)) && dCabeza[c] + dPie[c] > mejor) { mejor = dCabeza[c] + dPie[c]; mano = c; }
+    const camino = [centro(mano)];
+    for (let c = mano; dPecho[c] > 0;) { // baja por el gradiente hasta el pecho
+      let sig = c; for (const [, , , salto] of vecinos) { const q = c + salto; if (q >= 0 && q < total && dPecho[q] < dPecho[sig]) sig = q; }
+      if (sig === c) break; c = sig; const p = centro(c); if (s * (p.x - cx) < .1 * H) break; camino.push(p);
+    }
+    const punta = camino[0], arco = [0]; for (let i = 1; i < camino.length; i++) arco.push(arco[i - 1] + camino[i].distanceTo(camino[i - 1]));
+    const largo = arco.at(-1), en = f => recentrar(camino[arco.findIndex(a => a >= largo * (1 - f))]);
+    if (largo > .2 * H && largo < .75 * H) {
+      J['upperarm' + S] = en(0); J['forearm' + S] = en(.45); J['hand' + S] = en(.82); J['dedos' + S] = punta;
+    } else { // brazos pegados al cuerpo: proporciones típicas, colgando
+      const x = cx + s * .15 * H, y = yn - .06 * H;
+      J['upperarm' + S] = V(x, y, pecho.z); J['forearm' + S] = V(x, y - .17 * H, pecho.z); J['hand' + S] = V(x, y - .31 * H, pecho.z); J['dedos' + S] = V(x, y - .4 * H, pecho.z);
+      if (!ajuste.huesos?.['upperarm' + S]) console.warn(`adaptador: brazo ${S} estimado por proporciones; se puede corregir con "ajuste.huesos"`);
+    }
+  }
+  for (const [n, f] of Object.entries(ajuste.huesos ?? {})) J[n] = V(f[0] * H, f[1] * H, f[2] * H);
+  vx.cx = cx; vx.entrepierna = entre * H;
+  return J;
+}
+
+/** Cuatro huesos por vértice según la distancia por dentro del cuerpo. */
+function pesar(geo, vx, J, H, corte) {
+  const { h, o, n: [nx, ny, nz], solido, id, celda, distancias } = vx, m = (a, b, t) => J[a].clone().lerp(J[b], t);
+  const tramos = {
+    hips: [[J.hips, J.spine], [J.thighL, J.thighR]], spine: [[J.spine, J.chest]],
+    chest: [[J.chest, J.neck], [m('neck', 'upperarmL', .7), m('neck', 'upperarmR', .7)]],
+    neck: [[J.neck, J.head]], head: [[J.head, J.coronilla]],
+  };
+  for (const [S] of LADOS) Object.assign(tramos, {
+    ['upperarm' + S]: [[J['upperarm' + S], J['forearm' + S]]], ['forearm' + S]: [[J['forearm' + S], J['hand' + S]]], ['hand' + S]: [[J['hand' + S], J['dedos' + S]]],
+    ['thigh' + S]: [[J['thigh' + S], J['shin' + S]]], ['shin' + S]: [[J['shin' + S], J['foot' + S]]], ['foot' + S]: [[J['foot' + S], J['punta' + S]]],
+  });
+  const nombres = Object.keys(tramos), D = nombres.map(nombre => {
+    const s = new Set();
+    for (const [a, b] of tramos[nombre]) for (let i = 0, k = Math.ceil(a.distanceTo(b) / (h * .5)) || 1; i <= k; i++) { const p = a.clone().lerp(b, i / k); s.add(celda(p.x, p.y, p.z)); }
+    return distancias(s);
+  });
+  const pos = geo.attributes.position, si = new Uint16Array(pos.count * 4), sw = new Float32Array(pos.count * 4);
+  for (let v = 0; v < pos.count; v++) {
+    const x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v), g = [(x - o.x) / h - .5, (y - o.y) / h - .5, (z - o.z) / h - .5], b = g.map(Math.floor), esq = [];
+    for (let e = 0; e < 8; e++) { // interpola entre vóxeles vecinos para que los pesos no salgan escalonados
+      const q = [e & 1, e >> 1 & 1, e >> 2], i = b[0] + q[0], j = b[1] + q[1], k = b[2] + q[2];
+      if (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz || !solido[id(i, j, k)]) continue;
+      esq.push([id(i, j, k), q.reduce((w, c, a) => w * (c ? g[a] - b[a] : 1 - g[a] + b[a]), 1) + 1e-4]);
+    }
+    if (!esq.length) esq.push([celda(x, y, z), 1]);
+    const ajeno = n => /^(thigh|shin|foot)/.test(n) && y < vx.entrepierna && (n.endsWith('L') ? x < vx.cx : x > vx.cx); // una pierna no arrastra a la otra
+    const st = esq.reduce((a, e) => a + e[1], 0);
+    const crudo = D.map((d, i) => [i, ajeno(nombres[i]) ? 0 : 1 / (esq.reduce((a, [c, f]) => a + d[c] * f, 0) / st + h * .5) ** 4]);
+    if (corte) { // brazo y torso se pesan por separado; solo se funden, gradualmente, en el hombro
+      const d = aLaLinea(x, y, corte.linea, H), junto = suave(.5 + d / (.1 * H)), a = junto + (geo.attributes.parte.getX(v) - junto) * suave((corte.hombro * H - y) / (.05 * H));
+      const suma = [0, 0], g = n => /^(upperarm|forearm|hand)/.test(n) ? 1 : 0;
+      for (const [i, p] of crudo) suma[g(nombres[i])] += p;
+      for (const e of crudo) { const k = g(nombres[e[0]]); e[1] *= (k ? a : 1 - a) / suma[k]; }
+    }
+    const w = crudo.sort((a, c) => c[1] - a[1]).slice(0, 4), t = w.reduce((a, e) => a + e[1], 0);
+    w.forEach(([i, p], k) => { si[v * 4 + k] = i; sw[v * 4 + k] = p / t; });
+  }
+  geo.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
+  return nombres;
+}
+
+/**
+ * Sustituye la malla de `gltf` por `objeto` conservando esqueleto y clips.
+ * Devuelve { clips, escala }: la velocidad de marcha hay que multiplicarla por `escala`.
+ */
+export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste } = {}) {
+  const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
+  raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
+  let geo = unir(objeto, altura); if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
+  const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste?.corte); geo.deleteAttribute('parte');
+  for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
+
+  // reposo original
+  const P = n => hueso[n].getWorldPosition(new THREE.Vector3()), base = {}, giro = {}, caderaAntes = hueso.hips.position.clone();
+  for (const n of nombres) { base[n] = P(n); giro[n] = hueso[n].getWorldQuaternion(new THREE.Quaternion()); }
+  const piernaAntes = base.thighL.distanceTo(base.shinL) + base.shinL.distanceTo(base.footL);
+  const hijo = { upperarm: 'forearm', forearm: 'hand', hand: 'dedos', thigh: 'shin', shin: 'foot' };
+
+  // coloca los huesos sobre la malla, en la pose en que venga (T, A o brazos caídos)
+  raiz.traverse(o => { // padres antes que hijos
+    if (!o.isBone || !nombres.includes(o.name)) return;
+    const n = o.name, S = n.at(-1), h = hijo[n.slice(0, -1)], q = giro[n].clone();
+    if (h) {
+      const eje = new THREE.Vector3(0, 1, 0).applyQuaternion(giro[n]); // en los huesos de Blender, +Y va a lo largo
+      q.premultiply(new THREE.Quaternion().setFromUnitVectors(eje, J[h + S].clone().sub(J[n]).normalize()));
+    }
+    o.parent.updateWorldMatrix(true, false);
+    o.position.copy(o.parent.worldToLocal(J[n].clone()));
+    o.quaternion.copy(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q)); o.updateMatrixWorld(true);
+  });
+  const malla = new THREE.SkinnedMesh(geo, material); malla.name = 'MallaAdaptada'; raiz.add(malla);
+  malla.bind(new THREE.Skeleton(nombres.map(n => hueso[n])), new THREE.Matrix4());
+  for (const m of viejas) { m.removeFromParent(); m.geometry.dispose(); for (const x of [m.material].flat()) x.dispose(); }
+
+  // los clips conservan los giros; solo la cadera se desplaza, en proporción al largo de pierna
+  const pierna = (['L', 'R'].reduce((a, S) => a + J['thigh' + S].distanceTo(J['shin' + S]) + J['shin' + S].distanceTo(J['foot' + S]), 0)) / 2, escala = pierna / piernaAntes;
+  const alza = (J.footL.y + J.footR.y) / 2 + pierna - J.thighL.y; // al enderezar las piernas, los pies siguen en el suelo
+  const cadera = hueso.hips.parent.worldToLocal(J.hips.clone().add(new THREE.Vector3(0, alza, 0)));
+  // brazos: se quita la apertura del personaje base (que esquivaba su cuerpo) para que cuelguen verticales
+  const caida = {}; for (const [S] of LADOS) caida['upperarm' + S] = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, -1, 0).applyQuaternion(giro['upperarm' + S].clone().invert()));
+  const q = new THREE.Quaternion();
+  const clips = gltf.animations.map(c => {
+    c = c.clone(); c.tracks = c.tracks.filter(t => t.name.endsWith('.quaternion') || t.name === 'hips.position');
+    for (const t of c.tracks) {
+      const n = t.name.split('.')[0], a = caida[n], b = caida[n.replace('forearm', 'upperarm')]; if (!b) continue;
+      for (let i = 0; i < t.values.length; i += 4) {
+        q.fromArray(t.values, i); if (a) q.multiply(a); else q.premultiply(b.clone().invert()); // el antebrazo lo compensa
+        q.toArray(t.values, i);
+      }
+    }
+    for (const t of c.tracks) if (t.name === 'hips.position') for (let i = 0; i < t.values.length; i++) {
+      const e = 'xyz'[i % 3]; t.values[i] = cadera[e] + (t.values[i] - caderaAntes[e]) * escala;
+    }
+    return c;
+  });
+  return { clips, escala, articulaciones: J };
+}
