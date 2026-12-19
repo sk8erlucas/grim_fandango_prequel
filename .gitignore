@@ -3,3 +3,5 @@ dist/
 .DS_Store
 *.blend1
 .env*
+# descargas de Meshy sin revisar
+/Meshy_AI_*/
