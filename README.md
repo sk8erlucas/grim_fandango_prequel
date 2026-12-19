@@ -1,0 +1,41 @@
+# Grim Fandango Prequel
+
+Proyecto fan-made: una aventura gráfica 3D para navegador, en español, pensada como **tributo** a *Grim Fandango* (LucasArts, 1998).
+
+> **Tributo sin fines de lucro.** Este es un proyecto de fans, hecho por gusto. No se vende, no tiene publicidad y no acepta donaciones.
+> No es un producto oficial ni está afiliado, patrocinado o aprobado por Lucasfilm, Disney, Double Fine ni ningún otro titular de derechos.
+> *Grim Fandango*, sus personajes y sus marcas pertenecen a sus respectivos dueños.
+> El repositorio no incluye archivos del juego original.
+
+## La idea
+
+Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia, y nunca llegan a verse. Cada puzle que resuelve uno le arregla o le arruina el día al otro.
+
+- [Historia completa](docs/HISTORIA.md) (contiene spoilers)
+- [Assets del Capítulo 1](docs/ASSETS_MESHY.md)
+- [Organización del arte](juego/arte/LEEME.md)
+
+## Estado
+
+Prototipo temprano: un pueblo nocturno para recorrer, con dos personajes originales, cámaras fijas y música. Los capítulos de la historia todavía no están implementados.
+
+## Cómo probarlo
+
+Hace falta [Node.js](https://nodejs.org/).
+
+    cd juego
+    npm install
+    npm run dev
+
+| Tecla | Acción |
+|---|---|
+| WASD o flechas | Moverse |
+| Shift | Correr |
+| E | Saludar |
+| C | Cambiar de cámara |
+| P | Cambiar de personaje |
+| M | Música sí / no |
+
+## Tecnología
+
+[Three.js](https://threejs.org/) y [Vite](https://vite.dev/). Modelos hechos con Blender y Meshy.
