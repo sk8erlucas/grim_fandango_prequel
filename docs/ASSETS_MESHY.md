@@ -29,12 +29,15 @@ Los personajes los viste `juego/src/adaptador.js`, que les pone huesos y animaci
 
 | # | Nombre | Papel | Prioridad |
 |---|---|---|---|
-| - | `evaristo` | Protagonista de arriba | **Ya existe** |
+| P0 | `evaristo` | Protagonista de arriba | Alta: rediseñar, el modelo actual se parece demasiado a Manny |
 | P1 | `tizon` | Protagonista del sótano, criatura de las calderas | Alta |
 | P2 | `ventanillero` | Burócrata que rechaza el formulario | Alta |
 | P3 | `secretaria` | Firma el turno en el pasillo | Alta |
 | P4 | `alma_fila_a` | Extra de la fila | Media |
 | P5 | `alma_fila_b` | Extra de la fila | Media |
+
+**P0 `evaristo`**
+> full body short humanoid mail carrier with a square brass lantern for a head, warm frosted glass face with two small dark oval eyes, teal wool postal coat, terracotta scarf, flat postman cap, brown boots, A-pose, arms away from body, no bag
 
 **P1 `tizon`**
 > full body humanoid salamander creature, slate blue speckled skin, very long thick arms, short sturdy legs, small round iron furnace door with glowing embers set in the chest, two stubby lantern-shaped horns, wide flat amphibian mouth, patched leather apron, A-pose, arms away from body, no tail
@@ -94,7 +97,7 @@ Se hace por código: paredes, pisos, escaleras, tuberías, conductos, puerta bat
 
 ## Orden sugerido
 
-1. `tizon`: es el que más puede fallar y define el segundo protagonista.
+1. `tizon` y `evaristo`: definen a los dos protagonistas.
 2. `caldera`, `valvula`, `sello_bronce`, `rejilla`: permiten probar los puzles 1 y 2.
 3. `ventanillero`, `ventanilla`, `secretaria`, `escritorio`, `archivador`.
 4. El resto.

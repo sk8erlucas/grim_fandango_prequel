@@ -2,7 +2,7 @@
 
 Diseño jugable. Duración objetivo: 20 minutos. Contiene todas las soluciones.
 
-En la historia los protagonistas son Manny y Glottis. Los modelos son diseños propios: Evaristo en el papel de Manny y Tizón en el de Glottis ([assets](ASSETS_MESHY.md)).
+En la historia los protagonistas son Manny y Glottis. En el juego son personajes propios, con otro nombre y otro aspecto: Evaristo arriba y Tizón en el sótano ([assets](ASSETS_MESHY.md)).
 
 ## Resumen
 
@@ -173,9 +173,19 @@ A los 3 minutos sin avanzar, el personaje activo comenta algo. A los 5, si el pa
 
 El cruce final se dispara con `firmado && selloColgado`.
 
+## Idiomas
+
+**Ahora:** subtítulos en español, sin voces.
+
+**Meta:** voces y subtítulos en español e inglés, elegibles por separado (por ejemplo, voz en inglés con subtítulos en español).
+
+- Los textos están en `juego/src/capitulo1/textos.js`. Cada línea tiene un id; para traducirla se agrega `en` al lado de `es`.
+- Las voces van en `juego/public/voces/<es|en>/<id>.mp3` y se anotan en `VOCES`, en `dialogos.js`. Sin voz, el subtítulo dura según su largo.
+- Falta: traducir, grabar y hacer el menú para elegir idioma.
+
 ## Orden de construcción
 
-1. Pasillo y taller con cajas grises, cambio con `Tab` y transición.
+1. **Hecho:** pasillo y taller con cajas grises, cambio con `Tab`, transición y pasos 1 a 3 (sin recepción ni burócrata).
 2. Interacción, inventario y diálogos.
 3. Pasos 1 a 8 completos, todavía con cajas.
 4. Reemplazo por los modelos de Meshy.

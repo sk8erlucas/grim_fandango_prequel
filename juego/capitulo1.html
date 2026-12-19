@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Correo de Medianoche · Capítulo 1</title>
+<style>
+body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Georgia,serif}canvas{display:block}
+.caja{position:fixed;background:#101a2bd9;border-radius:8px;padding:8px 14px;pointer-events:none}
+#ayuda{left:24px;top:20px}#ayuda b{font-size:20px;font-weight:400;display:block}
+#inv{left:24px;top:98px}
+#accion{left:50%;bottom:150px;transform:translateX(-50%);border:1px solid #f5a21b88}
+#sub{left:50%;bottom:48px;transform:translateX(-50%);width:max-content;max-width:min(760px,80vw);box-sizing:border-box;text-align:center;font-size:22px;line-height:1.35;background:#000000c9}
+#sub b{font-weight:400;color:#f5b74a}#sub.tizon b{color:#7fc4e8}
+#aviso{right:28px;top:24px;display:flex;align-items:center;gap:10px}#aviso i{width:16px;height:16px;border-radius:50%;background:#f5a21b;box-shadow:0 0 16px 5px #f5a21b;animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.35}}@media(prefers-reduced-motion:reduce){#aviso i{animation:none}}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="ayuda" class="caja"><b id="titulo"></b><span id="teclas"></span></div>
+<div id="inv" class="caja"></div><div id="aviso" class="caja" hidden><i></i><span></span></div>
+<div id="accion" class="caja" hidden></div><div id="sub" class="caja" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/src/capitulo1/main.js"></script></body></html>

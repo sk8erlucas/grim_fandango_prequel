@@ -18,7 +18,9 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con dos personajes originales, cámaras fijas y música. Los capítulos de la historia todavía no están implementados.
+Prototipo temprano: un pueblo nocturno para recorrer, con dos personajes originales, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable con cajas grises: el cambio entre personajes y los tres primeros puzles.
+
+**Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay solo subtítulos en español.
 
 ## Cómo probarlo
 
@@ -27,6 +29,11 @@ Hace falta [Node.js](https://nodejs.org/).
     cd juego
     npm install
     npm run dev
+
+- Pueblo: `http://localhost:5173/`
+- Capítulo 1: `http://localhost:5173/capitulo1.html` (los controles aparecen en pantalla)
+
+Controles del pueblo:
 
 | Tecla | Acción |
 |---|---|
