@@ -63,6 +63,8 @@ Los personajes los viste `juego/src/adaptador.js`, que les pone huesos y animaci
 | O6 | `rejilla` | Por donde cae el formulario | ornate cast iron floor vent grate, geometric wave pattern, square frame |
 | O7 | `tostadora` | Chiste de la tostada de carbón | coal-fired toaster, tiny chimney, two slots, soot stains |
 
+| O8 | `balde` | Humedecer el trapo | dented metal bucket with water, thick handle, patched side |
+
 La aguja del manómetro se hace por código, para poder moverla.
 
 ## Ambientación
@@ -88,7 +90,7 @@ Los objetos repetidos (postes, archivadores, lámparas, papeles) se generan una 
 
 ## Lo que no hace falta generar
 
-Se hace por código: paredes, pisos, escaleras, tuberías, conductos, puerta batiente, cuerda de la fila, formulario, carteles, vapor, humo, aceite y fuego.
+Se hace por código: paredes, pisos, escaleras, tuberías, conductos, puerta batiente, cuerda de la fila, formulario, duplicado rosa, trapos, gancho, reglamento, carteles, vapor, humo, aceite y fuego.
 
 ## Orden sugerido
 

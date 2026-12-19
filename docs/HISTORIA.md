@@ -24,8 +24,8 @@ Manny llega a la sede central del DOD en El Marrow como un muerto "de paso" espe
 ### Puzles
 
 1. **El formulario mojado (Manny → Glottis).** Manny mete su formulario por una rejilla de ventilación caliente para secarlo. La rejilla da directo al taller de Glottis, que lo usa por error como junta improvisada para tapar una fuga de aceite en la caldera.
-2. **La presión perfecta (Glottis → Manny).** Glottis necesita un peso para mantener cerrada la válvula de escape. Usa un sello oficial de bronce que cayó de un conducto de basura de arriba. La caldera suelta un chorro de vapor seco que sube por la ventilación y seca y plancha el traje de Manny en el pasillo (y de paso le despeja el humo a la secretaria para que le firme el turno).
-3. **El primer cruce fallido.** Manny baja por las escaleras de emergencia a pedir un sello nuevo. Glottis sale corriendo al baño de demonios gritando que "se le quemó la tostada de carbón". La puerta batiente golpea a Manny en la cara; nunca se ven.
+2. **La presión perfecta (Glottis → Manny).** Glottis necesita un peso para mantener cerrada la válvula de escape. Usa el sello oficial de bronce que el burócrata, citando el reglamento, acaba de tirar por el conducto de basura. La caldera suelta un chorro de vapor seco que sube por la ventilación y seca y plancha el traje de Manny en el pasillo (y de paso le despeja el humo a la secretaria para que le firme el turno).
+3. **El primer cruce fallido.** Manny baja por las escaleras de emergencia a pedir un sello nuevo. Glottis sale corriendo al baño de demonios gritando que "se le quemó la tostada de carbón". La puerta batiente golpea a Manny en la cara y el sello, colgado de ella, le aprueba el formulario; nunca se ven.
 
 ## Capítulo 2: El Nacimiento del Negocio (Año -3)
 
@@ -87,13 +87,4 @@ Pantalla a negro y enlace con el comienzo del juego de 1998.
 
 El Capítulo 1 se hace primero, como demo jugable de unos 20 minutos: dos escenarios pequeños conectados por un conducto de ventilación.
 
-## Pendiente: diseño detallado del Capítulo 1
-
-- [ ] Dinámica del cambio de personaje: ¿libre en cualquier momento, o forzado al cerrar cada puzle?
-- [ ] Qué hace el personaje que no se controla
-- [ ] Cómo ve el jugador el efecto de una acción en el otro escenario
-- [ ] Inventario: separado por personaje, con objetos que viajan por los conductos
-- [ ] Orden y dependencias de los puzles, y pistas
-- [ ] Cómo llega el sello de bronce al conducto de basura (hoy nadie lo tira)
-- [ ] Cómo recupera o reemplaza Manny el formulario que perdió por la rejilla
-- [ ] Planos, cámaras fijas y diálogos de cada escena
+El diseño detallado está en [CAPITULO_1.md](CAPITULO_1.md).

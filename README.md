@@ -12,6 +12,7 @@ Proyecto fan-made: una aventura gráfica 3D para navegador, en español, pensada
 Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia, y nunca llegan a verse. Cada puzle que resuelve uno le arregla o le arruina el día al otro.
 
 - [Historia completa](docs/HISTORIA.md) (contiene spoilers)
+- [Diseño del Capítulo 1](docs/CAPITULO_1.md) (contiene las soluciones)
 - [Assets del Capítulo 1](docs/ASSETS_MESHY.md)
 - [Organización del arte](juego/arte/LEEME.md)
 
@@ -38,4 +39,9 @@ Hace falta [Node.js](https://nodejs.org/).
 
 ## Tecnología
 
-[Three.js](https://threejs.org/) y [Vite](https://vite.dev/). Modelos hechos con Blender y Meshy.
+[Three.js](https://threejs.org/) y [Vite](https://vite.dev/).
+
+## Créditos
+
+- Modelo 3D y texturas de Evaristo Luna: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Los próximos modelos hechos con Meshy se sumarán a esta lista.
