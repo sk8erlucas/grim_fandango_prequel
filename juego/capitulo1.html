@@ -3,7 +3,9 @@
 body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Georgia,serif}canvas{display:block}
 .caja{position:fixed;background:#101a2bd9;border-radius:8px;padding:8px 14px;pointer-events:none}
 #ayuda{left:24px;top:20px}#ayuda b{font-size:20px;font-weight:400;display:block}
-#inv{left:24px;top:98px}
+#inv{left:24px;top:98px}#objetivo{left:24px;top:144px;max-width:min(560px,80vw);color:#f5b74a}
+#panel{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#0b1220b8}#panel>div{max-width:620px;max-height:100%;overflow:auto;background:#101a2b;border:1px solid #f5a21b66;border-radius:10px;padding:28px 34px;font-size:18px}
+#panel h1{margin:0 0 12px;font-size:30px;font-weight:400}#panel p{margin:0 0 14px}#panel button{font:inherit;color:inherit;background:#14263a;border:1px solid #f5a21b66;border-radius:6px;padding:9px 18px;margin:8px 10px 0 0;cursor:pointer}#panel button:hover,#panel button:focus-visible{background:#f5a21b;color:#1a1420;outline:none}
 #accion{left:50%;bottom:150px;transform:translateX(-50%);border:1px solid #f5a21b88}
 #sub{left:50%;bottom:48px;transform:translateX(-50%);width:max-content;max-width:min(760px,80vw);box-sizing:border-box;text-align:center;font-size:22px;line-height:1.35;background:#000000c9}
 #sub b{font-weight:400;color:#f5b74a}#sub.tizon b{color:#7fc4e8}
@@ -12,6 +14,7 @@ body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Geo
 [hidden]{display:none!important}
 </style></head><body>
 <div id="ayuda" class="caja"><b id="titulo"></b><span id="teclas"></span></div>
-<div id="inv" class="caja"></div><div id="aviso" class="caja" hidden><i></i><span></span></div>
+<div id="inv" class="caja"></div><div id="objetivo" class="caja"></div><div id="aviso" class="caja" hidden><i></i><span></span></div>
 <div id="accion" class="caja" hidden></div><div id="sub" class="caja" role="status" aria-live="polite" hidden></div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitulo" hidden><div><h1 id="ptitulo"></h1><div id="ptexto"></div><button id="seguir"></button><button id="salir"></button></div></div>
 <script type="module" src="/src/capitulo1/main.js"></script></body></html>

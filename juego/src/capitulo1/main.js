@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { crearMusica } from '../musica.js';
 import { crearEdificio, SALAS, DUCTO, choca } from './edificio.js';
-import { crearEvaristo, crearTizon } from './figuras.js';
+import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
 import { callar, decir, saltar, texto } from './dialogos.js';
 
 const $ = id => document.getElementById(id);
@@ -14,12 +14,13 @@ addEventListener('resize', resize); resize();
 
 // ---- estado del capítulo ----
 const estado = { formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false };
+const [pjEvaristo, pjTizon] = await Promise.all([EVARISTO, TIZON].map(f => cargarPersonaje(f, scene)));
 const quienes = {
-  evaristo: { pj: crearEvaristo(scene), sala: 'pasillo', inv: ['formulario'], rumbo: Math.PI / 2, aviso: false },
-  tizon: { pj: crearTizon(scene), sala: 'taller', inv: [], rumbo: 0, aviso: false },
+  evaristo: { pj: pjEvaristo, sala: 'pasillo', inv: ['formulario'], rumbo: Math.PI / 2, aviso: false },
+  tizon: { pj: pjTizon, sala: 'taller', inv: [], rumbo: 0, aviso: false },
 };
 quienes.evaristo.pj.obj.position.set(-1.6, SALAS.pasillo.y, .5); quienes.tizon.pj.obj.position.set(.6, SALAS.taller.y, .6);
-let activo = 'evaristo', escena = false, viaje = null;
+let activo = 'evaristo', escena = false, viaje = null, pausa = true;
 const yo = () => quienes[activo], otro = () => (activo === 'evaristo' ? 'tizon' : 'evaristo');
 // Regla del capítulo: nunca se ven los dos a la vez.
 const mostrar = () => { for (const k in quienes) quienes[k].pj.obj.visible = k === activo; };
@@ -91,6 +92,22 @@ async function perderFormulario() {
   await caer([x, 3.2, z], [x, .02, z], 1.6);
   escena = false; hud(); decir('ti_papel');
 }
+// ---- objetivo: qué hacer ahora, y una flecha sobre el lugar si está en esta sala ----
+function objetivo() {
+  const e = estado, manny = activo === 'evaristo';
+  if (!e.formularioCaido) return ['ob_secar', 'rejilla'];
+  if (!manny && !e.papelRecogido) return ['ob_recoger', 'papel'];
+  if (!manny && !e.fugaTapada) return ['ob_tapar', 'fuga'];
+  if (manny && !e.tieneDuplicado) return ['ob_duplicado', 'archivador'];
+  if (!e.tieneDuplicado) return ['ob_ir_manny'];
+  return e.fugaTapada ? ['ob_fin'] : ['ob_ir_glottis'];
+}
+const ALTO = { rejilla: 1, papel: 1, fuga: 2.1, archivador: 2.3 };
+const flecha = new THREE.Mesh(new THREE.ConeGeometry(.13, .3, 4), new THREE.MeshBasicMaterial({ color: '#f5a21b' })); flecha.rotation.x = Math.PI; scene.add(flecha);
+function marcar(t) {
+  const q = PUNTOS.find(p => p.id === objetivo()[1]); flecha.visible = !!q && !escena && !viaje;
+  if (q) { flecha.position.set(q.x, SALAS[q.sala].y + ALTO[q.id] + Math.sin(t * 4) * .07, q.z); flecha.rotation.y = t * 2; }
+}
 function cercano() {
   if (escena || viaje) return null; const p = yo().pj.obj.position; let mejor = null, d0 = 1.25;
   for (const q of PUNTOS) if (q.sala === yo().sala && (!q.si || q.si())) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < d0) { d0 = d; mejor = q; } }
@@ -103,14 +120,27 @@ const puedeCambiar = () => estado.formularioCaido && !escena && !viaje;
 function hud() {
   $('teclas').textContent = texto('teclas') + (estado.formularioCaido ? ' · ' + texto('tab') : '');
   $('inv').textContent = `${texto(activo)} · ${texto('llevas')}: ${yo().inv.map(texto).join(', ') || texto('nada')}`;
+  $('objetivo').textContent = `${texto('objetivo')}: ${texto(objetivo()[0])}`;
   $('aviso').hidden = !quienes[otro()].aviso || !!viaje;
   $('accion').hidden = !cerca; if (cerca) $('accion').textContent = 'E · ' + texto(cerca.id);
 }
+
+// ---- panel de introducción y pausa ----
+function abrirPanel(inicio) {
+  pausa = true; teclas.clear(); $('ptitulo').textContent = texto('titulo');
+  $('ptexto').replaceChildren(...[...texto('intro').slice(0, inicio ? 3 : 2), ...(inicio ? [] : [`${texto('objetivo')}: ${texto(objetivo()[0])}`]), texto('intro_teclas')].map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  $('seguir').textContent = texto(inicio ? 'empezar' : 'seguir'); $('salir').textContent = texto('menu');
+  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); if (inicio) decir('ev_inicio', 'ev_inicio2'); };
+  $('panel').hidden = false; $('seguir').focus();
+}
+$('salir').onclick = () => { location.href = '/'; };
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
 const musica = crearMusica('/audio/musica.mp3', () => {});
 addEventListener('keydown', async e => {
+  if (pausa) { if (e.code === 'Escape' && !e.repeat) $('seguir').click(); return; } // con el panel abierto mandan sus botones
+  if (e.code === 'Escape') return abrirPanel(false);
   if (DIR[e.code] || e.code === 'Tab' || e.code === 'Space') e.preventDefault();
   teclas.add(e.code); audio ??= new AudioContext(); if (e.repeat) return;
   if (e.code === 'Tab' && puedeCambiar()) cambiar();
@@ -145,9 +175,9 @@ function paso(dt, t) {
     edificio.papel.position.x += Math.sin(c.t * 12) * .18 * (1 - c.t); edificio.papel.rotation.z = Math.sin(c.t * 12) * .5 * (1 - c.t);
     if (c.t === 1) { caida = null; c.listo(); }
   }
-  edificio.actualizar(t); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
+  edificio.actualizar(t); marcar(t); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
   const n = cercano(); if (n !== cerca) { cerca = n; hud(); }
 }
-mostrar(); cortarA(elegir()); hud(); decir('ev_inicio', 'ev_inicio2');
-renderer.setAnimationLoop(() => { reloj.update(); paso(Math.min(reloj.getDelta(), .05), reloj.getElapsed()); renderer.render(scene, camera); });
+mostrar(); cortarA(elegir()); hud(); abrirPanel(true);
+renderer.setAnimationLoop(() => { reloj.update(); if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 if (import.meta.env.DEV) window.__cap1 = { estado, quienes, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };

@@ -2,7 +2,7 @@
 
 Diseño jugable. Duración objetivo: 20 minutos. Contiene todas las soluciones.
 
-En la historia los protagonistas son Manny y Glottis. En el juego son personajes propios, con otro nombre y otro aspecto: Evaristo arriba y Tizón en el sótano ([assets](ASSETS_MESHY.md)).
+Los protagonistas son Manny, arriba, y Glottis, en el sótano. En el código y en los archivos conservan sus nombres internos: `evaristo` y `tizon` ([assets](ASSETS_MESHY.md)).
 
 ## Resumen
 

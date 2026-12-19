@@ -18,7 +18,7 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con dos personajes originales, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable con cajas grises: el cambio entre personajes y los tres primeros puzles.
+Prototipo temprano: un pueblo nocturno para recorrer, con tres personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable con cajas grises: el cambio entre personajes y los tres primeros puzles.
 
 **Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay solo subtítulos en español.
 
@@ -30,10 +30,9 @@ Hace falta [Node.js](https://nodejs.org/).
     npm install
     npm run dev
 
-- Pueblo: `http://localhost:5173/`
-- Capítulo 1: `http://localhost:5173/capitulo1.html` (los controles aparecen en pantalla)
+Abrí `http://localhost:5173/`. Desde el menú se puede jugar desde el principio, elegir capítulo o entrar al simulador (la aldea, con el personaje que elijas).
 
-Controles del pueblo:
+Controles del simulador:
 
 | Tecla | Acción |
 |---|---|
@@ -43,6 +42,7 @@ Controles del pueblo:
 | C | Cambiar de cámara |
 | P | Cambiar de personaje |
 | M | Música sí / no |
+| Esc | Volver al menú |
 
 ## Tecnología
 
@@ -50,5 +50,5 @@ Controles del pueblo:
 
 ## Créditos
 
-- Modelo 3D y texturas de Evaristo Luna: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Modelos 3D y texturas de Manny y Glottis: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
 - Los próximos modelos hechos con Meshy se sumarán a esta lista.

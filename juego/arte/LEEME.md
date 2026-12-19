@@ -6,7 +6,8 @@
   - `musica/`: script que genera la música.
 - `public/`: lo que carga el juego.
   - `personajes/<nombre>/`: `<nombre>.glb` (esqueleto y animaciones) y `<nombre>.json` (velocidades).
-  - `personajes/evaristo/malla/`: modelo y texturas que viste Evaristo (`modelo.fbx`, `color.png`, `normal.png`, `roughness.png`, `metallic.png`).
+  - `personajes/evaristo/malla/`: modelo y texturas de Manny (`modelo.fbx`, `color.png`, `normal.png`, `roughness.png`, `metallic.png`).
+  - `personajes/tizon/malla/`: lo mismo para Glottis, que usa el esqueleto y las animaciones de Manny (ver `TIZON` en `src/personajes.js`).
   - `audio/`: música.
 
 Para regenerar, desde la carpeta de cada script:
