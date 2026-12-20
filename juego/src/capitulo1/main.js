@@ -285,7 +285,7 @@ function paso(dt, t) {
   edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
 }
 mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .24); abrirPanel(true);
+await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .38); abrirPanel(true);
 let atenuada = false;
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 if (import.meta.env.DEV) window.__cap1 = { estado, musica, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };

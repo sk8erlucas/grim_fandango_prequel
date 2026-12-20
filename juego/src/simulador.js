@@ -55,7 +55,7 @@ addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', 
 document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { forzada = b.dataset.a; b.blur(); });
 const bp = document.getElementById('p'); bp.textContent = 'Personaje: ' + pj.ficha.nombre; bp.onclick = () => { cambiarPersonaje(); bp.blur(); };
 const bc = document.getElementById('c'); bc.onclick = () => { cambiarCamara(); bc.blur(); };
-const bm = document.getElementById('m'), musica = crearMusica('/audio/musica.mp3', si => { bm.textContent = 'Música: ' + (si ? 'sí' : 'no'); }, .48);
+const bm = document.getElementById('m'), musica = crearMusica('/audio/musica.mp3', si => { bm.textContent = 'Música: ' + (si ? 'sí' : 'no'); }, .76);
 bm.onclick = () => { musica.alternar(); bm.blur(); };
 
 // ---- camaras fijas por zona, como en las aventuras graficas clasicas ----

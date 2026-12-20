@@ -21,13 +21,15 @@ CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: 
 for (const p of PERSONAJES) boton('simulador', p.nombre, { nota: PRESENTACION[p.archivo], ir: `/simulador.html?personaje=${p.archivo}` });
 for (const s of secciones.slice(1)) boton(s.id, 'Volver', { ver: 'inicio', clase: 'volver' });
 
+// el huesito marca una sola opción: al pasar el mouse por una, pasa a ser la elegida
+addEventListener('pointerover', e => { const b = e.target.closest('button:enabled'); if (b && !saliendo) b.focus({ preventScroll: true }); });
 const visible = () => secciones.find(s => !s.hidden), botones = () => [...visible().querySelectorAll('button:enabled')];
 function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[0].focus(); }
 addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
-const musica = crearMusica('/audio/menu.mp3', () => {}, .35);
+const musica = crearMusica('/audio/menu.mp3', () => {}, .55);
 
 // ---- Jugar: se va el menú y queda solo el fondo, que es el primer cuadro del video ----
 const FUNDIDO = 1200; let saliendo = false;
