@@ -1,20 +1,39 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Correo de Medianoche</title>
+<link rel="preload" href="/fuentes/limelight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101a2b;color:#f3e6c8;font:17px/1.5 Georgia,serif}
-canvas{position:fixed;inset:0;display:block}
-main{position:relative;min-height:100vh;width:min(560px,100%);padding:48px 56px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#0b1220f2 60%,#0b122000)}
-h1{margin:0 0 4px;font-size:46px;line-height:1.1;font-weight:400}h2{margin:0 0 20px;font-size:32px;font-weight:400}p{margin:0 0 32px;opacity:.85}
-section{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:400px}section p{margin-bottom:22px}[hidden]{display:none!important}
-button{font:inherit;font-size:20px;color:inherit;text-align:left;background:#14263acc;border:1px solid #f5a21b66;border-radius:6px;padding:12px 18px;cursor:pointer}
-button small{display:block;font-size:15px;opacity:.8}
-button:hover:enabled,button:focus-visible{background:#f5a21b;color:#1a1420;outline:none}button:disabled{opacity:.5;cursor:default;border-color:#f3e6c833}
-button.volver{margin-top:14px;background:none;border-color:transparent}button.volver:hover,button.volver:focus-visible{background:#f5a21b}
-@media(max-width:600px){main{padding:32px 24px;background:#0b1220d9}h1{font-size:36px}}
+@font-face{font-family:Limelight;src:url(/fuentes/limelight.woff2) format('woff2');font-display:swap}
+:root{--hueso:#f1e6cb;--ambar:#f0a63a;--noche:#0b0d10}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--noche);color:var(--hueso);font:17px/1.5 Georgia,serif;overflow-x:hidden}
+#escena,#escena canvas,#escena img{position:fixed;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#escena::after{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#0b0d10f5 0,#0b0d10d9 30%,#0b0d1000 62%),radial-gradient(ellipse at 65% 50%,#0000 45%,#0b0d10c9)}
+#picado{position:fixed;top:0;left:0;width:100%;height:150px;pointer-events:none;overflow:visible}
+#picado .papel{transform-box:fill-box;transform-origin:50% 0;animation:mecer 5s ease-in-out infinite alternate}
+@keyframes mecer{from{transform:rotate(-2.2deg) skewX(-2deg)}to{transform:rotate(2.2deg) skewX(2deg)}}
+main{position:relative;min-height:100vh;width:min(620px,100%);padding:150px 64px 40px;display:flex;flex-direction:column;justify-content:center}
+h1,h2,button b{font-family:Limelight,Georgia,serif;font-weight:400}
+h1{margin:0;font-size:clamp(40px,5.2vw,68px);line-height:1.02;color:var(--hueso);text-shadow:0 3px 0 #7a3a1a,0 6px 22px #000}h1 img{display:block;width:100%;max-width:480px}
+h2{margin:0;font-size:38px;line-height:1.1;text-shadow:0 2px 0 #7a3a1a}
+.adorno{display:block;width:300px;height:44px;margin:18px 0 10px}
+p{margin:0 0 18px;max-width:34ch}
+section{display:flex;flex-direction:column;align-items:flex-start}[hidden]{display:none!important}
+button{position:relative;font:inherit;color:inherit;text-align:left;background:none;border:0;padding:7px 12px 7px 0;cursor:pointer;transition:padding .18s,color .18s;text-shadow:0 2px 8px #000}
+button b{display:block;font-size:29px;line-height:1.2}button small{display:block;font-size:15px}
+button::before{content:"";position:absolute;left:0;top:13px;width:52px;height:21px;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32"><g fill="%23f1e6cb"><circle cx="9" cy="10" r="7"/><circle cx="9" cy="22" r="7"/><circle cx="71" cy="10" r="7"/><circle cx="71" cy="22" r="7"/><path d="M8 11h64v10H8z"/></g></svg>') center/contain no-repeat;opacity:0;transform:translateX(-14px) rotate(-25deg);transition:.18s}
+button:hover:enabled,button:focus-visible{padding-left:66px;color:var(--ambar);outline:none}
+button:hover:enabled::before,button:focus-visible::before{opacity:1;transform:none}
+button:disabled{cursor:default;color:#b9ae97}button:disabled b{font-size:24px}
+.volver{margin-top:16px}.volver b{font-size:22px}.volver::before{top:9px}
+footer{margin-top:34px;font-size:14px;color:#cfc3a8}
+@media(max-width:700px){main{padding:130px 28px 32px}#escena::after{background:#0b0d10b8}}
+@media(prefers-reduced-motion:reduce){#picado .papel{animation:none}button,button::before{transition:none}}
 </style></head><body>
+<div id="escena"></div><svg id="picado" aria-hidden="true"></svg>
 <main>
-<section id="inicio"><h1>Correo de Medianoche</h1><p>Manny y Glottis pasan la noche en el mismo edificio y nunca se cruzan.</p>
-<button data-ir="/capitulo1.html">Jugar</button><button data-ver="capitulos">Elegir capítulo</button><button data-ver="simulador">Simulador</button></section>
-<section id="capitulos" hidden><h2>Elegir capítulo</h2></section>
-<section id="simulador" hidden><h2>Simulador</h2><p>Recorré la aldea y probá cómo se mueve cada personaje.</p></section>
+<section id="inicio"><h1 id="titulo">Correo de Medianoche</h1><svg class="adorno" aria-hidden="true"></svg>
+<p>Manny y Glottis pasan la noche en el mismo edificio y nunca se cruzan.</p>
+<button data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="simulador"><b>Simulador</b></button></section>
+<section id="capitulos" hidden><h2>Elegir capítulo</h2><svg class="adorno" aria-hidden="true"></svg></section>
+<section id="simulador" hidden><h2>Simulador</h2><svg class="adorno" aria-hidden="true"></svg><p>Recorré la aldea y probá cómo se mueve cada personaje.</p></section>
+<footer>Tributo hecho por fans, sin fines de lucro.</footer>
 </main>
 <script type="module" src="/src/menu.js"></script></body></html>

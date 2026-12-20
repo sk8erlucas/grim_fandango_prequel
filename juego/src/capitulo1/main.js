@@ -1,4 +1,6 @@
+import { fin as finDelVideo } from './intro.js'; // primero, para que el video arranque antes de cargar
 import * as THREE from 'three';
+import { cursor, icono } from './iconos.js';
 import { crearMusica } from '../musica.js';
 import { crearEdificio, SALAS, DUCTO, choca } from './edificio.js';
 import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
@@ -8,7 +10,7 @@ const $ = id => document.getElementById(id);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 80), edificio = crearEdificio(scene);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 80), edificio = await crearEdificio(scene);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); };
 addEventListener('resize', resize); resize();
 
@@ -34,7 +36,7 @@ function cortarA(c) { cam = c; camera.position.set(...c.pos); mira.set(...c.mira
 const DURACION = 1.5;
 function cambiar() {
   if (viaje) return viaje.promesa;
-  callar(); yo().pj.animar('idle');
+  callar(); enMano = null; yo().pj.animar('idle');
   const desde = { pos: camera.position.clone(), mira: mira.clone() }, sale = SALAS[yo().sala].y, entra = SALAS[quienes[otro()].sala].y;
   const destino = SALAS[quienes[otro()].sala].camaras.find(c => c.en(quienes[otro()].pj.obj.position));
   const punto = y => [new THREE.Vector3(DUCTO.x, y + 1.6, 5.5), new THREE.Vector3(DUCTO.x, y + 1.3, DUCTO.z)];
@@ -64,24 +66,29 @@ function golpe() {
 const quitar = o => { const i = yo().inv.indexOf(o); if (i >= 0) yo().inv.splice(i, 1); };
 let caida = null;
 const caer = (desde, hasta, seg) => new Promise(listo => { edificio.papel.visible = true; caida = { desde, hasta, seg, t: 0, listo }; });
+// Lo que se puede tocar con el mouse. `zona`: [ancho, alto, fondo, x, y, z] del área sensible; x, z: desde dónde se alcanza.
+// `usar` es el clic sin nada en la mano; `con`, el clic con un objeto del inventario.
 const PUNTOS = [
-  { id: 'reglamento', sala: 'pasillo', x: -.9, z: -1.3, usar: () => decir('ev_reglamento') },
-  { id: 'rejilla', sala: 'pasillo', x: DUCTO.x, z: DUCTO.z, usar: () => (estado.formularioCaido ? decir('ev_rejilla_despues') : perderFormulario()) },
-  { id: 'archivador', sala: 'pasillo', x: -3.5, z: -.8, usar() {
+  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.72, -1.55], usar: () => decir('ev_reglamento') },
+  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.78, -1.55], usar: () => decir('ev_afiche') },
+  { id: 'puerta', sala: 'pasillo', cursor: 'usar', x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => decir('ev_puerta') },
+  { id: 'ventanilla', sala: 'pasillo', cursor: 'mirar', x: 4.75, z: -1.3, zona: [1.8, 1.8, .3, 4.75, 6.6, -1.45], usar: () => decir('ev_ventanilla') },
+  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, zona: [1.05, .12, .85, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
+    usar: () => decir(estado.formularioCaido ? 'ev_rejilla_despues' : 'ev_rejilla_mirar') },
+  { id: 'archivador', sala: 'pasillo', cursor: 'usar', x: -3.5, z: -.8, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
     if (!estado.formularioCaido) return decir('ev_archivador_antes');
     if (estado.tieneDuplicado) return decir('ev_archivador_vacio');
     estado.tieneDuplicado = true; yo().inv.push('duplicado'); return decir('ev_archivador', 'ev_duplicado');
   } },
-  { id: 'papel', sala: 'taller', x: DUCTO.x, z: DUCTO.z, si: () => estado.formularioCaido && !estado.papelRecogido, usar() {
+  { id: 'papel', sala: 'taller', cursor: 'usar', ...DUCTO, zona: [.5, .12, .6, DUCTO.x, .05, DUCTO.z], si: () => estado.formularioCaido && !estado.papelRecogido, usar() {
     estado.papelRecogido = true; edificio.papel.visible = false; yo().inv.push('formulario'); return decir('ti_recoger');
   } },
-  { id: 'fuga', sala: 'taller', x: -.95, z: -1.8, usar() {
-    if (estado.fugaTapada) return decir('ti_fuga_despues');
-    if (!estado.papelRecogido) return decir('ti_fuga_antes');
-    estado.fugaTapada = true; quitar('formulario'); edificio.tapar(); avisar('evaristo'); return decir('ti_tapar');
-  } },
-  { id: 'banco', sala: 'taller', x: 5, z: -2.6, usar: () => decir('ti_banco') },
-  { id: 'tostadora', sala: 'taller', x: 6.5, z: -.8, usar: () => decir('ti_tostadora') },
+  { id: 'fuga', sala: 'taller', cursor: 'usar', x: -.95, z: -1.8, zona: [.8, .7, .5, -.95, 1.2, -1.95],
+    usar: () => decir(estado.fugaTapada ? 'ti_fuga_despues' : estado.papelRecogido ? 'ti_fuga_papel' : 'ti_fuga_antes'),
+    con: { formulario() { estado.fugaTapada = true; quitar('formulario'); edificio.tapar(); avisar('evaristo'); return decir('ti_tapar'); } } },
+  { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => decir('ti_caldera') },
+  { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.3, 1.4, 1, 5, .7, -3.2], usar: () => decir('ti_banco') },
+  { id: 'tostadora', sala: 'taller', cursor: 'mirar', x: 6.5, z: -.8, zona: [1, 1.4, 1, 7.1, .7, -.8], usar: () => decir('ti_tostadora') },
 ];
 async function perderFormulario() {
   escena = true; const { x, z } = DUCTO;
@@ -92,43 +99,71 @@ async function perderFormulario() {
   await caer([x, 3.2, z], [x, .02, z], 1.6);
   escena = false; hud(); decir('ti_papel');
 }
-// ---- objetivo: qué hacer ahora, y una flecha sobre el lugar si está en esta sala ----
+// ---- objetivo: qué hacer ahora ----
 function objetivo() {
   const e = estado, manny = activo === 'evaristo';
-  if (!e.formularioCaido) return ['ob_secar', 'rejilla'];
-  if (!manny && !e.papelRecogido) return ['ob_recoger', 'papel'];
-  if (!manny && !e.fugaTapada) return ['ob_tapar', 'fuga'];
-  if (manny && !e.tieneDuplicado) return ['ob_duplicado', 'archivador'];
-  if (!e.tieneDuplicado) return ['ob_ir_manny'];
-  return e.fugaTapada ? ['ob_fin'] : ['ob_ir_glottis'];
-}
-const ALTO = { rejilla: 1, papel: 1, fuga: 2.1, archivador: 2.3 };
-const flecha = new THREE.Mesh(new THREE.ConeGeometry(.13, .3, 4), new THREE.MeshBasicMaterial({ color: '#f5a21b' })); flecha.rotation.x = Math.PI; scene.add(flecha);
-function marcar(t) {
-  const q = PUNTOS.find(p => p.id === objetivo()[1]); flecha.visible = !!q && !escena && !viaje;
-  if (q) { flecha.position.set(q.x, SALAS[q.sala].y + ALTO[q.id] + Math.sin(t * 4) * .07, q.z); flecha.rotation.y = t * 2; }
-}
-function cercano() {
-  if (escena || viaje) return null; const p = yo().pj.obj.position; let mejor = null, d0 = 1.25;
-  for (const q of PUNTOS) if (q.sala === yo().sala && (!q.si || q.si())) { const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < d0) { d0 = d; mejor = q; } }
-  return mejor;
+  if (!e.formularioCaido) return 'ob_secar';
+  if (!manny && !e.papelRecogido) return 'ob_recoger';
+  if (!manny && !e.fugaTapada) return 'ob_tapar';
+  if (manny && !e.tieneDuplicado) return 'ob_duplicado';
+  if (!e.tieneDuplicado) return 'ob_ir_manny';
+  return e.fugaTapada ? 'ob_fin' : 'ob_ir_glottis';
 }
 
+// ---- mouse: apuntar y usar ----
+const ALCANCE = 1.9, rayo = new THREE.Raycaster(), raton = { x: 0, y: 0, dentro: false };
+const zonas = PUNTOS.map(q => { const [w, h, d, x, y, z] = q.zona, o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); o.position.set(x, y, z); o.visible = false; o.userData.punto = q; scene.add(o); return o; });
+let apuntado = null, alcanza = false, enMano = null, ultimoCursor = '';
+const libre = () => !pausa && !escena && !viaje && $('mochila').hidden;
+function apuntar() {
+  apuntado = null;
+  if (raton.dentro && libre()) {
+    rayo.setFromCamera(new THREE.Vector2(raton.x / innerWidth * 2 - 1, 1 - raton.y / innerHeight * 2), camera);
+    apuntado = rayo.intersectObjects(zonas).map(i => i.object.userData.punto).find(q => q.sala === yo().sala && (!q.si || q.si())) ?? null;
+  }
+  const p = yo().pj.obj.position; alcanza = !!apuntado && Math.hypot(apuntado.x - p.x, apuntado.z - p.z) < ALCANCE;
+  const c = cursor(enMano ?? apuntado?.cursor ?? 'flecha', !!apuntado && !alcanza); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
+  const e = $('etiqueta'); e.hidden = !apuntado; if (!apuntado) return;
+  const nombre = texto(apuntado.id); e.textContent = !alcanza ? `${nombre} (${texto('lejos')})` : enMano ? `${texto('usar')} ${texto(enMano)} → ${nombre}` : nombre;
+  e.style.left = Math.min(raton.x + 26, innerWidth - e.offsetWidth - 12) + 'px'; e.style.top = Math.min(raton.y + 22, innerHeight - e.offsetHeight - 12) + 'px';
+}
+const seguir = e => { raton.x = e.clientX; raton.y = e.clientY; raton.dentro = true; };
+renderer.domElement.addEventListener('pointermove', seguir);
+renderer.domElement.addEventListener('pointerleave', () => { raton.dentro = false; });
+renderer.domElement.addEventListener('click', e => {
+  audio ??= new AudioContext(); seguir(e); apuntar(); if (!apuntado || !alcanza) return;
+  const con = apuntado.con?.[enMano];
+  if (con) con(); else if (enMano) decir(activo === 'evaristo' ? 'ev_no' : 'ti_no'); else apuntado.usar();
+  enMano = null; hud();
+});
+addEventListener('contextmenu', e => { e.preventDefault(); enMano = null; hud(); }); // clic derecho: guardar lo que hay en la mano
+
+// ---- inventario ----
+function abrirInventario() {
+  teclas.clear(); enMano = null; $('mtitulo').textContent = `${texto('bolsillos')} ${texto(activo)}`; $('mdetalle').textContent = texto(yo().inv.length ? 'elegir' : 'vacio');
+  $('objetos').replaceChildren(...yo().inv.map(id => {
+    const b = document.createElement('button'); b.innerHTML = icono(id); b.append(texto(id));
+    b.onpointerenter = b.onfocus = () => { $('mdetalle').textContent = texto('d_' + id); };
+    b.onclick = () => { enMano = id; cerrarInventario(); }; return b;
+  }));
+  $('mochila').hidden = false; hud();
+}
+function cerrarInventario() { $('mochila').hidden = true; hud(); }
+$('mochila').onclick = e => { if (e.target === $('mochila')) cerrarInventario(); };
+
 // ---- interfaz ----
-let cerca = null; $('titulo').textContent = texto('titulo'); $('aviso').lastChild.textContent = texto('aviso');
+$('aviso').lastChild.textContent = texto('aviso');
 const puedeCambiar = () => estado.formularioCaido && !escena && !viaje;
 function hud() {
-  $('teclas').textContent = texto('teclas') + (estado.formularioCaido ? ' · ' + texto('tab') : '');
-  $('inv').textContent = `${texto(activo)} · ${texto('llevas')}: ${yo().inv.map(texto).join(', ') || texto('nada')}`;
-  $('objetivo').textContent = `${texto('objetivo')}: ${texto(objetivo()[0])}`;
+  $('inv').textContent = `${texto(activo)} · ` + (enMano ? `${texto('en_mano')}: ${texto(enMano)} (${texto('guardar')})` : texto('abrir_inv') + (estado.formularioCaido ? ' · ' + texto('tab') : ''));
+  $('objetivo').textContent = `${texto('objetivo')}: ${texto(objetivo())}`;
   $('aviso').hidden = !quienes[otro()].aviso || !!viaje;
-  $('accion').hidden = !cerca; if (cerca) $('accion').textContent = 'E · ' + texto(cerca.id);
 }
 
 // ---- panel de introducción y pausa ----
 function abrirPanel(inicio) {
   pausa = true; teclas.clear(); $('ptitulo').textContent = texto('titulo');
-  $('ptexto').replaceChildren(...[...texto('intro').slice(0, inicio ? 3 : 2), ...(inicio ? [] : [`${texto('objetivo')}: ${texto(objetivo()[0])}`]), texto('intro_teclas')].map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  $('ptexto').replaceChildren(...[...texto('intro').slice(0, inicio ? 3 : 2), ...(inicio ? [] : [`${texto('objetivo')}: ${texto(objetivo())}`]), texto('intro_teclas'), texto('teclas')].map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
   $('seguir').textContent = texto(inicio ? 'empezar' : 'seguir'); $('salir').textContent = texto('menu');
   $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); if (inicio) decir('ev_inicio', 'ev_inicio2'); };
   $('panel').hidden = false; $('seguir').focus();
@@ -137,16 +172,17 @@ $('salir').onclick = () => { location.href = '/'; };
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
-const musica = crearMusica('/audio/musica.mp3', () => {});
+let musica; // se crea cuando termina el video, para no pisarlo
 addEventListener('keydown', async e => {
   if (pausa) { if (e.code === 'Escape' && !e.repeat) $('seguir').click(); return; } // con el panel abierto mandan sus botones
-  if (e.code === 'Escape') return abrirPanel(false);
+  if (!$('mochila').hidden) { if (['Escape', 'KeyI'].includes(e.code) && !e.repeat) cerrarInventario(); return; }
+  if (e.code === 'Escape') { if (enMano) { enMano = null; return hud(); } return abrirPanel(false); }
   if (DIR[e.code] || e.code === 'Tab' || e.code === 'Space') e.preventDefault();
   teclas.add(e.code); audio ??= new AudioContext(); if (e.repeat) return;
   if (e.code === 'Tab' && puedeCambiar()) cambiar();
   if (e.code === 'Space') saltar();
-  if (e.code === 'KeyM') musica.alternar();
-  if (e.code === 'KeyE') { const q = cercano(); if (q) { q.usar(); hud(); } }
+  if (e.code === 'KeyM') musica?.alternar();
+  if (e.code === 'KeyI' && libre()) abrirInventario();
 });
 addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', () => teclas.clear());
 
@@ -175,9 +211,9 @@ function paso(dt, t) {
     edificio.papel.position.x += Math.sin(c.t * 12) * .18 * (1 - c.t); edificio.papel.rotation.z = Math.sin(c.t * 12) * .5 * (1 - c.t);
     if (c.t === 1) { caida = null; c.listo(); }
   }
-  edificio.actualizar(t); marcar(t); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
-  const n = cercano(); if (n !== cerca) { cerca = n; hud(); }
+  edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
 }
-mostrar(); cortarA(elegir()); hud(); abrirPanel(true);
-renderer.setAnimationLoop(() => { reloj.update(); if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
-if (import.meta.env.DEV) window.__cap1 = { estado, quienes, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };
+mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
+await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .2); abrirPanel(true);
+renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
+if (import.meta.env.DEV) window.__cap1 = { estado, musica, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };

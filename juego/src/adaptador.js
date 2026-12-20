@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // Adaptador: viste el esqueleto y los clips de un personaje (.glb) con una malla externa (.fbx + texturas).
 // No supone nada de la malla salvo que es un humanoide de pie: la voxeliza, estima las articulaciones,
 // coloca ahí los huesos, calcula los pesos por distancia interior y adapta los clips a sus proporciones.
@@ -7,10 +8,11 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 const LADOS = [['L', 1], ['R', -1]];
 const FILAS = 60; // vóxeles de alto
 
-export async function cargarMalla({ carpeta, giro = 0 }) {
-  const tl = new THREE.TextureLoader(), tex = n => tl.loadAsync(`${carpeta}/${n}.png`);
+/** Con `liviano`, la carpeta trae modelo.glb y texturas .jpg (versión optimizada); si no, modelo.fbx y .png como los entrega Meshy. */
+export async function cargarMalla({ carpeta, giro = 0, liviano = false }) {
+  const tl = new THREE.TextureLoader(), tex = n => tl.loadAsync(`${carpeta}/${n}.${liviano ? 'jpg' : 'png'}`);
   const [fbx, map, normalMap, roughnessMap, metalnessMap] = await Promise.all(
-    [new FBXLoader().loadAsync(`${carpeta}/modelo.fbx`), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
+    [liviano ? new GLTFLoader().loadAsync(`${carpeta}/modelo.glb`).then(g => g.scene) : new FBXLoader().loadAsync(`${carpeta}/modelo.fbx`), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   fbx.rotation.y += giro;
   return { objeto: fbx, material: new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, metalnessMap, roughness: 1, metalness: 1 }) };

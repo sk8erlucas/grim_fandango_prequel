@@ -14,11 +14,12 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 - [Historia completa](docs/HISTORIA.md) (contiene spoilers)
 - [Diseño del Capítulo 1](docs/CAPITULO_1.md) (contiene las soluciones)
 - [Assets del Capítulo 1](docs/ASSETS_MESHY.md)
+- [Imágenes para generar](docs/IMAGENES.md)
 - [Organización del arte](juego/arte/LEEME.md)
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con tres personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable con cajas grises: el cambio entre personajes y los tres primeros puzles.
+Prototipo temprano: un pueblo nocturno para recorrer, con tres personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable: el cambio entre personajes y los tres primeros puzles. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
 
 **Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay solo subtítulos en español.
 
@@ -50,5 +51,7 @@ Controles del simulador:
 
 ## Créditos
 
-- Modelos 3D y texturas de Manny y Glottis: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Modelos 3D y texturas de Manny, Glottis y la caldera: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Música del Capítulo 1: "Dark Bar", de softsuicide.
+- Tipografía del menú: [Limelight](https://fonts.google.com/specimen/Limelight), licencia SIL Open Font.
 - Los próximos modelos hechos con Meshy se sumarán a esta lista.
