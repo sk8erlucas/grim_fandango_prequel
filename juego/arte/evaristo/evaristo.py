@@ -240,9 +240,39 @@ def wave(u):
     P['upperarm.R'] = (.04*(1-k)-.35*k, .17+1.75*k, 0); P['forearm.R'] = (-.28*(1-k)-.15*k, (.85+.38*q)*k, 0); P['hand.R'] = (-.05, .22*sin(2*pi*u*5-.7)*k, 0)
     P['head'] = (.03-.06*k, -.13*k, 0); P['chest'] = (-.03*k, -.05*k, 0); P['_b1'] = (0, .10*k, 0)
     return P
+# gestos: van de la postura quieta a `meta` y vuelven. hz: cuánto baja la cadera; pies: (adelante, alto, giro) de cada uno
+SUAVE = lambda t: (lambda t: t*t*(3-2*t))(min(1, max(0, t)))
+def gesto(meta, llega, vuelve, baja=0, pies=((.03,0,0),(-.03,0,0)), extra=None):
+    def f(u):
+        P = idle(0); k = SUAVE(u/llega)*(1-SUAVE((u-vuelve)/(1-vuelve))); hz = HIP-.018-baja*k
+        for S, o, (fw, al, gi) in (('L',.03,pies[0]), ('R',-.03,pies[1])): leg(P, S, o+(fw-o)*k, ANK+al*k, gi*k, hz)
+        P['_loc'] = (0, 0, hz-HIP)
+        for n, m in {**meta, **(extra(u) if extra else {})}.items(): P[n] = tuple(a+(b-a)*k for a, b in zip(P.get(n, (0,0,0)), m))
+        return P
+    return f
+agacharse = gesto({'spine': (.42,0,0), 'chest': (.34,0,-.12), 'neck': (-.1,0,0), 'head': (.02,0,0), 'upperarm.R': (-1.0,.02,0), 'forearm.R': (-.22,0,0), 'hand.R': (-.25,0,0),
+                   'upperarm.L': (-.55,-.12,0), 'forearm.L': (-.95,0,0)}, .36, .62, baja=.20, pies=((.13,0,0),(-.13,.055,.75)))
+def tirar(u):                                                 # las manos llegan al cajón y tiran
+    t = SUAVE((u-.42)/.2)
+    return {'upperarm.R': (-1.15+.45*t,.02,0), 'forearm.R': (-.45-.75*t,0,0), 'upperarm.L': (-1.05+.42*t,-.02,0), 'forearm.L': (-.5-.7*t,0,0), 'spine': (.16-.18*t,0,0)}
+alcanzar = gesto({'head': (.16,0,0), 'hand.R': (-.1,0,0)}, .32, .70, extra=tirar)
+entregar = gesto({'spine': (.10,0,0), 'chest': (.08,0,.16), 'head': (0,0,-.08), 'upperarm.R': (-.95,-.04,0), 'forearm.R': (-.55,0,0), 'hand.R': (.1,0,0)}, .25, .75)
+pensar = gesto({'spine': (.05,0,0), 'chest': (.04,0,.06), 'neck': (.04,0,0), 'head': (.06,.09,-.05), 'upperarm.R': (-.60,-.10,0), 'forearm.R': (-1.95,.62,0), 'hand.R': (-.25,0,0),
+                'upperarm.L': (-.18,-.10,0), 'forearm.L': (-1.30,0,-.75)}, .18, .82)
+def agitar(u):
+    q = sin(2*pi*u*5)
+    return {'upperarm.R': (-.95+.10*q,.42,0), 'forearm.R': (-1.45-.12*q,0,0), 'upperarm.L': (-.95-.10*q,-.42,0), 'forearm.L': (-1.45+.12*q,0,0), 'head': (.22,0,.22*q)}
+susto = gesto({'spine': (.16,0,0), 'chest': (.14,0,0)}, .14, .78, baja=.05, extra=agitar)
+def hablar(u):
+    P = idle(0); w = 2*pi*u; hz = HIP-.018; a, b = .5+.5*sin(w-.6), .5+.5*sin(w+2.2)
+    for S, f in (('L',.03), ('R',-.03)): leg(P, S, f, ANK, 0, hz)
+    P['spine'] = (.03+.015*sin(2*w),0,.03*sin(w)); P['chest'] = (.02*sin(2*w),0,.06*sin(w)); P['head'] = (.03+.06*sin(3*w),.05*sin(w+1),.09*sin(w+.5))
+    P['upperarm.R'] = (-.12-.38*a,.14,0); P['forearm.R'] = (-.55-.75*a+.14*sin(4*w)*a,0,0); P['hand.R'] = (.05+.25*sin(4*w-.6)*a,0,0)
+    P['upperarm.L'] = (-.06-.22*b,-.15,0); P['forearm.L'] = (-.45-.55*b+.12*sin(3*w)*b,0,0); P['hand.L'] = (.2*sin(3*w-.6)*b,0,0)
+    return P
 WALK = dict(stance=.62, stride=.42, lift=.045, off=.8, drop=.050, bob=.016, bphase=pi+.9, lean=.04, arm_a=.36, elbow=.35, yaw=.07)
 RUN = dict(stance=.40, stride=.46, lift=.13, off=1.2, drop=.070, bob=.026, bphase=.75, lean=.22, arm_a=.62, elbow=1.35, yaw=.11)
-CLIPS = {'idle':(idle,120), 'walk':(locomotion(**WALK),27), 'run':(locomotion(**RUN),17), 'saludar':(wave,78)}
+CLIPS = {'idle':(idle,120), 'walk':(locomotion(**WALK),27), 'run':(locomotion(**RUN),17), 'saludar':(wave,78), 'agacharse':(agacharse,62), 'alcanzar':(alcanzar,54), 'entregar':(entregar,60), 'pensar':(pensar,84), 'susto':(susto,54), 'hablar':(hablar,120)}
 for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
 arm.animation_data_create(); acts = {}; deslizamiento = {}
 for name, (fn, N) in CLIPS.items():

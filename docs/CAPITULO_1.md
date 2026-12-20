@@ -40,11 +40,11 @@ Manny necesita que su formulario esté **seco, firmado y sellado**. Glottis nece
 
 ### 1. "Vuelva seco" (Manny)
 
-Una gotera del techo, que viene de un caño de la caldera, cae justo sobre el lugar de Manny en la fila. El burócrata rechaza el formulario.
+Al llegar al edificio, un auto pasa a toda velocidad, pisa un charco y empapa a Manny y a su formulario (se ve en el video de introducción). El burócrata rechaza el formulario.
 
 > **Burócrata:** Está mojado.
-> **Manny:** Me llueve encima. Adentro.
-> **Burócrata:** Para quejas por clima interior, llene el formulario. Seco.
+> **Manny:** Un auto me salpicó al llegar. Venía a toda velocidad.
+> **Burócrata:** Para quejas por salpicaduras, llene el formulario. Seco.
 
 **Solución:** usar el formulario en la rejilla tibia del pasillo. Se lo traga. Cambio automático a Glottis.
 
@@ -62,7 +62,7 @@ La caldera pierde aceite y no levanta presión. Hay que tapar la fuga.
 
 **Pista:** el pie del formulario dice "Este documento no puede ser destruido, solo demorado".
 
-**Efecto arriba:** se corta la gotera. Glottis, contento, pone otra tostada.
+**Efecto arriba:** Glottis, contento, pone otra tostada.
 
 ### 3. Duplicado por extravío (Manny)
 
@@ -175,12 +175,12 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Idiomas
 
-**Ahora:** subtítulos en español, sin voces.
+**Ahora:** subtítulos en español y las primeras voces de Manny (ver [VOCES.md](VOCES.md)).
 
 **Meta:** voces y subtítulos en español e inglés, elegibles por separado (por ejemplo, voz en inglés con subtítulos en español).
 
 - Los textos están en `juego/src/capitulo1/textos.js`. Cada línea tiene un id; para traducirla se agrega `en` al lado de `es`.
-- Las voces van en `juego/public/voces/<es|en>/<id>.mp3` y se anotan en `VOCES`, en `dialogos.js`. Sin voz, el subtítulo dura según su largo.
+- Las voces van en `juego/public/voces/<es|en>/<id>.mp3` y se anotan en `voces.json`; lo hace `juego/arte/voces/voces.py`. Sin voz, el subtítulo dura según su largo.
 - Falta: traducir, grabar y hacer el menú para elegir idioma.
 
 ## Orden de construcción

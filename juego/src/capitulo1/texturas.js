@@ -57,7 +57,7 @@ export function superficie(w, h, { color, rugosidad = .9, ppm = 130, relieve = 1
 }
 
 // ---- pasillo ----
-export const GOTERA = { x: -1.75, z: .35 }; // acá llueve adentro
+export const GOTERA = { x: -1.75, z: .35 }; // gotera del techo, de decoración
 const OCRE = '#c8954f', VERDE = '#2c7546';
 /** Abanico art déco de arcos concéntricos con rayos, en relieve. (x, y): centro de la base, en metros. */
 function abanico(g, ppm, H, x, y, r, trazo) {

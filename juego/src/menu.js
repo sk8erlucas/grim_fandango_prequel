@@ -27,7 +27,7 @@ addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
-const musica = crearMusica('/audio/menu.mp3', () => {});
+const musica = crearMusica('/audio/menu.mp3', () => {}, .35);
 
 // ---- Jugar: se va el menú y queda solo el fondo, que es el primer cuadro del video ----
 const FUNDIDO = 1200; let saliendo = false;
@@ -59,8 +59,3 @@ const calavera = (c, h) => `<path d="M-17-5C-17-20-8-24 0-24S17-20 17-5C17 2 14 
   <g fill="${h}"><ellipse cx="-7" cy="-4" rx="5" ry="6.2"/><ellipse cx="7" cy="-4" rx="5" ry="6.2"/><path d="M0 3l3 6h-6z"/><path d="M0-21l2 4-2 4-2-4z"/><path d="M-7.6 12h1.4v7h-1.4zM-2.8 12h1.4v7h-1.4zM1.6 12H3v7H1.6zM6.2 12h1.4v7H6.2z"/></g>`;
 const hueso = (x1, x2) => `<g fill="#f1e6cb">${[x1, x2].map(x => `<circle cx="${x}" cy="-4" r="5"/><circle cx="${x}" cy="4" r="5"/>`).join('')}<path d="M${x1}-3.5H${x2}V3.5H${x1}z"/></g>`;
 for (const s of document.querySelectorAll('.adorno')) { s.setAttribute('viewBox', '-150 -26 300 48'); s.innerHTML = hueso(-143, -32) + hueso(32, 143) + calavera('#f1e6cb', '#14100c'); }
-
-// título dibujado (docs/IMAGENES.md): si está en public/menu reemplaza al texto
-(async () => {
-  for (const ext of ['webp', 'png']) { const i = new Image(); i.src = `/menu/titulo.${ext}`; i.alt = 'Grim Fandango - La precuela'; try { await i.decode(); document.getElementById('titulo').replaceChildren(i); return; } catch { /* prueba la siguiente extensión */ } }
-})();

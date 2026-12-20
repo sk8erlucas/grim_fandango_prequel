@@ -15,13 +15,15 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 - [Diseño del Capítulo 1](docs/CAPITULO_1.md) (contiene las soluciones)
 - [Assets del Capítulo 1](docs/ASSETS_MESHY.md)
 - [Imágenes para generar](docs/IMAGENES.md)
+- [Voces para generar](docs/VOCES.md)
+- [Sonidos para conseguir](docs/SONIDOS.md)
 - [Organización del arte](juego/arte/LEEME.md)
 
 ## Estado
 
 Prototipo temprano: un pueblo nocturno para recorrer, con cuatro personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable: el cambio entre personajes y los tres primeros puzles. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
 
-**Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay solo subtítulos en español.
+**Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay subtítulos en español y las primeras voces de Manny.
 
 ## Cómo probarlo
 
@@ -52,6 +54,8 @@ Controles del simulador:
 ## Créditos
 
 - Modelos 3D y texturas de Manny, Glottis, el ventanillero y los objetos del escenario: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Título, papeles, forros del inventario y afiches: imágenes generadas con IA.
+- Voces: generadas con [ElevenLabs](https://elevenlabs.io/).
 - Música del menú: "Jazz", de lnplusmusic (Pixabay).
 - Música del Capítulo 1: "Cool Jazz", de [aurec](https://pixabay.com/es/users/aurec-54643893/) (Pixabay).
 - Tipografía del menú: [Limelight](https://fonts.google.com/specimen/Limelight), licencia SIL Open Font.

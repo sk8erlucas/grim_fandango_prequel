@@ -8,7 +8,7 @@
 #escena::after{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#0b0d10 16%,#0b0d10e0 30%,#0b0d1000 58%),radial-gradient(ellipse at 65% 45%,#0000 50%,#0b0d10b8)}
 main{position:relative;min-height:100vh;width:min(620px,100%);padding:40px 64px;display:flex;flex-direction:column;justify-content:center}
 h1,h2,button b{font-family:Limelight,Georgia,serif;font-weight:400}
-h1{margin:0;font-size:clamp(40px,5.2vw,68px);line-height:1.02;color:var(--hueso);text-shadow:0 3px 0 #7a3a1a,0 6px 22px #000}h1 span{display:block;font-size:.5em;line-height:1.3;color:var(--ambar);text-shadow:0 2px 0 #4a200c,0 4px 16px #000}h1 img{display:block;width:100%;max-width:480px}
+h1{margin:0 0 4px -10px}h1 img{display:block;width:min(560px,100%);height:auto;filter:drop-shadow(0 6px 16px #000)}
 h2{margin:0;font-size:38px;line-height:1.1;text-shadow:0 2px 0 #7a3a1a}
 .adorno{display:block;width:300px;height:44px;margin:18px 0 10px}
 p{margin:0 0 18px;max-width:34ch}
@@ -28,11 +28,10 @@ body,main{transition:opacity .9s,background-color .9s}#escena::after{transition:
 </style></head><body>
 <div id="escena"><img src="/menu/fondo.jpg" alt=""></div>
 <main>
-<section id="inicio"><h1 id="titulo">Grim Fandango <span>La precuela</span></h1><svg class="adorno" aria-hidden="true"></svg>
-<p>Manny y Glottis pasan la noche en el mismo edificio y nunca se cruzan.</p>
+<section id="inicio"><h1><img src="/menu/titulo.webp" width="1200" height="430" alt="Grim Fandango - La precuela"></h1><svg class="adorno" aria-hidden="true"></svg>
 <button id="jugar" data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="simulador"><b>Simulador</b></button></section>
 <section id="capitulos" hidden><h2>Elegir capítulo</h2><svg class="adorno" aria-hidden="true"></svg></section>
-<section id="simulador" hidden><h2>Simulador</h2><svg class="adorno" aria-hidden="true"></svg><p>Recorré la aldea y probá cómo se mueve cada personaje.</p></section>
+<section id="simulador" hidden><h2>Simulador</h2><svg class="adorno" aria-hidden="true"></svg><p>Recorre la aldea y prueba cómo se mueve cada personaje.</p></section>
 <footer>Tributo hecho por fans, sin fines de lucro.</footer>
 </main>
 <script type="module" src="/src/menu.js"></script></body></html>

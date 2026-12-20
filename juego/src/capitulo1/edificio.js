@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { cargarObjeto } from '../objetos.js';
 import { crearCalor } from './calor.js';
+import { crearFuego, crearGoteo } from './fuego.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { papel as dibujo } from './papeles.js';
 import { GOTERA, cartel, chapa, friso, letra, madera, paredPasillo, paredTaller, pisoPasillo, pisoTaller, retrato, techo } from './texturas.js';
 // Pasillo arriba y taller abajo, abiertos hacia la cámara (+z) como un corte del edificio. Metros.
 // Estética: art déco y cine negro. Ocres y verdes, mucha sombra, cámaras bajas y cercanas.
@@ -111,7 +113,7 @@ export async function crearEdificio(scene, renderer) {
     for (const s of [-1, 1]) { box(.05, h0 + .1, .05, G.marco, x + s * (w0 / 2 + .025), y, -1.58); box(w0, .05, .05, G.marco, x, y + s * (h0 / 2 + .025), -1.58); }
     lamina(w0, h0, cartel(w0, h0, {}, (g, w, h) => {
       letra(g, 'REGLAMENTO', w / 2, h * .09, h * .085); letra(g, 'INTERNO', w / 2, h * .165, h * .05); g.fillRect(w * .1, h * .205, w * .8, 3);
-      const art = ['Art. 9. Prohibido correr.', 'Art. 10. Prohibido llegar.', 'Art. 11. La lluvia interior', 'no es motivo de queja.', 'Art. 12. Todo útil sin uso', 'en cuarenta años es basura.', 'Art. 13. No hay artículo 13.', 'Art. 14. Ver artículo 13.'];
+      const art = ['Art. 9. Prohibido correr.', 'Art. 10. Prohibido llegar.', 'Art. 11. Los charcos no son', 'motivo de queja.', 'Art. 12. Todo útil sin uso', 'en cuarenta años es basura.', 'Art. 13. No hay artículo 13.', 'Art. 14. Ver artículo 13.'];
       g.textAlign = 'left'; art.forEach((t, i) => letra(g, t, w * .1, h * (.27 + i * .065), h * .037, { peso: i === 4 || i === 5 ? 'bold' : 'normal' }));
       g.textAlign = 'center'; g.strokeStyle = g.fillStyle = '#9b2a1c'; g.lineWidth = 6; g.save(); g.translate(w * .68, h * .88); g.rotate(-.18); g.strokeRect(-w * .24, -h * .045, w * .48, h * .09); letra(g, 'VIGENTE', 0, 0, h * .055); g.restore();
     }), x, y, -1.575);
@@ -120,6 +122,14 @@ export async function crearEdificio(scene, renderer) {
       g.fillStyle = '#c4573a'; for (let i = 0; i < 5; i++) g.fillRect(w * (.12 + i * .155), h * (.56 - (i % 2) * .05), w * .13, h * .16 + (i % 2) * h * .05);
       g.fillStyle = '#e9c777'; letra(g, 'SILENCIO', w / 2, h * .81, h * .1); letra(g, 'los expedientes duermen', w / 2, h * .9, h * .042, { peso: 'italic' });
     }), .62, 6.68, -1.585).rotation.z = .025; }
+
+  // afiches de viaje en las paredes laterales
+  { const tl = new THREE.TextureLoader();
+    for (const [n, x, cara] of [['tren1', -6.88, 'izq'], ['tren2', 6.88, 'der']]) {
+      const t = tl.load(`/afiches/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const s = cara === 'izq' ? 1 : -1, z = -.25;
+      for (const [w, h, dy, dz] of [[.07, 1.02, 0, .34], [.07, 1.02, 0, -.34], [.75, .07, .51, 0], [.75, .07, -.51, 0]]) box(.04, h, w, G.marco, x + s * .01, 6.55 + dy, z + dz);
+      lamina(.62, .88, mat('#fff', { map: t, roughness: .7 }), x + s * .03, 6.55, z, cara);
+    } }
 
   // retratos del personal
   [[-1.72, 6.86, .32, .42], [-1.42, 6.5, .24, .31], [1.72, 6.72, .3, .4], [3.1, 6.62, .28, .37], [-5.02, 6.5, .22, .3]].forEach(([x, y, w, h], i) => { box(w + .08, h + .08, .04, G.zocalo, x, y, F + .03); box(w + .03, h + .03, .05, G.bronce, x, y, F + .03); lamina(w, h, retrato(w, h, i), x, y, F + .058); });
@@ -153,7 +163,7 @@ export async function crearEdificio(scene, renderer) {
   caldera.position.set(-3.5, 0, -2.4); scene.add(caldera);
   caldera.traverse(o => { o.castShadow = false; }); pon(new THREE.SphereGeometry(1.2, 24, 16), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), -3.5, 1.5, -2.4); // el modelo es pesado: la sombra la da una esfera invisible
   cano(.3, 1.3, G.hierro, -3.5, 4.1, -2.4); cano(.35, .1, G.bronce, -3.5, 3.56, -2.4);
-  const brasa = new THREE.Mesh(new THREE.CircleGeometry(.24, 24), new THREE.MeshBasicMaterial({ color: '#ff6a1f', transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false })); brasa.scale.y = .8; brasa.position.set(-3.63, 1.37, -.96); scene.add(brasa);
+  const fuegoCaldera = crearFuego(scene, { x: -3.63, y: 1.37, z: -.955 });
 
   banco.position.set(5, 0, -3.84 + banco.userData.medidas.z / 2); scene.add(banco);
   // tostadora (provisoria)
@@ -164,11 +174,15 @@ export async function crearEdificio(scene, renderer) {
 
   // caño y fuga
   cano(.1, 2, G.cobre, -1.35, 1.3, -2, 'x'); cano(.1, 2, G.cobre, -.4, 1.3, -2.95, 'z'); pon(new THREE.SphereGeometry(.13, 16, 12), G.cobre, -.4, 1.3, -2); for (const x of [-1.75, -.62]) cano(.14, .07, G.bronce, x, 1.3, -2, 'x');
-  const aceite = mat('#0b0907', { roughness: .12 }), perdida = pon(new THREE.SphereGeometry(.1, 14, 10), aceite, -.95, 1.23, -1.97);
-  const gota = pon(new THREE.SphereGeometry(.035, 10, 8), aceite, -.95, 1.1, -2), charco = new THREE.Group(); scene.add(charco);
+  const aceite = mat('#0b0907', { roughness: .08, metalness: .2 }), perdida = pon(new THREE.SphereGeometry(.1, 18, 12), aceite, -.95, 1.255, -1.985); perdida.scale.set(.55, .5, .45); // mancha brillosa en el caño
+  const goteo = crearGoteo(scene, aceite, { x: -.95, y: 1.21, z: -1.985 }), gota = goteo.grupo, charco = new THREE.Group(); scene.add(charco);
   for (const [x, z, r] of [[-.95, -2, .42], [-.65, -1.85, .24], [-1.2, -1.75, .2], [-.85, -1.65, .16]]) sinSombra(pon(new THREE.CylinderGeometry(r, r, .006, 28), aceite, x, .006, z, charco));
   const parche = cano(.125, .4, G.papel, -.95, 1.3, -2, 'x'); parche.visible = false;
-  const papel = box(.3, .01, .4, mat('#f0e6c4', { emissive: '#f0e6c4', emissiveIntensity: .25 }), 0, 0, 0); papel.visible = false;
+  // papeles sueltos: el que cae por el conducto y el que se ve en la mano
+  const texturas = Object.fromEntries(['formulario', 'duplicado'].map(id => { const t = new THREE.CanvasTexture(dibujo(id)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return [id, t]; }));
+  const hojaG = new THREE.PlaneGeometry(.3, .4, 6, 8).rotateX(-Math.PI / 2); { const p = hojaG.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, .012 + p.getX(i) ** 2 * .7 + Math.sin(p.getZ(i) * 9) * .008); hojaG.computeVertexNormals(); }
+  const suelto = () => { const o = pon(hojaG, mat('#fff', { side: THREE.DoubleSide, emissive: '#fff', emissiveIntensity: .3 }), 0, 0, 0); o.material.alphaTest = .5; o.rotation.order = 'YXZ'; o.visible = false; o.poner = id => { o.material.map = o.material.emissiveMap = texturas[id]; }; o.poner('formulario'); return o; };
+  const papel = suelto(), enMano = suelto(); enMano.scale.setScalar(.8);
 
   // ======== luces: cálidas en lámparas y rejilla, frías del lado de la entrada ========
   // pasillo: plafones cálidos, luz de persiana sobre la pared y frío junto a la entrada
@@ -186,11 +200,11 @@ export async function crearEdificio(scene, renderer) {
   const tibia = foco('#ff7a30', 2, 2.6, DUCTO.x, 5.35, DUCTO.z), fuego = foco('#ff7a35', 13, 7, -3.6, 1.35, -.2);
 
   return {
-    papel,
+    papel, enMano,
     tapar() { parche.visible = true; gota.visible = charco.visible = perdida.visible = false; },
     actualizar(t, camara) {
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco
-      gota.position.y = 1.15 - (t % 1) ** 2 * 1.1; brasa.material.opacity = .4 + f * .12; fuego.intensity = 12 + f * 1.8;
+      goteo.actualizar(t); fuegoCaldera.actualizar(t, f); fuego.intensity = 12 + f * 1.8;
       tibia.intensity = 2 + Math.sin(t * 1.7) * .35; pozo.emissiveIntensity = .7 + Math.sin(t * 1.7) * .15; calor.actualizar(t, camara);
       for (const l of [...arriba, persiana]) l.shadow.autoUpdate = alto > 4; for (const l of abajo) l.shadow.autoUpdate = alto < 6; // solo se recalculan las sombras de lo que se ve
       gotaAgua.position.y = 7.95 - 4.9 * g * g; gotaAgua.visible = g < .77;

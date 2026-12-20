@@ -1,13 +1,14 @@
 import { enMarcha, fin as finDelVideo } from './intro.js'; // primero, para que el video arranque antes de cargar
 import * as THREE from 'three';
-import { cursor, icono } from './iconos.js';
+import { cursor } from './iconos.js';
+import { cargarPapeles, imagen } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
 import { EVARISTO, TIZON, VENTANILLERO, cargarPersonaje } from '../personajes.js';
-import { callar, decir, saltar, texto } from './dialogos.js';
+import { callar, decir, hablante, saltar, texto } from './dialogos.js';
 
 const $ = id => document.getElementById(id);
-await enMarcha;
+await enMarcha; await cargarPapeles();
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);
@@ -37,7 +38,7 @@ function cortarA(c) { cam = c; camera.position.set(...c.pos); mira.set(...c.mira
 const DURACION = 1.5;
 function cambiar() {
   if (viaje) return viaje.promesa;
-  callar(); enMano = null; yo().pj.animar('idle');
+  callar(); soltarGesto(); enMano = null; yo().pj.animar('idle');
   const desde = { pos: camera.position.clone(), mira: mira.clone() }, sale = SALAS[yo().sala].y, entra = SALAS[quienes[otro()].sala].y;
   const destino = camaraEn(quienes[otro()].sala, quienes[otro()].pj.obj.position);
   const punto = y => [new THREE.Vector3(DUCTO.x, y + 1.6, 5.5), new THREE.Vector3(DUCTO.x, y + 1.3, DUCTO.z)];
@@ -63,6 +64,46 @@ function golpe() {
   }
 }
 
+// ---- gestos: acercarse, mirar hacia el objeto y hacer el movimiento ----
+let gesto = null, camino = null;
+const girar = (q, a, dt, r = 11) => { const d = Math.atan2(Math.sin(a - q.rumbo), Math.cos(a - q.rumbo)); q.rumbo += d * (1 - Math.exp(-r * dt)); return d; };
+/** Camina hasta quedar a `hasta` metros del punto y se da vuelta hacia el centro de su zona. Con `hasta` infinito, solo gira. */
+function acercarse(p) {
+  soltarGesto(); teclas.clear();
+  return new Promise(listo => { camino = { q: yo(), x: p.x, z: p.z, hasta: p.hasta ?? (p.cursor === 'mirar' ? Infinity : .35), haciaX: p.zona[3], haciaZ: p.zona[5], t: 0, listo }; });
+}
+/**
+ * Hace un gesto y se cumple cuando termina. `papel`: objeto que se ve en la mano; `hasta` / `desde`: solo en la primera o la segunda mitad.
+ * `contacto`: se llama en el medio del movimiento, con la posición de la mano. `libre`: caminar lo interrumpe.
+ */
+function hacer(clip, { papel, mitad, contacto, libre } = {}) {
+  soltarGesto(); if (papel) edificio.enMano.poner(papel);
+  return new Promise(listo => { gesto = { q: yo(), clip, papel, mitad, contacto, libre, t: 0, dur: yo().pj.duracion(clip), listo }; });
+}
+function soltarGesto() { const g = gesto; gesto = null; edificio.enMano.visible = false; g?.listo(); }
+const mano = new THREE.Vector3();
+function gesticular(dt) {
+  const g = gesto; g.t += dt; const k = g.t / g.dur, antes = k < .5;
+  g.q.pj.mano(mano); const h = edificio.enMano; h.visible = !!g.papel && k > .1 && k < .92 && (g.mitad === 'primera' ? antes : g.mitad === 'segunda' ? !antes : true);
+  h.position.copy(mano); h.rotation.set(.75, g.q.rumbo, 0); h.position.x += Math.sin(g.q.rumbo) * .07; h.position.z += Math.cos(g.q.rumbo) * .07;
+  if (!antes && g.contacto) { const f = g.contacto; g.contacto = null; f(mano.clone()); }
+  if (k >= 1 && gesto === g) soltarGesto();
+}
+function caminar(dt) {
+  const c = camino, { q } = c, p = q.pj.obj.position, dx = c.x - p.x, dz = c.z - p.z; c.t += dt;
+  if (Math.hypot(dx, dz) > c.hasta && c.t < 1.6 && !c.quieto) {
+    const d = girar(q, Math.atan2(dx, dz), dt), v = q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt, ax = p.x, az = p.z;
+    p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax; p.z += Math.cos(q.rumbo) * v; if (choca(q.sala, p)) p.z = az;
+    if (Math.abs(d) < .5 && Math.hypot(p.x - ax, p.z - az) < v * .4) c.quieto = true; // llegó contra el mueble
+    return 'walk';
+  }
+  const d = girar(q, Math.atan2(c.haciaX - p.x, c.haciaZ - p.z), dt); c.giro = (c.giro ?? 0) + dt;
+  if (Math.abs(d) < .12 || c.giro > .8) { camino = null; c.listo(); }
+  return 'idle';
+}
+/** Mira pensativo mientras habla. */
+const mirar = (...ids) => { hacer('pensar', { libre: true }); return decir(...ids); };
+
 // ---- interacciones ----
 const quitar = o => { const i = yo().inv.indexOf(o); if (i >= 0) yo().inv.splice(i, 1); };
 let caida = null;
@@ -70,28 +111,40 @@ const caer = (desde, hasta, seg) => new Promise(listo => { edificio.papel.visibl
 // Lo que se puede tocar con el mouse. `zona`: [ancho, alto, fondo, x, y, z] del área sensible; x, z: desde dónde se alcanza.
 // `usar` es el clic sin nada en la mano; `con`, el clic con un objeto del inventario.
 const PUNTOS = [
-  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => decir('ev_reglamento') },
-  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => decir('ev_afiche') },
-  { id: 'puerta', sala: 'pasillo', cursor: 'usar', x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => decir('ev_puerta') },
+  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => mirar('ev_reglamento') },
+  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => mirar('ev_afiche') },
+  { id: 'puerta', sala: 'pasillo', cursor: 'usar', hasta: Infinity, x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar('ev_puerta') },
   { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar: hablarVentanillero, con: {
-    formulario: () => decir('ve_mojado', 'ev_llueve', 've_clima'), duplicado: () => decir('ve_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
-  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
-    usar: () => decir(estado.formularioCaido ? 'ev_rejilla_despues' : 'ev_rejilla_mirar') },
+    formulario: () => entregar('formulario', 've_mojado', 'ev_llueve', 've_clima'), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
+  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, hasta: .74, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
+    usar() { hacer('agacharse', { libre: true }); return decir(estado.formularioCaido ? 'ev_rejilla_despues' : 'ev_rejilla_mirar'); } },
   { id: 'archivador', sala: 'pasillo', cursor: 'usar', x: -3.5, z: -.8, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
-    if (!estado.formularioCaido) return decir('ev_archivador_antes');
-    if (estado.tieneDuplicado) return decir('ev_archivador_vacio');
-    estado.tieneDuplicado = true; yo().inv.push('duplicado'); return decir('ev_archivador', 'ev_duplicado');
+    if (!estado.formularioCaido) return mirar('ev_archivador_antes');
+    if (estado.tieneDuplicado) return mirar('ev_archivador_vacio');
+    return enEscena(async () => {
+      decir('ev_archivador'); await hacer('alcanzar'); await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' });
+      estado.tieneDuplicado = true; yo().inv.push('duplicado'); hud(); await decir('ev_duplicado');
+    });
   } },
-  { id: 'papel', sala: 'taller', cursor: 'usar', ...DUCTO, zona: [.5, .12, .6, DUCTO.x, .05, DUCTO.z], si: () => estado.formularioCaido && !estado.papelRecogido, usar() {
-    estado.papelRecogido = true; edificio.papel.visible = false; yo().inv.push('formulario'); return decir('ti_recoger');
+  { id: 'papel', sala: 'taller', cursor: 'usar', ...DUCTO, hasta: .85, zona: [.5, .12, .6, DUCTO.x, .05, DUCTO.z], si: () => estado.formularioCaido && !estado.papelRecogido, usar() {
+    return enEscena(async () => {
+      await hacer('agacharse', { papel: 'formulario', mitad: 'segunda', contacto() { edificio.papel.visible = false; } });
+      estado.papelRecogido = true; yo().inv.push('formulario'); hud(); hacer('pensar', { papel: 'formulario' }); await decir('ti_recoger');
+    });
   } },
-  { id: 'fuga', sala: 'taller', cursor: 'usar', x: -.95, z: -1.8, zona: [.8, .7, .5, -.95, 1.2, -1.95],
-    usar: () => decir(estado.fugaTapada ? 'ti_fuga_despues' : estado.papelRecogido ? 'ti_fuga_papel' : 'ti_fuga_antes'),
-    con: { formulario() { estado.fugaTapada = true; quitar('formulario'); edificio.tapar(); avisar('evaristo'); return decir('ti_tapar'); } } },
-  { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => decir('ti_caldera') },
-  { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar: () => decir('ti_banco') },
-  { id: 'tostadora', sala: 'taller', cursor: 'mirar', x: 6.5, z: -.8, zona: [1, 1.4, 1, 7.1, .7, -.8], usar: () => decir('ti_tostadora') },
+  { id: 'fuga', sala: 'taller', cursor: 'usar', x: -.95, z: -1.8, hasta: .95, zona: [.8, .7, .5, -.95, 1.2, -1.95],
+    usar: () => mirar(estado.fugaTapada ? 'ti_fuga_despues' : estado.papelRecogido ? 'ti_fuga_papel' : 'ti_fuga_antes'),
+    con: { formulario: () => enEscena(async () => {
+      await hacer('alcanzar', { papel: 'formulario', mitad: 'primera', contacto() { edificio.tapar(); } });
+      estado.fugaTapada = true; quitar('formulario'); avisar('evaristo'); hud(); await decir('ti_tapar');
+    }) } },
+  { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => mirar('ti_caldera') },
+  { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar: () => mirar('ti_banco') },
+  { id: 'tostadora', sala: 'taller', cursor: 'mirar', x: 6.5, z: -.8, zona: [1, 1.4, 1, 7.1, .7, -.8], usar: () => mirar('ti_tostadora') },
 ];
+/** Bloquea los controles mientras dura una acción. */
+async function enEscena(f) { escena = true; hud(); try { await f(); } finally { escena = false; hud(); } }
+function entregar(id, ...ids) { hacer('entregar', { papel: id, libre: true }); return decir(...ids); }
 let charla = 0;
 function hablarVentanillero() {
   if (estado.tieneDuplicado) return decir('ve_firma', 'ev_firma', 've_mantenimiento');
@@ -101,9 +154,10 @@ function hablarVentanillero() {
 async function perderFormulario() {
   escena = true; const { x, z } = DUCTO;
   await decir('ev_rejilla1');
-  estado.formularioCaido = true; quitar('formulario'); hud();
-  await caer([x, 6.1, z], [x, 4.9, z], .9); edificio.papel.visible = false;
-  await decir('ev_rejilla2'); await cambiar();
+  let cayo;
+  await hacer('agacharse', { papel: 'formulario', mitad: 'primera', contacto(p) { cayo = caer([p.x, p.y, p.z], [x, 4.93, z], .55).then(() => { edificio.papel.visible = false; }); } });
+  await cayo; estado.formularioCaido = true; quitar('formulario'); hud();
+  hacer('susto'); await decir('ev_rejilla2'); await cambiar();
   await caer([x, 3.2, z], [x, .02, z], 1.6);
   escena = false; hud(); decir('ti_papel');
 }
@@ -140,9 +194,9 @@ renderer.domElement.addEventListener('pointermove', seguir);
 renderer.domElement.addEventListener('pointerleave', () => { raton.dentro = false; });
 renderer.domElement.addEventListener('click', e => {
   audio ??= new AudioContext(); seguir(e); apuntar(); if (!apuntado || !alcanza) return;
-  const con = apuntado.con?.[enMano];
-  if (con) con(); else if (enMano) decir(activo === 'evaristo' ? 'ev_no' : 'ti_no'); else apuntado.usar();
-  enMano = null; hud();
+  const q = apuntado, llevaba = enMano, hacerlo = llevaba ? q.con?.[llevaba] : () => q.usar(); enMano = null;
+  if (!hacerlo) { hud(); mirar(activo === 'evaristo' ? 'ev_no' : 'ti_no'); return; }
+  callar(); enEscena(() => acercarse(q)).then(hacerlo);
 });
 addEventListener('contextmenu', e => { e.preventDefault(); enMano = null; hud(); }); // clic derecho: guardar lo que hay en la mano
 
@@ -150,11 +204,11 @@ addEventListener('contextmenu', e => { e.preventDefault(); enMano = null; hud();
 function abrirInventario() {
   teclas.clear(); enMano = null; $('mtitulo').textContent = `${texto('bolsillos')} ${texto(activo)}`; $('mdetalle').textContent = texto(yo().inv.length ? 'elegir' : 'vacio');
   $('objetos').replaceChildren(...yo().inv.map(id => {
-    const b = document.createElement('button'); b.innerHTML = icono(id); b.append(texto(id));
+    const b = document.createElement('button'), i = new Image(), n = document.createElement('span'); i.src = imagen(id, 520); i.alt = ''; n.textContent = texto(id); b.append(i, n);
     b.onpointerenter = b.onfocus = () => { $('mdetalle').textContent = texto('d_' + id); };
     b.onclick = () => { enMano = id; cerrarInventario(); }; return b;
   }));
-  $('mochila').hidden = false; hud();
+  $('mochila').className = activo; $('mochila').hidden = false; hud(); $('objetos').querySelector('button')?.focus();
 }
 function cerrarInventario() { $('mochila').hidden = true; hud(); }
 $('mochila').onclick = e => { if (e.target === $('mochila')) cerrarInventario(); };
@@ -197,13 +251,16 @@ addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', 
 // ---- bucle ----
 const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Timer(); let ejes = null;
 function mover(dt) {
-  const q = yo(), { pj } = q; let x = 0, z = 0, quiere = 'idle';
+  const q = yo(), { pj } = q; let x = 0, z = 0, quiere = hablante() === activo ? 'hablar' : 'idle';
   if (!escena && !viaje) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
-  if (x || z) {
+  if (camino) quiere = caminar(dt);
+  else if (gesto && !(gesto.libre && (x || z))) { quiere = gesto.clip; gesticular(dt); }
+  else if (x || z) {
+    if (gesto) soltarGesto();
     // mientras se mantiene la tecla, los ejes no cambian aunque corte la cámara
     if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); }
     mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x;
-    const a = Math.atan2(mv.x, mv.z), d = Math.atan2(Math.sin(a - q.rumbo), Math.cos(a - q.rumbo)); q.rumbo += d * (1 - Math.exp(-11 * dt));
+    const d = girar(q, Math.atan2(mv.x, mv.z), dt);
     quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk';
     const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z;
     p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax;
@@ -216,7 +273,7 @@ const PUESTO = { x: 4.75, y: 5, z: -1.14 }; ventanillero.obj.position.copy(PUEST
 /** El ventanillero sigue a Manny con la mirada, sin moverse de su puesto. */
 function atender(dt) {
   const p = quienes.evaristo.pj.obj.position, cerca = activo === 'evaristo' && Math.hypot(p.x - PUESTO.x, p.z - PUESTO.z) < 3.5;
-  const a = cerca ? THREE.MathUtils.clamp(Math.atan2(p.x - PUESTO.x, p.z - PUESTO.z), -.6, .6) : 0; ventanillero.obj.rotation.y += (a - ventanillero.obj.rotation.y) * (1 - Math.exp(-4 * dt)); ventanillero.actualizar(dt);
+  const a = cerca ? THREE.MathUtils.clamp(Math.atan2(p.x - PUESTO.x, p.z - PUESTO.z), -.6, .6) : 0; ventanillero.obj.rotation.y += (a - ventanillero.obj.rotation.y) * (1 - Math.exp(-4 * dt)); ventanillero.animar(hablante() === 'ventanillero' ? 'hablar' : 'idle'); ventanillero.actualizar(dt);
 }
 function paso(dt, t) {
   mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); }
@@ -228,6 +285,7 @@ function paso(dt, t) {
   edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
 }
 mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .2); abrirPanel(true);
-renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
-if (import.meta.env.DEV) window.__cap1 = { estado, musica, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };
+await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .24); abrirPanel(true);
+let atenuada = false;
+renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
+if (import.meta.env.DEV) window.__cap1 = { estado, musica, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };

@@ -46,6 +46,8 @@ export const PERSONAJES = [
 ];
 // Velocidad de juego (m/s), igual para todos. La animación se acelera para acompañarla, hasta `tope` veces.
 const MARCHA = { walk: { v: 1.9, tope: 1.7 }, run: { v: 4.2, tope: 1.5 } };
+/** Clips de una sola pasada, además de saludar. `hablar` va en bucle. */
+const GESTOS = ['agacharse', 'alcanzar', 'entregar', 'pensar', 'susto'];
 /** Alarga el paso: abre cada muslo `f` veces más respecto de su postura media. */
 function alargarPaso(clip, f) {
   const q = new THREE.Quaternion(), m = new THREE.Quaternion(), d = new THREE.Quaternion(), eje = new THREE.Vector3();
@@ -74,7 +76,7 @@ export async function cargarPersonaje(ficha, scene) {
   if (ficha.farol) { const l = new THREE.PointLight('#ffc66b', 3, 7, 1.8); l.position.set(...ficha.farol); obj.add(l); }
   const guia = new URLSearchParams(location.search).has('huesos') && new THREE.SkeletonHelper(obj);
   if (guia) { guia.material.depthTest = false; scene.add(guia); }
-  acc.saludar.setLoop(THREE.LoopOnce); acc.saludar.clampWhenFinished = true; acc.idle.play(); scene.add(obj);
+  for (const n of ['saludar', ...GESTOS]) if (acc[n]) { acc[n].setLoop(THREE.LoopOnce); acc[n].clampWhenFinished = true; } acc.idle.play(); scene.add(obj);
   let actual = 'idle', termino = false; mixer.addEventListener('finished', () => { termino = true; });
   return {
     ficha, obj, vel, get actual() { return actual; },
@@ -84,6 +86,9 @@ export async function cargarPersonaje(ficha, scene) {
       if (vel[n] && vel[actual]) a.time = de.time / de.getClip().duration * a.getClip().duration; // conserva el paso
       a.play(); de.crossFadeTo(a, .22, false); actual = n;
     },
+    duracion: n => acc[n].getClip().duration,
+    /** posición en el mundo de la mano derecha */
+    mano: v => obj.getObjectByName('handR').localToWorld(v.set(0, .09, 0)),
     /** avanza la animación; devuelve true cuando termina un gesto */
     actualizar(dt) { termino = false; mixer.update(dt); return termino; },
     quitar() { scene.remove(obj); if (guia) { scene.remove(guia); guia.dispose(); } mixer.stopAllAction(); obj.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const t of Object.values(o.material)) if (t?.isTexture) t.dispose(); o.material.dispose(); } }); },
