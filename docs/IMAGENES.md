@@ -8,25 +8,23 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
 ## Cómo entregarlas
 
-Guardarlas en `juego/public/menu/` con el nombre exacto de la lista, en `.webp`, `.png` o `.jpg`. Las dos primeras aparecen solas al recargar el menú. Para las demás hay que sumar el código.
+Guardarlas en `juego/public/menu/` con el nombre exacto de la lista. `fondo` va en `.jpg` y `titulo` en `.png` o `.webp`; las dos aparecen solas al recargar el menú. Para las demás hay que sumar el código.
 
 Conviene que cada una pese menos de 1 MB.
 
 ## Menú principal
 
-- [ ] **`fondo`**: la imagen grande del menú. 1920 × 1080, horizontal.
+- [x] **`fondo`**: la imagen grande del menú. Ahora es el primer cuadro del video (1280 × 720). Se puede reemplazar por una de 1920 × 1080, horizontal.
 
-  El tercio izquierdo tiene que quedar oscuro y vacío, porque ahí van el título y las opciones. Arriba cuelga el papel picado, así que no conviene poner nada importante en el borde superior.
+  El tercio izquierdo tiene que quedar oscuro y vacío, porque ahí van el título y las opciones.
   > wide shot of a tiny night office made entirely of bones: a desk built from ribs and femurs, a lamp with a spine for an arm, stacks of old files, a small skeleton clerk in a suit sitting on the right side waiting with a wet paper form, a window with a full moon and a crooked art deco city, left third of the image in deep empty shadow
 
 - [ ] **`titulo`**: el título escrito con huesitos. 1600 × 700, **fondo transparente** (PNG o WebP).
 
-  Los generadores suelen equivocarse con las letras: hay que revisar que diga exactamente "Correo de Medianoche". Para esta imagen no usar el "no text" del estilo común.
-  > the words "Correo de Medianoche" in two lines, art deco lettering built from small carved ivory bones, a little skull replacing one letter o, marigold petals tucked between the letters, isolated on a plain flat background
+  Los generadores suelen equivocarse con las letras: hay que revisar que diga exactamente "Grim Fandango" y "La precuela". Para esta imagen no usar el "no text" del estilo común.
+  > the words "Grim Fandango" in large letters and "La precuela" smaller below, art deco lettering built from small carved ivory bones, a little skull replacing one letter o, marigold petals tucked between the letters, isolated on a plain flat background
 
 ### Otras ideas para `fondo`
-
-Si la primera no convence, probar con una de estas:
 
 > a long art deco corridor seen from a low angle, columns made of stacked vertebrae, a small skeleton in a suit standing far away on the right under a single amber lamp, checkered floor, left third in deep shadow
 

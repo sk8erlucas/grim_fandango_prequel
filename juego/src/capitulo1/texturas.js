@@ -13,7 +13,7 @@ export function superficie(w, h, { color, rugosidad = .9, ppm = 130, relieve = 1
   const W = w * ppm, H = h * ppm, [C, R, B] = [0, 0, 0].map(() => lienzo(W, H).getContext('2d'));
   for (const [x, f] of [[C, color], [R, gris(rugosidad)], [B, gris(.5)]]) { x.fillStyle = f; x.fillRect(0, 0, W, H); }
   const p = {
-    C,
+    C, B,
     /** rectángulo: color (c), rugosidad (r) y relieve (z) de 0 a 1, opcionales */
     caja(x, y, a, b, { c, r, z, alfa = 1 }) {
       for (const [g, f] of [[C, c], [R, r != null && gris(r)], [B, z != null && gris(z)]]) if (f) { g.globalAlpha = alfa; g.fillStyle = f; g.fillRect(x * ppm, H - (y + b) * ppm, a * ppm, b * ppm); g.globalAlpha = 1; }
@@ -58,48 +58,80 @@ export function superficie(w, h, { color, rugosidad = .9, ppm = 130, relieve = 1
 
 // ---- pasillo ----
 export const GOTERA = { x: -1.75, z: .35 }; // acá llueve adentro
-/** `gotera`: distancia desde el borde izquierdo a la que chorrea el agua */
-export const paredPasillo = (w, h, gotera) => superficie(w, h, { color: '#a8a07c', pintar(p) {
-  p.ruido(1.3, .4); p.ruido(.25, .22); p.ruido(.02, .16);
-  for (let x = .1; x < w; x += .42) p.caja(x, 1.1, .015, h, { c: '#6f6b50', alfa: .22 }); // empapelado a rayas
-  p.caja(0, 0, w, 1.05, { c: '#2f4a45', r: .55 });
-  for (let x = .1; x < w; x += .7) { p.caja(x, .28, .56, .62, { c: '#1c302d', z: .25 }); p.caja(x + .03, .31, .5, .56, { c: '#37564f', z: .6 }); } // paneles de madera
-  p.ruido(.08, .2); p.humedad(.55); p.humedad(.2);
-  for (let i = 0; i < w * 1.5; i++) p.mancha(azar(0, w), azar(1.2, h), azar(.1, .35), { c: '#5b4a24', alfa: .16, r: .7 });
-  if (gotera != null) {
-    for (let i = 0; i < 4; i++) p.mancha(gotera + azar(-.3, .3), h - azar(0, .5), azar(.3, .65), { c: '#3d3218', alfa: .42, r: .35 });
-    for (let i = 0; i < 16; i++) p.chorro(gotera + azar(-.65, .65), h - azar(0, .2), azar(.6, 2.7), azar(.02, .07));
-    p.mancha(gotera, .15, .6, { c: '#12140e', alfa: .5, r: .25, alto: .5 });
+const OCRE = '#c8954f', VERDE = '#2c7546';
+/** Abanico art déco de arcos concéntricos con rayos, en relieve. (x, y): centro de la base, en metros. */
+function abanico(g, ppm, H, x, y, r, trazo) {
+  g.strokeStyle = trazo; g.lineWidth = .018 * ppm; const px = x * ppm, py = H - y * ppm;
+  for (const k of [1, .78, .56, .34]) { g.beginPath(); g.arc(px, py, r * k * ppm, Math.PI, 0); g.stroke(); }
+  for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8; g.beginPath(); g.moveTo(px + Math.cos(a) * r * .34 * ppm, py - Math.sin(a) * r * .34 * ppm); g.lineTo(px + Math.cos(a) * r * ppm, py - Math.sin(a) * r * ppm); g.stroke(); }
+}
+/** Friso tallado: abanicos y galones alternados. */
+export const friso = (w, h = .62) => superficie(w, h, { color: VERDE, rugosidad: .55, ppm: 220, relieve: 6, pintar(p) {
+  const H = h * 220, n = Math.round(w / 1.15), paso = w / n;
+  for (const [g, claro, oscuro] of [[p.C, '#4da067', '#143d26'], [p.B, '#fff', '#000']]) for (let i = 0; i < n; i++) {
+    const x = (i + .5) * paso; for (const [d, t] of [[.012, oscuro], [0, claro]]) {
+      abanico(g, 220, H, x + d, .05 - d, paso * .33, t); g.lineWidth = .02 * 220; g.strokeStyle = t;
+      for (let k = 0; k < 4; k++) { g.beginPath(); const a = x + paso / 2, y = .1 + k * .12 - d; g.moveTo((a - .16 + d) * 220, H - y * 220); g.lineTo((a + d) * 220, H - (y + .13) * 220); g.lineTo((a + .16 + d) * 220, H - y * 220); g.stroke(); }
+    }
   }
-  for (let i = 0; i < w / 4; i++) p.grieta(azar(0, w), azar(2, h));
+  p.ruido(.6, .16); p.ruido(.05, .08); for (let i = 0; i < w; i++) p.mancha(azar(0, w), azar(0, h), azar(.08, .2), { c: '#0c2415', alfa: .3 });
 } });
-export const pisoPasillo = (w, h) => superficie(w, h, { color: '#26332f', rugosidad: .5, pintar(p) {
-  const t = .4;
-  for (let i = 0; i * t < w; i++) for (let k = 0; k * t < h; k++) p.caja(i * t + .006, k * t + .006, t - .012, t - .012, { c: (i + k) % 2 ? '#9c9376' : '#3b5751', r: azar(.42, .62), z: azar(.55, .7) });
-  p.ruido(.9, .45); p.ruido(.12, .25); p.ruido(.02, .12);
-  for (let i = 0; i < 26; i++) p.mancha(azar(0, w), azar(0, h), azar(.15, .5), { c: '#15120c', alfa: .3, r: .75 });
-  for (let x = 0; x < w; x += .3) p.mancha(x, h, .3, { alfa: .5, r: .7, alto: .5 }); // mugre contra la pared
-  const gx = GOTERA.x + w / 2, gy = h / 2 - GOTERA.z; // charco: oscuro y casi espejo
-  for (let i = 0; i < 4; i++) p.mancha(gx + azar(-.25, .25), gy + azar(-.12, .12), .6, { c: '#0c1312', alfa: .5, r: .04, alto: .55 });
+/** `gotera`: distancia desde el borde izquierdo a la que chorrea el agua */
+export const paredPasillo = (w, h, gotera) => superficie(w, h, { color: OCRE, rugosidad: .82, pintar(p) {
+  p.ruido(2.2, .22); p.ruido(.4, .1); p.ruido(.015, .07);
+  p.caja(0, 0, w, 1.02, { c: '#7d4a22', alfa: .5, r: .6 }); // mitad baja más oscura
+  // guarda de galones estarcida
+  for (const y of [1.02, 1.27]) p.caja(0, y, w, .022, { c: '#40210f', r: .5, z: .35 });
+  for (let x = 0; x < w; x += .16) for (const d of [0, .045]) for (let k = 0; k < 8; k++) p.caja(x + k * .01, 1.07 + d + k * .012, .012, .022, { c: '#4a2611' }), p.caja(x + .15 - k * .01, 1.07 + d + k * .012, .012, .022, { c: '#4a2611' });
+  // sombra pintada: arriba, abajo y en las esquinas, como los fondos de época
+  const { C } = p, W = C.canvas.width, H = C.canvas.height;
+  for (const [x0, y0, x1, y1, a] of [[0, 0, 0, H * .4, .5], [0, H, 0, H * .66, .62], [0, 0, 160, 0, .5], [W, 0, W - 160, 0, .5]]) { const g = C.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, `rgba(38,16,6,${a})`); g.addColorStop(1, 'rgba(38,16,6,0)'); C.fillStyle = g; C.fillRect(0, 0, W, H); }
+  for (let i = 0; i < w * .8; i++) p.mancha(azar(0, w), azar(.1, h), azar(.1, .3), { c: '#5b3010', alfa: .12 });
+  if (gotera != null) {
+    for (let i = 0; i < 3; i++) p.mancha(gotera + azar(-.25, .25), h - azar(.5, .9), azar(.3, .55), { c: '#4a2a10', alfa: .4, r: .35 });
+    for (let i = 0; i < 14; i++) p.chorro(gotera + azar(-.55, .55), h - .5, azar(.5, 2.1), azar(.02, .06), { c: '#3d200c' });
+  }
+  for (let i = 0; i < w / 5; i++) p.grieta(azar(0, w), azar(1.6, h - .7), 6);
+} });
+/** `fondo`: z del borde trasero, para ubicar el charco */
+export const pisoPasillo = (w, h, fondo) => superficie(w, h, { color: '#0e1512', rugosidad: .3, ppm: 110, pintar(p) {
+  const t = .6;
+  for (let i = 0; i * t < w; i++) for (let k = 0; k * t < h; k++) {
+    const x = i * t, y = h - (k + 1) * t; p.caja(x + .006, y + .006, t - .012, t - .012, { c: (i + k) % 2 ? '#7c5a33' : '#1f3d33', r: azar(.24, .38), z: azar(.56, .64) });
+    const g = p.C, q = 110, cx = (x + t / 2) * q, cy = g.canvas.height - (y + t / 2) * q; g.fillStyle = (i + k) % 2 ? '#1f3d33' : '#a37b45'; g.beginPath(); for (const [a, b] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) g.lineTo(cx + a * .085 * q, cy + b * .085 * q); g.fill();
+  }
+  p.ruido(1.5, .26); p.ruido(.1, .1);
+  for (let i = 0; i < 22; i++) p.mancha(azar(0, w), azar(0, h), azar(.2, .6), { c: '#080604', alfa: .25, r: .55 });
+  for (let x = 0; x < w; x += .3) p.mancha(x, h, .35, { c: '#080604', alfa: .5, r: .6, alto: .6 });
+  const gx = GOTERA.x + w / 2, gy = h - (GOTERA.z - fondo);
+  for (let i = 0; i < 4; i++) p.mancha(gx + azar(-.25, .25), gy + azar(-.12, .12), .6, { c: '#0b1a16', alfa: .2, r: .06, alto: .55 });
+} });
+/** Cielorraso de paneles con estrellas en relieve. */
+export const techo = (w, h) => superficie(w, h, { color: '#b07c3c', rugosidad: .75, ppm: 80, relieve: 5, pintar(p) {
+  const t = 1.15, q = 80;
+  for (const [g, luz, som, base] of [[p.C, '#d9a35a', '#6b4119', '#a8753a'], [p.B, '#fff', '#222', '#888']]) for (let i = 0; i * t < w; i++) for (let k = 0; k * t < h; k++) {
+    const cx = (i + .5) * t * q, cy = (k + .5) * t * q, r = t * q / 2; g.fillStyle = som; g.fillRect(cx - r, cy - r, 2 * r, 2 * r); g.fillStyle = base; g.fillRect(cx - r + 5, cy - r + 5, 2 * r - 10, 2 * r - 10);
+    for (let n = 0; n < 8; n++) { const a = n * Math.PI / 4, l = n % 2 ? r * .55 : r * .86; for (const [d, c] of [[-.39, luz], [.39, som]]) { g.fillStyle = c; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * l, cy + Math.sin(a) * l); g.lineTo(cx + Math.cos(a + d) * r * .24, cy + Math.sin(a + d) * r * .24); g.fill(); } }
+  }
+  p.ruido(.8, .25);
 } });
 
 // ---- taller ----
 /** `hollin`: distancia desde el borde izquierdo a la que está la caldera */
-export const paredTaller = (w, h, hollin) => superficie(w, h, { color: '#3a3029', ppm: 110, relieve: 3, pintar(p) {
-  const a = .3, b = .1;
-  for (let k = 0; k * b < h; k++) for (let i = -1; i * a < w; i++) p.caja(i * a + (k % 2) * a / 2 + .006, k * b + .006, a - .012, b - .012, { c: `hsl(${azar(10, 22)},${azar(22, 36)}%,${azar(24, 34)}%)`, r: azar(.8, .95), z: azar(.6, .8) });
-  p.ruido(1.6, .5); p.ruido(.3, .25); p.ruido(.03, .2); p.humedad(1.1); p.humedad(.3);
-  for (let i = 0; i < w; i++) p.mancha(azar(0, w), azar(.5, h), azar(.15, .5), { c: '#8d8674', alfa: .13 }); // salitre
-  if (hollin != null) for (let i = 0; i < 7; i++) p.mancha(hollin + azar(-1.2, 1.2), azar(2, h), azar(.6, 1.2), { c: '#070605', alfa: .5 });
-  for (let i = 0; i < w / 2; i++) p.chorro(azar(0, w), h, azar(.6, 2.2), azar(.03, .1), { c: '#15130e' });
+export const paredTaller = (w, h, hollin) => superficie(w, h, { color: '#2a1a14', ppm: 110, relieve: 3, pintar(p) {
+  const a = .42, b = .15;
+  for (let k = 0; k * b < h; k++) for (let i = -1; i * a < w; i++) { const bajo = k * b < 1.3; p.caja(i * a + (k % 2) * a / 2 + .008, k * b + .008, a - .016, b - .016, { c: bajo ? `hsl(158,${azar(26, 34)}%,${azar(16, 21)}%)` : `hsl(${azar(13, 21)},${azar(38, 50)}%,${azar(25, 33)}%)`, r: bajo ? .5 : .85, z: azar(.62, .78) }); }
+  p.caja(0, 1.3, w, .07, { c: '#c08a3c', r: .5 }); p.caja(0, 1.41, w, .025, { c: '#c08a3c', r: .5 });
+  p.ruido(2, .32); p.ruido(.3, .12); p.ruido(.02, .08); p.humedad(.35, { c: '#0a0705' });
+  if (hollin != null) for (let i = 0; i < 7; i++) p.mancha(hollin + azar(-1.2, 1.2), azar(2.2, h), azar(.6, 1.2), { c: '#070403', alfa: .45 });
+  const { C } = p, g = C.createLinearGradient(0, 0, 0, C.canvas.height * .45); g.addColorStop(0, 'rgba(10,5,3,.8)'); g.addColorStop(1, 'rgba(10,5,3,0)'); C.fillStyle = g; C.fillRect(0, 0, C.canvas.width, C.canvas.height);
+  for (let i = 0; i < w / 3; i++) p.chorro(azar(0, w), h, azar(.6, 2.2), azar(.03, .08), { c: '#100a06' });
 } });
-export const pisoTaller = (w, h) => superficie(w, h, { color: '#5c5a54', rugosidad: .8, ppm: 110, pintar(p) {
-  p.ruido(1.4, .5); p.ruido(.3, .3); p.ruido(.02, .22);
-  for (let x = 0; x < w; x += 2) p.caja(x, 0, .02, h, { c: '#1b1a18', z: .1 });
-  for (let y = 0; y < h; y += 1.75) p.caja(0, y, w, .02, { c: '#1b1a18', z: .1 });
-  for (let i = 0; i < 40; i++) p.mancha(azar(0, w), azar(0, h), azar(.15, .6), { c: '#0d0b09', alfa: .35, r: azar(.2, .8) });
-  for (let i = 0; i < 8; i++) p.mancha(w / 2 - 3.5 + azar(-1.6, 1.6), h / 2 + 1.4 + azar(-.7, .9), .6, { c: '#050404', alfa: .5, r: .9 }); // carbonilla
-  for (let i = 0; i < 8; i++) p.grieta(azar(0, w), azar(1, h), 16);
+export const pisoTaller = (w, h) => superficie(w, h, { color: '#4b4238', rugosidad: .55, ppm: 100, pintar(p) {
+  const t = 1.2; for (let i = 0; i * t < w; i++) for (let k = 0; k * t < h; k++) p.caja(i * t + .012, h - (k + 1) * t + .012, t - .024, t - .024, { c: `hsl(${azar(26, 34)},${azar(14, 20)}%,${azar(22, 28)}%)`, r: azar(.42, .65), z: azar(.58, .68) });
+  p.ruido(1.8, .34); p.ruido(.2, .14); p.ruido(.015, .1);
+  for (let i = 0; i < 34; i++) p.mancha(azar(0, w), azar(0, h), azar(.15, .6), { c: '#0a0705', alfa: .3, r: azar(.15, .7) });
+  for (let i = 0; i < 8; i++) p.mancha(w / 2 - 3.5 + azar(-1.6, 1.6), h - 3 + azar(-.7, .9), .6, { c: '#040302', alfa: .5, r: .9 }); // carbonilla frente a la caldera
 } });
 
 // ---- materiales de objetos ----
@@ -108,12 +140,21 @@ export const madera = (c = '#5a3a24', w = 1, h = 1) => superficie(w, h, { color:
   p.ruido(.3, .4); p.ruido(.04, .2); for (let i = 0; i < 4; i++) p.mancha(azar(0, w), azar(0, h), .15, { alfa: .3 });
 } });
 export const chapa = (c = '#4c5a50', w = 1, h = 1) => superficie(w, h, { color: c, rugosidad: .5, pintar(p) {
-  p.ruido(.5, .2); p.ruido(.05, .16); p.humedad(h * .2, { c: '#3b1f0f', alfa: .5 });
+  p.ruido(.5, .16); p.ruido(.05, .07); p.humedad(h * .12, { c: '#1c0f08', alfa: .45 });
   for (let i = 0; i < 4; i++) p.mancha(azar(0, w), azar(0, h), azar(.015, .05), { c: '#5c2f16', alfa: .55, r: .95 }); // óxido
   for (let i = 0; i < 12; i++) p.caja(azar(0, w), azar(0, h), azar(.02, .15), .003, { c: '#c9c4ae', alfa: .35 });
 } });
 
 // ---- carteles ----
+/** Retrato de un empleado del más allá. `n` elige la variante. */
+export const retrato = (w, h, n) => cartel(w, h, { fondo: '#2a1710', tinta: '#e6d3a4' }, (g, W, H) => {
+  const x = W / 2, y = H * .42, r = W * .2, col = ['#c46a24', '#2c7546', '#8a2b22'][n % 3]; g.fillStyle = '#5a3418'; g.beginPath(); g.arc(x, y, W * .4, 0, 7); g.fill();
+  g.fillStyle = '#14100e'; g.beginPath(); g.moveTo(W * .08, H); g.lineTo(W * .24, H * .72); g.lineTo(W * .76, H * .72); g.lineTo(W * .92, H); g.fill(); g.fillStyle = col; g.beginPath(); g.moveTo(x, H * .7); g.lineTo(x + W * .07, H * .8); g.lineTo(x, H); g.lineTo(x - W * .07, H * .8); g.fill();
+  g.fillStyle = '#e6d3a4'; g.beginPath(); g.ellipse(x, y, r, r * 1.35, 0, 0, 7); g.fill(); g.fillRect(x - r * .62, y + r * .7, r * 1.24, r * .95); g.fillStyle = '#14100e';
+  for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * r * .42, y - r * .05, r * .28, r * .36, 0, 0, 7); g.fill(); } g.beginPath(); g.moveTo(x, y + r * .4); g.lineTo(x + r * .14, y + r * .68); g.lineTo(x - r * .14, y + r * .68); g.fill();
+  for (let i = -3; i <= 3; i++) g.fillRect(x + i * r * .17 - 1, y + r * .98, 2, r * .5);
+  if (n % 3 === 0) { g.fillRect(x - r * 1.5, y - r * 1.05, r * 3, r * .18); g.fillRect(x - r * .85, y - r * 1.9, r * 1.7, r * .95); } if (n % 3 === 1) { g.lineWidth = 3; g.strokeStyle = '#14100e'; g.beginPath(); g.arc(x - r * .95, y + r * .7, r * .5, -.6, 1); g.stroke(); }
+});
 export function cartel(w, h, { fondo = '#d8c79a', tinta = '#2a1d14', ppm = 500 }, dibujar) {
   return superficie(w, h, { color: fondo, rugosidad: .8, ppm, relieve: .4, pintar(p) {
     const x = p.C; x.fillStyle = x.strokeStyle = tinta; x.textAlign = 'center'; x.textBaseline = 'middle';

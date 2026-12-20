@@ -1,4 +1,4 @@
-# Grim Fandango Prequel
+# Grim Fandango - La precuela
 
 Proyecto fan-made: una aventura gráfica 3D para navegador, en español, pensada como **tributo** a *Grim Fandango* (LucasArts, 1998).
 
@@ -19,7 +19,7 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con tres personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable: el cambio entre personajes y los tres primeros puzles. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
+Prototipo temprano: un pueblo nocturno para recorrer, con cuatro personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable: el cambio entre personajes y los tres primeros puzles. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
 
 **Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay solo subtítulos en español.
 
@@ -51,7 +51,7 @@ Controles del simulador:
 
 ## Créditos
 
-- Modelos 3D y texturas de Manny, Glottis y la caldera: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Modelos 3D y texturas de Manny, Glottis, el ventanillero y la caldera: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
 - Música del Capítulo 1: "Dark Bar", de softsuicide.
 - Tipografía del menú: [Limelight](https://fonts.google.com/specimen/Limelight), licencia SIL Open Font.
 - Los próximos modelos hechos con Meshy se sumarán a esta lista.

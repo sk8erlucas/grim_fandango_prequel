@@ -11,7 +11,7 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 ## Cómo entregarlos
 
 1. Exportar en **FBX con texturas** (color, normal, roughness y metallic), como la caldera.
-2. Antes de exportar, usar **Remesh** con la cantidad de triángulos indicada. La caldera pesa 40 MB; un objeto chico no debería pasar de 5 MB.
+2. Antes de exportar, usar **Remesh** con la cantidad de triángulos indicada. Al integrarlos se optimizan, pero cuanto más livianos lleguen, mejor se ven.
 3. Dejar la carpeta descargada en la raíz del proyecto, sin renombrar nada. Al integrarla se copia a `juego/public/objetos/<nombre>/`.
 
 El frente del objeto tiene que mirar hacia la cámara.
@@ -20,6 +20,7 @@ El frente del objeto tiene que mirar hacia la cámara.
 
 - [x] `evaristo`: Manny, con esqueleto y animaciones
 - [x] `tizon`: Glottis, con esqueleto y animaciones
+- [x] `ventanillero`: atiende en la ventanilla del pasillo
 - [x] `caldera`: centro del taller
 
 ## Tanda 1: lo que se ve ahora
@@ -27,7 +28,7 @@ El frente del objeto tiene que mirar hacia la cámara.
 ### Pasillo
 
 - [ ] **`archivador`**: un solo mueble; el juego lo repite tres veces. Alto 1,7 m, 5.000 triángulos.
-  > tall metal filing cabinet with four drawers, small label holders, brass handles, dark green chipped paint with a little rust, one drawer slightly open with papers sticking out
+  > tall metal filing cabinet with four drawers, small label holders, brass handles, dark green enamel paint, 1930s art deco, one drawer slightly open with papers sticking out
 - [ ] **`lampara_pared`**: se repite en el pasillo. Alto 0,35 m, 2.000 triángulos.
   > wall lamp, frosted glass shaped like a closed flower bud, curved brass arm, small round wall plate
 - [ ] **`rejilla`**: opcional, la actual está hecha por código. Ancho 1 m, 4.000 triángulos.
@@ -68,8 +69,6 @@ El frente del objeto tiene que mirar hacia la cámara.
 
 ### Recepción
 
-- [ ] **`ventanilla`**: ancho 2,4 m, 10.000 triángulos.
-  > old wooden ticket booth counter with arched service window, brass bars, crooked roof
 - [ ] **`poste_fila`**: se repite. Alto 1 m, 2.000 triángulos.
   > brass queue stanchion post, round base, shell-shaped top, no rope
 - [ ] **`banco`**: ancho 2 m, 4.000 triángulos.
@@ -82,8 +81,6 @@ El frente del objeto tiene que mirar hacia la cámara.
 Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétrico, en pose A, con **los brazos bien separados del cuerpo**, sin cola, capa, base ni objetos en las manos. Entre 15.000 y 30.000 triángulos.
 
 - [ ] **`tizon`, segunda versión** (opcional): el mismo modelo en pose A. El actual vino con los brazos doblados y la manga derecha queda arrugada.
-- [ ] **`ventanillero`**: el burócrata que rechaza el formulario.
-  > full body humanoid clerk made of folded yellowed paper and cardboard, tall narrow envelope-shaped head with two ink-blot eyes, green visor, sleeve garters, mustard waistcoat, stiff posture, A-pose, arms away from body
 - [ ] **`secretaria`**: firma el duplicado en el pasillo.
   > full body humanoid owl woman, barn owl face, round copper glasses, plum 1940s office suit with wide shoulders, feathered forearms, short sturdy legs, unimpressed expression, A-pose, arms away from body
 - [ ] **`alma_fila_a`**: extra de la fila.
@@ -109,8 +106,8 @@ Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétri
 ## Se hace por código, no hace falta generarlo
 
 - [x] Paredes, pisos, zócalos, molduras y vigas
-- [x] Texturas de empapelado, baldosas, ladrillo y cemento, con humedad y manchas
-- [x] Puerta de recepción y ventanilla cerrada del pasillo
+- [x] Friso, cielorraso, pisos y paredes art déco, con humedad y manchas
+- [x] Puerta de recepción y puesto de la ventanilla
 - [x] Carteles, reglamento, afiche y reloj
 - [x] Caños, conducto, gotera, charcos y aceite
 - [x] Rejilla encendida y aire caliente

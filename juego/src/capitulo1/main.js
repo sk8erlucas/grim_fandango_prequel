@@ -2,21 +2,21 @@ import { fin as finDelVideo } from './intro.js'; // primero, para que el video a
 import * as THREE from 'three';
 import { cursor, icono } from './iconos.js';
 import { crearMusica } from '../musica.js';
-import { crearEdificio, SALAS, DUCTO, choca } from './edificio.js';
-import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
+import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
+import { EVARISTO, TIZON, VENTANILLERO, cargarPersonaje } from '../personajes.js';
 import { callar, decir, saltar, texto } from './dialogos.js';
 
 const $ = id => document.getElementById(id);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 80), edificio = await crearEdificio(scene);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, .1, 80), edificio = await crearEdificio(scene, renderer);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); };
 addEventListener('resize', resize); resize();
 
 // ---- estado del capítulo ----
 const estado = { formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false };
-const [pjEvaristo, pjTizon] = await Promise.all([EVARISTO, TIZON].map(f => cargarPersonaje(f, scene)));
+const [pjEvaristo, pjTizon, ventanillero] = await Promise.all([EVARISTO, TIZON, VENTANILLERO].map(f => cargarPersonaje(f, scene)));
 const quienes = {
   evaristo: { pj: pjEvaristo, sala: 'pasillo', inv: ['formulario'], rumbo: Math.PI / 2, aviso: false },
   tizon: { pj: pjTizon, sala: 'taller', inv: [], rumbo: 0, aviso: false },
@@ -29,7 +29,7 @@ const mostrar = () => { for (const k in quienes) quienes[k].pj.obj.visible = k =
 
 // ---- cámaras ----
 const mira = new THREE.Vector3(); let cam = null;
-const elegir = () => SALAS[yo().sala].camaras.find(c => c.en(yo().pj.obj.position));
+const elegir = () => camaraEn(yo().sala, yo().pj.obj.position, cam);
 function cortarA(c) { cam = c; camera.position.set(...c.pos); mira.set(...c.mira); camera.lookAt(mira); }
 
 // ---- cambio de personaje: la cámara recorre el conducto ----
@@ -38,7 +38,7 @@ function cambiar() {
   if (viaje) return viaje.promesa;
   callar(); enMano = null; yo().pj.animar('idle');
   const desde = { pos: camera.position.clone(), mira: mira.clone() }, sale = SALAS[yo().sala].y, entra = SALAS[quienes[otro()].sala].y;
-  const destino = SALAS[quienes[otro()].sala].camaras.find(c => c.en(quienes[otro()].pj.obj.position));
+  const destino = camaraEn(quienes[otro()].sala, quienes[otro()].pj.obj.position);
   const punto = y => [new THREE.Vector3(DUCTO.x, y + 1.6, 5.5), new THREE.Vector3(DUCTO.x, y + 1.3, DUCTO.z)];
   const [p1, m1] = punto(sale), [p2, m2] = punto(entra);
   viaje = { t: 0, medio: false, destino,
@@ -69,10 +69,11 @@ const caer = (desde, hasta, seg) => new Promise(listo => { edificio.papel.visibl
 // Lo que se puede tocar con el mouse. `zona`: [ancho, alto, fondo, x, y, z] del área sensible; x, z: desde dónde se alcanza.
 // `usar` es el clic sin nada en la mano; `con`, el clic con un objeto del inventario.
 const PUNTOS = [
-  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.72, -1.55], usar: () => decir('ev_reglamento') },
-  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.78, -1.55], usar: () => decir('ev_afiche') },
+  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => decir('ev_reglamento') },
+  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => decir('ev_afiche') },
   { id: 'puerta', sala: 'pasillo', cursor: 'usar', x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => decir('ev_puerta') },
-  { id: 'ventanilla', sala: 'pasillo', cursor: 'mirar', x: 4.75, z: -1.3, zona: [1.8, 1.8, .3, 4.75, 6.6, -1.45], usar: () => decir('ev_ventanilla') },
+  { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar: hablarVentanillero, con: {
+    formulario: () => decir('ve_mojado', 'ev_llueve', 've_clima'), duplicado: () => decir('ve_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
   { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, zona: [1.05, .12, .85, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
     usar: () => decir(estado.formularioCaido ? 'ev_rejilla_despues' : 'ev_rejilla_mirar') },
   { id: 'archivador', sala: 'pasillo', cursor: 'usar', x: -3.5, z: -.8, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
@@ -90,6 +91,12 @@ const PUNTOS = [
   { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.3, 1.4, 1, 5, .7, -3.2], usar: () => decir('ti_banco') },
   { id: 'tostadora', sala: 'taller', cursor: 'mirar', x: 6.5, z: -.8, zona: [1, 1.4, 1, 7.1, .7, -.8], usar: () => decir('ti_tostadora') },
 ];
+let charla = 0;
+function hablarVentanillero() {
+  if (estado.tieneDuplicado) return decir('ve_firma', 'ev_firma', 've_mantenimiento');
+  if (estado.formularioCaido) return decir('ev_perdido', 've_perdido', 've_excusas');
+  return charla++ % 2 ? decir('ev_apuro', 've_apuro') : decir('ev_hola', 've_mojado', 'ev_llueve', 've_clima');
+}
 async function perderFormulario() {
   escena = true; const { x, z } = DUCTO;
   await decir('ev_rejilla1');
@@ -204,8 +211,14 @@ function mover(dt) {
   } else ejes = null;
   pj.animar(quiere);
 }
+const PUESTO = { x: 4.75, y: 5, z: -1.14 }; ventanillero.obj.position.copy(PUESTO);
+/** El ventanillero sigue a Manny con la mirada, sin moverse de su puesto. */
+function atender(dt) {
+  const p = quienes.evaristo.pj.obj.position, cerca = activo === 'evaristo' && Math.hypot(p.x - PUESTO.x, p.z - PUESTO.z) < 3.5;
+  const a = cerca ? THREE.MathUtils.clamp(Math.atan2(p.x - PUESTO.x, p.z - PUESTO.z), -.6, .6) : 0; ventanillero.obj.rotation.y += (a - ventanillero.obj.rotation.y) * (1 - Math.exp(-4 * dt)); ventanillero.actualizar(dt);
+}
 function paso(dt, t) {
-  mover(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); }
+  mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); }
   if (caida) {
     const c = caida; c.t = Math.min(1, c.t + dt / c.seg); edificio.papel.position.set(...c.desde).lerp(new THREE.Vector3(...c.hasta), c.t);
     edificio.papel.position.x += Math.sin(c.t * 12) * .18 * (1 - c.t); edificio.papel.rotation.z = Math.sin(c.t * 12) * .5 * (1 - c.t);

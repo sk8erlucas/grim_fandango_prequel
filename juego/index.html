@@ -1,17 +1,14 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Correo de Medianoche</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Grim Fandango - La precuela</title>
 <link rel="preload" href="/fuentes/limelight.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Limelight;src:url(/fuentes/limelight.woff2) format('woff2');font-display:swap}
 :root{--hueso:#f1e6cb;--ambar:#f0a63a;--noche:#0b0d10}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--noche);color:var(--hueso);font:17px/1.5 Georgia,serif;overflow-x:hidden}
-#escena,#escena canvas,#escena img{position:fixed;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-#escena::after{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#0b0d10f5 0,#0b0d10d9 30%,#0b0d1000 62%),radial-gradient(ellipse at 65% 50%,#0000 45%,#0b0d10c9)}
-#picado{position:fixed;top:0;left:0;width:100%;height:150px;pointer-events:none;overflow:visible}
-#picado .papel{transform-box:fill-box;transform-origin:50% 0;animation:mecer 5s ease-in-out infinite alternate}
-@keyframes mecer{from{transform:rotate(-2.2deg) skewX(-2deg)}to{transform:rotate(2.2deg) skewX(2deg)}}
-main{position:relative;min-height:100vh;width:min(620px,100%);padding:150px 64px 40px;display:flex;flex-direction:column;justify-content:center}
+#escena img{position:fixed;top:0;right:0;width:84%;height:100%;object-fit:cover;object-position:62% 25%}
+#escena::after{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#0b0d10 16%,#0b0d10e0 30%,#0b0d1000 58%),radial-gradient(ellipse at 65% 45%,#0000 50%,#0b0d10b8)}
+main{position:relative;min-height:100vh;width:min(620px,100%);padding:40px 64px;display:flex;flex-direction:column;justify-content:center}
 h1,h2,button b{font-family:Limelight,Georgia,serif;font-weight:400}
-h1{margin:0;font-size:clamp(40px,5.2vw,68px);line-height:1.02;color:var(--hueso);text-shadow:0 3px 0 #7a3a1a,0 6px 22px #000}h1 img{display:block;width:100%;max-width:480px}
+h1{margin:0;font-size:clamp(40px,5.2vw,68px);line-height:1.02;color:var(--hueso);text-shadow:0 3px 0 #7a3a1a,0 6px 22px #000}h1 span{display:block;font-size:.5em;line-height:1.3;color:var(--ambar);text-shadow:0 2px 0 #4a200c,0 4px 16px #000}h1 img{display:block;width:100%;max-width:480px}
 h2{margin:0;font-size:38px;line-height:1.1;text-shadow:0 2px 0 #7a3a1a}
 .adorno{display:block;width:300px;height:44px;margin:18px 0 10px}
 p{margin:0 0 18px;max-width:34ch}
@@ -24,12 +21,12 @@ button:hover:enabled::before,button:focus-visible::before{opacity:1;transform:no
 button:disabled{cursor:default;color:#b9ae97}button:disabled b{font-size:24px}
 .volver{margin-top:16px}.volver b{font-size:22px}.volver::before{top:9px}
 footer{margin-top:34px;font-size:14px;color:#cfc3a8}
-@media(max-width:700px){main{padding:130px 28px 32px}#escena::after{background:#0b0d10b8}}
-@media(prefers-reduced-motion:reduce){#picado .papel{animation:none}button,button::before{transition:none}}
+@media(max-width:700px){main{padding:32px 28px}#escena img{width:100%}#escena::after{background:#0b0d10b8}}
+@media(prefers-reduced-motion:reduce){button,button::before{transition:none}}
 </style></head><body>
-<div id="escena"></div><svg id="picado" aria-hidden="true"></svg>
+<div id="escena"><img src="/menu/fondo.jpg" alt=""></div>
 <main>
-<section id="inicio"><h1 id="titulo">Correo de Medianoche</h1><svg class="adorno" aria-hidden="true"></svg>
+<section id="inicio"><h1 id="titulo">Grim Fandango <span>La precuela</span></h1><svg class="adorno" aria-hidden="true"></svg>
 <p>Manny y Glottis pasan la noche en el mismo edificio y nunca se cruzan.</p>
 <button data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="simulador"><b>Simulador</b></button></section>
 <section id="capitulos" hidden><h2>Elegir capítulo</h2><svg class="adorno" aria-hidden="true"></svg></section>

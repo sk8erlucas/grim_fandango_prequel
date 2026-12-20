@@ -29,7 +29,7 @@ Manny necesita que su formulario esté **seco, firmado y sellado**. Glottis nece
 | Lugar | Personaje | Lo importante | Cámaras fijas |
 |---|---|---|---|
 | Recepción | Manny | Fila, ventanilla, tolva de basura | General desde el techo; plano bajo en la ventanilla |
-| Pasillo de archivos | Manny | Rejilla, reglamento, archivador, secretaria entre humo | A lo largo del pasillo; cenital sobre la rejilla |
+| Pasillo de archivos | Manny | Ventanilla (por ahora está acá), rejilla, reglamento, archivador, secretaria entre humo | A lo largo del pasillo; cenital sobre la rejilla |
 | Taller de calderas | Glottis | Caldera, válvula, tostadora, salida de la tolva, puerta batiente | General ancha; cercana al manómetro |
 | Escalera de emergencia | Manny | Solo para el cruce final | Contrapicado hacia la puerta |
 

@@ -38,8 +38,10 @@ export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo
     } },
   },
 } };
+// Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
+export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true } };
 export const PERSONAJES = [
-  EVARISTO, TIZON,
+  EVARISTO, TIZON, VENTANILLERO,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },
 ];
 // Velocidad de juego (m/s), igual para todos. La animación se acelera para acompañarla, hasta `tope` veces.
