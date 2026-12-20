@@ -9,12 +9,14 @@
   - `menu/`: original del título.
   - `imagenes/`: originales de los papeles, los forros del inventario y los afiches.
   - `objetos/`: script que optimiza los objetos descargados de Meshy.
+  - `personajes/`: `mallas.py`, que optimiza la malla de un personaje descargada de Meshy (`modelo.glb` y texturas `.jpg`).
 - `public/`: lo que carga el juego.
   - `personajes/<nombre>/`: `<nombre>.glb` (esqueleto y animaciones) y `<nombre>.json` (velocidades).
   - `personajes/evaristo/malla/`: modelo y texturas de Manny (`modelo.fbx`, `color.png`, `normal.png`, `roughness.png`, `metallic.png`).
-  - `personajes/tizon/malla/`: lo mismo para Glottis, que usa el esqueleto y las animaciones de Manny (ver `TIZON` en `src/personajes.js`).
+  - `personajes/tizon/malla/` y `personajes/ventanillero/malla/`: versión optimizada (`modelo.glb` y texturas `.jpg`, ver `arte/personajes/mallas.py`). Glottis y el ventanillero usan el esqueleto y las animaciones de Manny (ver `TIZON` en `src/personajes.js`).
   - `objetos/<nombre>/`: objetos del escenario, optimizados: `modelo.glb` y las cuatro texturas en `.jpg`. Se cargan con `cargarObjeto` (`src/objetos.js`).
   - `audio/`: `menu.mp3`, `musica.mp3` (aldea) y `capitulo1.mp3`.
+  - `retratos/`: caras que acompañan los subtítulos (`<personaje>.webp`).
   - `inventario/`: papeles (`formulario`, `duplicado`) y fondos del inventario (`bolsillo_<personaje>`).
   - `afiches/`: afiches del pasillo.
   - `voces/<idioma>/`: una por línea de diálogo. `voces.json` guarda el texto con que se grabó cada una: si el texto cambia, esa voz se deja de usar.
@@ -29,3 +31,4 @@ Para regenerar, desde la carpeta de cada script:
     python voces.py
     python musica.py ../../public/audio/musica.mp3
     blender -b --factory-startup -P objetos.py -- ../../.. ../../public/objetos
+    blender -b --factory-startup -P mallas.py -- <carpeta de la descarga de Meshy> ../../public/personajes/tizon/malla

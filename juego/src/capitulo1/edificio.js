@@ -56,8 +56,8 @@ export async function crearEdificio(scene, renderer) {
   scene.background = new THREE.Color('#050403'); scene.add(new THREE.HemisphereLight('#c9a878', '#2a1c14', .55));
   const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .16; pmrem.dispose(); // reflejos suaves en metales y piso
 
-  const [caldera, archivador, banco, rejilla, lampara] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
-    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 })]);
+  const [caldera, archivador, banco, rejilla, lampara, tostadora] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
+    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 }), cargarObjeto('tostadora', { alto: .55 })]);
 
   // ======== pasillo ========
   const F = -1.6, D = 6, M = F + D / 2; // fondo, profundidad y centro
@@ -163,11 +163,29 @@ export async function crearEdificio(scene, renderer) {
   caldera.position.set(-3.5, 0, -2.4); scene.add(caldera);
   caldera.traverse(o => { o.castShadow = false; }); pon(new THREE.SphereGeometry(1.2, 24, 16), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), -3.5, 1.5, -2.4); // el modelo es pesado: la sombra la da una esfera invisible
   cano(.3, 1.3, G.hierro, -3.5, 4.1, -2.4); cano(.35, .1, G.bronce, -3.5, 3.56, -2.4);
-  const fuegoCaldera = crearFuego(scene, { x: -3.63, y: 1.37, z: -.955 });
+  const fuegoCaldera = crearFuego(scene, { x: -3.6, y: 1.375, z: -1.31, r: .26, achatado: .85, boca: -1.17 }); // en el fondo de la boca: el borde de la puerta tapa el contorno
 
   banco.position.set(5, 0, -3.84 + banco.userData.medidas.z / 2); scene.add(banco);
-  // tostadora (provisoria)
-  redonda(.9, .9, .9, .03, madera('#4a3626', .9, .9), 7.1, .45, -.8); redonda(.5, .34, .34, .07, chapa('#8d8f88', .5, .34), 7.1, 1.07, -.8); for (const s of [-.07, .07]) box(.34, .01, .05, G.negro, 7.1, 1.243, -.8 + s); cano(.035, .26, G.hierro, 7.28, 1.35, -.9);
+  // tostadora (Meshy) sobre un cajón
+  redonda(.9, .9, .9, .03, madera('#4a3626', .9, .9), 7.1, .45, -.8); tostadora.position.set(7.1, .9, -.8); tostadora.rotation.y = -Math.PI / 2; scene.add(tostadora);
+  // dos tostadas de carbón escondidas en las ranuras (van a lo largo de x); saltan con tostar()
+  const boca = .9 + tostadora.userData.medidas.y - .04, pan = mat('#1d1510', { roughness: 1 }), corteza = mat('#0c0806', { roughness: .8 });
+  const tostadas = [-.045, .045].map(dz => { const o = redonda(.2, .17, .028, .012, pan, 7.1, boca - .12, -.8 + dz); o.material = [corteza, corteza, corteza, corteza, pan, pan]; o.visible = false; return o; });
+  const TIEMBLA = 1.3; let salto = null; // la tostadora tiembla y después las tostadas saltan
+  /** Vuelo de una tostada desde la ranura: sale con `v` m/s, se corre `ex`, `ez` m, gira `giro` y se detiene a la altura `piso`. */
+  const vuelo = (v, piso, ex = 0, ez = 0, giro = 0) => ({ v, piso, ex, ez, giro, dura: (v + Math.sqrt(v * v + 19.6 * (boca - .12 - piso))) / 9.8 });
+  function tostar(t, dt) {
+    const s = salto; s.t += dt; const q = s.t - TIEMBLA, a = q < 0 ? Math.min(1, s.t * 3) * .006 : 0;
+    tostadora.position.set(7.1 + Math.sin(t * 61) * a, .9 + Math.abs(Math.sin(t * 43)) * a, -.8 + Math.sin(t * 53) * a);
+    if (q < 0) return;
+    let quietas = 0;
+    tostadas.forEach((o, i) => {
+      const w = s.vuelos[i], k = Math.min(1, Math.max(0, q - i * .06) / w.dura), u = k * w.dura;
+      o.visible = true; o.position.set(7.1 + w.ex * k, boca - .12 + w.v * u - 4.9 * u * u, -.8 + (i ? .045 : -.045) + w.ez * k); o.rotation.set(w.giro * k, 0, w.giro * .4 * k);
+      if (k === 1) quietas++;
+    });
+    if (quietas === 2) { salto = null; s.listo(); }
+  }
 
   // conducto que baja de la rejilla
   box(.9, 1.5, .7, chapa('#59605e', .9, 1.5), DUCTO.x, 3.95, DUCTO.z); box(1, .07, .8, G.hierro, DUCTO.x, 3.22, DUCTO.z); box(.98, .05, .78, G.hierro, DUCTO.x, 3.95, DUCTO.z); box(.8, .01, .6, G.negro, DUCTO.x, 3.18, DUCTO.z);
@@ -202,7 +220,15 @@ export async function crearEdificio(scene, renderer) {
   return {
     papel, enMano,
     tapar() { parche.visible = true; gota.visible = charco.visible = perdida.visible = false; },
+    /** Baja la palanca: tiembla, saltan las tostadas y se cumple cuando caen. `vez` cambia el salto; la tercera, una se va al piso. */
+    tostar(vez) {
+      salto?.listo(); for (const o of tostadas) o.visible = false;
+      const vuelos = [[vuelo(1.6, boca - .07), vuelo(1.75, boca - .07)], [vuelo(2.6, boca - .07), vuelo(2.9, boca - .07, 0, 0, Math.PI * 2)], [vuelo(2.4, boca - .07), vuelo(3.4, .015, -.9, .85, Math.PI * 3.5)]][vez % 3];
+      return new Promise(listo => { salto = { t: 0, vuelos, listo }; });
+    },
+    get temblando() { return !!salto && salto.t < TIEMBLA; },
     actualizar(t, camara) {
+      const dt = Math.min(.1, t - (this.antes ?? t)); this.antes = t; if (salto) tostar(t, dt);
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco
       goteo.actualizar(t); fuegoCaldera.actualizar(t, f); fuego.intensity = 12 + f * 1.8;
       tibia.intensity = 2 + Math.sin(t * 1.7) * .35; pozo.emissiveIntensity = .7 + Math.sin(t * 1.7) * .15; calor.actualizar(t, camara);

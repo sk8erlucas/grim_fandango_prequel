@@ -5,7 +5,7 @@ import { cargarPapeles, imagen } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
 import { EVARISTO, TIZON, VENTANILLERO, cargarPersonaje } from '../personajes.js';
-import { callar, decir, hablante, saltar, texto } from './dialogos.js';
+import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 
 const $ = id => document.getElementById(id);
 await enMarcha; await cargarPapeles();
@@ -140,8 +140,30 @@ const PUNTOS = [
     }) } },
   { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => mirar('ti_caldera') },
   { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar: () => mirar('ti_banco') },
-  { id: 'tostadora', sala: 'taller', cursor: 'mirar', x: 6.5, z: -.8, zona: [1, 1.4, 1, 7.1, .7, -.8], usar: () => mirar('ti_tostadora') },
+  // gag: no ayuda en nada, pero cada vez sale distinto
+  { id: 'tostadora', sala: 'taller', cursor: 'usar', x: 6.3, z: -.5, hasta: .55, zona: [1, 1.5, 1, 7.1, .75, -.8], usar: tostar,
+    con: { formulario: () => mirar('ti_tostar_papel'), duplicado: () => mirar('ti_tostar_papel') } },
 ];
+let tostadas = 0;
+function tostar() {
+  const vez = tostadas++;
+  return enEscena(async () => {
+    await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('palanca'); } });
+    const listas = edificio.tostar(vez); setTimeout(() => sonar(vez % 3 === 2 ? 'resorte' : 'pop'), 1300);
+    hacer('pensar', { libre: true }); await listas; if (vez % 3 === 2) sonar('caida');
+    hacer(vez % 3 === 2 ? 'susto' : 'pensar', { libre: true }); await decir(['ti_tostadora', 'ti_tostada2', 'ti_tostada3'][vez % 3]);
+  });
+}
+/** Ruidos chicos hechos con el sintetizador, para cosas que todavía no tienen sonido grabado. */
+function sonar(cual) {
+  if (!audio) return; const t = audio.currentTime, g = audio.createGain(); g.connect(audio.destination);
+  const tono = (tipo, f0, f1, dur, v, desde = 0) => { const o = audio.createOscillator(), e = audio.createGain(); o.type = tipo; o.frequency.setValueAtTime(f0, t + desde); o.frequency.exponentialRampToValueAtTime(f1, t + desde + dur); e.gain.setValueAtTime(v, t + desde); e.gain.exponentialRampToValueAtTime(.0001, t + desde + dur); o.connect(e).connect(g); o.start(t + desde); o.stop(t + desde + dur); };
+  const ruido = (dur, v, filtro, desde = 0) => { const b = audio.createBuffer(1, audio.sampleRate * dur, audio.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; const s = audio.createBufferSource(), f = audio.createBiquadFilter(), e = audio.createGain(); f.frequency.value = filtro; e.gain.value = v; s.buffer = b; s.connect(f).connect(e).connect(g); s.start(t + desde); };
+  if (cual === 'palanca') { ruido(.06, .5, 2500); tono('square', 900, 300, .05, .05); tono('triangle', 140, 90, .25, .12, .04); }
+  if (cual === 'pop') { tono('sine', 1500, 3000, .12, .12); ruido(.08, .4, 1800); tono('triangle', 2400, 2350, .5, .04, .02); }
+  if (cual === 'resorte') { for (let i = 0; i < 6; i++) tono('sine', 500 + i * 120, 900 + i * 160, .09, .09, i * .07); ruido(.1, .5, 1500); }
+  if (cual === 'caida') { ruido(.18, .7, 700); tono('sine', 180, 60, .2, .15); }
+}
 /** Bloquea los controles mientras dura una acción. */
 async function enEscena(f) { escena = true; hud(); try { await f(); } finally { escena = false; hud(); } }
 function entregar(id, ...ids) { hacer('entregar', { papel: id, libre: true }); return decir(...ids); }
@@ -275,8 +297,14 @@ function atender(dt) {
   const p = quienes.evaristo.pj.obj.position, cerca = activo === 'evaristo' && Math.hypot(p.x - PUESTO.x, p.z - PUESTO.z) < 3.5;
   const a = cerca ? THREE.MathUtils.clamp(Math.atan2(p.x - PUESTO.x, p.z - PUESTO.z), -.6, .6) : 0; ventanillero.obj.rotation.y += (a - ventanillero.obj.rotation.y) * (1 - Math.exp(-4 * dt)); ventanillero.animar(hablante() === 'ventanillero' ? 'hablar' : 'idle'); ventanillero.actualizar(dt);
 }
+/** Boca de quien habla: sigue la voz, abriendo rápido y cerrando un poco más lento. */
+let boca = 0;
+function moverBocas(dt, t) {
+  const quiere = apertura(t); boca += (quiere - boca) * (1 - Math.exp(-(quiere > boca ? 30 : 16) * dt));
+  for (const [k, pj] of [...Object.entries(quienes).map(([k, q]) => [k, q.pj]), ['ventanillero', ventanillero]]) pj.boca(k === hablante() ? boca : 0);
+}
 function paso(dt, t) {
-  mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); }
+  mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
   if (caida) {
     const c = caida; c.t = Math.min(1, c.t + dt / c.seg); edificio.papel.position.set(...c.desde).lerp(new THREE.Vector3(...c.hasta), c.t);
     edificio.papel.position.x += Math.sin(c.t * 12) * .18 * (1 - c.t); edificio.papel.rotation.z = Math.sin(c.t * 12) * .5 * (1 - c.t);
@@ -288,4 +316,4 @@ mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando
 await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .38); abrirPanel(true);
 let atenuada = false;
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
-if (import.meta.env.DEV) window.__cap1 = { estado, musica, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };
+if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, THREE, edificio, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };

@@ -70,37 +70,37 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### En la ventanilla
 
-- [ ] `ev_hola.mp3`
+- [x] `ev_hola.mp3`
 
 ```text
 [polite] Buenas noches. Vengo a entregar este formulario.
 ```
 
-- [ ] `ev_llueve.mp3`
+- [x] `ev_llueve.mp3`
 
 ```text
 [deadpan] Un auto me salpicó al llegar. [annoyed] Venía a toda velocidad.
 ```
 
-- [ ] `ev_apuro.mp3`
+- [x] `ev_apuro.mp3`
 
 ```text
 [hopeful] ¿No puede hacer una excepción?
 ```
 
-- [ ] `ev_perdido.mp3`
+- [x] `ev_perdido.mp3`
 
 ```text
 [awkward] El formulario ya no está mojado. [pause] Ya no está, directamente.
 ```
 
-- [ ] `ev_duplicado_ya.mp3`
+- [x] `ev_duplicado_ya.mp3`
 
 ```text
 [resigned] O sea que le falta todo.
 ```
 
-- [ ] `ev_firma.mp3`
+- [x] `ev_firma.mp3`
 
 ```text
 [tired] ¿Y quién firma?
@@ -128,7 +128,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### El duplicado
 
-- [ ] `ev_archivador.mp3`
+- [x] `ev_archivador.mp3`
 
 ```text
 [muttering] "Se lo comió el perro"... "Nunca me llegó"... [pleased] Acá está: "Se lo tragó el edificio".
@@ -146,7 +146,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [deadpan] Ya tengo mi duplicado. No quiero abusar de las excusas.
 ```
 
-## Glottis (10 líneas)
+## Glottis (13 líneas)
 
 Voz: **falta elegir**
 
@@ -218,6 +218,24 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 [proud] Tostada de carbón, vuelta y vuelta. [whispers] La paciencia es el ingrediente secreto.
 ```
 
+- [ ] `ti_tostada2.mp3`  (la tostadora, segunda vez)
+
+```text
+[excited] ¡Más alto que ayer! [proud] Mañana la ponemos en órbita.
+```
+
+- [ ] `ti_tostada3.mp3`  (la tostadora, tercera vez: una tostada sale volando)
+
+```text
+[surprised] Esa se escapó. [tender] Ya volverá cuando tenga hambre.
+```
+
+- [ ] `ti_tostar_papel.mp3`  (usar un papel con la tostadora)
+
+```text
+[shocked] ¿Tostar un papel? [whispers] No, que después la caldera se pone celosa.
+```
+
 - [ ] `ti_no.mp3`
 
 ```text
@@ -226,7 +244,7 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 
 ## Ventanillero (9 líneas)
 
-Voz: **falta elegir**
+Voz: `pmbvTcigLSLJPZPWD6QD`
 
 Burócrata eterno: monótono, lento, sin una gota de interés. Nunca levanta la voz.
 
@@ -238,19 +256,19 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 
 ### Primer intento
 
-- [ ] `ve_mojado.mp3`
+- [x] `ve_mojado.mp3`
 
 ```text
 [bored] Está mojado.
 ```
 
-- [ ] `ve_clima.mp3`
+- [x] `ve_clima.mp3`
 
 ```text
 [monotone] Para quejas por salpicaduras, llene el formulario. [pause] Seco.
 ```
 
-- [ ] `ve_apuro.mp3`
+- [x] `ve_apuro.mp3`
 
 ```text
 [flatly] Hice una en mil novecientos veintitrés. [sighs] Todavía estoy llenando los papeles.
@@ -258,7 +276,7 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 
 ### Formulario perdido
 
-- [ ] `ve_perdido.mp3`
+- [x] `ve_perdido.mp3`
 
 ```text
 [bored] Extravío. Le corresponde un duplicado.

@@ -38,6 +38,9 @@ export const LINEAS = {
   ti_no: { quien: 'tizon', es: 'Lo pensé fuerte y no. Ahí no va.' },
   ti_banco: { quien: 'tizon', es: 'Trapos. Probé tapar la fuga con uno y ahora tengo un trapo menos.' },
   ti_tostadora: { quien: 'tizon', es: 'Tostada de carbón, vuelta y vuelta. La paciencia es el ingrediente secreto.' },
+  ti_tostada2: { quien: 'tizon', es: '¡Más alto que ayer! Mañana la ponemos en órbita.' },
+  ti_tostada3: { quien: 'tizon', es: 'Esa se escapó. Ya volverá cuando tenga hambre.' },
+  ti_tostar_papel: { quien: 'tizon', es: '¿Tostar un papel? No, que después la caldera se pone celosa.' },
   ti_tapar: { quien: 'tizon', es: 'Ni se quema, ni se rompe, ni se entiende. ¡Qué papel!' },
   ti_fuga_despues: { quien: 'tizon', es: 'Sequita. Ahora falta que cante.' },
 };
@@ -66,5 +69,5 @@ export const UI = {
   evaristo: { es: 'Manny' }, tizon: { es: 'Glottis' },
   formulario: { es: 'formulario mojado' }, duplicado: { es: 'duplicado rosa' },
   rejilla: { es: 'Rejilla tibia' }, archivador: { es: 'Archivador de excusas' }, reglamento: { es: 'Reglamento' },
-  papel: { es: 'Papel misterioso' }, afiche: { es: 'Afiche' }, puerta: { es: 'Puerta de recepción' }, ventanillero: { es: 'Ventanillero' }, caldera: { es: 'Caldera' }, fuga: { es: 'Fuga de aceite' }, banco: { es: 'Banco de trabajo' }, tostadora: { es: 'Tostadora de carbón' },
+  papel: { es: 'Papel misterioso' }, afiche: { es: 'Afiche' }, puerta: { es: 'Puerta de recepción' }, ventanillero: { es: 'Ventanillero' }, caldera: { es: 'Caldera' }, fuga: { es: 'Fuga de aceite' }, banco: { es: 'Banco de trabajo' }, tostadora: { es: 'Tostadora' },
 };
