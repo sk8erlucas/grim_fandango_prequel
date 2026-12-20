@@ -15,5 +15,6 @@ export function crearMusica(url, alCambiar, VOLUMEN = .3) {
   if (navigator.userActivation?.hasBeenActive) iniciar();
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
   alCambiar(si);
-  return { alternar() { si = !si; localStorage.setItem('musica', si ? 'si' : 'no'); iniciar(); volumen(); alCambiar(si); }, estado: () => ({ si, audio: ctx?.state, volumen: gan?.gain.value }) };
+  return { /** Baja el volumen hasta el silencio. */ apagar(seg) { si = false; gan?.gain.cancelScheduledValues(ctx.currentTime); gan?.gain.setTargetAtTime(0, ctx.currentTime, seg / 4); },
+    alternar() { si = !si; localStorage.setItem('musica', si ? 'si' : 'no'); iniciar(); volumen(); alCambiar(si); }, estado: () => ({ si, audio: ctx?.state, volumen: gan?.gain.value }) };
 }

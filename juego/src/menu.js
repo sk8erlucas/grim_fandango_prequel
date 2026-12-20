@@ -25,10 +25,28 @@ const visible = () => secciones.find(s => !s.hidden), botones = () => [...visibl
 function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[0].focus(); }
 addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.ver) ver(b.dataset.ver); else if (b.dataset.ir) location.href = b.dataset.ir;
+  if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
-crearMusica('/audio/musica.mp3', () => {});
+const musica = crearMusica('/audio/menu.mp3', () => {});
+
+// ---- Jugar: se va el menú y queda solo el fondo, que es el primer cuadro del video ----
+const FUNDIDO = 1200; let saliendo = false;
+function jugar(url) {
+  if (saliendo) return; saliendo = true; musica.apagar(FUNDIDO / 1000);
+  const img = document.querySelector('#escena img'), r = img.getBoundingClientRect(), { naturalWidth: w, naturalHeight: h } = img;
+  if (w) {
+    // de donde está ahora (object-fit: cover) a donde lo va a mostrar el video (object-fit: contain)
+    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100), k = Math.max(r.width / w, r.height / h), f = Math.min(innerWidth / w, innerHeight / h);
+    const en = (x, y, e) => `translate(${x}px, ${y}px) scale(${e})`;
+    Object.assign(img.style, { inset: '0 auto auto 0', width: w + 'px', height: h + 'px', maxWidth: 'none', transformOrigin: '0 0' });
+    img.animate([{ transform: en(r.x + (r.width - w * k) * px, r.y + (r.height - h * k) * py, k) }, { transform: en((innerWidth - w * f) / 2, (innerHeight - h * f) / 2, f) }],
+      { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : FUNDIDO * .7, easing: 'ease-in-out', fill: 'forwards' });
+  }
+  document.body.classList.add('sale'); setTimeout(() => { location.href = url; }, FUNDIDO + 50);
+}
+addEventListener('pageshow', e => { if (e.persisted && saliendo) location.reload(); }); // al volver con «atrás»
 addEventListener('keydown', e => {
+  if (saliendo) return e.preventDefault();
   if (e.code === 'Escape') return ver('inicio');
   const paso = { ArrowDown: 1, ArrowUp: -1 }[e.code]; if (!paso) return;
   e.preventDefault(); const b = botones(), i = b.indexOf(document.activeElement); b[(i + paso + b.length) % b.length].focus();

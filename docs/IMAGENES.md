@@ -14,7 +14,7 @@ Conviene que cada una pese menos de 1 MB.
 
 ## Menú principal
 
-- [x] **`fondo`**: la imagen grande del menú. Ahora es el primer cuadro del video (1280 × 720). Se puede reemplazar por una de 1920 × 1080, horizontal.
+- [x] **`fondo`**: la imagen grande del menú. Ahora es el primer cuadro del video (1280 × 720). Al tocar Jugar, el menú se desvanece sobre esta imagen y arranca el video, así que tiene que ser igual a ese primer cuadro.
 
   El tercio izquierdo tiene que quedar oscuro y vacío, porque ahí van el título y las opciones.
   > wide shot of a tiny night office made entirely of bones: a desk built from ribs and femurs, a lamp with a spine for an arm, stacks of old files, a small skeleton clerk in a suit sitting on the right side waiting with a wet paper form, a window with a full moon and a crooked art deco city, left third of the image in deep empty shadow

@@ -1,4 +1,4 @@
-import { fin as finDelVideo } from './intro.js'; // primero, para que el video arranque antes de cargar
+import { enMarcha, fin as finDelVideo } from './intro.js'; // primero, para que el video arranque antes de cargar
 import * as THREE from 'three';
 import { cursor, icono } from './iconos.js';
 import { crearMusica } from '../musica.js';
@@ -7,6 +7,7 @@ import { EVARISTO, TIZON, VENTANILLERO, cargarPersonaje } from '../personajes.js
 import { callar, decir, saltar, texto } from './dialogos.js';
 
 const $ = id => document.getElementById(id);
+await enMarcha;
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);
@@ -74,7 +75,7 @@ const PUNTOS = [
   { id: 'puerta', sala: 'pasillo', cursor: 'usar', x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => decir('ev_puerta') },
   { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar: hablarVentanillero, con: {
     formulario: () => decir('ve_mojado', 'ev_llueve', 've_clima'), duplicado: () => decir('ve_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
-  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, zona: [1.05, .12, .85, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
+  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
     usar: () => decir(estado.formularioCaido ? 'ev_rejilla_despues' : 'ev_rejilla_mirar') },
   { id: 'archivador', sala: 'pasillo', cursor: 'usar', x: -3.5, z: -.8, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
     if (!estado.formularioCaido) return decir('ev_archivador_antes');
@@ -88,7 +89,7 @@ const PUNTOS = [
     usar: () => decir(estado.fugaTapada ? 'ti_fuga_despues' : estado.papelRecogido ? 'ti_fuga_papel' : 'ti_fuga_antes'),
     con: { formulario() { estado.fugaTapada = true; quitar('formulario'); edificio.tapar(); avisar('evaristo'); return decir('ti_tapar'); } } },
   { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => decir('ti_caldera') },
-  { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.3, 1.4, 1, 5, .7, -3.2], usar: () => decir('ti_banco') },
+  { id: 'banco', sala: 'taller', cursor: 'mirar', x: 5, z: -2.6, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar: () => decir('ti_banco') },
   { id: 'tostadora', sala: 'taller', cursor: 'mirar', x: 6.5, z: -.8, zona: [1, 1.4, 1, 7.1, .7, -.8], usar: () => decir('ti_tostadora') },
 ];
 let charla = 0;

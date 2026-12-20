@@ -51,7 +51,8 @@ Controles del simulador:
 
 ## Créditos
 
-- Modelos 3D y texturas de Manny, Glottis, el ventanillero y la caldera: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
-- Música del Capítulo 1: "Dark Bar", de softsuicide.
+- Modelos 3D y texturas de Manny, Glottis, el ventanillero y los objetos del escenario: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Música del menú: "Jazz", de lnplusmusic (Pixabay).
+- Música del Capítulo 1: "Cool Jazz", de [aurec](https://pixabay.com/es/users/aurec-54643893/) (Pixabay).
 - Tipografía del menú: [Limelight](https://fonts.google.com/specimen/Limelight), licencia SIL Open Font.
 - Los próximos modelos hechos con Meshy se sumarán a esta lista.

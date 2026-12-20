@@ -1,5 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Grim Fandango - La precuela · Capítulo 1</title>
+<link rel="preload" href="/menu/fondo.jpg" as="image">
 <style>
+@view-transition{navigation:auto}
 body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Georgia,serif}canvas{display:block}
 .caja{position:fixed;background:#101a2bd9;border-radius:8px;padding:8px 14px;pointer-events:none}
 #inv{left:24px;top:20px}#objetivo{left:24px;top:66px;max-width:min(560px,80vw);color:#f5b74a}
@@ -20,5 +22,6 @@ body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Geo
 <div id="mochila" role="dialog" aria-modal="true" aria-labelledby="mtitulo" hidden><div><h2 id="mtitulo"></h2><div id="objetos"></div><p id="mdetalle"></p></div></div>
 <div id="cargando" class="caja">Cargando…</div>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitulo" hidden><div><h1 id="ptitulo"></h1><div id="ptexto"></div><button id="seguir"></button><button id="salir"></button></div></div>
-<div id="intro" hidden><video playsinline preload="auto"></video><button id="ver" hidden>Ver la introducción</button><button id="saltar">Saltar (Espacio)</button></div>
+<div id="intro" hidden><video playsinline preload="auto" poster="/menu/fondo.jpg"></video><button id="ver" hidden>Ver la introducción</button><button id="saltar">Saltar (Espacio)</button></div>
+<script>if (new URLSearchParams(location.search).has('intro')) document.getElementById('intro').hidden = false; // antes del primer dibujo, para seguir desde el menú sin parpadeo</script>
 <script type="module" src="/src/capitulo1/main.js"></script></body></html>

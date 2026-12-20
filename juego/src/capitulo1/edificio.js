@@ -17,7 +17,7 @@ export const SALAS = {
       { x: [.7, 3.3], pos: [.3, 6.35, 3.2], mira: [2.05, 5.8, -.8] },
       { x: [3.3, 9], pos: [2.1, 6.65, 1.9], mira: [4.45, 6.15, -.75] },
     ] },
-  taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1.05], [3.8, 6.2, -3.9, -2.6], [6.5, 7.8, -1.4, -.2]],
+  taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1.05], [3.7, 6.3, -3.9, -2.95], [6.5, 7.8, -1.4, -.2]],
     camaras: [
       { x: [-9, -1.5], pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] },
       { x: [-1.5, 3], pos: [3.2, 2.7, 4.4], mira: [.5, 1.05, -1.2] },
@@ -53,6 +53,9 @@ export async function crearEdificio(scene, renderer) {
   }
   scene.background = new THREE.Color('#050403'); scene.add(new THREE.HemisphereLight('#c9a878', '#2a1c14', .55));
   const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .16; pmrem.dispose(); // reflejos suaves en metales y piso
+
+  const [caldera, archivador, banco, rejilla, lampara] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
+    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 })]);
 
   // ======== pasillo ========
   const F = -1.6, D = 6, M = F + D / 2; // fondo, profundidad y centro
@@ -90,18 +93,17 @@ export async function crearEdificio(scene, renderer) {
     pon(new THREE.SphereGeometry(.05, 20, 10, 0, 6.3, 0, 1.6), G.bronce, x + .62, 6.115, z + .14); // timbre
     for (let i = 0; i < 5; i++) box(.24, .025, .32, G.papel, x + .5, 6.13 + i * .025, z - .06).rotation.y = i * .3; }
 
-  // archivador (provisorio)
-  { const cuerpo = chapa('#1f4a33', .66, 1.7), cajon = chapa('#2a5f41', .56, .34), ficha = t => cartel(.2, .08, { ppm: 700 }, (g, w, h) => letra(g, t, w / 2, h * .55, h * .42, { max: w * .9 }));
-    const F = ['PERRO', 'LLUVIA', 'TÍA', 'SIESTA', 'VIENTO', 'CORREO', 'EDIFICIO', 'OLVIDO', 'FUEGO', 'RATÓN', 'LUNES', 'OTROS'];
-    for (let i = 0; i < 3; i++) {
-      const x = -4.2 + i * .7; redonda(.66, 1.7, .7, .02, cuerpo, x, 5.87, -1.22);
-      for (let k = 0; k < 4; k++) {
-        const sale = i === 1 && k === 2 ? .07 : 0, y = 5.24 + k * .4; redonda(.56, .34, .05, .012, cajon, x, y, -.86 + sale); if (sale) box(.5, .26, .07, G.papel, x, y + .02, -.87);
-        lamina(.2, .08, ficha(F[i * 4 + k]), x, y + .07, -.832 + sale); cano(.011, .16, G.bronce, x, y - .05, -.8 + sale, 'x'); for (const s of [-1, 1]) box(.014, .014, .04, G.bronce, x + s * .07, y - .05, -.82 + sale);
-      }
+  // archivadores (Meshy): el mismo mueble cuatro veces, uno con el cajón abierto
+  { const ficha = t => cartel(.1, .05, { ppm: 1200 }, (g, w, h) => letra(g, t, w / 2, h * .55, h * .6, { max: w * .9 }));
+    const F = ['PERRO', 'LLUVIA', 'TÍA', 'SIESTA', 'VIENTO', 'CORREO', 'EDIFICIO', 'OLVIDO', 'FUEGO', 'RATÓN', 'LUNES', 'OTROS', 'ABUELA', 'TRÁNSITO', 'GRIPE', 'MAREA'];
+    const alto = 1.7, z0 = -1.22;
+    for (let i = 0; i < 4; i++) {
+      const x = -4.295 + i * .53, o = archivador.clone(), abierto = i === 1; o.position.set(x, 5, z0); scene.add(o);
+      o.traverse(n => { if (n.name === 'abierto') n.visible = abierto; if (n.name === 'cerrado') n.visible = !abierto; });
+      [1.49, 1.14, .766, .397].forEach((y, k) => lamina(.1, .05, ficha(F[i * 4 + k]), x, 5.018 + y, z0 + (abierto && k === 2 ? .321 : .167)));
     }
     const carpeta = mat('#b98d5a'); for (let i = 0; i < 7; i++) box(.44, .04, .32, i % 3 ? G.papel : carpeta, -4.2 + (i % 2) * .03, 6.74 + i * .04, -1.22).rotation.y = (i * 1.7) % .5 - .2;
-    box(.4, .3, .34, mat('#8a6a42'), -2.85, 6.87, -1.25);
+    box(.4, .3, .34, mat('#8a6a42'), -2.66, 6.87, -1.25);
     lamina(.72, .17, cartel(.72, .17, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (g, w, h) => letra(g, 'ARCHIVO  DE  EXCUSAS', w / 2, h * .54, h * .36, { max: w * .9 })), -3.5, 7.08, -1.585); }
 
   // reglamento enmarcado y afiche
@@ -127,12 +129,9 @@ export async function crearEdificio(scene, renderer) {
     for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; box(.01, .03, .004, G.negro, x + Math.sin(a) * .15, y + Math.cos(a) * .15, -1.52).rotation.z = -a; }
     for (const [l, a] of [[.09, .04], [.14, .52]]) box(.012, l, .006, G.negro, x - Math.sin(a) * l / 2, y + Math.cos(a) * l / 2, -1.514).rotation.z = a; }
 
-  // rejilla: marco, pozo encendido y barrotes ondulados
-  const pozo = mat('#2a0d04', { emissive: '#ff5a1c', emissiveIntensity: .7 });
-  { const { x, z } = DUCTO; lamina(.84, .64, pozo, x, 5.004, z, 'piso');
-    for (const s of [-1, 1]) { box(1, .035, .08, G.hierro, x, 5.018, z + s * .36); box(.08, .035, .64, G.hierro, x + s * .46, 5.018, z); box(.86, .02, .022, G.hierro, x, 5.016, z + s * .12); }
-    for (let i = 0; i < 9; i++) { const c = new THREE.CatmullRomCurve3(Array.from({ length: 9 }, (_, k) => new THREE.Vector3(x - .37 + i * .0925 + (k % 2 ? .022 : -.022), 5.018, z - .33 + k * .0825))); pon(new THREE.TubeGeometry(c, 24, .011, 6), G.hierro, 0, 0, 0); }
-    for (const a of [-1, 1]) for (const b of [-1, 1]) pon(new THREE.SphereGeometry(.018, 8, 6), G.bronce, x + a * .46, 5.036, z + b * .36); }
+  // rejilla (Meshy) sobre el pozo encendido
+  const pozo = mat('#2a0d04', { emissive: '#ff5a1c', emissiveIntensity: 1 });
+  lamina(.86, .86, pozo, DUCTO.x, 5.004, DUCTO.z, 'piso'); rejilla.scale.y *= .05 / rejilla.userData.medidas.y; rejilla.position.set(DUCTO.x, 4.99, DUCTO.z); scene.add(rejilla);
   const calor = crearCalor(scene, { ...DUCTO, y: 5.02 });
 
   // gotera
@@ -151,14 +150,13 @@ export async function crearEdificio(scene, renderer) {
   lamina(1.3, .34, cartel(1.3, .34, { fondo: '#5c1d14', tinta: '#ecd08d', ppm: 350 }, (g, w, h) => { letra(g, 'CALDERAS', w / 2, h * .4, h * .5); letra(g, 'no alimentar de noche', w / 2, h * .8, h * .18, { peso: 'italic' }); }), 1.7, 2.75, -3.89);
 
   // caldera (Meshy), con chimenea al techo
-  const caldera = await cargarObjeto('caldera', { alto: 3.5 }); caldera.position.set(-3.5, 0, -2.4); scene.add(caldera);
+  caldera.position.set(-3.5, 0, -2.4); scene.add(caldera);
   caldera.traverse(o => { o.castShadow = false; }); pon(new THREE.SphereGeometry(1.2, 24, 16), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), -3.5, 1.5, -2.4); // el modelo es pesado: la sombra la da una esfera invisible
   cano(.3, 1.3, G.hierro, -3.5, 4.1, -2.4); cano(.35, .1, G.bronce, -3.5, 3.56, -2.4);
   const brasa = new THREE.Mesh(new THREE.CircleGeometry(.24, 24), new THREE.MeshBasicMaterial({ color: '#ff6a1f', transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthWrite: false })); brasa.scale.y = .8; brasa.position.set(-3.63, 1.37, -.96); scene.add(brasa);
 
-  // banco de trabajo y tostadora (provisorios)
-  redonda(2.2, .12, 1, .02, G.mesa, 5, .95, -3.2); for (const x of [4.05, 5.95]) for (const z of [-3.6, -2.8]) box(.12, .9, .12, G.marco, x, .45, z); box(2, .06, .8, G.marco, 5, .25, -3.2);
-  ['#8c3b2c', '#b9a679', '#3e6668', '#b9a679'].forEach((c, i) => { redonda(.5, .05, .38, .02, mat(c), 4.75 + i * .015, 1.04 + i * .05, -3.1).rotation.y = i * .25; }); box(.5, .3, .3, chapa('#8a2f22', .5, .3), 5.65, 1.16, -3.25);
+  banco.position.set(5, 0, -3.84 + banco.userData.medidas.z / 2); scene.add(banco);
+  // tostadora (provisoria)
   redonda(.9, .9, .9, .03, madera('#4a3626', .9, .9), 7.1, .45, -.8); redonda(.5, .34, .34, .07, chapa('#8d8f88', .5, .34), 7.1, 1.07, -.8); for (const s of [-.07, .07]) box(.34, .01, .05, G.negro, 7.1, 1.243, -.8 + s); cano(.035, .26, G.hierro, 7.28, 1.35, -.9);
 
   // conducto que baja de la rejilla
@@ -179,10 +177,9 @@ export async function crearEdificio(scene, renderer) {
   const gobo = document.createElement('canvas'); gobo.width = gobo.height = 256; const gx = gobo.getContext('2d'); gx.fillStyle = '#000'; gx.fillRect(0, 0, 256, 256); gx.fillStyle = '#fff'; for (let y = 34; y < 222; y += 19) gx.fillRect(44, y, 168, 10);
   const persiana = new THREE.SpotLight('#ffd9a0', 70, 11, .36, .3, 1.5); persiana.position.set(1.6, 7.5, 4.2); persiana.target.position.set(-.9, 6.5, F); persiana.map = new THREE.CanvasTexture(gobo); persiana.castShadow = true; persiana.shadow.mapSize.set(1024, 1024); persiana.shadow.normalBias = .03; scene.add(persiana, persiana.target);
   foco('#ffc27a', 2.6, 2.2, 4.75, 7.35, -.95); // dentro de la ventanilla
-  for (const x of [-4.85, 3.5]) { // apliques (provisorios)
-    cano(.018, .22, G.bronce, x, 6.76, -1.42, 'z'); box(.1, .2, .03, G.bronce, x, 6.76, -1.46); sinSombra(pon(new THREE.SphereGeometry(.1, 20, 14), G.luz, x, 6.84, -1.3));
-    foco('#ffab55', 2.6, 4, x, 6.8, -1.02);
-  }
+  // apliques (Meshy): la textura hace de mapa de luz, así se enciende el vidrio y el bronce casi no
+  lampara.traverse(o => { if (o.isMesh) { o.castShadow = false; Object.assign(o.material, { emissive: new THREE.Color('#ffb05a'), emissiveMap: o.material.map, emissiveIntensity: 1.6 }); } });
+  for (const x of [-4.85, 3.5]) { const o = lampara.clone(); o.position.set(x, 6.5, F + .13 + lampara.userData.medidas.z / 2); scene.add(o); foco('#ffab55', 2.6, 4, x, 6.85, -.95); }
   const pantalla = mat('#2c3a38', { side: THREE.DoubleSide, metalness: .5, roughness: .5 });
   for (const x of [1, 4.8]) { cano(.012, .7, G.hierro, x, 4.1, -.4); sinSombra(pon(new THREE.ConeGeometry(.26, .2, 24, 1, true), pantalla, x, 3.72, -.4)); sinSombra(pon(new THREE.SphereGeometry(.07, 16, 12), G.luz, x, 3.66, -.4)); }
   const abajo = [foco('#ffc27e', 20, 10, 4.8, 3.5, -.4, true), foco('#ffc27e', 13, 9, 1, 3.5, .2, true)]; foco('#5f8fd0', 9, 8, -6.6, 3.6, 2.4);

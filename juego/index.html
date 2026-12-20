@@ -22,13 +22,15 @@ button:disabled{cursor:default;color:#b9ae97}button:disabled b{font-size:24px}
 .volver{margin-top:16px}.volver b{font-size:22px}.volver::before{top:9px}
 footer{margin-top:34px;font-size:14px;color:#cfc3a8}
 @media(max-width:700px){main{padding:32px 28px}#escena img{width:100%}#escena::after{background:#0b0d10b8}}
+body,main{transition:opacity .9s,background-color .9s}#escena::after{transition:opacity .8s .35s}.sale{background:#000;overflow:hidden}.sale main,.sale #escena::after{opacity:0;pointer-events:none}
+@view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){button,button::before{transition:none}}
 </style></head><body>
 <div id="escena"><img src="/menu/fondo.jpg" alt=""></div>
 <main>
 <section id="inicio"><h1 id="titulo">Grim Fandango <span>La precuela</span></h1><svg class="adorno" aria-hidden="true"></svg>
 <p>Manny y Glottis pasan la noche en el mismo edificio y nunca se cruzan.</p>
-<button data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="simulador"><b>Simulador</b></button></section>
+<button id="jugar" data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="simulador"><b>Simulador</b></button></section>
 <section id="capitulos" hidden><h2>Elegir capítulo</h2><svg class="adorno" aria-hidden="true"></svg></section>
 <section id="simulador" hidden><h2>Simulador</h2><svg class="adorno" aria-hidden="true"></svg><p>Recorré la aldea y probá cómo se mueve cada personaje.</p></section>
 <footer>Tributo hecho por fans, sin fines de lucro.</footer>

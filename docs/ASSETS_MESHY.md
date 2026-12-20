@@ -6,13 +6,13 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
 > stylized hand-painted look, chunky simplified shapes, slightly crooked proportions, worn edges, dark iron, aged wood and brass accents, single isolated object, plain background
 
-**Próximos cinco, en este orden:** `archivador`, `banco_trabajo`, `tostadora`, `lampara_pared`, `escritorio`. Los cuatro primeros reemplazan cosas hechas por código que ya se ven en pantalla.
+**Próximos cinco, en este orden:** `tostadora`, `lampara_techo`, `escritorio`, `maquina_escribir`, `tolva_basura`. Los dos primeros reemplazan cosas hechas por código que ya se ven en pantalla.
 
 ## Cómo entregarlos
 
 1. Exportar en **FBX con texturas** (color, normal, roughness y metallic), como la caldera.
 2. Antes de exportar, usar **Remesh** con la cantidad de triángulos indicada. Al integrarlos se optimizan, pero cuanto más livianos lleguen, mejor se ven.
-3. Dejar la carpeta descargada en la raíz del proyecto, sin renombrar nada. Al integrarla se copia a `juego/public/objetos/<nombre>/`.
+3. Dejar la carpeta descargada en la raíz del proyecto, sin renombrar nada. Al integrarla se optimiza con `juego/arte/objetos/objetos.py`, que la deja en `juego/public/objetos/<nombre>/`.
 
 El frente del objeto tiene que mirar hacia la cámara.
 
@@ -22,22 +22,15 @@ El frente del objeto tiene que mirar hacia la cámara.
 - [x] `tizon`: Glottis, con esqueleto y animaciones
 - [x] `ventanillero`: atiende en la ventanilla del pasillo
 - [x] `caldera`: centro del taller
+- [x] `archivador`: cuatro en el pasillo, uno con el cajón abierto
+- [x] `lampara_pared`: dos en el pasillo, encendidas
+- [x] `rejilla`: sobre el conducto, con el resplandor que sube por los huecos
+- [x] `banco_trabajo`: en el taller
 
 ## Tanda 1: lo que se ve ahora
 
-### Pasillo
-
-- [ ] **`archivador`**: un solo mueble; el juego lo repite tres veces. Alto 1,7 m, 5.000 triángulos.
-  > tall metal filing cabinet with four drawers, small label holders, brass handles, dark green enamel paint, 1930s art deco, one drawer slightly open with papers sticking out
-- [ ] **`lampara_pared`**: se repite en el pasillo. Alto 0,35 m, 2.000 triángulos.
-  > wall lamp, frosted glass shaped like a closed flower bud, curved brass arm, small round wall plate
-- [ ] **`rejilla`**: opcional, la actual está hecha por código. Ancho 1 m, 4.000 triángulos.
-  > ornate cast iron floor vent grate, geometric wave pattern, square frame, flat, seen from above
-
 ### Taller
 
-- [ ] **`banco_trabajo`**: ancho 2,2 m, 8.000 triángulos.
-  > heavy workbench with vise, burned wooden top, lower shelf with folded rags, pegboard back with a few tools
 - [ ] **`tostadora`**: alto 0,5 m, 4.000 triángulos.
   > coal-fired toaster, tiny chimney, two slots, soot stains, small ember door
 - [ ] **`lampara_techo`**: se repite en el taller. Alto 0,5 m, 2.000 triángulos.
@@ -110,7 +103,7 @@ Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétri
 - [x] Puerta de recepción y puesto de la ventanilla
 - [x] Carteles, reglamento, afiche y reloj
 - [x] Caños, conducto, gotera, charcos y aceite
-- [x] Rejilla encendida y aire caliente
+- [x] Resplandor de la rejilla y aire caliente
 - [x] Iconos del inventario y cursores
 - [ ] Vapor y humo
 - [ ] Escalera de emergencia y puerta batiente
