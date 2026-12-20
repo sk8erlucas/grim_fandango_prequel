@@ -1,4 +1,4 @@
-# Grim Fandango Prequel
+# Grim Fandango - La precuela
 
 Proyecto fan-made: una aventura gráfica 3D para navegador, en español, pensada como **tributo** a *Grim Fandango* (LucasArts, 1998).
 
@@ -14,11 +14,12 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 - [Historia completa](docs/HISTORIA.md) (contiene spoilers)
 - [Diseño del Capítulo 1](docs/CAPITULO_1.md) (contiene las soluciones)
 - [Assets del Capítulo 1](docs/ASSETS_MESHY.md)
+- [Imágenes para generar](docs/IMAGENES.md)
 - [Organización del arte](juego/arte/LEEME.md)
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con dos personajes originales, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable con cajas grises: el cambio entre personajes y los tres primeros puzles.
+Prototipo temprano: un pueblo nocturno para recorrer, con cuatro personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable: el cambio entre personajes y los tres primeros puzles. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
 
 **Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay solo subtítulos en español.
 
@@ -30,10 +31,9 @@ Hace falta [Node.js](https://nodejs.org/).
     npm install
     npm run dev
 
-- Pueblo: `http://localhost:5173/`
-- Capítulo 1: `http://localhost:5173/capitulo1.html` (los controles aparecen en pantalla)
+Abrí `http://localhost:5173/`. Desde el menú se puede jugar desde el principio, elegir capítulo o entrar al simulador (la aldea, con el personaje que elijas).
 
-Controles del pueblo:
+Controles del simulador:
 
 | Tecla | Acción |
 |---|---|
@@ -43,6 +43,7 @@ Controles del pueblo:
 | C | Cambiar de cámara |
 | P | Cambiar de personaje |
 | M | Música sí / no |
+| Esc | Volver al menú |
 
 ## Tecnología
 
@@ -50,5 +51,7 @@ Controles del pueblo:
 
 ## Créditos
 
-- Modelo 3D y texturas de Evaristo Luna: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Modelos 3D y texturas de Manny, Glottis, el ventanillero y la caldera: generados con [Meshy](https://www.meshy.ai/) y adaptados para el juego.
+- Música del Capítulo 1: "Dark Bar", de softsuicide.
+- Tipografía del menú: [Limelight](https://fonts.google.com/specimen/Limelight), licencia SIL Open Font.
 - Los próximos modelos hechos con Meshy se sumarán a esta lista.

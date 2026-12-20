@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Grim Fandango - La precuela · Simulador</title>
+<style>
+body{margin:0;overflow:hidden;background:#101a2b;color:#f3e6c8;font:15px/1.5 Georgia,serif}canvas{display:block}
+#t{text-shadow:0 1px 3px #000;background:#101a2bb8;padding:10px 16px;border-radius:8px;position:fixed;left:28px;top:22px;pointer-events:none}h1{margin:0;font-size:26px;font-weight:400}
+#t p{margin:2px 0;opacity:.8}#b{position:fixed;left:28px;bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#14263acc;border:1px solid #f5a21b66;border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover,button.on{background:#f5a21b;color:#1a1420}button:focus-visible{outline:2px solid #fff}
+</style></head><body>
+<div id="t"><h1>Simulador</h1><p>WASD o flechas: caminar · Shift: correr · E: saludar · C: cámara · P: personaje · M: música · Esc: menú</p></div>
+<div id="b"><button data-a="idle">Quieto</button><button data-a="walk">Caminar</button><button data-a="run">Correr</button><button data-a="saludar">Saludar</button><button id="p">Personaje</button><button id="c">Cámara: fija</button><button id="m">Música</button><button onclick="location.href='/'">Menú</button></div>
+<script type="module" src="/src/simulador.js"></script></body></html>

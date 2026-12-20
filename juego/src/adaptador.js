@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // Adaptador: viste el esqueleto y los clips de un personaje (.glb) con una malla externa (.fbx + texturas).
 // No supone nada de la malla salvo que es un humanoide de pie: la voxeliza, estima las articulaciones,
 // coloca ahí los huesos, calcula los pesos por distancia interior y adapta los clips a sus proporciones.
@@ -7,10 +8,11 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 const LADOS = [['L', 1], ['R', -1]];
 const FILAS = 60; // vóxeles de alto
 
-export async function cargarMalla({ carpeta, giro = 0 }) {
-  const tl = new THREE.TextureLoader(), tex = n => tl.loadAsync(`${carpeta}/${n}.png`);
+/** Con `liviano`, la carpeta trae modelo.glb y texturas .jpg (versión optimizada); si no, modelo.fbx y .png como los entrega Meshy. */
+export async function cargarMalla({ carpeta, giro = 0, liviano = false }) {
+  const tl = new THREE.TextureLoader(), tex = n => tl.loadAsync(`${carpeta}/${n}.${liviano ? 'jpg' : 'png'}`);
   const [fbx, map, normalMap, roughnessMap, metalnessMap] = await Promise.all(
-    [new FBXLoader().loadAsync(`${carpeta}/modelo.fbx`), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
+    [liviano ? new GLTFLoader().loadAsync(`${carpeta}/modelo.glb`).then(g => g.scene) : new FBXLoader().loadAsync(`${carpeta}/modelo.fbx`), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   fbx.rotation.y += giro;
   return { objeto: fbx, material: new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, metalnessMap, roughness: 1, metalness: 1 }) };
@@ -45,6 +47,7 @@ function unir(objeto, altura) {
 const suave = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 /** Distancia horizontal (m) a la línea que separa brazo y torso: positiva hacia el brazo. */
 function aLaLinea(x, y, linea, H) {
+  if (!Array.isArray(linea)) linea = x > 0 ? linea.L : linea.R; // una línea para cada lado
   const f = y / H; let i = 1; while (i < linea.length - 1 && f > linea[i][0]) i++;
   const [[a, b], [c, d]] = [linea[i - 1], linea[i]], t = Math.min(1, Math.max(0, (f - a) / (c - a)));
   return Math.abs(x) - (b + (d - b) * t) * H;
@@ -198,7 +201,7 @@ function medir(geo, vx, H, ajuste = {}) {
 }
 
 /** Cuatro huesos por vértice según la distancia por dentro del cuerpo. */
-function pesar(geo, vx, J, H, corte) {
+function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
   const { h, o, n: [nx, ny, nz], solido, id, celda, distancias } = vx, m = (a, b, t) => J[a].clone().lerp(J[b], t);
   const tramos = {
     hips: [[J.hips, J.spine], [J.thighL, J.thighR]], spine: [[J.spine, J.chest]],
@@ -214,6 +217,14 @@ function pesar(geo, vx, J, H, corte) {
     for (const [a, b] of tramos[nombre]) for (let i = 0, k = Math.ceil(a.distanceTo(b) / (h * .5)) || 1; i <= k; i++) { const p = a.clone().lerp(b, i / k); s.add(celda(p.x, p.y, p.z)); }
     return distancias(s);
   });
+  // peso de cada hueso en cada vóxel; `suavizar` lo promedia con los vecinos para que los bordes no salgan dentados
+  let campo = !suavizar ? [] : D.map(d => Float32Array.from(d, (v, c) => solido[c] ? 1 / (v + h * .5) ** 4 : 0));
+  const dentro = []; if (suavizar) for (let c = 0; c < vx.total; c++) if (solido[c]) { dentro.push(c); let t = 0; for (const f of campo) t += f[c]; for (const f of campo) f[c] /= t; }
+  for (let r = 0; r < suavizar; r++) campo = campo.map(f => {
+    const g = new Float32Array(f.length);
+    for (const c of dentro) { let t = f[c], n = 1; for (const [, , , salto] of vx.vecinos) if (solido[c + salto]) { t += f[c + salto]; n++; } g[c] = t / n; }
+    return g;
+  });
   const pos = geo.attributes.position, si = new Uint16Array(pos.count * 4), sw = new Float32Array(pos.count * 4);
   for (let v = 0; v < pos.count; v++) {
     const x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v), g = [(x - o.x) / h - .5, (y - o.y) / h - .5, (z - o.z) / h - .5], b = g.map(Math.floor), esq = [];
@@ -225,7 +236,12 @@ function pesar(geo, vx, J, H, corte) {
     if (!esq.length) esq.push([celda(x, y, z), 1]);
     const ajeno = n => /^(thigh|shin|foot)/.test(n) && y < vx.entrepierna && (n.endsWith('L') ? x < vx.cx : x > vx.cx); // una pierna no arrastra a la otra
     const st = esq.reduce((a, e) => a + e[1], 0);
-    const crudo = D.map((d, i) => [i, ajeno(nombres[i]) ? 0 : 1 / (esq.reduce((a, [c, f]) => a + d[c] * f, 0) / st + h * .5) ** 4]);
+    const crudo = suavizar && solido[esq[0][0]]
+      ? campo.map((d, i) => [i, ajeno(nombres[i]) ? 0 : esq.reduce((a, [c, f]) => a + d[c] * f, 0) / st + 1e-9])
+      : D.map((d, i) => [i, ajeno(nombres[i]) ? 0 : 1 / (esq.reduce((a, [c, f]) => a + d[c] * f, 0) / st + h * .5) ** 4]);
+    if (faldon) { // por encima de esta franja las piernas ya no arrastran la ropa
+      const k = 1 - suave((y / H - faldon[0]) / (faldon[1] - faldon[0])); for (const e of crudo) if (/^(thigh|shin|foot)/.test(nombres[e[0]])) e[1] *= k;
+    }
     if (corte) { // brazo y torso se pesan por separado; solo se funden, gradualmente, en el hombro
       const d = aLaLinea(x, y, corte.linea, H), junto = suave(.5 + d / (.1 * H)), a = junto + (geo.attributes.parte.getX(v) - junto) * suave((corte.hombro * H - y) / (.05 * H));
       const suma = [0, 0], g = n => /^(upperarm|forearm|hand)/.test(n) ? 1 : 0;
@@ -247,7 +263,7 @@ export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste } = {
   const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
   raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
   let geo = unir(objeto, altura); if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
-  const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste?.corte); geo.deleteAttribute('parte');
+  const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
   for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
 
   // reposo original

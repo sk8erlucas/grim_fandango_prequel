@@ -28,8 +28,8 @@ function resize() {
 }
 addEventListener('resize', resize); resize();
 
-// ---- personaje ---- (las opciones se listan en personajes.js)
-let pj = await cargarPersonaje(PERSONAJES[0], scene), cargando = false;
+// ---- personaje ---- (se elige en el menú con ?personaje=archivo) (las opciones se listan en personajes.js)
+let pj = await cargarPersonaje(PERSONAJES.find(p => p.archivo === new URLSearchParams(location.search).get('personaje')) ?? PERSONAJES[0], scene), cargando = false;
 async function cambiarPersonaje() {
   if (cargando) return; cargando = true;
   try {
@@ -49,6 +49,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyC') cambiarCamara();
   if (e.code === 'KeyP') cambiarPersonaje();
   if (e.code === 'KeyM') musica.alternar();
+  if (e.code === 'Escape') location.href = '/';
 });
 addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', () => teclas.clear());
 document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { forzada = b.dataset.a; b.blur(); });
@@ -98,5 +99,5 @@ function paso(dt) {
     orbit.target.copy(t); camera.position.add(q); orbit.update();
   } else { const c = CAMARAS.find(c => c.en(pj.obj.position)); if (c !== cam) cortar(c); }
 }
-renderer.setAnimationLoop(() => { reloj.update(); paso(Math.min(reloj.getDelta(), .05)); composer.render(); });
+renderer.setAnimationLoop(() => { reloj.update(); paso(Math.min(reloj.getDelta(), .1)); composer.render(); });
 window.__juego = { get nilda() { return pj.obj; }, camera, musica, estado: () => ({ quien: pj.ficha.nombre, actual: pj.actual, x: pj.obj.position.x, z: pj.obj.position.z, tris: renderer.info.render.triangles }) };
