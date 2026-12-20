@@ -1,15 +1,19 @@
 Terminer el video
 
-La musica ahora se escucha demasiado bajito
+Conseguir ruidos
 
-No hay ruidos, pedir que me los pida
-
-La voz de manny no me convence, cambiarla y generar nuevas voces
+Terminar voces
 
 Mas voces
 
-Cambiar la historia, no es asi como debe ser, al salir del edificio manny en el video pasa glottis en un auto y al pisar un charco lo moja a manny y su formulario, ahi se quita el popup para leer porque ya esta todo implicito
-
-
 Anotaciones de eleven labs - Voz de cientifico loco pmbvTcigLSLJPZPWD6QD
-Nueva voz NDcVpQJv7Naa7ZKrqtEk manny
+
+Cuando habla manny o los demas su boca no se mueve
+
+El fuego de la caldera se ve por fuera
+
+Quizas dejar interactuar con otros objetos, solo como decoracion
+
+Glottis se ve bastante pixelado, mejorarlo
+
+Mas assets y mas imagenes, va todo mejorando
