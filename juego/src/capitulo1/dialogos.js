@@ -1,4 +1,5 @@
 import { LINEAS, UI } from './textos.js';
+import { silabas } from '../silabas.js';
 // Subtítulos y voces son independientes: se puede escuchar en un idioma y leer en otro.
 // Para sumar voces: ver docs/VOCES.md. arte/voces/voces.py las prepara y anota cuáles hay en voces.json.
 const VOCES = { es: new Set(), en: new Set() };
@@ -25,9 +26,7 @@ function analizar(audio) {
 /** Cuánto abrir la boca ahora, de 0 a 1. */
 export function apertura(t) {
   if (!habla) return 0;
-  // sílabas: abre y cierra unas 5 veces por segundo, con un ritmo que no se repite igual
-  const silaba = Math.max(0, Math.sin(t * 31) * .7 + Math.sin(t * 19.3) * .5);
-  if (!conVoz) return Math.min(1, silaba);
+  const silaba = silabas(t); if (!conVoz) return silaba;
   analizador.getFloatTimeDomainData(muestras); let s = 0; for (const m of muestras) s += m * m;
   return Math.min(1, Math.max(0, (Math.sqrt(s / muestras.length) - .015) * 10) * (.25 + silaba));
 }

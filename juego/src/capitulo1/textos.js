@@ -1,11 +1,15 @@
 // Todos los textos del capítulo, por id. Para traducir: agregar `en` al lado de `es`. Si falta un idioma se usa el español.
 // El id de cada línea es también el nombre de su archivo de voz (ver dialogos.js).
 export const LINEAS = {
-  ev_inicio: { quien: 'evaristo', es: 'Un auto me salpicó en la puerta. Y ahora resulta que el formulario tiene que estar seco.' },
+  ev_inicio: { quien: 'evaristo', es: 'Un auto me salpicó en la puerta. Al traje, a mí y al formulario. Bueno, a entregarlo.' },
   ev_inicio2: { quien: 'evaristo', es: 'Algo tibio tiene que haber en este pasillo.' },
   ev_reglamento: { quien: 'evaristo', es: 'Reglamento interno. Artículo 12: «Todo útil sin uso en cuarenta años es basura». No voy a tomármelo como algo personal.' },
   ev_archivador_antes: { quien: 'evaristo', es: 'Los cajones están ordenados por excusa. Todavía no necesito ninguna.' },
   ev_rejilla_mirar: { quien: 'evaristo', es: 'Sube un aire tibio, como de panadería. Acá algo mojado se seca enseguida.' },
+  ev_rejilla_antes: { quien: 'evaristo', es: 'Sube un aire tibio, como de panadería. Para su edad, el edificio tiene buen aliento.' },
+  ev_formulario_antes: { quien: 'evaristo', es: 'Primero, la ventanilla. Quizás lo aceptan así.' },
+  ev_puerta_antes: { quien: 'evaristo', es: 'Recepción. Esa fila ya la hice. Ahora me toca la ventanilla.' },
+  ev_archivador_preguntar: { quien: 'evaristo', es: 'Cajones llenos de excusas. Antes de elegir una, tendría que avisar en la ventanilla.' },
   ev_puerta: { quien: 'evaristo', es: 'Recepción. No vuelvo ahí hasta tener el papel seco.' },
   ev_hola: { quien: 'evaristo', es: 'Buenas noches. Vengo a entregar este formulario.' },
   ve_mojado: { quien: 'ventanillero', es: 'Está mojado.' },
@@ -88,7 +92,7 @@ export const UI = {
   tab: { es: 'Tab: cambiar de personaje' },
   aviso: { es: 'Algo pasó del otro lado (Tab)' },
   intro: { es: [
-    'Manny acaba de llegar a una oficina del más allá y necesita hacer un trámite. En la puerta, un auto pisó un charco y le empapó el formulario, y en la ventanilla no aceptan papeles mojados.',
+    'Manny acaba de llegar a una oficina del más allá y necesita hacer un trámite. En la puerta, un auto pisó un charco y le empapó el formulario. Igual piensa entregarlo.',
     'Tres pisos más abajo, Glottis cuida una caldera que pierde aceite. Ninguno sabe que el otro existe, pero lo que hace uno le cambia el día al otro.',
     'Empiezas con Manny en el pasillo.',
   ] },
@@ -96,6 +100,7 @@ export const UI = {
   empezar: { es: 'Empezar' }, seguir: { es: 'Seguir jugando' }, menu: { es: 'Volver al menú' },
   objetivo: { es: 'Objetivo' },
   // solo la meta: cómo llegar lo deduce quien juega
+  ob_entregar: { es: 'entregar el formulario en la ventanilla' },
   ob_secar: { es: 'que acepten el formulario en la ventanilla' },
   ob_caldera: { es: 'que la caldera deje de perder aceite' },
   ob_tramite: { es: 'seguir con el trámite, aunque sea sin formulario' },
