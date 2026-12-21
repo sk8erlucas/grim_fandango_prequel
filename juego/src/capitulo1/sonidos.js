@@ -9,7 +9,7 @@ export function crearSonidos() {
   /** Arranca con el primer gesto del usuario (los navegadores no dejan sonar antes). */
   async function iniciar() {
     if (ctx) return ctx.resume();
-    ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = 1; salida.connect(ctx.destination);
+    ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = .55; salida.connect(ctx.destination);
     await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`/sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
     for (const n in BUCLES) if (buf[n]) {
       const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(0, Math.random() * buf[n].duration); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g;
@@ -31,7 +31,7 @@ export function crearSonidos() {
       if (!listo || !PASOS[quien] || (anim !== 'walk' && anim !== 'run')) { paso = 0; return; }
       paso -= dt; if (paso > 0) return; paso = anim === 'run' ? .28 : .46;
       const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[PASOS[quien]]; if (!s.buffer) return;
-      s.playbackRate.value = .92 + Math.random() * .16; g.gain.value = anim === 'run' ? 1 : .8; s.connect(g).connect(salida); s.start();
+      s.playbackRate.value = .92 + Math.random() * .16; g.gain.value = anim === 'run' ? .38 : .3; // los pasos, bien por debajo de todo s.connect(g).connect(salida); s.start();
     },
   };
 }
