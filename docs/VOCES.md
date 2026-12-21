@@ -18,7 +18,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Al empezar
 
-- [ ] `ev_inicio.mp3`  (regrabar: cambió el texto)
+- [x] `ev_inicio.mp3`
 
 ```text
 [sighs] Un auto me salpicó en la puerta. Al traje, a mí y al formulario. [deadpan] Bueno, a entregarlo.
@@ -32,25 +32,25 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Mirando el pasillo
 
-- [ ] `ev_rejilla_antes.mp3`
+- [x] `ev_rejilla_antes.mp3`
 
 ```text
 [pleased] Sube un aire tibio, como de panadería. [deadpan] Para su edad, el edificio tiene buen aliento.
 ```
 
-- [ ] `ev_formulario_antes.mp3`
+- [x] `ev_formulario_antes.mp3`
 
 ```text
 [calm] Primero, la ventanilla. [deadpan] Quizás lo aceptan así.
 ```
 
-- [ ] `ev_puerta_antes.mp3`
+- [x] `ev_puerta_antes.mp3`
 
 ```text
 [tired] Recepción. Esa fila ya la hice. Ahora me toca la ventanilla.
 ```
 
-- [ ] `ev_archivador_preguntar.mp3`
+- [x] `ev_archivador_preguntar.mp3`
 
 ```text
 [curious] Cajones llenos de excusas. [thoughtful] Antes de elegir una, tendría que avisar en la ventanilla.
@@ -138,7 +138,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [confident] Aire caliente. Un minuto acá y queda como nuevo.
 ```
 
-- [ ] `ev_rejilla2.mp3`  (regrabar: cambió el texto)
+- [x] `ev_rejilla2.mp3`
 
 ```text
 [alarmed] No. No, no, no. [shouting] ¡Devuélvemelo!
@@ -158,19 +158,19 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [muttering] "Se lo comió el perro"... "Nunca me llegó"... [pleased] Acá está: "Se lo tragó el edificio".
 ```
 
-- [ ] `ev_duplicado.mp3`
+- [x] `ev_duplicado.mp3`
 
 ```text
 [deadpan] Un duplicado rosa. Seco, en blanco y con olor a otra persona.
 ```
 
-- [ ] `ev_archivador_vacio.mp3`
+- [x] `ev_archivador_vacio.mp3`
 
 ```text
 [deadpan] Ya tengo mi duplicado. No quiero abusar de las excusas.
 ```
 
-## Glottis (13 líneas)
+## Glottis (14 líneas)
 
 Voz: `QQmx4Nv0jTzoEFw0Y993`
 
@@ -204,7 +204,7 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 [tender] Pierde aceite, pobrecita. Necesito algo que no se queme.
 ```
 
-- [ ] `ti_fuga_papel.mp3`
+- [x] `ti_fuga_papel.mp3`
 
 ```text
 [worried] Pierde y pierde. [frustrated] Ni con las dos manos la paro.
@@ -242,25 +242,31 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 [proud] Tostada de carbón, vuelta y vuelta. [whispers] La paciencia es el ingrediente secreto.
 ```
 
-- [ ] `ti_tostada2.mp3`  (la tostadora, segunda vez)
+- [x] `ti_tostada2.mp3`  (la tostadora, segunda vez)
 
 ```text
 [excited] ¡Más alto que ayer! [proud] Mañana la ponemos en órbita.
 ```
 
-- [ ] `ti_tostada3.mp3`  (la tostadora, tercera vez: una tostada sale volando)
+- [x] `ti_tostada3.mp3`  (la tostadora, tercera vez: salen volando las tostadas y la tostadora se cae al piso)
 
 ```text
-[surprised] Esa se escapó. [tender] Ya volverá cuando tenga hambre.
+[surprised] Voló la tostada, y atrás se tiró la tostadora. [tender] Eso es amor.
 ```
 
-- [ ] `ti_tostar_papel.mp3`  (usar un papel con la tostadora)
+- [x] `ti_tostadora_rota.mp3`  (mirar la tostadora ya rota en el piso)
+
+```text
+[solemn] Dio su última tostada. Que descanse en paz. [pause] [deadpan] O en piezas.
+```
+
+- [x] `ti_tostar_papel.mp3`  (usar un papel con la tostadora)
 
 ```text
 [shocked] ¿Tostar un papel? [whispers] No, que después la caldera se pone celosa.
 ```
 
-- [ ] `ti_no.mp3`
+- [x] `ti_no.mp3`
 
 ```text
 [disappointed] Lo pensé fuerte y no. Ahí no va.
@@ -306,7 +312,7 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 [bored] Extravío. Le corresponde un duplicado.
 ```
 
-- [ ] `ve_excusas.mp3`
+- [x] `ve_excusas.mp3`
 
 ```text
 [monotone] Búsquelo en el archivador. Está ordenado por excusa, como corresponde.
@@ -314,25 +320,25 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 
 ### Con el duplicado
 
-- [ ] `ve_duplicado.mp3`
+- [x] `ve_duplicado.mp3`
 
 ```text
 [flatly] Rosa, seco y en blanco. Le faltan la firma y el sello.
 ```
 
-- [ ] `ve_siguiente.mp3`
+- [x] `ve_siguiente.mp3`
 
 ```text
 [bored] Casi todo. [pause] Siguiente.
 ```
 
-- [ ] `ve_firma.mp3`
+- [x] `ve_firma.mp3`
 
 ```text
 [monotone] Sin firma y sin sello no existe. El papel, digo. [pause] Usted tampoco.
 ```
 
-- [ ] `ve_mantenimiento.mp3`
+- [x] `ve_mantenimiento.mp3`
 
 ```text
 [flatly] Eso se informa por escrito. En un formulario firmado.

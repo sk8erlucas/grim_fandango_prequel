@@ -43,7 +43,8 @@ export const LINEAS = {
   ti_banco: { quien: 'tizon', es: 'Trapos. Probé tapar la fuga con uno y ahora tengo un trapo menos.' },
   ti_tostadora: { quien: 'tizon', es: 'Tostada de carbón, vuelta y vuelta. La paciencia es el ingrediente secreto.' },
   ti_tostada2: { quien: 'tizon', es: '¡Más alto que ayer! Mañana la ponemos en órbita.' },
-  ti_tostada3: { quien: 'tizon', es: 'Esa se escapó. Ya volverá cuando tenga hambre.' },
+  ti_tostada3: { quien: 'tizon', es: 'Voló la tostada, y atrás se tiró la tostadora. Eso es amor.' },
+  ti_tostadora_rota: { quien: 'tizon', es: 'Dio su última tostada. Que descanse en paz. O en piezas.' },
   ti_tostar_papel: { quien: 'tizon', es: '¿Tostar un papel? No, que después la caldera se pone celosa.' },
   ti_tapar: { quien: 'tizon', es: 'Ni se quema, ni se rompe, ni se entiende. ¡Qué papel!' },
   ti_fuga_despues: { quien: 'tizon', es: 'Sequita. Ahora falta que cante.' },
@@ -114,6 +115,6 @@ export const UI = {
   evaristo: { es: 'Manny' }, tizon: { es: 'Glottis' },
   formulario: { es: 'formulario mojado' }, duplicado: { es: 'duplicado rosa' }, sello: { es: 'sello de bronce' }, aceitera: { es: 'aceitera' },
   rejilla: { es: 'Rejilla tibia' }, archivador: { es: 'Archivador de excusas' }, reglamento: { es: 'Reglamento' },
-  papel: { es: 'Papel misterioso' }, afiche: { es: 'Afiche' }, puerta: { es: 'Puerta de recepción' }, ventanillero: { es: 'Ventanillero' }, caldera: { es: 'Caldera' }, fuga: { es: 'Fuga de aceite' }, banco: { es: 'Banco de trabajo' }, tostadora: { es: 'Tostadora' }, tolva: { es: 'Salida de la tolva' }, valvula: { es: 'Válvula de escape' }, carbon: { es: 'Palanca del carbón' }, aire: { es: 'Palanca del aire' }, sello_piso: { es: 'Algo brillante' },
+  papel: { es: 'Papel misterioso' }, afiche: { es: 'Afiche' }, puerta: { es: 'Puerta de recepción' }, ventanillero: { es: 'Ventanillero' }, caldera: { es: 'Caldera' }, fuga: { es: 'Fuga de aceite' }, banco: { es: 'Banco de trabajo' }, tostadora: { es: 'Tostadora' }, tostadora_rota: { es: 'Restos de la tostadora' }, tolva: { es: 'Salida de la tolva' }, valvula: { es: 'Válvula de escape' }, carbon: { es: 'Palanca del carbón' }, aire: { es: 'Palanca del aire' }, sello_piso: { es: 'Algo brillante' },
   art9: { es: 'Artículo 9' }, art11: { es: 'Artículo 11' }, art12: { es: 'Artículo 12' }, art13: { es: 'Artículo 13' }, nada: { es: 'Mejor nada' },
 };

@@ -18,15 +18,37 @@ function boton(destino, titulo, { nota, ir, ver, clase = '' }) {
 CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? 'Primer tramo jugable' : 'Próximamente', ir: c.url }));
 for (const s of secciones.slice(1)) boton(s.id, 'Volver', { ver: 'inicio', clase: 'volver' });
 
+// ---- sonidos del menú ----
+const ruido = (n, v) => { const a = new Audio(`/sonidos/${n}.mp3`); a.volume = v; a.play().catch(() => {}); }; // antes del primer clic el navegador no deja
+let elegido = 0; const elegir = () => { elegido = performance.now(); ruido('menu_elegir', .6); };
+addEventListener('focusin', e => { if (e.target.matches('button') && performance.now() - elegido > 700) ruido('menu_pasar', .5); });
+
 // el huesito marca una sola opción: al pasar el mouse por una, pasa a ser la elegida
 addEventListener('pointerover', e => { const b = e.target.closest('button:enabled'); if (b && !saliendo) b.focus({ preventScroll: true }); });
 const visible = () => secciones.find(s => !s.hidden), botones = () => [...visible().querySelectorAll('button:enabled')];
 function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[0].focus(); }
 addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button'); if (!b || saliendo) return; elegir();
+  if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos();
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
 const musica = crearMusica('/audio/menu.mp3', si => { document.getElementById('musica').textContent = `· M: música ${si ? 'sí' : 'no'}`; }, .85, 'musica_menu');
+
+// ---- créditos: suben como en el cine, con la misma música del menú ----
+const cine = document.getElementById('creditos'), rollo = document.getElementById('rollo'), VELOCIDAD = 62; let pasada = null; // píxeles por segundo
+function abrirCreditos() {
+  cine.hidden = false; document.getElementById('cerrar').focus({ preventScroll: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; // sin movimiento: se leen con la rueda
+  pasada = rollo.animate([{ transform: 'translateY(100vh)' }, { transform: 'translateY(-100%)' }], { duration: (innerHeight + rollo.offsetHeight) / VELOCIDAD * 1000, fill: 'both' });
+  pasada.onfinish = cerrarCreditos;
+}
+function cerrarCreditos() {
+  if (cine.hidden || cine.dataset.sale) return; cine.dataset.sale = 'si'; pasada?.pause();
+  cine.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500 }).onfinish = () => { delete cine.dataset.sale; cine.hidden = true; if (pasada) { pasada.onfinish = null; pasada.cancel(); pasada = null; } document.getElementById('vercreditos').focus(); };
+}
+// se detienen con el mouse sobre un enlace, para poder hacer clic
+rollo.addEventListener('pointerover', e => { if (e.target.closest('a')) pasada?.pause(); });
+rollo.addEventListener('pointerout', e => { if (e.target.closest('a') && !cine.dataset.sale) pasada?.play(); });
 
 // ---- Jugar: se va el menú y queda solo el fondo, que es el primer cuadro del video ----
 const FUNDIDO = 1200; let saliendo = false;
@@ -46,8 +68,9 @@ function jugar(url) {
 addEventListener('pageshow', e => { if (e.persisted && saliendo) location.reload(); }); // al volver con «atrás»
 addEventListener('keydown', e => {
   if (saliendo) return e.preventDefault();
-  if (e.code === 'Escape') return ver('inicio');
   if (e.code === 'KeyM' && !e.repeat) return musica.alternar();
+  if (!cine.hidden) { if (e.code === 'Escape') cerrarCreditos(); if (/^Arrow|^Tab$/.test(e.code)) e.preventDefault(); return; }
+  if (e.code === 'Escape') return ver('inicio');
   const paso = { ArrowDown: 1, ArrowUp: -1 }[e.code]; if (!paso) return;
   e.preventDefault(); const b = botones(), i = b.indexOf(document.activeElement); b[(i + paso + b.length) % b.length].focus();
 });

@@ -7,7 +7,8 @@ import { adaptar, cargarMalla } from './adaptador.js';
 //   altura en metros; giro en radianes si no mira a +Z; ajuste: { cuello, entrepierna, huesos: { forearmL: [x, y, z] } }
 //   en fracciones de la altura, para corregir lo que se estime mal; ajuste.corte separa mangas pegadas al cuerpo. Con ?huesos en la URL se ve el esqueleto.
 //   boca: dónde está la mandíbula, para que se mueva al hablar (ver hacerBoca en adaptador.js);
-//   si `linea` es una curva, la boca ya viene abierta en la malla (ver hacerMandibula).
+//   `sonrisa` levanta las comisuras, `dientes` agrega dos filas de colmillos y `reposo` es cuánto queda abierta sin hablar, para que se vean;
+//   si `linea` es una curva, la mandíbula gira sobre las comisuras; `cerrada` si los labios vienen juntos (ver hacerMandibula).
 export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk: 1.6, run: 1.3 }, malla: {
   carpeta: '/personajes/evaristo/malla', altura: 1.5, giro: 0,
   boca: { linea: .797, menton: .755, ancho: .1, fondo: 1, abre: .2, tapas: true, comisura: [.018, .0345, .02] },
@@ -23,8 +24,8 @@ export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk:
 } };
 // Glottis no tiene .glb propio: `esqueleto` dice de qué personaje toma huesos y clips.
 export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo', zancada: { walk: 1.5, run: 1.2 }, malla: {
-  carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true,
-  boca: { linea: [[-.14, .826], [-.12, .827], [-.108, .83], [-.1, .8325], [-.08, .831], [0, .834], [.06, .826], [.1, .812], [.118, .799], [.14, .797]], fundidos: [[-.135, -.075], [.126, .137]], menton: .69, bisagra: .065, abre: .25 },
+  carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true, ajuste: { suavizar: 4 },
+  boca: { cerrada: true, linea: [[-.16, .794], [-.15, .7965], [-.14, .8013], [-.13, .806], [-.12, .809], [-.1, .8135], [-.08, .8135], [-.05, .8128], [0, .8126], [.05, .8128], [.08, .8135], [.1, .8135], [.12, .809], [.13, .806], [.14, .802], [.15, .7968], [.16, .794]], menton: .68, bisagra: .075, abre: .42, reposo: .5, sonrisa: .035, dientes: { paso: .023, largo: .034 } },
 } };
 // Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
 export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
@@ -68,7 +69,8 @@ export async function cargarPersonaje(ficha, scene) {
   let actual = 'idle', termino = false; mixer.addEventListener('finished', () => { termino = true; });
   const morph = []; obj.traverse(o => { if (o.morphTargetInfluences) morph.push(o.morphTargetInfluences); });
   const abierta = new URLSearchParams(location.search).has('boca');
-  return {
+  const reposo = ficha.malla?.boca?.reposo ?? 0;
+  const pj = {
     ficha, obj, vel, get actual() { return actual; },
     animar(n) {
       if (n === actual) return;
@@ -77,12 +79,13 @@ export async function cargarPersonaje(ficha, scene) {
       a.play(); de.crossFadeTo(a, .22, false); actual = n;
     },
     duracion: n => acc[n].getClip().duration,
-    /** Abre la boca de 0 (cerrada) a 1. */
-    boca(n) { for (const m of morph) m[0] = abierta ? 1 : n; },
+    /** Abre la boca de 0 (cerrada, o apenas abierta si la ficha tiene `reposo`) a 1. */
+    boca(n) { for (const m of morph) m[0] = abierta ? 1 : reposo + (1 - reposo) * n; },
     /** posición en el mundo de la mano derecha */
     mano: v => obj.getObjectByName('handR').localToWorld(v.set(0, .09, 0)),
     /** avanza la animación; devuelve true cuando termina un gesto */
     actualizar(dt) { termino = false; mixer.update(dt); return termino; },
     quitar() { scene.remove(obj); if (guia) { scene.remove(guia); guia.dispose(); } mixer.stopAllAction(); obj.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const t of Object.values(o.material)) if (t?.isTexture) t.dispose(); o.material.dispose(); } }); },
   };
+  pj.boca(0); return pj;
 }

@@ -1,12 +1,13 @@
 """Toma las voces nuevas de /voices, las guarda en es/, las deja todas al mismo volumen en public/voces/es y anota en voces.json
 el texto de cada una. Si después cambia el texto, el juego deja de usarla hasta que se vuelva a grabar.
-Uso: python voces.py   (necesita ffmpeg)"""
-import json, re, shutil, subprocess
+Si se regrabó una directamente en es/ (sin pasar por /voices), nombrarla para que se anote con el texto actual.
+Uso: python voces.py [línea regrabada...]   (necesita ffmpeg)"""
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 aqui = Path(__file__).parent; raiz = aqui.parents[2]; destino = raiz/'juego/public/voces'; VOLUMEN = -15  # LUFS
 lineas = dict(re.findall(r"^  (\w+): \{ quien: '\w+', es: '(.*)' \},$", (raiz/'juego/src/capitulo1/textos.js').read_text('utf8'), re.M))
 viejo = json.loads((destino/'voces.json').read_text('utf8')) if (destino/'voces.json').exists() else {}; viejo = {k: v for k, v in viejo.get('es', {}).items()} if isinstance(viejo.get('es'), dict) else {}
-nuevas = {f.stem for f in (raiz/'voices').glob('*.mp3')}; indice = {'es': {}}
+nuevas = {f.stem for f in (raiz/'voices').glob('*.mp3')} | set(sys.argv[1:]); indice = {'es': {}}
 for f in (raiz/'voices').glob('*.mp3'): shutil.move(f, aqui/'es'/f.name)
 nuevas |= {f.stem for f in (aqui/'es').glob('*.mp3') if f.stem not in viejo}
 (destino/'es').mkdir(parents=True, exist_ok=True)

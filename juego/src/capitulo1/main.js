@@ -4,6 +4,7 @@ import { cursor } from './iconos.js';
 import { cargarPapeles, imagen } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
+import { GOTERA } from './texturas.js';
 import { EVARISTO, TIZON, VENTANILLERO, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
@@ -20,7 +21,7 @@ addEventListener('resize', resize); resize();
 // ---- estado del capítulo ----
 // `pideSeco` y `extravioAvisado`: lo que el ventanillero ya le dijo a Manny; antes de eso no tiene por qué saberlo.
 const estado = { pideSeco: false, extravioAvisado: false, formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false, reglamentoLeido: false, sellosVistos: false, selloTirado: false,
-  tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, carbon: 0, aire: 0, notaPerfecta: false };
+  tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, carbon: 0, aire: 0, notaPerfecta: false, tostadoraRota: false };
 const [pjEvaristo, pjTizon, ventanillero] = await Promise.all([EVARISTO, TIZON, VENTANILLERO].map(f => cargarPersonaje(f, scene)));
 const quienes = {
   evaristo: { pj: pjEvaristo, sala: 'pasillo', inv: ['formulario'], rumbo: Math.PI / 2, aviso: false },
@@ -48,7 +49,7 @@ function cambiar() {
   const [p1, m1] = punto(sale), [p2, m2] = punto(entra);
   viaje = { t: 0, medio: false, destino,
     pos: new THREE.CatmullRomCurve3([desde.pos, p1, p2, new THREE.Vector3(...destino.pos)]), mira: new THREE.CatmullRomCurve3([desde.mira, m1, m2, new THREE.Vector3(...destino.mira)]) };
-  viaje.promesa = new Promise(r => { viaje.listo = r; }); hud(); return viaje.promesa;
+  viaje.promesa = new Promise(r => { viaje.listo = r; }); sonidos.tocar('viaje_conducto'); hud(); return viaje.promesa;
 }
 function viajar(dt) {
   viaje.t = Math.min(1, viaje.t + dt / DURACION); const k = viaje.t * viaje.t * (3 - 2 * viaje.t);
@@ -70,10 +71,18 @@ function golpe() {
 // ---- gestos: acercarse, mirar hacia el objeto y hacer el movimiento ----
 let gesto = null, camino = null;
 const girar = (q, a, dt, r = 11) => { const d = Math.atan2(Math.sin(a - q.rumbo), Math.cos(a - q.rumbo)); q.rumbo += d * (1 - Math.exp(-r * dt)); return d; };
-/** Camina hasta quedar a `hasta` metros del punto y se da vuelta hacia el centro de su zona. Con `hasta` infinito, solo gira. */
+/** Camino hasta (x, z) sin atravesar muebles: directo si se puede y si no, en ángulo recto o pasando por el frente de la sala. */
+function ruta(q, x, z) {
+  const p = q.pj.obj.position, frente = SALAS[q.sala].z[1] - .35;
+  const libre = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .06) || 1; for (let i = 1; i <= n; i++) if (choca(q.sala, { x: a[0] + (b[0] - a[0]) * i / n, z: a[1] + (b[1] - a[1]) * i / n })) return false; return true; };
+  const opciones = [[], [[p.x, z]], [[x, p.z]], [[p.x, frente], [x, frente]]].map(o => [...o, [x, z]]);
+  return opciones.find(o => o.every((b, i) => libre(i ? o[i - 1] : [p.x, p.z], b))) ?? [[x, z]];
+}
+/** Camina hasta el punto y se da vuelta hacia el centro de su zona. Con `frente` se para justo ahí; si no, a `hasta` metros. Con `hasta` infinito, solo gira. */
 function acercarse(p) {
   soltarGesto(); teclas.clear();
-  return new Promise(listo => { camino = { q: yo(), x: p.x, z: p.z, hasta: p.hasta ?? (p.cursor === 'mirar' ? Infinity : .35), haciaX: p.zona[3], haciaZ: p.zona[5], t: 0, listo }; });
+  const q = yo(), pasos = p.frente ? ruta(q, p.x, p.z) : [[p.x, p.z]];
+  return new Promise(listo => { camino = { q, pasos, frente: p.frente, hasta: p.frente ? .04 : p.hasta ?? (p.cursor === 'mirar' ? Infinity : .35), haciaX: p.haciaX ?? p.zona[3], haciaZ: p.zona[5], t: 0, listo }; });
 }
 /**
  * Hace un gesto y se cumple cuando termina. `papel`: objeto que se ve en la mano; `hasta` / `desde`: solo en la primera o la segunda mitad.
@@ -93,15 +102,17 @@ function gesticular(dt) {
   if (k >= 1 && gesto === g) soltarGesto();
 }
 function caminar(dt) {
-  const c = camino, { q } = c, p = q.pj.obj.position, dx = c.x - p.x, dz = c.z - p.z; c.t += dt;
-  if (Math.hypot(dx, dz) > c.hasta && c.t < 1.6 && !c.quieto) {
-    const d = girar(q, Math.atan2(dx, dz), dt), v = q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt, ax = p.x, az = p.z;
-    p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax; p.z += Math.cos(q.rumbo) * v; if (choca(q.sala, p)) p.z = az;
+  const c = camino, { q } = c, p = q.pj.obj.position; c.t += dt;
+  if (c.pasos.length > 1 && Math.hypot(c.pasos[0][0] - p.x, c.pasos[0][1] - p.z) < .04) c.pasos.shift();
+  const dx = c.pasos[0][0] - p.x, dz = c.pasos[0][1] - p.z, falta = Math.hypot(dx, dz);
+  if (falta > c.hasta && c.t < (c.frente ? 6 : 1.6) && !c.quieto) {
+    const d = girar(q, Math.atan2(dx, dz), dt), v = Math.min(falta, q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt), ax = p.x, az = p.z;
+    p.x += dx / falta * v; if (choca(q.sala, p)) p.x = ax; p.z += dz / falta * v; if (choca(q.sala, p)) p.z = az;
     if (Math.abs(d) < .5 && Math.hypot(p.x - ax, p.z - az) < v * .4) c.quieto = true; // llegó contra el mueble
     return 'walk';
   }
   const d = girar(q, Math.atan2(c.haciaX - p.x, c.haciaZ - p.z), dt); c.giro = (c.giro ?? 0) + dt;
-  if (Math.abs(d) < .12 || c.giro > .8) { camino = null; c.listo(); }
+  if (Math.abs(d) < (c.frente ? .04 : .12) || c.giro > .8) { camino = null; c.listo(); }
   return 'idle';
 }
 /** Comenta algo a cámara: solo habla, sin ademanes. */
@@ -115,21 +126,22 @@ const quitar = o => { const i = yo().inv.indexOf(o); if (i >= 0) yo().inv.splice
 let caida = null;
 const caer = (desde, hasta, seg) => new Promise(listo => { edificio.papel.visible = true; caida = { desde, hasta, seg, t: 0, listo }; });
 // Lo que se puede tocar con el mouse. `zona`: [ancho, alto, fondo, x, y, z] del área sensible; x, z: desde dónde se alcanza.
+// `frente`: camina hasta ese lugar exacto y se para derecho; si no, alcanza con quedar cerca.
 // `usar` es el clic sin nada en la mano; `con`, el clic con un objeto del inventario.
 const PUNTOS = [
-  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => { estado.reglamentoLeido = true; return mirar('ev_reglamento'); } },
-  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => mirar('ev_afiche') },
-  { id: 'puerta', sala: 'pasillo', cursor: 'usar', hasta: Infinity, x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar(estado.pideSeco ? 'ev_puerta' : 'ev_puerta_antes') },
-  { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar: hablarVentanillero, con: {
+  { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', frente: true, x: -.75, z: -.7, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => { estado.reglamentoLeido = true; return mirar('ev_reglamento'); } },
+  { id: 'afiche', sala: 'pasillo', cursor: 'mirar', frente: true, x: .62, z: -.7, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => mirar('ev_afiche') },
+  { id: 'puerta', sala: 'pasillo', cursor: 'usar', frente: true, x: -5.75, z: -.8, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar(estado.pideSeco ? 'ev_puerta' : 'ev_puerta_antes') },
+  { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', frente: true, x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar() { sonidos.tocar('timbre'); return hablarVentanillero(); }, con: {
     formulario: () => entregar('formulario', ...rechazo()), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
   { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, hasta: .74, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: () => estado.pideSeco ? perderFormulario() : mirar('ev_formulario_antes') },
     usar: () => mirar(estado.formularioCaido ? 'ev_rejilla_despues' : estado.pideSeco ? 'ev_rejilla_mirar' : 'ev_rejilla_antes') },
-  { id: 'archivador', sala: 'pasillo', cursor: 'usar', x: -3.5, z: -.8, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
+  { id: 'archivador', sala: 'pasillo', cursor: 'usar', frente: true, x: -3.5, z: -.42, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
     if (!estado.formularioCaido) return mirar('ev_archivador_antes');
     if (estado.tieneDuplicado) return mirar('ev_archivador_vacio');
     if (!estado.extravioAvisado) return mirar('ev_archivador_preguntar');
     return enEscena(async () => {
-      decir('ev_archivador'); await hacer('alcanzar'); await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' });
+      decir('ev_archivador'); await hacer('alcanzar', { contacto() { sonidos.tocar('cajon_abrir'); } }); await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' }); sonidos.tocar('cajon_cerrar');
       estado.tieneDuplicado = true; yo().inv.push('duplicado'); hud(); await decir('ev_duplicado');
     });
   } },
@@ -139,40 +151,41 @@ const PUNTOS = [
       estado.papelRecogido = true; yo().inv.push('formulario'); hud(); hacer('pensar', { papel: 'formulario' }); await decir('ti_recoger');
     });
   } },
-  { id: 'fuga', sala: 'taller', cursor: 'usar', x: -.95, z: -1.8, hasta: .95, zona: [.8, .7, .5, -.95, 1.2, -1.95],
+  { id: 'fuga', sala: 'taller', cursor: 'usar', frente: true, x: -.95, z: -1.1, zona: [.8, .7, .5, -.95, 1.2, -1.95],
     usar: () => mirar(estado.fugaTapada ? 'ti_fuga_despues' : estado.papelRecogido ? 'ti_fuga_papel' : 'ti_fuga_antes'),
     con: { formulario: () => enEscena(async () => {
       await hacer('alcanzar', { papel: 'formulario', mitad: 'primera', contacto() { edificio.tapar(); } });
       estado.fugaTapada = true; quitar('formulario'); hud(); await decir('ti_tapar'); await cambiar();
     }) } },
   { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => mirar(estado.selloEnValvula && !estado.notaPerfecta ? 'ti_caldera_afinar' : 'ti_caldera') },
-  { id: 'banco', sala: 'taller', cursor: 'usar', x: 4.4, z: -2.6, hasta: .6, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar() {
+  { id: 'banco', sala: 'taller', cursor: 'usar', frente: true, x: 4.4, z: -2.6, haciaX: 4.4, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar() {
     if (estado.tieneAceitera) return mirar(estado.fugaTapada ? 'ti_banco_vacio' : 'ti_banco');
     return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.tomarAceitera(); } }); estado.tieneAceitera = true; yo().inv.push('aceitera'); hud(); await decir('ti_aceitera'); });
   } },
   // paso 5: la tolva suelta el sello, el sello sujeta la válvula y las palancas afinan la caldera
-  { id: 'tolva', sala: 'taller', cursor: 'usar', x: 1, z: -2.85, hasta: .5, zona: [.8, 1, .7, 1, 1.9, -3.4], usar() {
+  { id: 'tolva', sala: 'taller', cursor: 'usar', frente: true, x: 1, z: -2.7, zona: [1, 1.05, .7, 1, 1.63, -3.55], usar() {
     if (!estado.selloTirado) return mirar('ti_tolva');
     if (estado.tolvaAceitada) return mirar('ti_tolva_vacia');
-    return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('traba'); } }); await decir('ti_tolva_trabada'); });
+    return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('traba'); edificio.trabarTolva(); } }); await decir('ti_tolva_trabada'); });
   }, con: { aceitera: () => {
     if (!estado.selloTirado || estado.tolvaAceitada) return mirar('ti_no');
     return enEscena(async () => {
-      await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('aceite'); } }); await decir('ti_aceitar');
-      sonar('chirrido'); await edificio.abrirTolva(); sonar('caida'); estado.tolvaAceitada = estado.selloEnPiso = true; hud();
+      await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('aceite'); } }); await decir('ti_aceitar'); await acercarse({ frente: true, x: .15, z: -2.1, zona: [0, 0, 0, 1, 0, -3.4] }); // se corre, para que se vea la tolva
+      sonar('chirrido'); setTimeout(() => sonar('chirrido'), 600); await edificio.abrirTolva(); sonar('caida'); estado.tolvaAceitada = estado.selloEnPiso = true; hud();
     });
   } } },
   { id: 'sello_piso', sala: 'taller', cursor: 'usar', x: 1, z: -2.3, hasta: .55, zona: [.45, .3, .45, 1, .1, -2.8], si: () => estado.selloEnPiso, usar() {
     return enEscena(async () => { await hacer('agacharse', { mitad: 'segunda', contacto() { edificio.levantarSello(); } }); estado.selloEnPiso = false; yo().inv.push('sello'); hud(); await decir('ti_sello'); });
   } },
-  { id: 'valvula', sala: 'taller', cursor: 'usar', x: -1.45, z: -1.55, hasta: .45, zona: [.8, .6, .5, -1.75, 2.4, -2.05], usar: () => mirar(estado.selloEnValvula ? 'ti_valvula_lista' : 'ti_valvula'),
+  { id: 'valvula', sala: 'taller', cursor: 'usar', frente: true, x: -1.45, z: -1.5, zona: [.8, .6, .5, -1.75, 2.4, -2.05], usar: () => mirar(estado.selloEnValvula ? 'ti_valvula_lista' : 'ti_valvula'),
     con: { sello: () => enEscena(async () => {
       await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sujetarValvula(); sonar('clank'); } }); quitar('sello'); estado.selloEnValvula = true; hud(); await decir('ti_valvula_sello');
     }) } },
-  ...['carbon', 'aire'].map((id, i) => ({ id, sala: 'taller', cursor: 'usar', x: -5.75 - .15 + i * .3, z: -.65, hasta: .4, zona: [.25, .6, .3, -5.9 + i * .3, 1.05, -1.15], usar: () => moverPalanca(i) })),
-  // gag: no ayuda en nada, pero cada vez sale distinto
-  { id: 'tostadora', sala: 'taller', cursor: 'usar', x: 6.3, z: -.5, hasta: .55, zona: [1, 1.5, 1, 7.1, .75, -.8], usar: tostar,
+  ...['carbon', 'aire'].map((id, i) => ({ id, sala: 'taller', cursor: 'usar', frente: true, x: -5.75 - .15 + i * .3, z: -.7, zona: [.25, .6, .3, -5.9 + i * .3, 1.05, -1.15], usar: () => moverPalanca(i) })),
+  // gag: no ayuda en nada, pero cada vez sale distinto; a la tercera se cae y no se usa más
+  { id: 'tostadora', sala: 'taller', cursor: 'usar', frente: true, x: 6.1, z: -.8, zona: [1, 1.5, 1, 7.1, .75, -.8], si: () => !estado.tostadoraRota, usar: tostar,
     con: { formulario: () => mirar('ti_tostar_papel'), duplicado: () => mirar('ti_tostar_papel') } },
+  { id: 'tostadora_rota', sala: 'taller', cursor: 'mirar', x: 6.4, z: .5, zona: [.8, .6, .8, 7.1, .3, .15], si: () => estado.tostadoraRota, usar: () => mirar('ti_tostadora_rota') },
 ];
 /** Qué hace la caldera con cada combinación: fila = carbón (poco, medio, mucho), columna = aire. */
 const TABLA = [['ronca', 'ronca', 'apaga'], ['tos', 'desafina', 'nota'], ['humo', 'tos', 'chilla']];
@@ -194,10 +207,12 @@ let tostadas = 0;
 function tostar() {
   const vez = tostadas++;
   return enEscena(async () => {
+    const ultima = vez === 2;
     await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('palanca'); } });
-    const listas = edificio.tostar(vez); setTimeout(() => sonar(vez % 3 === 2 ? 'resorte' : 'pop'), 1300);
-    await listas; if (vez % 3 === 2) { sonar('caida'); hacer('susto', { libre: true }); }
-    await decir(['ti_tostadora', 'ti_tostada2', 'ti_tostada3'][vez % 3]);
+    const listas = edificio.tostar(vez); setTimeout(() => sonar(ultima ? 'resorte' : 'pop'), 1300);
+    await listas;
+    if (ultima) { setTimeout(() => { sonar('golpe_tolva'); sonar('clank'); hacer('susto', { libre: true }); }, 780); await edificio.tirarTostadora(); estado.tostadoraRota = true; }
+    await decir(['ti_tostadora', 'ti_tostada2', 'ti_tostada3'][vez]);
   });
 }
 /** Ruidos chicos hechos con el sintetizador, para cosas que todavía no tienen sonido grabado. */
@@ -246,7 +261,7 @@ async function pedirSello() {
   return enEscena(async () => {
     await charlar('ev_citar'); const art = await preguntar(['art9', 'art11', 'art12', 'art13', 'nada']);
     if (art === 'nada') return charlar('ev_nada');
-    if (art !== 'art12') return charlar('ve_' + art);
+    if (art !== 'art12') { await charlar('ve_' + art); gestoVentanillero('alcanzar'); await new Promise(r => setTimeout(r, 500)); sonidos.tocar('sello_golpe'); return; } // sella «Rechazado»
     await charlar('ev_art12', 've_art12');
     gestoVentanillero('alcanzar'); await new Promise(r => setTimeout(r, 500)); sonar('tiro'); await edificio.tirarSello(); sonar('tolva');
     estado.selloTirado = true; hud(); await charlar('ev_queria', 've_bailarin');
@@ -257,8 +272,8 @@ async function pedirSello() {
 /** Opciones de diálogo: se cumple con el id elegido. */
 function preguntar(ids) {
   return new Promise(listo => {
-    const caja = $('opciones'); caja.replaceChildren(...ids.map(id => { const b = document.createElement('button'); b.textContent = texto(id); b.onpointerenter = () => b.focus(); b.onclick = () => { caja.hidden = true; listo(id); }; return b; }));
-    caja.hidden = false; caja.querySelector('button').focus();
+    const caja = $('opciones'); caja.replaceChildren(...ids.map(id => { const b = document.createElement('button'); b.textContent = texto(id); b.onpointerenter = () => b.focus(); b.onclick = () => { sonidos.tocar('menu_elegir'); caja.hidden = true; listo(id); }; return b; }));
+    caja.hidden = false; caja.querySelector('button').focus(); for (const b of caja.children) b.onfocus = () => sonidos.tocar('menu_pasar');
   });
 }
 let gestoVent = null;
@@ -318,9 +333,9 @@ function abrirInventario() {
     b.onpointerenter = b.onfocus = () => { $('mdetalle').textContent = texto('d_' + id); };
     b.onclick = () => { enMano = id; cerrarInventario(); }; return b;
   }));
-  $('mochila').className = activo; $('mochila').hidden = false; hud(); $('objetos').querySelector('button')?.focus();
+  sonidos.tocar('inventario_abrir'); $('mochila').className = activo; $('mochila').hidden = false; hud(); $('objetos').querySelector('button')?.focus();
 }
-function cerrarInventario() { $('mochila').hidden = true; hud(); }
+function cerrarInventario() { sonidos.tocar('inventario_cerrar'); $('mochila').hidden = true; hud(); }
 $('mochila').onclick = e => { if (e.target === $('mochila')) cerrarInventario(); };
 
 // ---- interfaz ----
@@ -397,6 +412,7 @@ function paso(dt, t) {
   mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
   const p = yo().pj.obj.position, cerca = (x, z, r) => Math.max(0, 1 - Math.hypot(p.x - x, p.z - z) / r);
   sonidos.actualizar(viaje ? null : yo().sala, { caldera: cerca(-3.5, -1.5, 6), rejilla: cerca(DUCTO.x, DUCTO.z, 4) }); sonidos.pisar(activo, yo().pj.actual, dt);
+  if (!viaje && edificio.gotas.agua && yo().sala === 'pasillo') sonidos.tocar('gota_agua', cerca(GOTERA.x, GOTERA.z, 5)); if (!viaje && edificio.gotas.aceite && yo().sala === 'taller') sonidos.tocar('gota_aceite', cerca(-.95, -2, 5));
   if (caida) {
     const c = caida; c.t = Math.min(1, c.t + dt / c.seg); edificio.papel.position.set(...c.desde).lerp(new THREE.Vector3(...c.hasta), c.t);
     edificio.papel.position.x += Math.sin(c.t * 12) * .18 * (1 - c.t); edificio.papel.rotation.z = Math.sin(c.t * 12) * .5 * (1 - c.t);

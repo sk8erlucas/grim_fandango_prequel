@@ -184,7 +184,7 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Orden de construcción
 
-1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 5 (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Sello, tolva, aceitera, válvula y palancas son geometría provisoria.
+1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 5 (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Sello, aceitera, válvula y palancas son geometría provisoria.
 2. Interacción, inventario y diálogos.
 3. Pasos 1 a 8 completos, todavía con cajas.
 4. Reemplazo por los modelos de Meshy.

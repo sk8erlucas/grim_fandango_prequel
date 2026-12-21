@@ -38,11 +38,12 @@ export function crearGoteo(scene, material, { x, y, z, piso = .006, ciclo = 2.6 
   const g = new THREE.Group(), gota = new THREE.Mesh(new THREE.LatheGeometry(perfil, 18), material), anillo = new THREE.Mesh(new THREE.RingGeometry(.8, 1, 32), new THREE.MeshBasicMaterial({ color: '#c9b9a0', transparent: true, depthWrite: false }));
   const chispas = Array.from({ length: 4 }, () => new THREE.Mesh(new THREE.SphereGeometry(.006, 6, 4), material));
   anillo.rotation.x = -Math.PI / 2; anillo.position.set(x, piso + .002, z); g.add(gota, anillo, ...chispas); scene.add(g);
-  const R = .022, cae = Math.sqrt(2 * (y - piso) / 9.8), junta = ciclo - cae - .5;
+  const R = .022, cae = Math.sqrt(2 * (y - piso) / 9.8), junta = ciclo - cae - .5; let antes = 0;
   return {
     grupo: g,
+    /** Devuelve true en el cuadro en que la gota toca el charco. */
     actualizar(t) {
-      const s = t % ciclo; gota.visible = s < junta + cae; anillo.visible = s >= junta + cae; for (const c of chispas) c.visible = anillo.visible;
+      const s = t % ciclo, toca = antes < junta + cae && s >= junta + cae; antes = s; gota.visible = s < junta + cae; anillo.visible = s >= junta + cae; for (const c of chispas) c.visible = anillo.visible;
       if (s < junta) { // crece colgada y tiembla un poco
         const k = s / junta, e = .25 + .75 * k ** .7; gota.position.set(x, y, z); gota.scale.set(R * e, R * e * (1 + .5 * k ** 3) * (1 + Math.sin(s * 30) * .03 * k), R * e);
       } else if (s < junta + cae) { // cae acelerando y se alarga con la velocidad
@@ -51,6 +52,7 @@ export function crearGoteo(scene, material, { x, y, z, piso = .006, ciclo = 2.6 
         const q = (s - junta - cae) / .5; anillo.scale.setScalar(.01 + q * .09); anillo.material.opacity = .45 * (1 - q);
         chispas.forEach((c, i) => { const a = i * 1.7 + 1, w = q * .5; c.position.set(x + Math.cos(a) * w * .14, piso + Math.max(0, 1.1 * w - 4.9 * w * w) * .9, z + Math.sin(a) * w * .14); c.visible = q < .8; });
       }
+      return toca;
     },
   };
 }

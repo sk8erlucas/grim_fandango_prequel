@@ -1,11 +1,9 @@
 Terminar video y assets faltantes
 
-Hay que volver a poner el coso de glottis es el mas importante, hacerlo de vuelta con meshy claude no quiere usar el del juego
+Promtazo rady tood
 
-Mejorar creditos, poner con una musica copada que vayan pasando
+Ok arregla lo de los pasos 34, pero que no suenen muy fuerte
 
-La boca de manny requiere mejorar, se duplica
+Tambien al interactuar con algunas cosas como el ventanillero o los armarios lo hace de costado, deberia caminar hacia el y ponerse enfrente
 
-Hay cosas que supone el personaje pero que no deberia saber, por ejemplo no tiene sentido secar el formulario hasta que se lo pida el clerk, o la nueva excusa hasta decirle que perdio el papel
-
-Mejoremos el selector de conversacion, con los huesitos del menu me gustan sin fondo
+Le faltan los dientes a glottis en el nuevo modelo

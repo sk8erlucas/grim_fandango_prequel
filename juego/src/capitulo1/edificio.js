@@ -56,8 +56,8 @@ export async function crearEdificio(scene, renderer) {
   scene.background = new THREE.Color('#050403'); scene.add(new THREE.HemisphereLight('#c9a878', '#2a1c14', .55));
   const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .16; pmrem.dispose(); // reflejos suaves en metales y piso
 
-  const [caldera, archivador, banco, rejilla, lampara, tostadora] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
-    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 }), cargarObjeto('tostadora', { alto: .55 })]);
+  const [caldera, archivador, banco, rejilla, lampara, tostadora, colgante, tolva] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
+    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 }), cargarObjeto('tostadora', { alto: .55 }), cargarObjeto('lampara_techo', { alto: .85 }), cargarObjeto('tolva', { alto: .95 })]);
 
   // ======== pasillo ========
   const F = -1.6, D = 6, M = F + D / 2; // fondo, profundidad y centro
@@ -157,7 +157,7 @@ export async function crearEdificio(scene, renderer) {
   box(15.8, .22, .06, piedra, 0, .11, -3.87); for (const s of [-1, 1]) box(.06, .22, 10.4, piedra, s * 7.87, .11, 1.2);
   for (const x of [-7.6, -.1, 7.6]) { box(.4, 4.5, .24, pilar, x, 2.25, -3.8); box(.56, .5, .34, pilar, x, .25, -3.78); [[.52, 3.9], [.68, 4.05], [.84, 4.2]].forEach(([w, y], i) => box(w, .16, .28 + i * .06, pilar, x, y, -3.78)); for (let y = .7; y < 3.8; y += .31) for (const d of [-.14, .14]) pon(new THREE.SphereGeometry(.018, 8, 6), G.bronce, x + d, y, -3.675); }
   for (const [y, r, m] of [[3.75, .09, G.cobre], [3.5, .06, G.hierro], [4.05, .13, G.hierro]]) { cano(r, 15.8, m, 0, y, -3.66, 'x'); for (let x = -6.5; x < 7; x += 2.6) cano(r * 1.35, .09, G.bronce, x, y, -3.66, 'x'); }
-  lamina(1.3, .34, cartel(1.3, .34, { fondo: '#5c1d14', tinta: '#ecd08d', ppm: 350 }, (g, w, h) => { letra(g, 'CALDERAS', w / 2, h * .4, h * .5); letra(g, 'no alimentar de noche', w / 2, h * .8, h * .18, { peso: 'italic' }); }), 1.7, 2.75, -3.89);
+  lamina(1.3, .34, cartel(1.3, .34, { fondo: '#5c1d14', tinta: '#ecd08d', ppm: 350 }, (g, w, h) => { letra(g, 'CALDERAS', w / 2, h * .4, h * .5); letra(g, 'no alimentar de noche', w / 2, h * .8, h * .18, { peso: 'italic' }); }), 2.15, 2.75, -3.89);
 
   // caldera (Meshy), con chimenea al techo
   caldera.position.set(-3.5, 0, -2.4); scene.add(caldera);
@@ -187,7 +187,7 @@ export async function crearEdificio(scene, renderer) {
     if (quietas === 2) { salto = null; s.listo(); }
   }
 
-  // ======== paso 4 y 5: sellos, tolva, aceitera, válvula y palancas (geometría propia, hasta que lleguen los modelos) ========
+  // ======== paso 4 y 5: sellos, tolva, aceitera, válvula y palancas (la tolva es de Meshy; el resto, geometría propia hasta que lleguen los modelos) ========
   /** Sello de oficina: base rectangular, cuello y mango redondo. */
   function crearSello(base, mango, k = 1) {
     const g = new THREE.Group(), p = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y * k; o.castShadow = true; g.add(o); return o; };
@@ -200,13 +200,11 @@ export async function crearEdificio(scene, renderer) {
   const telaraña = new THREE.Mesh(new THREE.CircleGeometry(.07, 8), new THREE.MeshBasicMaterial({ color: '#d8d2c0', transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false }));
   telaraña.position.set(0, .1, .03); selloBronce.add(telaraña);
   // boca de la tolva en la pared de atrás de la ventanilla
-  box(.36, .3, .04, G.hierro, 5.3, 6.55, F + .06); box(.3, .24, .02, G.negro, 5.3, 6.55, F + .08); box(.4, .04, .06, G.bronce, 5.3, 6.72, F + .07);
-  // salida de la tolva en el taller: un caño inclinado que baja de la pared con una tapa abisagrada
-  const TOLVA = { x: 1, y: 2.05, z: -3.35 }, chapaVieja = chapa('#5b4a3a', .6, 1.4);
-  { const c = box(.62, 1.6, .5, chapaVieja, TOLVA.x, TOLVA.y + .78, -3.62); c.rotation.x = .25; box(.68, .06, .56, G.hierro, TOLVA.x, TOLVA.y + .02, -3.42).rotation.x = .25; }
-  const tapa = new THREE.Group(); tapa.position.set(TOLVA.x, TOLVA.y + .02, TOLVA.z + .04); scene.add(tapa);
-  { const t = box(.6, .5, .03, chapa('#6a3d26', .6, .5), 0, -.25, 0, tapa); t.castShadow = true; for (const s of [-1, 1]) box(.06, .08, .06, G.hierro, s * .24, 0, -.01, tapa); }
-  tapa.rotation.x = .12;
+  { const o = tolva.clone(), k = .44 / .95; o.scale.multiplyScalar(k); o.position.set(5.3, 6.36, F + .04 + tolva.userData.medidas.z * k / 2); scene.add(o); }
+  // salida de la tolva en el taller (Meshy): escotilla en la pared, con un conducto que baja del techo y una manivela que gira
+  const TOLVA = { x: 1, y: 1.15, z: -3.9 + tolva.userData.medidas.z / 2 }, manivela = tolva.getObjectByName('manivela');
+  tolva.position.set(TOLVA.x, TOLVA.y, TOLVA.z); scene.add(tolva); box(.5, 2.5, .2, chapa('#3a4744', .5, 2.5), TOLVA.x, 3.32, -3.8); box(.58, .06, .26, G.bronce, TOLVA.x, 2.9, -3.8);
+  const sacudir = (k, a) => { tolva.position.x = TOLVA.x + Math.sin(k * 55) * a * (1 - k); };
   // aceitera en el banco
   const aceitera = new THREE.Group(); aceitera.position.set(4.25, .98, -3.18); scene.add(aceitera);
   { const cob = G.cobre, o = pon(new THREE.CylinderGeometry(.07, .09, .12, 20), cob, 0, .06, 0, aceitera); pon(new THREE.ConeGeometry(.07, .08, 20), cob, 0, .16, 0, aceitera);
@@ -262,30 +260,39 @@ export async function crearEdificio(scene, renderer) {
   // apliques (Meshy): la textura hace de mapa de luz, así se enciende el vidrio y el bronce casi no
   lampara.traverse(o => { if (o.isMesh) { o.castShadow = false; Object.assign(o.material, { emissive: new THREE.Color('#ffb05a'), emissiveMap: o.material.map, emissiveIntensity: 1.6 }); } });
   for (const x of [-4.85, 3.5]) { const o = lampara.clone(); o.position.set(x, 6.5, F + .13 + lampara.userData.medidas.z / 2); scene.add(o); foco('#ffab55', 2.6, 4, x, 6.85, -.95); }
-  const pantalla = mat('#2c3a38', { side: THREE.DoubleSide, metalness: .5, roughness: .5 });
-  for (const x of [1, 4.8]) { cano(.012, .7, G.hierro, x, 4.1, -.4); sinSombra(pon(new THREE.ConeGeometry(.26, .2, 24, 1, true), pantalla, x, 3.72, -.4)); sinSombra(pon(new THREE.SphereGeometry(.07, 16, 12), G.luz, x, 3.66, -.4)); }
+  // lámparas de techo del taller (Meshy), colgadas de las vigas con un cable
+  colgante.traverse(o => { if (o.isMesh) { o.castShadow = false; Object.assign(o.material, { emissive: new THREE.Color('#ffb05a'), emissiveMap: o.material.map, emissiveIntensity: .5 }); } });
+  for (const x of [1, 5]) { const o = colgante.clone(); o.position.set(x, 2.7, -.4); scene.add(o); const y = 2.7 + colgante.userData.medidas.y; sinSombra(cano(.012, 4.4 - y, G.hierro, x, (4.4 + y) / 2, -.4)); } // a la altura justa para que las muestren las cámaras
   const abajo = [foco('#ffc27e', 20, 10, 4.8, 3.5, -.4, true), foco('#ffc27e', 13, 9, 1, 3.5, .2, true)]; foco('#5f8fd0', 9, 8, -6.6, 3.6, 2.4);
   const tibia = foco('#ff7a30', 2, 2.6, DUCTO.x, 5.35, DUCTO.z), fuego = foco('#ff7a35', 13, 7, -3.6, 1.35, -.2);
 
   return {
     papel, enMano,
     tapar() { parche.visible = true; gota.visible = charco.visible = perdida.visible = false; },
-    /** Baja la palanca: tiembla, saltan las tostadas y se cumple cuando caen. `vez` cambia el salto; la tercera, una se va al piso. */
+    /** Baja la palanca: tiembla, saltan las tostadas y se cumple cuando caen. `vez` (0 a 2) cambia el salto; la tercera, las dos se van al piso. */
     tostar(vez) {
       salto?.listo(); for (const o of tostadas) o.visible = false;
-      const vuelos = [[vuelo(1.6, boca - .07), vuelo(1.75, boca - .07)], [vuelo(2.6, boca - .07), vuelo(2.9, boca - .07, 0, 0, Math.PI * 2)], [vuelo(2.4, boca - .07), vuelo(3.4, .015, -.9, .85, Math.PI * 3.5)]][vez % 3];
+      const vuelos = [[vuelo(1.6, boca - .07), vuelo(1.75, boca - .07)], [vuelo(2.6, boca - .07), vuelo(2.9, boca - .07, 0, 0, Math.PI * 2)], [vuelo(2.8, .015, -.45, 1.45, Math.PI * 2.5), vuelo(3.4, .015, -.9, .85, Math.PI * 3.5)]][vez];
       return new Promise(listo => { salto = { t: 0, vuelos, listo }; });
+    },
+    /** La tostadora se cae del cajón hacia adelante y queda tirada en el piso, volcada. */
+    async tirarTostadora() {
+      const m = tostadora.userData.medidas, piso = m.x / 2, z0 = -.8, z1 = -.12; tostadora.rotation.order = 'XYZ';
+      await animar(.35, k => { tostadora.position.set(7.1, .9, z0 + .3 * k); });
+      await animar(.45, k => { tostadora.position.set(7.1, .9 + (piso - .9) * k * k, z0 + .3 + (z1 - z0 - .3) * k); tostadora.rotation.x = Math.PI / 2 * k; });
+      SALAS.taller.cajas.push([6.75, 7.5, -.2, .45]);
+      await animar(.3, k => { tostadora.position.y = piso + Math.sin(k * Math.PI) * .07; tostadora.rotation.x = Math.PI / 2 + Math.sin(k * Math.PI) * .12; });
     },
     get temblando() { return !!salto && salto.t < TIEMBLA; },
     /** El ventanillero tira el sello de bronce por la tolva: vuela del mostrador a la boca de la pared. */
-    tirarSello: () => mover(selloBronce, [5.12, 6.115, -.52], [5.3, 6.55, F + .1], .7, 1.1).then(() => { selloBronce.visible = false; }),
-    /** Abajo: la tapa de la tolva se abre y el sello cae al piso. */
+    tirarSello: () => mover(selloBronce, [5.12, 6.115, -.52], [5.3, 6.62, F + .2], .7, 1.1).then(() => { selloBronce.visible = false; }),
+    /** Prueba la manivela trabada: apenas se mueve. */
+    trabarTolva: () => animar(.5, k => { manivela.rotation.x = Math.sin(k * Math.PI * 3) * .12 * (1 - k); sacudir(k, .008); }),
+    /** Abajo: la manivela da dos vueltas y el sello sale por la escotilla y cae al piso. */
     async abrirTolva() {
-      await animar(.5, k => { tapa.rotation.x = .12 - k * 1.25; });
-      selloPiso.visible = true; await mover(selloPiso, [TOLVA.x, TOLVA.y - .1, TOLVA.z + .05], [TOLVA.x, 0, TOLVA.z + .55], .45, -.2);
-      await animar(.6, k => { tapa.rotation.x = -1.13 + k * 1.25; });
+      await animar(1.2, k => { manivela.rotation.x = -k * k * (3 - 2 * k) * Math.PI * 4; sacudir(k, .012); }); manivela.rotation.x = 0;
+      selloPiso.visible = true; await mover(selloPiso, [TOLVA.x, TOLVA.y + .6, TOLVA.z + .1], [TOLVA.x, .05, -2.8], .6, .9); selloPiso.rotation.z = Math.PI / 2;
     },
-    tolva: { ...TOLVA },
     /** El sello que cayó de la tolva, para levantarlo. */
     levantarSello() { selloPiso.visible = false; },
     tomarAceitera() { aceitera.visible = false; },
@@ -297,6 +304,8 @@ export async function crearEdificio(scene, renderer) {
     caldera(tiembla, canta = false) { chorro = canta ? 3.5 : 0; temblor = tiembla; tiempoTemblor = 1.6; if (tiembla > .6) soplar(-3.5, 3.4, -2.4, { n: 6, tam: .5 }); },
     /** Vapor seco subiendo por la rejilla del pasillo. */
     vaporRejilla(seg = 3) { rejillaVapor = seg; },
+    /** Qué gotas tocaron el piso en este cuadro, para que suenen. */
+    gotas: { agua: false, aceite: false },
 
     actualizar(t, camara) {
       const dt = Math.min(.1, t - (this.antes ?? t)); this.antes = t; if (salto) tostar(t, dt);
@@ -309,7 +318,7 @@ export async function crearEdificio(scene, renderer) {
       if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45 }); }
       for (const b of [...bocanadas]) { const u = b.userData; u.t += dt; b.position.y += u.v * dt; const k = u.t / u.vida; b.scale.setScalar(u.tam * (1 + k * 2.5)); b.material.opacity = .45 * (1 - k); if (k >= 1) { scene.remove(b); b.material.dispose(); bocanadas.splice(bocanadas.indexOf(b), 1); } }
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco
-      goteo.actualizar(t); fuegoCaldera.actualizar(t, f); fuego.intensity = 12 + f * 1.8;
+      this.gotas.aceite = goteo.actualizar(t) && gota.visible; this.gotas.agua = g >= .77 && this.gAntes < .77; this.gAntes = g; fuegoCaldera.actualizar(t, f); fuego.intensity = 12 + f * 1.8;
       tibia.intensity = 2 + Math.sin(t * 1.7) * .35; pozo.emissiveIntensity = .7 + Math.sin(t * 1.7) * .15; calor.actualizar(t, camara);
       for (const l of [...arriba, persiana]) l.shadow.autoUpdate = alto > 4; for (const l of abajo) l.shadow.autoUpdate = alto < 6; // solo se recalculan las sombras de lo que se ve
       gotaAgua.position.y = 7.95 - 4.9 * g * g; gotaAgua.visible = g < .77;

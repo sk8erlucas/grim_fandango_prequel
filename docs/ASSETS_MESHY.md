@@ -6,7 +6,7 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
 > stylized hand-painted look, chunky simplified shapes, slightly crooked proportions, worn edges, dark iron, aged wood and brass accents, single isolated object, plain background
 
-**Próximos cinco, en este orden:** `tostadora`, `lampara_techo`, `escritorio`, `maquina_escribir`, `tolva_basura`. Los dos primeros reemplazan cosas hechas por código que ya se ven en pantalla.
+**Próximos dos, en este orden:** `escritorio`, `maquina_escribir`.
 
 ## Cómo entregarlos
 
@@ -33,14 +33,14 @@ El frente del objeto tiene que mirar hacia la cámara.
 
 - [x] **`tostadora`**: en el taller, sobre un cajón. Se puede usar: es un gag que no cambia la historia.
   > coal-fired toaster, tiny chimney, two slots, soot stains, small ember door
-- [ ] **`lampara_techo`**: se repite en el taller. Alto 0,5 m, 2.000 triángulos.
+- [x] **`lampara_techo`**: dos en el taller, encendidas.
   > hanging industrial lamp, dented dark green enamel shade, single bulb, short chain
 
 ## Tanda 2: próximos puzles
 
 ### Taller
 
-- [ ] **`tolva_basura`**: por donde cae el sello. Ancho 0,9 m, 5.000 triángulos.
+- [x] **`tolva_basura`**: por donde cae el sello, con la manivela separada para que gire. La misma, más chica, está detrás del ventanillero. En el juego se llama `tolva`.
   > wall-mounted metal trash chute outlet, hinged flap, dented funnel
 - [ ] **`sello_bronce`**: el peso de la válvula. Alto 0,25 m, 4.000 triángulos.
   > heavy bronze office stamp, moth-shaped handle, thick square base
@@ -73,7 +73,7 @@ El frente del objeto tiene que mirar hacia la cámara.
 
 Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétrico, en pose A, con **los brazos bien separados del cuerpo**, sin cola, capa, base ni objetos en las manos. Entre 15.000 y 30.000 triángulos.
 
-- [ ] **`tizon`, segunda versión** (opcional): el mismo modelo en pose A. El actual vino con los brazos doblados y la manga derecha queda arrugada.
+- [x] **`tizon`, segunda versión**: Glottis en pose A, con la boca cerrada. La mandíbula la corta el adaptador.
 - [ ] **`secretaria`**: firma el duplicado en el pasillo.
   > full body humanoid owl woman, barn owl face, round copper glasses, plum 1940s office suit with wide shoulders, feathered forearms, short sturdy legs, unimpressed expression, A-pose, arms away from body
 - [ ] **`alma_fila_a`**: extra de la fila.

@@ -1,6 +1,7 @@
 // Sonidos del capítulo (public/sonidos, preparados por arte/sonidos/sonidos.py): ambiente de cada sala, fuego, aire de la rejilla y pasos.
 // Van por su propio canal, más fuerte que la música.
-const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'fuego', 'rejilla_aire', 'paso_manny_baldosa', 'paso_glottis_cemento'];
+const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'fuego', 'rejilla_aire', 'paso_manny_baldosa', 'paso_glottis_cemento',
+  'cajon_abrir', 'cajon_cerrar', 'gota_aceite', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
 const BUCLES = { amb_pasillo: 'pasillo', amb_taller: 'taller', fuego: 'taller', rejilla_aire: 'pasillo' };
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 
@@ -26,12 +27,14 @@ export function crearSonidos() {
       a('amb_pasillo', sala === 'pasillo' ? .9 : 0); a('amb_taller', sala === 'taller' ? .8 : 0);
       a('fuego', sala === 'taller' ? .25 + .75 * caldera : 0); a('rejilla_aire', sala === 'pasillo' ? .15 + .85 * rejilla : 0);
     },
+    /** Un sonido suelto. `v`: volumen, 1 = como quedó preparado. */
+    tocar(n, v = 1) { if (!listo || !buf[n] || v <= 0) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); },
     /** Pasos: se llama cada cuadro con la animación del personaje; suena dos veces por ciclo de `walk` o `run`. */
     pisar(quien, anim, dt) {
       if (!listo || !PASOS[quien] || (anim !== 'walk' && anim !== 'run')) { paso = 0; return; }
       paso -= dt; if (paso > 0) return; paso = anim === 'run' ? .28 : .46;
       const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[PASOS[quien]]; if (!s.buffer) return;
-      s.playbackRate.value = .92 + Math.random() * .16; g.gain.value = anim === 'run' ? .38 : .3; // los pasos, bien por debajo de todo s.connect(g).connect(salida); s.start();
+      s.playbackRate.value = .92 + Math.random() * .16; g.gain.value = anim === 'run' ? .28 : .22; s.connect(g).connect(salida); s.start(); // los pasos, bien por debajo de todo
     },
   };
 }

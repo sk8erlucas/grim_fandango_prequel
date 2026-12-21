@@ -292,6 +292,7 @@ function buscarDientes(imagen, H, { fundidos = [], bisagra }) {
 /**
  * Mandíbula para una boca que ya viene modelada abierta, con dientes e interior: baja lo que está debajo de la curva `linea`
  * girando sobre `bisagra` (z de las comisuras). La piel cede de a poco hasta `menton`; los dientes de `fundidos` se separan.
+ * Con `cerrada`, la boca viene con los labios juntos: se corta entera por la curva y cada labio va con su mandíbula.
  */
 function hacerMandibula(geo, H, { linea, menton, bisagra, abre = .2, borde = .006 }) {
   const P = geo.attributes.position, L = geo.attributes.lado, labio = alturaLabio(linea, H), d = new Float32Array(P.count * 3), zh = bisagra * H, yb = menton * H, c = Math.cos(-abre), s = Math.sin(-abre);
@@ -301,6 +302,55 @@ function hacerMandibula(geo, H, { linea, menton, bisagra, abre = .2, borde = .00
     d[i * 3 + 1] = (dy * c + dz * s - dy) * w; d[i * 3 + 2] = (-dy * s + dz * c - dz) * w;
   }
   geo.deleteAttribute('lado'); geo.morphAttributes.position = [new THREE.Float32BufferAttribute(d, 3)]; geo.morphTargetsRelative = true;
+}
+
+/** Levanta las comisuras `sonrisa` (fracción de la altura) y devuelve la línea de los labios corregida. */
+function sonreir(geo, H, { linea, sonrisa }) {
+  const P = geo.attributes.position, labio = alturaLabio(linea, H), sube = x => sonrisa * suave((Math.abs(x) - .03) / .13);
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); if (P.getZ(i) > 0) P.setY(i, y + sube(x / H) * H * Math.exp(-(((y - labio(x)) / (.045 * H)) ** 2)) * suave(P.getZ(i) / (.05 * H))); }
+  return linea.map(([x, y]) => [x, y + sube(x)]);
+}
+
+/**
+ * Dos filas de colmillos de punta redondeada a lo largo de los labios; los de abajo bajan con la mandíbula y encajan entre los de arriba.
+ * `dientes`: { paso, largo } en fracciones de la altura. Se achican hacia las comisuras, donde la boca abre menos.
+ */
+function hacerDientes(geo, H, { linea, bisagra, abre, reposo = 0, dientes: { paso, largo } }) {
+  const P = geo.attributes.position, I = geo.attributes.skinIndex, W = geo.attributes.skinWeight, labio = alturaLabio(linea, H), zh = bisagra * H, borde = [];
+  for (let k = -80; k <= 80; k++) { // perfil del labio visto desde arriba: el punto más saliente para cada x
+    const x = k * .002 * H; let v = -1; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - x) < .006 * H && Math.abs(P.getY(i) - labio(x)) < .006 * H && (v < 0 || P.getZ(i) > P.getZ(v))) v = i;
+    if (v >= 0 && P.getZ(v) > zh) borde.push({ x, z: P.getZ(v), v });
+  }
+  for (const c of borde) c.zs = borde.filter(d => Math.abs(d.x - c.x) < .013 * H).reduce((a, d, _, l) => a + d.z / l.length, 0);
+  const arco = [0]; for (let i = 1; i < borde.length; i++) arco.push(arco[i - 1] + Math.hypot(borde[i].x - borde[i - 1].x, borde[i].zs - borde[i - 1].zs));
+  const pos = [], mor = [], col = [], si = [], sw = [], idx = [], ANILLOS = 7, LADOS_D = 8, c = Math.cos(-abre), s = Math.sin(-abre), azar = n => { const v = Math.sin(n * 91.7) * 43758.5; return v - Math.floor(v); };
+  for (const abajo of [0, 1]) for (let n = 0, a = paso * H * (abajo ? 1 : .5); a < arco.at(-1); n++, a += paso * H) {
+    const i = Math.min(borde.length - 2, Math.max(1, arco.findIndex(v => v >= a))), b = borde[i], tx = borde[i + 1].x - borde[i - 1].x, tz = borde[i + 1].zs - borde[i - 1].zs, l = Math.hypot(tx, tz), ux = tx / l, uz = tz / l;
+    const f = suave((b.zs - zh) / (.09 * H)), r = azar(n + abajo * 50), alto = Math.min(largo * H * (.12 + .88 * f) * (.8 + .4 * r) * (abajo ? .9 : 1), abajo ? (b.zs - zh) * Math.sin(abre * reposo) + .004 * H : Infinity), ancho = paso * H * (.46 + .08 * r), hondo = ancho * .55, dentro = hondo + (.004 + .016 * (1 - f)) * H; if (b.zs < zh + .03 * H) continue;
+    const ox = b.x + uz * dentro, oz = b.zs - ux * dentro, l0 = labio(b.x), inclina = (azar(n * 3 + abajo) - .5) * .25 * alto, w = suave((b.zs - zh) / (.03 * H)), base = pos.length / 3; // (uz, -ux) apunta hacia adentro
+    for (let j = 0; j <= ANILLOS; j++) for (let k = 0; k < LADOS_D; k++) {
+      const t = j / ANILLOS, g = Math.max(.001, (1 - t ** 1.9) ** .6), ang = k / LADOS_D * 2 * Math.PI, e = Math.cos(ang) * ancho * g + inclina * t * t, d = Math.sin(ang) * hondo * g, sg = abajo ? 1 : -1;
+      const x = ox + ux * e - uz * d, z = oz + uz * e + ux * d, y = l0 - sg * .006 * H + sg * t * (alto + .006 * H), dy = y - l0, dz = z - zh;
+      pos.push(x, y, z); mor.push(0, abajo * (dy * c + dz * s - dy) * w, abajo * (-dy * s + dz * c - dz) * w);
+      const m = suave((t - .08) / .4); col.push(.42 + .53 * m, .27 + .63 * m, .25 + .54 * m); // la raíz, más oscura
+      for (let q = 0; q < 4; q++) { si.push(I.getComponent(b.v, q)); sw.push(W.getComponent(b.v, q)); }
+      if (j < ANILLOS) { const p = base + j * LADOS_D, k2 = (k + 1) % LADOS_D, cara = [p + k, p + k2, p + LADOS_D + k, p + k2, p + LADOS_D + k2, p + LADOS_D + k]; idx.push(...cara); }
+    }
+  }
+  const g = new THREE.BufferGeometry(); for (const [k, v, n] of [['position', pos, 3], ['color', col, 3], ['skinWeight', sw, 4]]) g.setAttribute(k, new THREE.Float32BufferAttribute(v, n));
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setIndex(idx); g.computeVertexNormals(); g.morphAttributes.position = [new THREE.Float32BufferAttribute(mor, 3)]; g.morphTargetsRelative = true; return g;
+}
+
+/** Tiñe de bordó el interior de una boca que venía cerrada: las caras casi horizontales pegadas a la línea de los labios. */
+function pintarInterior(geo, H, { linea, bisagra }) {
+  const P = geo.attributes.position, labio = alturaLabio(linea, H), col = new Float32Array(P.count * 3).fill(1), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let t = 0; t < P.count; t += 3) {
+    a.fromBufferAttribute(P, t); b.fromBufferAttribute(P, t + 1); c.fromBufferAttribute(P, t + 2);
+    const x = (a.x + b.x + c.x) / 3, y = (a.y + b.y + c.y) / 3 - labio(x), z = (a.z + b.z + c.z) / 3;
+    if (z < (bisagra - .01) * H || y < -.03 * H || y > .012 * H) continue;
+    if (Math.abs(b.sub(a).cross(c.sub(a)).normalize().y) > .6) for (let i = t; i < t + 3; i++) col.set([.3, .05, .04], i * 3);
+  }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
 }
 
 /** Las mismas caras de la cabeza vistas por dentro, en oscuro: entre los dientes separados no se ve el fondo de la escena. */
@@ -364,7 +414,8 @@ export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca
   const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
   raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
   let geo = unir(objeto, altura); const curva = Array.isArray(boca?.linea);
-  if (boca) geo = cortarBoca(geo, alturaLabio(boca.linea, altura), curva && buscarDientes(material.map.image, altura, boca));
+  if (boca?.sonrisa) boca = { ...boca, linea: sonreir(geo, altura, boca) };
+  if (boca) geo = cortarBoca(geo, alturaLabio(boca.linea, altura), curva && (boca.cerrada ? () => true : buscarDientes(material.map.image, altura, boca)));
   if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
   const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
   for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
@@ -388,12 +439,17 @@ export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca
     o.position.copy(o.parent.worldToLocal(J[n].clone()));
     o.quaternion.copy(o.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q)); o.updateMatrixWorld(true);
   });
+  if (boca?.cerrada) { pintarInterior(geo, altura, boca); material.vertexColors = true; }
   const malla = new THREE.SkinnedMesh(geo, material); malla.name = 'MallaAdaptada'; raiz.add(malla);
   malla.bind(new THREE.Skeleton(nombres.map(n => hueso[n])), new THREE.Matrix4());
   if (curva || boca?.tapas) {
     const o = new THREE.SkinnedMesh(curva ? interiorOscuro(geo, altura, boca) : taparBoca(geo, boca.linea * altura), new THREE.MeshBasicMaterial({ color: '#120806', side: curva ? THREE.BackSide : THREE.DoubleSide, polygonOffset: curva, polygonOffsetFactor: 4, polygonOffsetUnits: 4 }));
     o.name = 'InteriorBoca'; raiz.add(o); o.bind(malla.skeleton, new THREE.Matrix4());
   } else if (hueco) { const o = new THREE.Mesh(new THREE.SphereGeometry(hueco.r, 16, 12), new THREE.MeshBasicMaterial({ color: '#120806' })); o.name = 'InteriorBoca'; hueso.head.add(o); o.position.copy(hueso.head.worldToLocal(hueco.centro.clone())); }
+  if (boca?.dientes) {
+    const o = new THREE.SkinnedMesh(hacerDientes(geo, altura, boca), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .4, side: THREE.DoubleSide }));
+    o.name = 'Dientes'; raiz.add(o); o.bind(malla.skeleton, new THREE.Matrix4());
+  }
   for (const m of viejas) { m.removeFromParent(); m.geometry.dispose(); for (const x of [m.material].flat()) x.dispose(); }
 
   // los clips conservan los giros; solo la cadera se desplaza, en proporción al largo de pierna
