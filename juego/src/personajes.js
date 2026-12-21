@@ -24,7 +24,7 @@ export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo
   carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true,
 } };
 // Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
-export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .86, menton: .8, ancho: .06, abre: .5 } } };
+export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },

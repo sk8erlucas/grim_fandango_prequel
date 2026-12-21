@@ -255,6 +255,22 @@ function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
   return nombres;
 }
 
+/** Parte los triángulos que cruzan la altura `yl`, para que la boca abra con un borde recto. */
+function cortarBoca(geo, yl) {
+  const { position: P, normal: N, uv: U } = geo.attributes, sal = { position: [], normal: [], uv: [] };
+  const leer = i => [P.getX(i), P.getY(i), P.getZ(i), N.getX(i), N.getY(i), N.getZ(i), U.getX(i), U.getY(i)];
+  const tri = (...vs) => { for (const v of vs) { sal.position.push(...v.slice(0, 3)); sal.normal.push(...v.slice(3, 6)); sal.uv.push(...v.slice(6)); } };
+  const cruce = (a, b) => { const t = (yl - a[1]) / (b[1] - a[1]); return a.map((v, i) => v + (b[i] - v) * t); };
+  for (let i = 0; i < P.count; i += 3) {
+    const t = [leer(i), leer(i + 1), leer(i + 2)], arriba = t.map(v => v[1] > yl), n = arriba.filter(Boolean).length;
+    if (n % 3 === 0) { tri(...t); continue; }
+    const k = arriba.indexOf(n === 1), a = t[k], b = t[(k + 1) % 3], c = t[(k + 2) % 3], ab = cruce(a, b), ac = cruce(a, c);
+    tri(a, ab, ac); tri(ab, b, c); tri(ab, c, ac);
+  }
+  const g = new THREE.BufferGeometry(); for (const k in sal) g.setAttribute(k, new THREE.Float32BufferAttribute(sal[k], k === 'uv' ? 2 : 3));
+  g.computeBoundingBox(); return g;
+}
+
 /**
  * Boca: agrega a la malla un morph que baja la mandíbula girándola sobre una bisagra detrás de la boca.
  * Todo en fracciones de la altura: `linea` es la comisura (lo de abajo se mueve), `menton` el límite inferior,
@@ -264,14 +280,18 @@ function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
 function hacerBoca(geo, J, H, { linea, menton, ancho = .1, fondo = .6, abre = .35 }) {
   const P = geo.attributes.position, cx = J.head.x, yl = linea * H, yb = menton * H;
   let frente = -Infinity; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - cx) < ancho * H && P.getY(i) > yb && P.getY(i) < yl) frente = Math.max(frente, P.getZ(i));
-  const atras = J.head.z, zc = frente - (frente - atras) * fondo, zh = atras, d = new Float32Array(P.count * 3), b = .008 * H; // borde corto: la mandíbula gira entera, no se estira
-  for (let i = 0; i < P.count; i++) {
-    const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
-    const w = suave((yl - y) / b) * suave((y - yb) / b + 1) * suave((z - zc) / b) * suave((ancho * H - Math.abs(x - cx)) / b); if (!w) continue;
-    const a = -abre * w, dy = y - yl, dz = z - zh, c = Math.cos(a), s = Math.sin(a);
-    d[i * 3 + 1] = dy * c + dz * s - dy; d[i * 3 + 2] = -dy * s + dz * c - dz;
+  const atras = J.head.z, zc = frente - (frente - atras) * fondo, zh = atras, d = new Float32Array(P.count * 3); let medio = 0;
+  // La malla no comparte vértices entre triángulos: se decide por triángulo entero, así la mandíbula se despega y abre un hueco en vez de estirarse.
+  for (let t = 0; t < P.count; t += 3) {
+    let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k++) { x += P.getX(t + k) / 3; y += P.getY(t + k) / 3; z += P.getZ(t + k) / 3; }
+    if (y > yl || y < yb || z < zc || Math.abs(x - cx) > ancho * H) continue;
+    const c = Math.cos(-abre), s = Math.sin(-abre); medio = Math.max(medio, Math.abs(x - cx));
+    for (let i = t; i < t + 3; i++) { const dy = P.getY(i) - yl, dz = P.getZ(i) - zh; d[i * 3 + 1] = dy * c + dz * s - dy; d[i * 3 + 2] = -dy * s + dz * c - dz; }
   }
   geo.morphAttributes.position = [new THREE.Float32BufferAttribute(d, 3)]; geo.morphTargetsRelative = true;
+  // el interior de la boca: oscuro, escondido dentro de la cabeza mientras está cerrada
+  const r = Math.min(medio * .85, (frente - atras) * .45);
+  return { centro: new THREE.Vector3(cx, yl - r * .35, frente - r * 1.15), r };
 }
 
 /**
@@ -281,10 +301,10 @@ function hacerBoca(geo, J, H, { linea, menton, ancho = .1, fondo = .6, abre = .3
 export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca } = {}) {
   const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
   raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
-  let geo = unir(objeto, altura); if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
+  let geo = unir(objeto, altura); if (boca) geo = cortarBoca(geo, boca.linea * altura); if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
   const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
   for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
-  if (boca) hacerBoca(geo, J, altura, boca);
+  const hueco = boca && hacerBoca(geo, J, altura, boca);
 
   // reposo original
   const P = n => hueso[n].getWorldPosition(new THREE.Vector3()), base = {}, giro = {}, caderaAntes = hueso.hips.position.clone();
@@ -306,6 +326,7 @@ export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca
   });
   const malla = new THREE.SkinnedMesh(geo, material); malla.name = 'MallaAdaptada'; raiz.add(malla);
   malla.bind(new THREE.Skeleton(nombres.map(n => hueso[n])), new THREE.Matrix4());
+  if (hueco) { const o = new THREE.Mesh(new THREE.SphereGeometry(hueco.r, 16, 12), new THREE.MeshBasicMaterial({ color: '#120806' })); o.name = 'InteriorBoca'; hueso.head.add(o); o.position.copy(hueso.head.worldToLocal(hueco.centro.clone())); }
   for (const m of viejas) { m.removeFromParent(); m.geometry.dispose(); for (const x of [m.material].flat()) x.dispose(); }
 
   // los clips conservan los giros; solo la cadera se desplaza, en proporción al largo de pierna
