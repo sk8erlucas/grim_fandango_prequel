@@ -1,15 +1,11 @@
-Terminer el video
+Terminar video y assets faltantes
 
-Conseguir ruidos
+Hay que volver a poner el coso de glottis es el mas importante, hacerlo de vuelta con meshy claude no quiere usar el del juego
 
-Terminar voces
+Mejorar creditos, poner con una musica copada que vayan pasando
 
-Nose que paso con la musica del menu principal, se borro, volver a poner
+La boca de manny requiere mejorar, se duplica
 
-La boca no se mueve cuando habla a camara, molesta mucho que cuando hable al user digamos se mueva, solo deberia moverse la boca
+Hay cosas que supone el personaje pero que no deberia saber, por ejemplo no tiene sentido secar el formulario hasta que se lo pida el clerk, o la nueva excusa hasta decirle que perdio el papel
 
-Cuando se conversa vi que se mueve la boca pero es como un estiramiento, hay que hacer que se abra y cierre, simule hablar
-
-Mas assets y mas imagenes, va todo mejorando
-
-Ver mejoras que propone coderrabit
+Mejoremos el selector de conversacion, con los huesitos del menu me gustan sin fondo

@@ -6,9 +6,11 @@ import { adaptar, cargarMalla } from './adaptador.js';
 // Con `malla`, el .glb aporta esqueleto y clips, y el aspecto sale de otro modelo (ver adaptador.js):
 //   altura en metros; giro en radianes si no mira a +Z; ajuste: { cuello, entrepierna, huesos: { forearmL: [x, y, z] } }
 //   en fracciones de la altura, para corregir lo que se estime mal; ajuste.corte separa mangas pegadas al cuerpo. Con ?huesos en la URL se ve el esqueleto.
-//   boca: dónde está la mandíbula, para que se mueva al hablar (ver hacerBoca en adaptador.js).
+//   boca: dónde está la mandíbula, para que se mueva al hablar (ver hacerBoca en adaptador.js);
+//   si `linea` es una curva, la boca ya viene abierta en la malla (ver hacerMandibula).
 export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk: 1.6, run: 1.3 }, malla: {
   carpeta: '/personajes/evaristo/malla', altura: 1.5, giro: 0,
+  boca: { linea: .797, menton: .755, ancho: .1, fondo: 1, abre: .2, tapas: true, comisura: [.018, .0345, .02] },
   ajuste: {
     cuello: .768, entrepierna: .30,
     huesos: {
@@ -22,9 +24,10 @@ export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk:
 // Glottis no tiene .glb propio: `esqueleto` dice de qué personaje toma huesos y clips.
 export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo', zancada: { walk: 1.5, run: 1.2 }, malla: {
   carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true,
+  boca: { linea: [[-.14, .826], [-.12, .827], [-.108, .83], [-.1, .8325], [-.08, .831], [0, .834], [.06, .826], [.1, .812], [.118, .799], [.14, .797]], fundidos: [[-.135, -.075], [.126, .137]], menton: .69, bisagra: .065, abre: .25 },
 } };
 // Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
-export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .86, menton: .8, ancho: .06, abre: .5 } } };
+export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },

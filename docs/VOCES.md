@@ -10,7 +10,7 @@ Cada bloque es una línea: se copia entero, se genera y se descarga con el nombr
 
 Los números van escritos en letras para que los pronuncie bien. En pantalla, el subtítulo no cambia.
 
-## Manny (20 líneas)
+## Manny (24 líneas)
 
 Voz: `NDcVpQJv7Naa7ZKrqtEk`
 
@@ -21,7 +21,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 - [ ] `ev_inicio.mp3`  (regrabar: cambió el texto)
 
 ```text
-[sighs] Un auto me salpicó en la puerta. [deadpan] Y ahora resulta que el formulario tiene que estar seco.
+[sighs] Un auto me salpicó en la puerta. Al traje, a mí y al formulario. [deadpan] Bueno, a entregarlo.
 ```
 
 - [x] `ev_inicio2.mp3`
@@ -31,6 +31,30 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 ```
 
 ### Mirando el pasillo
+
+- [ ] `ev_rejilla_antes.mp3`
+
+```text
+[pleased] Sube un aire tibio, como de panadería. [deadpan] Para su edad, el edificio tiene buen aliento.
+```
+
+- [ ] `ev_formulario_antes.mp3`
+
+```text
+[calm] Primero, la ventanilla. [deadpan] Quizás lo aceptan así.
+```
+
+- [ ] `ev_puerta_antes.mp3`
+
+```text
+[tired] Recepción. Esa fila ya la hice. Ahora me toca la ventanilla.
+```
+
+- [ ] `ev_archivador_preguntar.mp3`
+
+```text
+[curious] Cajones llenos de excusas. [thoughtful] Antes de elegir una, tendría que avisar en la ventanilla.
+```
 
 - [x] `ev_reglamento.mp3`
 

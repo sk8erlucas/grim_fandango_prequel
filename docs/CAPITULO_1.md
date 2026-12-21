@@ -45,7 +45,7 @@ Al llegar al edificio, un auto pasa a toda velocidad, pisa un charco y empapa a 
 > **Manny:** Un auto me salpicó al llegar. Venía a toda velocidad.
 > **Burócrata:** Para quejas por salpicaduras, llene el formulario. Seco.
 
-**Solución:** usar el formulario en la rejilla tibia del pasillo. Se lo traga. Cambio automático a Glottis.
+**Solución:** después del rechazo, usar el formulario en la rejilla tibia del pasillo. Antes, Manny no sabe que tiene que secarlo y no lo intenta. Se lo traga. Cambio automático a Glottis.
 
 ### 2. La junta reglamentaria (Glottis)
 
@@ -67,7 +67,7 @@ La caldera pierde aceite y no levanta presión. Hay que tapar la fuga.
 
 Sin formulario no hay trámite. El burócrata solo entrega un duplicado si Manny dice en qué cajón se archiva lo perdido.
 
-**Solución:** en el pasillo, los cajones están ordenados por la *excusa* y no por el nombre. Abrir "Se lo tragó el edificio" y tomar el **duplicado rosa**. Está seco, pero le faltan firma y sello.
+**Solución:** avisar en la ventanilla que se perdió; recién ahí Manny sabe que tiene que buscar en el archivador. En el pasillo, los cajones están ordenados por la *excusa* y no por el nombre. Abrir "Se lo tragó el edificio" y tomar el **duplicado rosa**. Está seco, pero le faltan firma y sello.
 
 **Pista:** los cajones vecinos dicen "Se lo comió el perro" y "Nunca me llegó".
 
@@ -168,7 +168,7 @@ A los 3 minutos sin avanzar, el personaje activo comenta algo. A los 5, si el pa
 
 ## Estado para programar
 
-`formularioCaido`, `fugaTapada`, `tieneDuplicado`, `reglamentoLeido`, `selloTirado`, `tolvaAceitada`, `selloEnValvula`, `carbon` (0-2), `aire` (0-2), `notaPerfecta`, `firmado`, `trapoHumedo`, `selloColgado`.
+`pideSeco`, `extravioAvisado`, `formularioCaido`, `fugaTapada`, `tieneDuplicado`, `reglamentoLeido`, `selloTirado`, `tolvaAceitada`, `selloEnValvula`, `carbon` (0-2), `aire` (0-2), `notaPerfecta`, `firmado`, `trapoHumedo`, `selloColgado`.
 
 El cruce final se dispara con `firmado && selloColgado`.
 

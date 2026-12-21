@@ -6,6 +6,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { crearPueblo } from './pueblo.js';
 import { PERSONAJES, cargarPersonaje } from './personajes.js';
+import { silabas } from './silabas.js';
 import { crearMusica } from './musica.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -40,12 +41,13 @@ async function cambiarPersonaje() {
 }
 
 // ---- controles ----
-const teclas = new Set(); let forzada = null, libre = false;
+const teclas = new Set(); let forzada = null, libre = false, hablando = false;
 const DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
 addEventListener('keydown', e => {
   if (DIR[e.code]) e.preventDefault();
   teclas.add(e.code); if (e.repeat) return;
   if (e.code === 'KeyE') forzada = 'saludar';
+  if (e.code === 'KeyH') alternarHabla();
   if (e.code === 'KeyC') cambiarCamara();
   if (e.code === 'KeyP') cambiarPersonaje();
   if (e.code === 'KeyM') musica.alternar();
@@ -53,6 +55,8 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', () => teclas.clear());
 document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { forzada = b.dataset.a; b.blur(); });
+const bh = document.getElementById('h'); bh.onclick = () => { alternarHabla(); bh.blur(); };
+function alternarHabla() { hablando = !hablando; bh.classList.toggle('on', hablando); }
 const bp = document.getElementById('p'); bp.textContent = 'Personaje: ' + pj.ficha.nombre; bp.onclick = () => { cambiarPersonaje(); bp.blur(); };
 const bc = document.getElementById('c'); bc.onclick = () => { cambiarCamara(); bc.blur(); };
 const bm = document.getElementById('m'), musica = crearMusica('/audio/musica.mp3', si => { bm.textContent = 'Música: ' + (si ? 'sí' : 'no'); }, .76);
@@ -75,6 +79,11 @@ function cambiarCamara() {
 cortar(cam);
 
 const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Timer(); let rumbo = 0;
+/** Prueba de la boca: el mismo ritmo de sílabas que usa el capítulo cuando no hay voz grabada. */
+let boca = 0;
+function moverBoca(dt) {
+  const quiere = hablando ? silabas(reloj.getElapsed()) : 0; boca += (quiere - boca) * (1 - Math.exp(-(quiere > boca ? 40 : 30) * dt)); pj.boca(boca);
+}
 function paso(dt) {
   let x = 0, z = 0; for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
   x = Math.sign(x); z = Math.sign(z);
@@ -92,7 +101,7 @@ function paso(dt) {
     p.z += Math.cos(rumbo) * v; if (choca(p)) p.z = az;
     if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle';
   } else ejes = null;
-  pj.obj.rotation.y = rumbo; pj.animar(quiere); if (pj.actualizar(dt)) forzada = null;
+  pj.obj.rotation.y = rumbo; pj.animar(quiere); if (pj.actualizar(dt)) forzada = null; moverBoca(dt);
   document.querySelectorAll('[data-a]').forEach(b => b.classList.toggle('on', b.dataset.a === pj.actual));
   if (libre) {
     const t = new THREE.Vector3(pj.obj.position.x, 1, pj.obj.position.z), q = t.clone().sub(orbit.target);

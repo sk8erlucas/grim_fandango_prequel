@@ -18,7 +18,8 @@ const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updatePr
 addEventListener('resize', resize); resize();
 
 // ---- estado del capítulo ----
-const estado = { formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false, reglamentoLeido: false, sellosVistos: false, selloTirado: false,
+// `pideSeco` y `extravioAvisado`: lo que el ventanillero ya le dijo a Manny; antes de eso no tiene por qué saberlo.
+const estado = { pideSeco: false, extravioAvisado: false, formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false, reglamentoLeido: false, sellosVistos: false, selloTirado: false,
   tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, carbon: 0, aire: 0, notaPerfecta: false };
 const [pjEvaristo, pjTizon, ventanillero] = await Promise.all([EVARISTO, TIZON, VENTANILLERO].map(f => cargarPersonaje(f, scene)));
 const quienes = {
@@ -118,14 +119,15 @@ const caer = (desde, hasta, seg) => new Promise(listo => { edificio.papel.visibl
 const PUNTOS = [
   { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', x: -.75, z: -1.3, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => { estado.reglamentoLeido = true; return mirar('ev_reglamento'); } },
   { id: 'afiche', sala: 'pasillo', cursor: 'mirar', x: .62, z: -1.3, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => mirar('ev_afiche') },
-  { id: 'puerta', sala: 'pasillo', cursor: 'usar', hasta: Infinity, x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar('ev_puerta') },
+  { id: 'puerta', sala: 'pasillo', cursor: 'usar', hasta: Infinity, x: -5.75, z: -1.3, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar(estado.pideSeco ? 'ev_puerta' : 'ev_puerta_antes') },
   { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar: hablarVentanillero, con: {
-    formulario: () => entregar('formulario', 've_mojado', 'ev_llueve', 've_clima'), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
-  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, hasta: .74, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: perderFormulario },
-    usar: () => mirar(estado.formularioCaido ? 'ev_rejilla_despues' : 'ev_rejilla_mirar') },
+    formulario: () => entregar('formulario', ...rechazo()), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
+  { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, hasta: .74, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: () => estado.pideSeco ? perderFormulario() : mirar('ev_formulario_antes') },
+    usar: () => mirar(estado.formularioCaido ? 'ev_rejilla_despues' : estado.pideSeco ? 'ev_rejilla_mirar' : 'ev_rejilla_antes') },
   { id: 'archivador', sala: 'pasillo', cursor: 'usar', x: -3.5, z: -.8, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
     if (!estado.formularioCaido) return mirar('ev_archivador_antes');
     if (estado.tieneDuplicado) return mirar('ev_archivador_vacio');
+    if (!estado.extravioAvisado) return mirar('ev_archivador_preguntar');
     return enEscena(async () => {
       decir('ev_archivador'); await hacer('alcanzar'); await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' });
       estado.tieneDuplicado = true; yo().inv.push('duplicado'); hud(); await decir('ev_duplicado');
@@ -229,11 +231,13 @@ function sonar(cual) {
 async function enEscena(f) { escena = true; hud(); try { await f(); } finally { escena = false; hud(); } }
 function entregar(id, ...ids) { hacer('entregar', { papel: id, libre: true }); return charlar(...ids); }
 let charla = 0;
+/** El ventanillero rechaza el papel mojado. La primera vez, Manny se queda pensando dónde secarlo. */
+function rechazo() { const primera = !estado.pideSeco; estado.pideSeco = true; hud(); return ['ve_mojado', 'ev_llueve', 've_clima', ...(primera ? ['ev_inicio2'] : [])]; }
 function hablarVentanillero() {
   if (estado.selloTirado) return charlar('ve_ya_no');
   if (estado.tieneDuplicado) return pedirSello();
-  if (estado.formularioCaido) return charlar('ev_perdido', 've_perdido', 've_excusas');
-  return charla++ % 2 ? charlar('ev_apuro', 've_apuro') : charlar('ev_hola', 've_mojado', 'ev_llueve', 've_clima');
+  if (estado.formularioCaido) { estado.extravioAvisado = true; return charlar('ev_perdido', 've_perdido', 've_excusas'); }
+  return estado.pideSeco && charla++ % 2 === 0 ? charlar('ev_apuro', 've_apuro') : charlar('ev_hola', ...rechazo());
 }
 /** Paso 4: el ventanillero solo usa el sello de goma, salvo que le citen el artículo justo. */
 async function pedirSello() {
@@ -253,7 +257,7 @@ async function pedirSello() {
 /** Opciones de diálogo: se cumple con el id elegido. */
 function preguntar(ids) {
   return new Promise(listo => {
-    const caja = $('opciones'); caja.replaceChildren(...ids.map((id, i) => { const b = document.createElement('button'); b.textContent = `${i + 1}. ${texto(id)}`; b.onclick = () => { caja.hidden = true; listo(id); }; return b; }));
+    const caja = $('opciones'); caja.replaceChildren(...ids.map(id => { const b = document.createElement('button'); b.textContent = texto(id); b.onpointerenter = () => b.focus(); b.onclick = () => { caja.hidden = true; listo(id); }; return b; }));
     caja.hidden = false; caja.querySelector('button').focus();
   });
 }
@@ -272,7 +276,7 @@ async function perderFormulario() {
 // ---- objetivo: qué hacer ahora ----
 function objetivo() {
   const e = estado, manny = activo === 'evaristo';
-  if (!e.formularioCaido) return 'ob_secar';
+  if (!e.formularioCaido) return e.pideSeco ? 'ob_secar' : 'ob_entregar';
   if (!manny) return !e.fugaTapada ? 'ob_caldera' : e.notaPerfecta ? 'ob_fin' : 'ob_cantar';
   if (e.notaPerfecta) return 'ob_fin';
   return !e.tieneDuplicado ? 'ob_tramite' : 'ob_sello';
@@ -332,7 +336,7 @@ function abrirPanel(inicio) {
   pausa = true; teclas.clear(); $('ptitulo').textContent = texto('titulo');
   $('ptexto').replaceChildren(...[...texto('intro').slice(0, inicio ? 3 : 2), ...(inicio ? [] : [`${texto('objetivo')}: ${texto(objetivo())}`]), texto('intro_teclas'), texto('teclas')].map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
   $('seguir').textContent = texto(inicio ? 'empezar' : 'seguir'); $('salir').textContent = texto('menu');
-  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); if (inicio) decir('ev_inicio', 'ev_inicio2'); };
+  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); if (inicio) decir('ev_inicio'); };
   $('panel').hidden = false; $('seguir').focus();
 }
 $('salir').onclick = () => { location.href = '/'; };
@@ -344,7 +348,10 @@ addEventListener('keydown', async e => {
   if (pausa) { if (e.code === 'Escape' && !e.repeat) $('seguir').click(); return; } // con el panel abierto mandan sus botones
   if (!$('mochila').hidden) { if (['Escape', 'KeyI'].includes(e.code) && !e.repeat) cerrarInventario(); return; }
   if (e.code === 'Escape') { if (enMano) { enMano = null; return hud(); } return abrirPanel(false); }
-  if (!$('opciones').hidden) { const b = $('opciones').querySelectorAll('button')[+e.key - 1]; if (b) b.click(); return; }
+  if (!$('opciones').hidden) { const b = [...$('opciones').querySelectorAll('button')], paso = { ArrowDown: 1, KeyS: 1, ArrowUp: -1, KeyW: -1 }[e.code];
+    if (paso) { e.preventDefault(); const i = b.indexOf(document.activeElement); b[i < 0 ? 0 : (i + paso + b.length) % b.length].focus(); } else if (!e.repeat) b[+e.key - 1]?.click();
+    return;
+  }
   if (DIR[e.code] || e.code === 'Tab' || e.code === 'Space') e.preventDefault();
   teclas.add(e.code); audio ??= new AudioContext(); if (e.repeat) return;
   if (e.code === 'Space') saltar();
