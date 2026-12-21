@@ -7,20 +7,40 @@ fetch('/voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VO
 export const opciones = { subtitulos: true, idiomaTexto: 'es', idiomaVoz: 'es' };
 export const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
-const caja = document.getElementById('sub');
+const caja = document.getElementById('sub'), RETRATOS = new Set(['evaristo', 'tizon']); // public/retratos/<quien>.webp
 let turno = 0, cortar = null, habla = null;
 /** Quién está hablando ahora, o null. */
 export const hablante = () => habla;
 const lectura = t => 1200 + t.length * 55; // ms en pantalla cuando no hay voz
 
+// La voz pasa por un analizador para mover la boca con el volumen. Sin voz grabada, la boca sigue un ritmo de sílabas.
+let ctx, analizador, muestras, conVoz = false;
+function analizar(audio) {
+  try {
+    ctx ??= new AudioContext(); if (ctx.state !== 'running') ctx.resume();
+    if (!analizador) { analizador = ctx.createAnalyser(); analizador.fftSize = 1024; muestras = new Float32Array(analizador.fftSize); analizador.connect(ctx.destination); }
+    ctx.createMediaElementSource(audio).connect(analizador); return true;
+  } catch { return false; }
+}
+/** Cuánto abrir la boca ahora, de 0 a 1. */
+export function apertura(t) {
+  if (!habla) return 0;
+  // sílabas: abre y cierra unas 5 veces por segundo, con un ritmo que no se repite igual
+  const silaba = Math.max(0, Math.sin(t * 31) * .7 + Math.sin(t * 19.3) * .5);
+  if (!conVoz) return Math.min(1, silaba);
+  analizador.getFloatTimeDomainData(muestras); let s = 0; for (const m of muestras) s += m * m;
+  return Math.min(1, Math.max(0, (Math.sqrt(s / muestras.length) - .015) * 10) * (.25 + silaba));
+}
+
 function esperar(id, t) {
   return new Promise(listo => {
     let audio, reloj;
-    const fin = () => { clearTimeout(reloj); audio?.pause(); cortar = null; listo(); };
-    const porTiempo = () => { clearTimeout(reloj); reloj = setTimeout(fin, lectura(t)); };
+    const fin = () => { clearTimeout(reloj); audio?.pause(); conVoz = false; cortar = null; listo(); };
+    const porTiempo = () => { clearTimeout(reloj); conVoz = false; reloj = setTimeout(fin, lectura(t)); };
     cortar = fin;
     if (!VOCES[opciones.idiomaVoz].has(id)) return porTiempo();
     audio = new Audio(`/voces/${opciones.idiomaVoz}/${id}.mp3`);
+    conVoz = analizar(audio) && ctx.state === 'running';
     audio.onended = fin; audio.onerror = porTiempo; audio.play().catch(porTiempo);
   });
 }
@@ -30,6 +50,7 @@ export async function decir(...ids) {
   for (const id of ids) {
     const l = LINEAS[id], t = l[opciones.idiomaTexto] ?? l.es, b = document.createElement('b');
     b.textContent = texto(l.quien) + ': '; caja.replaceChildren(b, t);
+    if (RETRATOS.has(l.quien)) { const r = new Image(); r.src = `/retratos/${l.quien}.webp`; r.alt = ''; caja.prepend(r); }
     habla = l.quien; caja.className = 'caja ' + l.quien; caja.hidden = !opciones.subtitulos;
     await esperar(id, t);
     if (mio !== turno) return;

@@ -31,7 +31,7 @@ El frente del objeto tiene que mirar hacia la cámara.
 
 ### Taller
 
-- [ ] **`tostadora`**: alto 0,5 m, 4.000 triángulos.
+- [x] **`tostadora`**: en el taller, sobre un cajón. Se puede usar: es un gag que no cambia la historia.
   > coal-fired toaster, tiny chimney, two slots, soot stains, small ember door
 - [ ] **`lampara_techo`**: se repite en el taller. Alto 0,5 m, 2.000 triángulos.
   > hanging industrial lamp, dented dark green enamel shade, single bulb, short chain

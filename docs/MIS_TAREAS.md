@@ -4,16 +4,12 @@ Conseguir ruidos
 
 Terminar voces
 
-Mas voces
+Nose que paso con la musica del menu principal, se borro, volver a poner
 
-Anotaciones de eleven labs - Voz de cientifico loco pmbvTcigLSLJPZPWD6QD
+La boca no se mueve cuando habla a camara, molesta mucho que cuando hable al user digamos se mueva, solo deberia moverse la boca
 
-Cuando habla manny o los demas su boca no se mueve
-
-El fuego de la caldera se ve por fuera
-
-Quizas dejar interactuar con otros objetos, solo como decoracion
-
-Glottis se ve bastante pixelado, mejorarlo
+Cuando se conversa vi que se mueve la boca pero es como un estiramiento, hay que hacer que se abra y cierre, simule hablar
 
 Mas assets y mas imagenes, va todo mejorando
+
+Ver mejoras que propone coderrabit

@@ -70,37 +70,37 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### En la ventanilla
 
-- [ ] `ev_hola.mp3`
+- [x] `ev_hola.mp3`
 
 ```text
 [polite] Buenas noches. Vengo a entregar este formulario.
 ```
 
-- [ ] `ev_llueve.mp3`
+- [x] `ev_llueve.mp3`
 
 ```text
 [deadpan] Un auto me salpicó al llegar. [annoyed] Venía a toda velocidad.
 ```
 
-- [ ] `ev_apuro.mp3`
+- [x] `ev_apuro.mp3`
 
 ```text
 [hopeful] ¿No puede hacer una excepción?
 ```
 
-- [ ] `ev_perdido.mp3`
+- [x] `ev_perdido.mp3`
 
 ```text
 [awkward] El formulario ya no está mojado. [pause] Ya no está, directamente.
 ```
 
-- [ ] `ev_duplicado_ya.mp3`
+- [x] `ev_duplicado_ya.mp3`
 
 ```text
 [resigned] O sea que le falta todo.
 ```
 
-- [ ] `ev_firma.mp3`
+- [x] `ev_firma.mp3`
 
 ```text
 [tired] ¿Y quién firma?
@@ -128,7 +128,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### El duplicado
 
-- [ ] `ev_archivador.mp3`
+- [x] `ev_archivador.mp3`
 
 ```text
 [muttering] "Se lo comió el perro"... "Nunca me llegó"... [pleased] Acá está: "Se lo tragó el edificio".
@@ -146,9 +146,9 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [deadpan] Ya tengo mi duplicado. No quiero abusar de las excusas.
 ```
 
-## Glottis (10 líneas)
+## Glottis (13 líneas)
 
-Voz: **falta elegir**
+Voz: `QQmx4Nv0jTzoEFw0Y993`
 
 Grandote, tierno y entusiasta. Le habla a la caldera como a una novia.
 
@@ -160,13 +160,13 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 
 ### Cae el papel
 
-- [ ] `ti_papel.mp3`
+- [x] `ti_papel.mp3`
 
 ```text
 [excited] ¡Uy! ¡La caldera me escribió una carta!
 ```
 
-- [ ] `ti_recoger.mp3`
+- [x] `ti_recoger.mp3`
 
 ```text
 [reading aloud] "Este documento no puede ser destruido, solo demorado". [dreamy] Qué romántica.
@@ -174,7 +174,7 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 
 ### La fuga de aceite
 
-- [ ] `ti_fuga_antes.mp3`
+- [x] `ti_fuga_antes.mp3`
 
 ```text
 [tender] Pierde aceite, pobrecita. Necesito algo que no se queme.
@@ -183,16 +183,16 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 - [ ] `ti_fuga_papel.mp3`
 
 ```text
-[thoughtful] Con las manos no alcanza. [curious] ¿Y el papel ese que no se puede destruir?
+[worried] Pierde y pierde. [frustrated] Ni con las dos manos la paro.
 ```
 
-- [ ] `ti_tapar.mp3`
+- [x] `ti_tapar.mp3`
 
 ```text
 [proud] Ni se quema, ni se rompe, ni se entiende. [excited] ¡Qué papel!
 ```
 
-- [ ] `ti_fuga_despues.mp3`
+- [x] `ti_fuga_despues.mp3`
 
 ```text
 [satisfied] Sequita. Ahora falta que cante.
@@ -200,22 +200,40 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 
 ### Mirando el taller
 
-- [ ] `ti_caldera.mp3`
+- [x] `ti_caldera.mp3`
 
 ```text
 [in love] Hermosa. Redonda, caliente y con mal carácter. [worried] Hoy anda un tono abajo.
 ```
 
-- [ ] `ti_banco.mp3`
+- [x] `ti_banco.mp3`
 
 ```text
 [matter-of-fact] Trapos. Probé tapar la fuga con uno y ahora tengo un trapo menos.
 ```
 
-- [ ] `ti_tostadora.mp3`
+- [x] `ti_tostadora.mp3`
 
 ```text
 [proud] Tostada de carbón, vuelta y vuelta. [whispers] La paciencia es el ingrediente secreto.
+```
+
+- [ ] `ti_tostada2.mp3`  (la tostadora, segunda vez)
+
+```text
+[excited] ¡Más alto que ayer! [proud] Mañana la ponemos en órbita.
+```
+
+- [ ] `ti_tostada3.mp3`  (la tostadora, tercera vez: una tostada sale volando)
+
+```text
+[surprised] Esa se escapó. [tender] Ya volverá cuando tenga hambre.
+```
+
+- [ ] `ti_tostar_papel.mp3`  (usar un papel con la tostadora)
+
+```text
+[shocked] ¿Tostar un papel? [whispers] No, que después la caldera se pone celosa.
 ```
 
 - [ ] `ti_no.mp3`
@@ -226,7 +244,7 @@ A huge, warm-hearted male mechanic with a deep, gravelly, booming voice. Speaks 
 
 ## Ventanillero (9 líneas)
 
-Voz: **falta elegir**
+Voz: `pmbvTcigLSLJPZPWD6QD`
 
 Burócrata eterno: monótono, lento, sin una gota de interés. Nunca levanta la voz.
 
@@ -238,19 +256,19 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 
 ### Primer intento
 
-- [ ] `ve_mojado.mp3`
+- [x] `ve_mojado.mp3`
 
 ```text
 [bored] Está mojado.
 ```
 
-- [ ] `ve_clima.mp3`
+- [x] `ve_clima.mp3`
 
 ```text
 [monotone] Para quejas por salpicaduras, llene el formulario. [pause] Seco.
 ```
 
-- [ ] `ve_apuro.mp3`
+- [x] `ve_apuro.mp3`
 
 ```text
 [flatly] Hice una en mil novecientos veintitrés. [sighs] Todavía estoy llenando los papeles.
@@ -258,7 +276,7 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 
 ### Formulario perdido
 
-- [ ] `ve_perdido.mp3`
+- [x] `ve_perdido.mp3`
 
 ```text
 [bored] Extravío. Le corresponde un duplicado.
@@ -294,4 +312,230 @@ An elderly male government clerk with a thin, dry, nasal voice. Speaks neutral L
 
 ```text
 [flatly] Eso se informa por escrito. En un formulario firmado.
+```
+
+## Pasos 4 y 5: el sello y la nota perfecta
+
+Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a gusto.
+
+### Manny
+
+- [ ] `ev_sello.mp3`
+
+```text
+[deadpan] ¿Me lo sella, al menos?
+```
+
+- [ ] `ev_bronce.mp3`
+
+```text
+[deadpan] Use el de bronce.
+```
+
+- [ ] `ev_sin_argumento.mp3`
+
+```text
+[deadpan] Con este hombre solo funcionan las reglas. Las suyas.
+```
+
+- [ ] `ev_citar.mp3`
+
+```text
+[deadpan] Según el reglamento interno...
+```
+
+- [ ] `ev_nada.mp3`
+
+```text
+[deadpan] Nada. Pensaba en voz alta.
+```
+
+- [ ] `ev_art12.mp3`
+
+```text
+[deadpan] Artículo doce: todo útil sin uso en cuarenta años es basura.
+```
+
+- [ ] `ev_queria.mp3`
+
+```text
+[deadpan] Quería que lo usara.
+```
+
+- [ ] `ev_vapor.mp3`
+
+```text
+[deadpan] Vapor seco. Me planchó el traje. Por una vez, el edificio me hizo un favor.
+```
+
+### Ventanillero
+
+- [ ] `ve_sellos.mp3`
+
+```text
+[monotone] Tengo dos sellos. El de goma dice "Rechazado". El de bronce dice "Aprobado".
+```
+
+- [ ] `ve_bronce.mp3`
+
+```text
+[monotone] El de bronce no se usa. Nunca se usó. Por eso está tan bien conservado.
+```
+
+- [ ] `ve_art9.mp3`
+
+```text
+[monotone] Nadie corrió. Acá nadie corre desde mil novecientos veintitrés.
+```
+
+- [ ] `ve_art11.mp3`
+
+```text
+[monotone] Usted no es un charco. Todavía.
+```
+
+- [ ] `ve_art13.mp3`
+
+```text
+[monotone] El artículo trece no existe. Por eso se lo respeta tanto.
+```
+
+- [ ] `ve_art12.mp3`
+
+```text
+[monotone] Cuarenta y un años. Reglamento es reglamento.
+```
+
+- [ ] `ve_bailarin.mp3`
+
+```text
+[monotone] Y yo quería ser bailarín. Siguiente.
+```
+
+- [ ] `ve_ya_no.mp3`
+
+```text
+[monotone] Sin sello no hay trámite. Y el sello ya no está. Siguiente.
+```
+
+### Glottis
+
+- [ ] `ti_tolva_ruido.mp3`
+
+```text
+[excited] ¿Y eso? La tolva se tragó algo pesado... y no lo quiere soltar.
+```
+
+- [ ] `ti_tolva.mp3`
+
+```text
+[excited] La salida de la tolva. Por acá baja todo lo que arriba no quieren.
+```
+
+- [ ] `ti_tolva_trabada.mp3`
+
+```text
+[excited] Trabada. La bisagra no gira ni a los golpes.
+```
+
+- [ ] `ti_tolva_vacia.mp3`
+
+```text
+[excited] Ya no chirría. Ni come.
+```
+
+- [ ] `ti_aceitera.mp3`
+
+```text
+[excited] Mi aceitera. Para lo que chirría, lo que se traba y lo que me mira feo.
+```
+
+- [ ] `ti_banco_vacio.mp3`
+
+```text
+[excited] Trapos y más trapos. La aceitera ya la tengo.
+```
+
+- [ ] `ti_aceitar.mp3`
+
+```text
+[excited] Un poquito de cariño y...
+```
+
+- [ ] `ti_sello.mp3`
+
+```text
+[excited] ¡Un sello de bronce! Pesadito. Y dice "Aprobado". ¡Qué optimista!
+```
+
+- [ ] `ti_valvula.mp3`
+
+```text
+[excited] La válvula de escape salta sola. Así no hay presión que aguante.
+```
+
+- [ ] `ti_valvula_sello.mp3`
+
+```text
+[excited] Justito. Ahora sí, a afinarla.
+```
+
+- [ ] `ti_valvula_lista.mp3`
+
+```text
+[excited] Firme como una roca. Una roca que dice "Aprobado".
+```
+
+- [ ] `ti_sin_presion.mp3`
+
+```text
+[excited] Así no. Con la válvula abierta se va todo por arriba.
+```
+
+- [ ] `ti_caldera_afinar.mp3`
+
+```text
+[excited] Cuando está contenta canta un la limpito. Hoy, ni eso.
+```
+
+- [ ] `ti_ronca.mp3`
+
+```text
+[excited] Ronca. Igual que mi tío.
+```
+
+- [ ] `ti_tos.mp3`
+
+```text
+[excited] ¡Salud!
+```
+
+- [ ] `ti_apaga.mp3`
+
+```text
+[excited] ¡No! ...Ah, no. Sigue viva.
+```
+
+- [ ] `ti_humo.mp3`
+
+```text
+[excited] ¡Cof! Demasiado entusiasmo.
+```
+
+- [ ] `ti_desafina.mp3`
+
+```text
+[excited] Casi. Está desafinada.
+```
+
+- [ ] `ti_chilla.mp3`
+
+```text
+[excited] ¡Mis oídos!
+```
+
+- [ ] `ti_nota.mp3`
+
+```text
+[excited] ¡Esa es! ¡La nota perfecta!
 ```

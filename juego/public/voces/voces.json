@@ -1,15 +1,34 @@
 {
 "es": {
 "ev_afiche": "«Silencio, los expedientes duermen». El mío está en coma.",
+"ev_apuro": "¿No puede hacer una excepción?",
+"ev_archivador": "«Se lo comió el perro»... «Nunca me llegó»... Acá está: «Se lo tragó el edificio».",
 "ev_archivador_antes": "Los cajones están ordenados por excusa. Todavía no necesito ninguna.",
+"ev_duplicado_ya": "O sea que le falta todo.",
+"ev_firma": "¿Y quién firma?",
+"ev_hola": "Buenas noches. Vengo a entregar este formulario.",
 "ev_inicio": "Me llovió encima. Adentro de un edificio. Y ahora resulta que el formulario tiene que estar seco.",
 "ev_inicio2": "Algo tibio tiene que haber en este pasillo.",
+"ev_llueve": "Un auto me salpicó al llegar. Venía a toda velocidad.",
 "ev_no": "Eso no tiene sentido ni para la burocracia.",
+"ev_perdido": "El formulario ya no está mojado. Ya no está, directamente.",
 "ev_puerta": "Recepción. No vuelvo ahí hasta tener el papel seco.",
 "ev_reglamento": "Reglamento interno. Artículo 12: «Todo útil sin uso en cuarenta años es basura». No voy a tomármelo como algo personal.",
 "ev_rejilla1": "Aire caliente. Un minuto acá y queda como nuevo.",
 "ev_rejilla2": "No. No, no, no. ¡Devolvémelo!",
 "ev_rejilla_despues": "Este edificio come papel. Con razón está tan gordo.",
-"ev_rejilla_mirar": "Sube un aire tibio, como de panadería. Acá algo mojado se seca enseguida."
+"ev_rejilla_mirar": "Sube un aire tibio, como de panadería. Acá algo mojado se seca enseguida.",
+"ti_banco": "Trapos. Probé tapar la fuga con uno y ahora tengo un trapo menos.",
+"ti_caldera": "Hermosa. Redonda, caliente y con mal carácter. Hoy anda un tono abajo.",
+"ti_fuga_antes": "Pierde aceite, pobrecita. Necesito algo que no se queme.",
+"ti_fuga_despues": "Sequita. Ahora falta que cante.",
+"ti_papel": "¡Uy! ¡La caldera me escribió una carta!",
+"ti_recoger": "«Este documento no puede ser destruido, solo demorado». Qué romántica.",
+"ti_tapar": "Ni se quema, ni se rompe, ni se entiende. ¡Qué papel!",
+"ti_tostadora": "Tostada de carbón, vuelta y vuelta. La paciencia es el ingrediente secreto.",
+"ve_apuro": "Hice una en 1923. Todavía estoy llenando los papeles.",
+"ve_clima": "Para quejas por salpicaduras, llene el formulario. Seco.",
+"ve_mojado": "Está mojado.",
+"ve_perdido": "Extravío. Le corresponde un duplicado."
 }
 }

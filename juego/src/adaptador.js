@@ -256,15 +256,35 @@ function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
 }
 
 /**
+ * Boca: agrega a la malla un morph que baja la mandíbula girándola sobre una bisagra detrás de la boca.
+ * Todo en fracciones de la altura: `linea` es la comisura (lo de abajo se mueve), `menton` el límite inferior,
+ * `ancho` la mitad del ancho de la boca, `fondo` cuánto de la cabeza, desde el frente hacia atrás, entra en la mandíbula, `abre` el ángulo máximo.
+ * Con ?boca en la URL las bocas quedan abiertas del todo, para ajustar esto.
+ */
+function hacerBoca(geo, J, H, { linea, menton, ancho = .1, fondo = .6, abre = .35 }) {
+  const P = geo.attributes.position, cx = J.head.x, yl = linea * H, yb = menton * H;
+  let frente = -Infinity; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - cx) < ancho * H && P.getY(i) > yb && P.getY(i) < yl) frente = Math.max(frente, P.getZ(i));
+  const atras = J.head.z, zc = frente - (frente - atras) * fondo, zh = atras, d = new Float32Array(P.count * 3), b = .008 * H; // borde corto: la mandíbula gira entera, no se estira
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+    const w = suave((yl - y) / b) * suave((y - yb) / b + 1) * suave((z - zc) / b) * suave((ancho * H - Math.abs(x - cx)) / b); if (!w) continue;
+    const a = -abre * w, dy = y - yl, dz = z - zh, c = Math.cos(a), s = Math.sin(a);
+    d[i * 3 + 1] = dy * c + dz * s - dy; d[i * 3 + 2] = -dy * s + dz * c - dz;
+  }
+  geo.morphAttributes.position = [new THREE.Float32BufferAttribute(d, 3)]; geo.morphTargetsRelative = true;
+}
+
+/**
  * Sustituye la malla de `gltf` por `objeto` conservando esqueleto y clips.
  * Devuelve { clips, escala }: la velocidad de marcha hay que multiplicarla por `escala`.
  */
-export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste } = {}) {
+export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca } = {}) {
   const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
   raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
   let geo = unir(objeto, altura); if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
   const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
   for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
+  if (boca) hacerBoca(geo, J, altura, boca);
 
   // reposo original
   const P = n => hueso[n].getWorldPosition(new THREE.Vector3()), base = {}, giro = {}, caderaAntes = hueso.hips.position.clone();

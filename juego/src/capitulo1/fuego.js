@@ -1,6 +1,9 @@
 import * as THREE from 'three';
-/** Fuego visto por la mirilla de la caldera: llamas que suben, más oscuras hacia el borde, y un resplandor alrededor. */
-export function crearFuego(scene, { x, y, z, r = .24, achatado = .8 }) {
+/**
+ * Fuego visto por la boca de la caldera: llamas que suben, más oscuras hacia el borde, y un resplandor suave en la puerta.
+ * (x, y, z) es el fondo del hueco, donde van las llamas; `boca`, la z de la cara de la puerta, donde va el resplandor.
+ */
+export function crearFuego(scene, { x, y, z, r = .24, achatado = .8, boca = z + .15 }) {
   const ruido = `float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
     float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * n(p); p = p * 2.03 + 17.; a *= .5; } return s; }`;
@@ -21,11 +24,11 @@ export function crearFuego(scene, { x, y, z, r = .24, achatado = .8 }) {
       }`,
   });
   const mirilla = new THREE.Mesh(new THREE.PlaneGeometry(r * 2, r * 2 * achatado), llamas); mirilla.position.set(x, y, z); scene.add(mirilla);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(r * 7, r * 6), new THREE.ShaderMaterial({
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(r * 3.4, r * 3), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { k: { value: 1 } },
     vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: 'varying vec2 u; uniform float k; void main(){ float d = length((u - .5) * vec2(1., 1.15)) * 2.; gl_FragColor = vec4(vec3(1., .42, .12) * pow(max(0., 1. - d), 2.6) * .32 * k, 1.); }',
-  })); halo.position.set(x, y, z + .02); halo.renderOrder = 11; scene.add(halo);
+    fragmentShader: 'varying vec2 u; uniform float k; void main(){ float d = length((u - .5) * vec2(1., 1.15)) * 2.; gl_FragColor = vec4(vec3(1., .42, .12) * pow(max(0., 1. - d), 2.6) * .22 * k, 1.); }',
+  })); halo.position.set(x, y, boca + .01); halo.renderOrder = 11; scene.add(halo);
   return { actualizar(t, f) { llamas.uniforms.t.value = t; llamas.uniforms.brillo.value = .92 + f * .12; halo.material.uniforms.k.value = .85 + f * .3; } };
 }
 

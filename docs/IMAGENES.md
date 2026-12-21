@@ -68,9 +68,9 @@ Miniaturas de 800 × 450, sin texto.
 
 ## Dentro del juego
 
-- [ ] **`carga`**: para mostrar mientras carga, cuando no hay video. 1920 × 1080.
+- [x] **`carga`**: para mostrar mientras carga, cuando no hay video. 1920 × 1080.
   > an hourglass made of small bones with marigold petals instead of sand, centered, black background, single amber spotlight
-- [ ] **`retrato_manny`** y **`retrato_glottis`**: para los diálogos y el inventario. 512 × 512, mismo encuadre y misma luz en las dos.
+- [x] **`retrato_manny`** y **`retrato_glottis`**: para los diálogos y el inventario. 512 × 512, mismo encuadre y misma luz en las dos.
   > head and shoulders portrait, looking slightly to the side, plain dark teal background
 
   Como referencia, adjuntar una captura de cada personaje tomada en el simulador, para que coincidan con los modelos.

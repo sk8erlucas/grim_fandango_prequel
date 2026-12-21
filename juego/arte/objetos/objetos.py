@@ -3,7 +3,8 @@ Uso: blender -b --factory-startup -P objetos.py -- <carpeta con las descargas> <
 import bpy, bmesh, glob, os, subprocess, sys
 # nombre: (parte del nombre de la descarga, triángulos, lado de las texturas)
 OBJETOS = {'archivador': ('Vintage_Filing_Cabinet', 6000, 1024), 'lampara_pared': ('Wall_Lamp', 4000, 512),
-           'rejilla': ('Floor_Grate', 9000, 1024), 'banco_trabajo': ('Workbench', 10000, 1024)}
+           'rejilla': ('Floor_Grate', 9000, 1024), 'banco_trabajo': ('Workbench', 10000, 1024),
+           'tostadora': ('toaster_3d', 6000, 1024)}
 descargas, salida, *pedidos = sys.argv[sys.argv.index('--') + 1:]
 
 def abrir_rejilla(o):

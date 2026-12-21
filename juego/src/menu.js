@@ -1,4 +1,3 @@
-import { PERSONAJES } from './personajes.js';
 import { crearMusica } from './musica.js';
 
 // Los capítulos sin `url` todavía no se pueden jugar.
@@ -8,7 +7,6 @@ const CAPITULOS = [
   { nombre: 'El primer encargo de LeMans' },
   { nombre: 'El día antes' },
 ];
-const PRESENTACION = { evaristo: 'Necesita hacer un trámite', tizon: 'Cuida las calderas', ventanillero: 'Rechaza papeles mojados', nilda: 'Personaje de prueba' };
 
 // ---- opciones ----
 const secciones = [...document.querySelectorAll('section')];
@@ -18,7 +16,6 @@ function boton(destino, titulo, { nota, ir, ver, clase = '' }) {
   if (ir) b.dataset.ir = ir; if (ver) b.dataset.ver = ver; b.disabled = !ir && !ver; document.getElementById(destino).append(b);
 }
 CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? 'Primer tramo jugable' : 'Próximamente', ir: c.url }));
-for (const p of PERSONAJES) boton('simulador', p.nombre, { nota: PRESENTACION[p.archivo], ir: `/simulador.html?personaje=${p.archivo}` });
 for (const s of secciones.slice(1)) boton(s.id, 'Volver', { ver: 'inicio', clase: 'volver' });
 
 // el huesito marca una sola opción: al pasar el mouse por una, pasa a ser la elegida
@@ -29,7 +26,7 @@ addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
-const musica = crearMusica('/audio/menu.mp3', () => {}, .55);
+const musica = crearMusica('/audio/menu.mp3', si => { document.getElementById('musica').textContent = `· M: música ${si ? 'sí' : 'no'}`; }, .55, 'musica_menu');
 
 // ---- Jugar: se va el menú y queda solo el fondo, que es el primer cuadro del video ----
 const FUNDIDO = 1200; let saliendo = false;
@@ -50,6 +47,7 @@ addEventListener('pageshow', e => { if (e.persisted && saliendo) location.reload
 addEventListener('keydown', e => {
   if (saliendo) return e.preventDefault();
   if (e.code === 'Escape') return ver('inicio');
+  if (e.code === 'KeyM' && !e.repeat) return musica.alternar();
   const paso = { ArrowDown: 1, ArrowUp: -1 }[e.code]; if (!paso) return;
   e.preventDefault(); const b = botones(), i = b.indexOf(document.activeElement); b[(i + paso + b.length) % b.length].focus();
 });

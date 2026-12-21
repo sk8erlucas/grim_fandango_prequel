@@ -6,6 +6,7 @@ import { adaptar, cargarMalla } from './adaptador.js';
 // Con `malla`, el .glb aporta esqueleto y clips, y el aspecto sale de otro modelo (ver adaptador.js):
 //   altura en metros; giro en radianes si no mira a +Z; ajuste: { cuello, entrepierna, huesos: { forearmL: [x, y, z] } }
 //   en fracciones de la altura, para corregir lo que se estime mal; ajuste.corte separa mangas pegadas al cuerpo. Con ?huesos en la URL se ve el esqueleto.
+//   boca: dónde está la mandíbula, para que se mueva al hablar (ver hacerBoca en adaptador.js).
 export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk: 1.6, run: 1.3 }, malla: {
   carpeta: '/personajes/evaristo/malla', altura: 1.5, giro: 0,
   ajuste: {
@@ -20,26 +21,10 @@ export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk:
 } };
 // Glottis no tiene .glb propio: `esqueleto` dice de qué personaje toma huesos y clips.
 export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo', zancada: { walk: 1.5, run: 1.2 }, malla: {
-  carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0,
-  ajuste: {
-    cuello: .7, entrepierna: .2,
-    huesos: {
-      hips: [.005, .25, -.09], spine: [.005, .34, -.09], chest: [.005, .5, -.1], neck: [.005, .69, -.06], head: [.005, .74, -.03], coronilla: [.005, .8, .2],
-      thighL: [.115, .24, -.1], shinL: [.13, .15, -.095], footL: [.145, .055, -.1], puntaL: [.15, .02, 0],
-      thighR: [-.105, .24, -.1], shinR: [-.12, .15, -.095], footR: [-.135, .055, -.1], puntaR: [-.14, .02, 0],
-      upperarmL: [.25, .67, -.14], forearmL: [.39, .56, -.19], handL: [.37, .53, -.07], dedosL: [.3, .53, .07],
-      upperarmR: [-.24, .67, -.14], forearmR: [-.37, .55, -.15], handR: [-.365, .45, -.16], dedosR: [-.3, .31, -.19],
-    },
-    suavizar: 3, faldon: [.185, .25],
-    // la mano izquierda apoya en el saco: sin el corte lo arrastra al moverse
-    corte: { hombro: .6, linea: {
-      L: [[.25, .4], [.395, .4], [.41, .25], [.45, .25], [.49, .232], [.58, .232], [.64, .24], [.7, .245]],
-      R: [[.25, .4], [.27, .4], [.29, .232], [.46, .25], [.58, .25], [.64, .24], [.7, .245]],
-    } },
-  },
+  carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true,
 } };
 // Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
-export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true } };
+export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .86, menton: .8, ancho: .06, abre: .5 } } };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },
@@ -78,6 +63,8 @@ export async function cargarPersonaje(ficha, scene) {
   if (guia) { guia.material.depthTest = false; scene.add(guia); }
   for (const n of ['saludar', ...GESTOS]) if (acc[n]) { acc[n].setLoop(THREE.LoopOnce); acc[n].clampWhenFinished = true; } acc.idle.play(); scene.add(obj);
   let actual = 'idle', termino = false; mixer.addEventListener('finished', () => { termino = true; });
+  const morph = []; obj.traverse(o => { if (o.morphTargetInfluences) morph.push(o.morphTargetInfluences); });
+  const abierta = new URLSearchParams(location.search).has('boca');
   return {
     ficha, obj, vel, get actual() { return actual; },
     animar(n) {
@@ -87,6 +74,8 @@ export async function cargarPersonaje(ficha, scene) {
       a.play(); de.crossFadeTo(a, .22, false); actual = n;
     },
     duracion: n => acc[n].getClip().duration,
+    /** Abre la boca de 0 (cerrada) a 1. */
+    boca(n) { for (const m of morph) m[0] = abierta ? 1 : n; },
     /** posición en el mundo de la mano derecha */
     mano: v => obj.getObjectByName('handR').localToWorld(v.set(0, .09, 0)),
     /** avanza la animación; devuelve true cuando termina un gesto */
