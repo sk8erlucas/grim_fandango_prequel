@@ -12,9 +12,8 @@ Manny necesita que su formulario esté **seco, firmado y sellado**. Glottis nece
 
 | Regla | Decisión |
 |---|---|
-| Cuándo | Libre, con `Tab`, salvo en diálogos y escenas |
-| Desbloqueo | Al caer el formulario por la rejilla; ese primer cambio es automático |
-| Cambios forzados | Solo ese primero y el cruce final |
+| Cuándo | Por ahora, solo en momentos de la historia: al caer el formulario, al tapar la fuga, al tirar el sello por la tolva y al lograr la nota perfecta. Sin `Tab` |
+| Cambios forzados | Todos, mientras la historia sea lineal |
 | Transición | La cámara baja o sube por el conducto, como en un corte del edificio (1,5 s) |
 | El que no se controla | Sigue con su rutina y no avanza ni pierde nada: no hay tiempo límite |
 | Aviso | Si algo cambió del otro lado, se enciende una lamparita en la esquina y se oye por el conducto |
@@ -185,7 +184,7 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Orden de construcción
 
-1. **Hecho:** pasillo y taller con cajas grises, cambio con `Tab`, transición y pasos 1 a 3 (sin recepción ni burócrata).
+1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 5 (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Sello, tolva, aceitera, válvula y palancas son geometría provisoria.
 2. Interacción, inventario y diálogos.
 3. Pasos 1 a 8 completos, todavía con cajas.
 4. Reemplazo por los modelos de Meshy.

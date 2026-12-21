@@ -21,7 +21,7 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con cuatro personajes para probar, cámaras fijas y música. Del Capítulo 1 hay un primer tramo jugable: el cambio entre personajes y los tres primeros puzles. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
+Prototipo temprano: un pueblo nocturno para recorrer, con cuatro personajes para probar, cámaras fijas y música. Del Capítulo 1 hay jugables los cinco primeros pasos: el formulario, la fuga, el duplicado, el artículo 12 y la nota perfecta. El cambio de personaje ocurre solo, en los momentos de la historia. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
 
 **Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay subtítulos en español y las primeras voces de Manny.
 
@@ -33,7 +33,7 @@ Hace falta [Node.js](https://nodejs.org/).
     npm install
     npm run dev
 
-Abrí `http://localhost:5173/`. Desde el menú se puede jugar desde el principio, elegir capítulo o entrar al simulador (la aldea, con el personaje que elijas).
+Abrí `http://localhost:5173/`. Desde el menú se puede jugar desde el principio, elegir capítulo o ver los créditos. El simulador (la aldea, con el personaje que elijas) sigue en `/simulador.html`.
 
 Controles del simulador:
 
@@ -58,5 +58,6 @@ Controles del simulador:
 - Voces: generadas con [ElevenLabs](https://elevenlabs.io/).
 - Música del menú: "Jazz", de lnplusmusic (Pixabay).
 - Música del Capítulo 1: "Cool Jazz", de [aurec](https://pixabay.com/es/users/aurec-54643893/) (Pixabay).
+- Sonidos (ambientes, pasos, fuego y aire): [Pixabay](https://pixabay.com/).
 - Tipografía del menú: [Limelight](https://fonts.google.com/specimen/Limelight), licencia SIL Open Font.
 - Los próximos modelos hechos con Meshy se sumarán a esta lista.

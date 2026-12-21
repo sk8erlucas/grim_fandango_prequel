@@ -22,10 +22,11 @@ body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Geo
 #aviso{right:28px;top:24px;display:flex;align-items:center;gap:10px}#aviso i{width:16px;height:16px;border-radius:50%;background:#f5a21b;box-shadow:0 0 16px 5px #f5a21b;animation:p 1s infinite alternate}
 @keyframes p{to{opacity:.35}}@media(prefers-reduced-motion:reduce){#aviso i{animation:none}#mochila{animation:none}#objetos img{transition:none}}
 #intro{position:fixed;inset:0;background:#000;transition:opacity .5s}#intro.sale{opacity:0;pointer-events:none}#intro video{width:100%;height:100%;object-fit:contain;display:block}#intro button{position:absolute;font:inherit;color:inherit;background:#101a2bd9;border:1px solid #f5a21b66;border-radius:6px;padding:9px 18px;cursor:pointer}#intro button:hover,#intro button:focus-visible{background:#f5a21b;color:#1a1420;outline:none}#intro button{background:none;border:0;text-shadow:0 0 3px #000,0 0 12px #000}#intro button:hover,#intro button:focus-visible{background:none;color:#f5a21b}#saltar{right:20px;bottom:16px}#ver{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px!important}
+#opciones{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;min-width:280px;padding:14px 18px;background:#101a2bd9;border:1px solid #f5a21b66;border-radius:10px}#opciones button{font:inherit;font-size:20px;color:inherit;text-align:left;background:none;border:0;padding:4px 8px;border-radius:6px;cursor:pointer;text-shadow:0 1px 3px #000}#opciones button:hover,#opciones button:focus-visible{background:#f5a21b;color:#1a1420;outline:none}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="inv" class="caja"></div><div id="objetivo" class="caja"></div><div id="aviso" class="caja" hidden><i></i><span></span></div>
-<div id="etiqueta" class="caja" hidden></div><div id="sub" class="caja" role="status" aria-live="polite" hidden></div>
+<div id="etiqueta" class="caja" hidden></div><div id="opciones" hidden></div><div id="sub" class="caja" role="status" aria-live="polite" hidden></div>
 <div id="mochila" role="dialog" aria-modal="true" aria-labelledby="mtitulo" hidden><div><h2 id="mtitulo"></h2><div id="objetos"></div><p id="mdetalle"></p></div></div>
 <div id="cargando" class="caja">Cargando…</div>
 <div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitulo" hidden><div><h1 id="ptitulo"></h1><div id="ptexto"></div><button id="seguir"></button><button id="salir"></button></div></div>

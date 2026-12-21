@@ -19,7 +19,7 @@ export const SALAS = {
       { x: [.7, 3.3], pos: [.3, 6.35, 3.2], mira: [2.05, 5.8, -.8] },
       { x: [3.3, 9], pos: [2.1, 6.65, 1.9], mira: [4.45, 6.15, -.75] },
     ] },
-  taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1.05], [3.7, 6.3, -3.9, -2.95], [6.5, 7.8, -1.4, -.2]],
+  taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1.05], [3.7, 6.3, -3.9, -2.95], [6.5, 7.8, -1.4, -.2], [-6.15, -5.35, -1.5, -1.1]],
     camaras: [
       { x: [-9, -1.5], pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] },
       { x: [-1.5, 3], pos: [3.2, 2.7, 4.4], mira: [.5, 1.05, -1.2] },
@@ -187,6 +187,56 @@ export async function crearEdificio(scene, renderer) {
     if (quietas === 2) { salto = null; s.listo(); }
   }
 
+  // ======== paso 4 y 5: sellos, tolva, aceitera, válvula y palancas (geometría propia, hasta que lleguen los modelos) ========
+  /** Sello de oficina: base rectangular, cuello y mango redondo. */
+  function crearSello(base, mango, k = 1) {
+    const g = new THREE.Group(), p = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y * k; o.castShadow = true; g.add(o); return o; };
+    p(new RoundedBoxGeometry(.12 * k, .035 * k, .08 * k, 2, .008 * k), base, .018); p(new THREE.CylinderGeometry(.012 * k, .018 * k, .07 * k, 12), mango, .07);
+    p(new THREE.SphereGeometry(.03 * k, 16, 12), mango, .12); scene.add(g); return g;
+  }
+  const goma = mat('#6e1f17', { roughness: .7 }), madera2 = mat('#3a2416', { roughness: .6 });
+  const selloGoma = crearSello(goma, madera2); selloGoma.position.set(4.3, 6.115, -.5);
+  const selloBronce = crearSello(G.bronce, G.bronce); selloBronce.position.set(5.12, 6.115, -.52);
+  const telaraña = new THREE.Mesh(new THREE.CircleGeometry(.07, 8), new THREE.MeshBasicMaterial({ color: '#d8d2c0', transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false }));
+  telaraña.position.set(0, .1, .03); selloBronce.add(telaraña);
+  // boca de la tolva en la pared de atrás de la ventanilla
+  box(.36, .3, .04, G.hierro, 5.3, 6.55, F + .06); box(.3, .24, .02, G.negro, 5.3, 6.55, F + .08); box(.4, .04, .06, G.bronce, 5.3, 6.72, F + .07);
+  // salida de la tolva en el taller: un caño inclinado que baja de la pared con una tapa abisagrada
+  const TOLVA = { x: 1, y: 2.05, z: -3.35 }, chapaVieja = chapa('#5b4a3a', .6, 1.4);
+  { const c = box(.62, 1.6, .5, chapaVieja, TOLVA.x, TOLVA.y + .78, -3.62); c.rotation.x = .25; box(.68, .06, .56, G.hierro, TOLVA.x, TOLVA.y + .02, -3.42).rotation.x = .25; }
+  const tapa = new THREE.Group(); tapa.position.set(TOLVA.x, TOLVA.y + .02, TOLVA.z + .04); scene.add(tapa);
+  { const t = box(.6, .5, .03, chapa('#6a3d26', .6, .5), 0, -.25, 0, tapa); t.castShadow = true; for (const s of [-1, 1]) box(.06, .08, .06, G.hierro, s * .24, 0, -.01, tapa); }
+  tapa.rotation.x = .12;
+  // aceitera en el banco
+  const aceitera = new THREE.Group(); aceitera.position.set(4.25, .98, -3.18); scene.add(aceitera);
+  { const cob = G.cobre, o = pon(new THREE.CylinderGeometry(.07, .09, .12, 20), cob, 0, .06, 0, aceitera); pon(new THREE.ConeGeometry(.07, .08, 20), cob, 0, .16, 0, aceitera);
+    const pico = pon(new THREE.CylinderGeometry(.006, .012, .26, 8), cob, .09, .22, 0, aceitera); pico.rotation.z = -1.05; o.castShadow = true; }
+  // válvula de escape sobre un caño que sale de la caldera; el brazo salta solo hasta que algo lo sujeta
+  const VALV = { x: -1.95, y: 2.35, z: -2.05 };
+  cano(.06, 1.1, G.hierro, VALV.x, VALV.y - .55, VALV.z); cano(.06, .5, G.hierro, VALV.x - .25, 1.8, VALV.z, 'x'); pon(new THREE.SphereGeometry(.11, 18, 12), G.bronce, VALV.x, VALV.y, VALV.z);
+  const brazo = new THREE.Group(); brazo.position.set(VALV.x, VALV.y + .1, VALV.z); scene.add(brazo);
+  box(.55, .035, .04, G.hierro, .26, 0, 0, brazo); pon(new THREE.SphereGeometry(.035, 12, 8), G.bronce, 0, 0, 0, brazo);
+  const selloValvula = crearSello(G.bronce, G.bronce); selloValvula.visible = false; brazo.add(selloValvula); selloValvula.position.set(.44, .018, 0);
+  // palancas de carbón y aire, en un tablero al costado de la caldera
+  const tablero = { x: -5.75, z: -1.25 }; box(.7, 1.1, .12, chapa('#2d3b35', .7, 1.1), tablero.x, .9, tablero.z);
+  const palancas = ['carbon', 'aire'].map((n, i) => {
+    const x = tablero.x - .15 + i * .3, g = new THREE.Group(); g.position.set(x, .75, tablero.z + .1); scene.add(g);
+    pon(new THREE.CylinderGeometry(.018, .018, .42, 10), G.hierro, 0, .21, 0, g); pon(new THREE.SphereGeometry(.04, 12, 8), i ? G.bronce : mat('#8a2a1a', { roughness: .5 }), 0, .43, 0, g);
+    lamina(.22, .07, cartel(.22, .07, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, w, h) => letra(c, n === 'carbon' ? 'CARBÓN' : 'AIRE', w / 2, h * .55, h * .6)), x, 1.33, tablero.z + .065);
+    return g;
+  });
+  // vapor: bocanadas blancas que suben y se abren
+  const nube = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#ffffffcc'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const bocanadas = [];
+  function soplar(x, y, z, { n = 1, fuerza = 1, tam = .25 } = {}) {
+    for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: nube, transparent: true, depthWrite: false, opacity: .5 })); s.position.set(x + (Math.random() - .5) * .2, y, z + (Math.random() - .5) * .2); s.userData = { v: (.8 + Math.random() * .6) * fuerza, t: 0, vida: 1.2 + Math.random() * .6, tam }; scene.add(s); bocanadas.push(s); }
+  }
+  let chorro = 0, palancaAnim = {}, temblor = 0, tiempoTemblor = 0, rejillaVapor = 0;
+  const selloPiso = crearSello(G.bronce, G.bronce); selloPiso.visible = false;
+  const animaciones = [], animar = (seg, f) => new Promise(listo => animaciones.push({ t: 0, seg, f, listo }));
+  /** Lleva un objeto de `a` a `b` en `seg` segundos, en arco de `alto` metros, girando `giro`. */
+  const mover = (o, a, b, seg, alto = 0, giro = 0) => animar(seg, k => { o.position.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * alto * (alto > 0 ? .3 : 0), a[2] + (b[2] - a[2]) * k); o.rotation.z = giro * k + (alto ? k * 4 : 0); });
+
   // conducto que baja de la rejilla
   box(.9, 1.5, .7, chapa('#59605e', .9, 1.5), DUCTO.x, 3.95, DUCTO.z); box(1, .07, .8, G.hierro, DUCTO.x, 3.22, DUCTO.z); box(.98, .05, .78, G.hierro, DUCTO.x, 3.95, DUCTO.z); box(.8, .01, .6, G.negro, DUCTO.x, 3.18, DUCTO.z);
 
@@ -227,8 +277,37 @@ export async function crearEdificio(scene, renderer) {
       return new Promise(listo => { salto = { t: 0, vuelos, listo }; });
     },
     get temblando() { return !!salto && salto.t < TIEMBLA; },
+    /** El ventanillero tira el sello de bronce por la tolva: vuela del mostrador a la boca de la pared. */
+    tirarSello: () => mover(selloBronce, [5.12, 6.115, -.52], [5.3, 6.55, F + .1], .7, 1.1).then(() => { selloBronce.visible = false; }),
+    /** Abajo: la tapa de la tolva se abre y el sello cae al piso. */
+    async abrirTolva() {
+      await animar(.5, k => { tapa.rotation.x = .12 - k * 1.25; });
+      selloPiso.visible = true; await mover(selloPiso, [TOLVA.x, TOLVA.y - .1, TOLVA.z + .05], [TOLVA.x, 0, TOLVA.z + .55], .45, -.2);
+      await animar(.6, k => { tapa.rotation.x = -1.13 + k * 1.25; });
+    },
+    tolva: { ...TOLVA },
+    /** El sello que cayó de la tolva, para levantarlo. */
+    levantarSello() { selloPiso.visible = false; },
+    tomarAceitera() { aceitera.visible = false; },
+    /** El sello sujeta el brazo de la válvula. */
+    sujetarValvula() { selloValvula.visible = true; brazo.rotation.z = 0; },
+    /** Mueve una palanca a 0, 1 o 2. */
+    palanca(i, pos) { palancaAnim[i] = (pos - 1) * .55; },
+    /** Lo que hace la caldera al probar una combinación: `tiembla` 0 a 1 y vapor si `canta`. */
+    caldera(tiembla, canta = false) { chorro = canta ? 3.5 : 0; temblor = tiembla; tiempoTemblor = 1.6; if (tiembla > .6) soplar(-3.5, 3.4, -2.4, { n: 6, tam: .5 }); },
+    /** Vapor seco subiendo por la rejilla del pasillo. */
+    vaporRejilla(seg = 3) { rejillaVapor = seg; },
+
     actualizar(t, camara) {
       const dt = Math.min(.1, t - (this.antes ?? t)); this.antes = t; if (salto) tostar(t, dt);
+      for (const a of [...animaciones]) { a.t = Math.min(1, a.t + dt / a.seg); a.f(a.t); if (a.t === 1) { animaciones.splice(animaciones.indexOf(a), 1); a.listo(); } }
+      // la válvula salta sola mientras nada la sujete, con un soplido de vapor
+      if (!selloValvula.visible) { const v = (t % 2.3) < .25; brazo.rotation.z = v ? .35 + Math.sin(t * 60) * .05 : brazo.rotation.z * .9; if (v && Math.random() < .3) soplar(VALV.x + .2, VALV.y + .15, VALV.z, { fuerza: .7, tam: .15 }); }
+      palancas.forEach((g, i) => { g.rotation.x += ((palancaAnim[i] ?? -.55) - g.rotation.x) * Math.min(1, dt * 12); });
+      if (tiempoTemblor > 0) { tiempoTemblor -= dt; const a = temblor * .012 * Math.min(1, tiempoTemblor); caldera.position.set(-3.5 + Math.sin(t * 70) * a, Math.abs(Math.sin(t * 53)) * a, -2.4); }
+      if (chorro > 0) { chorro -= dt; if (Math.random() < .6) soplar(VALV.x + .1, VALV.y + .25, VALV.z, { fuerza: 1.6, tam: .3 }); if (Math.random() < .4) soplar(DUCTO.x, 3.3, DUCTO.z, { fuerza: 1.4, tam: .35 }); }
+      if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45 }); }
+      for (const b of [...bocanadas]) { const u = b.userData; u.t += dt; b.position.y += u.v * dt; const k = u.t / u.vida; b.scale.setScalar(u.tam * (1 + k * 2.5)); b.material.opacity = .45 * (1 - k); if (k >= 1) { scene.remove(b); b.material.dispose(); bocanadas.splice(bocanadas.indexOf(b), 1); } }
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco
       goteo.actualizar(t); fuegoCaldera.actualizar(t, f); fuego.intensity = 12 + f * 1.8;
       tibia.intensity = 2 + Math.sin(t * 1.7) * .35; pozo.emissiveIntensity = .7 + Math.sin(t * 1.7) * .15; calor.actualizar(t, camara);

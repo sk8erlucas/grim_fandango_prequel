@@ -21,6 +21,7 @@ button:hover:enabled::before,button:focus-visible::before{opacity:1;transform:no
 button:disabled{cursor:default;color:#b9ae97}button:disabled b{font-size:24px}
 .volver{margin-top:16px}.volver b{font-size:22px}.volver::before{top:9px}
 footer{margin-top:34px;font-size:14px;color:#cfc3a8}
+.lista{max-height:52vh;overflow:auto;padding-right:8px;font-size:15px}.lista p{max-width:52ch;margin:0 0 10px}.lista b{font-weight:400;color:var(--ambar)}.lista a{color:var(--hueso)}.lista a:hover,.lista a:focus-visible{color:var(--ambar)}.lista .aviso{font-size:13px;color:#cfc3a8}
 @media(max-width:700px){main{padding:32px 28px}#escena img{width:100%}#escena::after{background:#0b0d10b8}}
 body,main{transition:opacity .9s,background-color .9s}#escena::after{transition:opacity .8s .35s}.sale{background:#000;overflow:hidden}.sale main,.sale #escena::after{opacity:0;pointer-events:none}
 @view-transition{navigation:auto}
@@ -29,9 +30,20 @@ body,main{transition:opacity .9s,background-color .9s}#escena::after{transition:
 <div id="escena"><img src="/menu/fondo.jpg" alt=""></div>
 <main>
 <section id="inicio"><h1><img src="/menu/titulo.webp" width="1200" height="430" alt="Grim Fandango - La precuela"></h1><svg class="adorno" aria-hidden="true"></svg>
-<button id="jugar" data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="simulador"><b>Simulador</b></button></section>
+<button id="jugar" data-ir="/capitulo1.html?intro"><b>Jugar</b></button><button data-ver="capitulos"><b>Elegir capítulo</b></button><button data-ver="creditos"><b>Créditos</b></button></section>
 <section id="capitulos" hidden><h2>Elegir capítulo</h2><svg class="adorno" aria-hidden="true"></svg></section>
-<section id="simulador" hidden><h2>Simulador</h2><svg class="adorno" aria-hidden="true"></svg><p>Recorre la aldea y prueba cómo se mueve cada personaje.</p></section>
-<footer>Tributo hecho por fans, sin fines de lucro.</footer>
+<section id="creditos" hidden><h2>Créditos</h2><svg class="adorno" aria-hidden="true"></svg>
+<div class="lista">
+<p><b>Un proyecto de</b> <a href="https://github.com/sk8erlucas" target="_blank" rel="noopener">sk8erlucas</a> · código en <a href="https://github.com/sk8erlucas/grim_fandango_prequel" target="_blank" rel="noopener">github.com/sk8erlucas/grim_fandango_prequel</a></p>
+<p><b>Modelos 3D y texturas</b> de los personajes y del escenario: generados con <a href="https://www.meshy.ai/" target="_blank" rel="noopener">Meshy</a> y adaptados para el juego.</p>
+<p><b>Voces</b>: generadas con <a href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs</a>.</p>
+<p><b>Imágenes</b> del título, papeles, inventario, retratos, afiches y pantalla de carga: generadas con IA.</p>
+<p><b>Música</b>: «Jazz», de lnplusmusic, y «Cool Jazz», de aurec, en <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a>.</p>
+<p><b>Sonidos</b>: ambientes, pasos, fuego y aire, de <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a>.</p>
+<p><b>Tipografía</b>: <a href="https://fonts.google.com/specimen/Limelight" target="_blank" rel="noopener">Limelight</a>, licencia SIL Open Font.</p>
+<p><b>Hecho con</b> <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a> y <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a>.</p>
+<p class="aviso">Tributo hecho por fans, sin fines de lucro, a <i>Grim Fandango</i> (LucasArts, 1998). No es un producto oficial ni está afiliado a Lucasfilm, Disney ni Double Fine. <i>Grim Fandango</i>, sus personajes y sus marcas pertenecen a sus dueños.</p>
+</div></section>
+<footer>Tributo hecho por fans, sin fines de lucro. <span id="musica"></span></footer>
 </main>
 <script type="module" src="/src/menu.js"></script></body></html>

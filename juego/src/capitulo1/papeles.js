@@ -60,6 +60,29 @@ const DIBUJOS = {
     for (const [a, b, c, d, f] of [[0, 268, 600, 266, 1], [0, 534, 600, 536, 1], [540, 800, 600, 730, 1.3]]) pliegue(g, a, b, c, d, f);
   },
 };
+/** Brillo metálico vertical para objetos redondeados. */
+const metal = (g, x0, x1, oscuro, medio, claro) => { const d = g.createLinearGradient(x0, 0, x1, 0); d.addColorStop(0, oscuro); d.addColorStop(.35, claro); d.addColorStop(.55, medio); d.addColorStop(1, oscuro); return d; };
+// Objetos que no son papeles: mismo lienzo de 600 × 800, fondo transparente.
+Object.assign(DIBUJOS, {
+  sello(g) {
+    g.fillStyle = '#0006'; g.beginPath(); g.ellipse(300, 700, 200, 34, 0, 0, 7); g.fill();
+    g.fillStyle = metal(g, 110, 490, '#5a3a14', '#a9803a', '#f1d08a'); g.beginPath(); g.roundRect(110, 520, 380, 150, 18); g.fill(); // base
+    g.fillStyle = '#3a2410'; g.fillRect(110, 640, 380, 30); g.fillStyle = '#e6c276'; g.font = 'bold 34px Georgia, serif'; g.textAlign = 'center'; g.fillText('APROBADO', 300, 610);
+    g.fillStyle = metal(g, 250, 350, '#5a3a14', '#a9803a', '#f1d08a'); g.beginPath(); g.moveTo(260, 520); g.lineTo(275, 330); g.lineTo(325, 330); g.lineTo(340, 520); g.fill(); // cuello
+    const r = g.createRadialGradient(270, 220, 10, 300, 260, 120); r.addColorStop(0, '#fbe3a8'); r.addColorStop(.5, '#b98a42'); r.addColorStop(1, '#4a2e10'); g.fillStyle = r; g.beginPath(); g.arc(300, 260, 110, 0, 7); g.fill(); // mango
+    g.strokeStyle = '#ffffff55'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(300, 260); g.lineTo(300 + Math.cos(i * .7) * 150, 260 + Math.sin(i * .7) * 150); g.stroke(); } // telaraña
+    g.beginPath(); for (const k of [50, 95, 140]) g.arc(300, 260, k, 0, 7); g.stroke();
+  },
+  aceitera(g) {
+    g.fillStyle = '#0006'; g.beginPath(); g.ellipse(270, 720, 170, 30, 0, 0, 7); g.fill();
+    g.fillStyle = metal(g, 110, 430, '#4a1e0c', '#9a5230', '#f0a878'); g.beginPath(); g.moveTo(130, 470); g.lineTo(410, 470); g.lineTo(430, 700); g.lineTo(110, 700); g.fill(); // cuerpo
+    g.beginPath(); g.moveTo(140, 470); g.quadraticCurveTo(270, 330, 400, 470); g.fill(); // tapa
+    g.strokeStyle = metal(g, 300, 560, '#4a1e0c', '#9a5230', '#f0a878'); g.lineCap = 'round'; g.lineWidth = 26; g.beginPath(); g.moveTo(330, 430); g.lineTo(540, 120); g.stroke(); g.lineWidth = 12; g.beginPath(); g.moveTo(540, 120); g.lineTo(568, 82); g.stroke(); // pico
+    g.lineWidth = 22; g.strokeStyle = '#6b2f14'; g.beginPath(); g.moveTo(120, 520); g.bezierCurveTo(20, 520, 20, 660, 115, 660); g.stroke(); // asa
+    g.fillStyle = '#2a1a0c'; g.beginPath(); g.ellipse(560, 96, 6, 10, .6, 0, 7); g.fill(); g.fillStyle = '#1a1208cc'; g.beginPath(); g.ellipse(566, 112, 7, 14, 0, 0, 7); g.fill(); // gota
+    g.fillStyle = '#ffffff40'; g.fillRect(160, 500, 20, 180);
+  },
+});
 const imagenes = {};
 /** Carga las imágenes de public/inventario; el papel que no tenga imagen se dibuja por código. */
 export const cargarPapeles = () => Promise.all(Object.keys(DIBUJOS).map(async id => { const i = new Image(); i.src = `/inventario/${id}.webp`; try { await i.decode(); imagenes[id] = i; } catch { /* queda el dibujo */ } }));

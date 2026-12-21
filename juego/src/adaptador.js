@@ -264,7 +264,7 @@ function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
 function hacerBoca(geo, J, H, { linea, menton, ancho = .1, fondo = .6, abre = .35 }) {
   const P = geo.attributes.position, cx = J.head.x, yl = linea * H, yb = menton * H;
   let frente = -Infinity; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - cx) < ancho * H && P.getY(i) > yb && P.getY(i) < yl) frente = Math.max(frente, P.getZ(i));
-  const atras = J.head.z, zc = frente - (frente - atras) * fondo, zh = atras, d = new Float32Array(P.count * 3), b = .025 * H;
+  const atras = J.head.z, zc = frente - (frente - atras) * fondo, zh = atras, d = new Float32Array(P.count * 3), b = .008 * H; // borde corto: la mandíbula gira entera, no se estira
   for (let i = 0; i < P.count; i++) {
     const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
     const w = suave((yl - y) / b) * suave((y - yb) / b + 1) * suave((z - zc) / b) * suave((ancho * H - Math.abs(x - cx)) / b); if (!w) continue;

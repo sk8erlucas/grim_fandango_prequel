@@ -25,9 +25,11 @@ function analizar(audio) {
 /** Cuánto abrir la boca ahora, de 0 a 1. */
 export function apertura(t) {
   if (!habla) return 0;
-  if (!conVoz) return Math.max(0, Math.sin(t * 15) * .55 + Math.sin(t * 23.7) * .35 + .1);
+  // sílabas: abre y cierra unas 5 veces por segundo, con un ritmo que no se repite igual
+  const silaba = Math.max(0, Math.sin(t * 31) * .7 + Math.sin(t * 19.3) * .5);
+  if (!conVoz) return Math.min(1, silaba);
   analizador.getFloatTimeDomainData(muestras); let s = 0; for (const m of muestras) s += m * m;
-  return Math.min(1, Math.max(0, (Math.sqrt(s / muestras.length) - .015) * 9));
+  return Math.min(1, Math.max(0, (Math.sqrt(s / muestras.length) - .015) * 10) * (.25 + silaba));
 }
 
 function esperar(id, t) {
