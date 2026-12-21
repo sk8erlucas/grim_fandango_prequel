@@ -19,9 +19,12 @@ export const SALAS = {
       { x: [.7, 3.3], pos: [.3, 6.35, 3.2], mira: [2.05, 5.8, -.8] },
       { x: [3.3, 9], pos: [2.1, 6.65, 1.9], mira: [4.45, 6.15, -.75] },
     ] },
+  // tomas breves del taller: la válvula y la caldera entera, para ver qué pasa al usar el tablero
+  tomas: { valvula: { pos: [-.5, 2.05, 1.2], mira: [-1.95, 2.5, -2.05] }, caldera: { pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] } },
   taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1.05], [3.7, 6.3, -3.9, -2.95], [6.5, 7.8, -1.4, -.2], [-6.15, -5.35, -1.5, -1.1]],
     camaras: [
-      { x: [-9, -1.5], pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] },
+      { x: [-9, -4.7], pos: [-3.5, 1.95, 3.7], mira: [-5.5, 1.1, -.9] },
+      { x: [-4.7, -1.5], pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] },
       { x: [-1.5, 3], pos: [3.2, 2.7, 4.4], mira: [.5, 1.05, -1.2] },
       { x: [3, 9], pos: [2.3, 1.9, 3.6], mira: [5.3, 1.1, -1.8] },
     ] },
@@ -215,21 +218,19 @@ export async function crearEdificio(scene, renderer) {
   const brazo = new THREE.Group(); brazo.position.set(VALV.x, VALV.y + .1, VALV.z); scene.add(brazo);
   box(.55, .035, .04, G.hierro, .26, 0, 0, brazo); pon(new THREE.SphereGeometry(.035, 12, 8), G.bronce, 0, 0, 0, brazo);
   const selloValvula = crearSello(G.bronce, G.bronce); selloValvula.visible = false; brazo.add(selloValvula); selloValvula.position.set(.44, .018, 0);
-  // palancas de carbón y aire, en un tablero al costado de la caldera
-  const tablero = { x: -5.75, z: -1.25 }; box(.7, 1.1, .12, chapa('#2d3b35', .7, 1.1), tablero.x, .9, tablero.z);
-  const palancas = ['carbon', 'aire'].map((n, i) => {
-    const x = tablero.x - .15 + i * .3, g = new THREE.Group(); g.position.set(x, .75, tablero.z + .1); scene.add(g);
-    pon(new THREE.CylinderGeometry(.018, .018, .42, 10), G.hierro, 0, .21, 0, g); pon(new THREE.SphereGeometry(.04, 12, 8), i ? G.bronce : mat('#8a2a1a', { roughness: .5 }), 0, .43, 0, g);
-    lamina(.22, .07, cartel(.22, .07, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, w, h) => letra(c, n === 'carbon' ? 'CARBÓN' : 'AIRE', w / 2, h * .55, h * .6)), x, 1.33, tablero.z + .065);
-    return g;
-  });
+  // tablero al costado de la caldera: palanca del aire y botón grande para que cante
+  const tablero = { x: -5.75, z: -1.25 }; box(.84, 1.2, .12, chapa('#2d3b35', .84, 1.2), tablero.x, 1, tablero.z); box(.5, .5, .1, G.hierro, tablero.x, .2, tablero.z);
+  const rotulo = (t, x, w) => lamina(w, .13, cartel(w, .13, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, a, h) => letra(c, t, a / 2, h * .55, h * .72, { max: a * .9 })), x, 1.49, tablero.z + .065);
+  const ARRIBA = .2, ABAJO = 1.5, palanca = new THREE.Group(); palanca.position.set(-5.97, .95, tablero.z + .09); palanca.rotation.x = ARRIBA; scene.add(palanca); rotulo('AIRE', -5.97, .3);
+  box(.12, .16, .06, G.hierro, -5.97, .95, tablero.z + .08); pon(new THREE.CylinderGeometry(.018, .018, .34, 10), G.bronce, 0, .19, 0, palanca); pon(new THREE.SphereGeometry(.055, 16, 12), mat('#8a2a1a', { roughness: .45 }), 0, .38, 0, palanca);
+  rotulo('CANTAR', -5.58, .4); cano(.17, .05, G.bronce, -5.58, 1.1, tablero.z + .08, 'z'); const botonCantar = cano(.13, .09, mat('#c2301c', { roughness: .35, emissive: '#7a1408', emissiveIntensity: .5 }), -5.58, 1.1, tablero.z + .13, 'z');
   // vapor: bocanadas blancas que suben y se abren
   const nube = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#ffffffcc'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const bocanadas = [];
   function soplar(x, y, z, { n = 1, fuerza = 1, tam = .25 } = {}) {
     for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: nube, transparent: true, depthWrite: false, opacity: .5 })); s.position.set(x + (Math.random() - .5) * .2, y, z + (Math.random() - .5) * .2); s.userData = { v: (.8 + Math.random() * .6) * fuerza, t: 0, vida: 1.2 + Math.random() * .6, tam }; scene.add(s); bocanadas.push(s); }
   }
-  let chorro = 0, palancaAnim = {}, temblor = 0, tiempoTemblor = 0, rejillaVapor = 0;
+  let chorro = 0, escape = 0, fuerzaEscape = 0, aireBajo = false, pulsado = 0, temblor = 0, tiempoTemblor = 0, rejillaVapor = 0;
   const selloPiso = crearSello(G.bronce, G.bronce); selloPiso.visible = false;
   const animaciones = [], animar = (seg, f) => new Promise(listo => animaciones.push({ t: 0, seg, f, listo }));
   /** Lleva un objeto de `a` a `b` en `seg` segundos, en arco de `alto` metros, girando `giro`. */
@@ -298,8 +299,11 @@ export async function crearEdificio(scene, renderer) {
     tomarAceitera() { aceitera.visible = false; },
     /** El sello sujeta el brazo de la válvula. */
     sujetarValvula() { selloValvula.visible = true; brazo.rotation.z = 0; },
-    /** Mueve una palanca a 0, 1 o 2. */
-    palanca(i, pos) { palancaAnim[i] = (pos - 1) * .55; },
+    /** Baja o sube la palanca del aire. */
+    palancaAire(baja) { aireBajo = baja; },
+    pulsarCantar() { pulsado = .35; },
+    /** El aire se va por la válvula durante `seg` segundos; `fuerza` 0 a 1. */
+    escapar(seg, fuerza) { escape = seg; fuerzaEscape = fuerza; },
     /** Lo que hace la caldera al probar una combinación: `tiembla` 0 a 1 y vapor si `canta`. */
     caldera(tiembla, canta = false) { chorro = canta ? 3.5 : 0; temblor = tiembla; tiempoTemblor = 1.6; if (tiembla > .6) soplar(-3.5, 3.4, -2.4, { n: 6, tam: .5 }); },
     /** Vapor seco subiendo por la rejilla del pasillo. */
@@ -311,8 +315,9 @@ export async function crearEdificio(scene, renderer) {
       const dt = Math.min(.1, t - (this.antes ?? t)); this.antes = t; if (salto) tostar(t, dt);
       for (const a of [...animaciones]) { a.t = Math.min(1, a.t + dt / a.seg); a.f(a.t); if (a.t === 1) { animaciones.splice(animaciones.indexOf(a), 1); a.listo(); } }
       // la válvula salta sola mientras nada la sujete, con un soplido de vapor
-      if (!selloValvula.visible) { const v = (t % 2.3) < .25; brazo.rotation.z = v ? .35 + Math.sin(t * 60) * .05 : brazo.rotation.z * .9; if (v && Math.random() < .3) soplar(VALV.x + .2, VALV.y + .15, VALV.z, { fuerza: .7, tam: .15 }); }
-      palancas.forEach((g, i) => { g.rotation.x += ((palancaAnim[i] ?? -.55) - g.rotation.x) * Math.min(1, dt * 12); });
+      if (!selloValvula.visible) { const v = (t % 2.3) < .25 || escape > 0; brazo.rotation.z = v ? .35 + Math.sin(t * 60) * .05 : brazo.rotation.z * .9; if (v && Math.random() < .3) soplar(VALV.x + .2, VALV.y + .15, VALV.z, { fuerza: .7, tam: .15 }); }
+      palanca.rotation.x += ((aireBajo ? ABAJO : ARRIBA) - palanca.rotation.x) * Math.min(1, dt * 12); pulsado -= dt; botonCantar.position.z = tablero.z + (pulsado > 0 ? .1 : .13);
+      if (escape > 0) { escape -= dt; if (Math.random() < fuerzaEscape) soplar(VALV.x + .1, VALV.y + .15, VALV.z, { n: fuerzaEscape > .5 ? 2 : 1, fuerza: 2.4 * fuerzaEscape, tam: .12 + .28 * fuerzaEscape }); }
       if (tiempoTemblor > 0) { tiempoTemblor -= dt; const a = temblor * .012 * Math.min(1, tiempoTemblor); caldera.position.set(-3.5 + Math.sin(t * 70) * a, Math.abs(Math.sin(t * 53)) * a, -2.4); }
       if (chorro > 0) { chorro -= dt; if (Math.random() < .6) soplar(VALV.x + .1, VALV.y + .25, VALV.z, { fuerza: 1.6, tam: .3 }); if (Math.random() < .4) soplar(DUCTO.x, 3.3, DUCTO.z, { fuerza: 1.4, tam: .35 }); }
       if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45 }); }

@@ -350,49 +350,49 @@ Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a g
 
 ### Manny
 
-- [ ] `ev_sello.mp3`
+- [x] `ev_sello.mp3`
 
 ```text
 [deadpan] ¿Me lo sella, al menos?
 ```
 
-- [ ] `ev_bronce.mp3`
+- [x] `ev_bronce.mp3`
 
 ```text
 [deadpan] Use el de bronce.
 ```
 
-- [ ] `ev_sin_argumento.mp3`
+- [x] `ev_sin_argumento.mp3`
 
 ```text
 [deadpan] Con este hombre solo funcionan las reglas. Las suyas.
 ```
 
-- [ ] `ev_citar.mp3`
+- [x] `ev_citar.mp3`
 
 ```text
 [deadpan] Según el reglamento interno...
 ```
 
-- [ ] `ev_nada.mp3`
+- [x] `ev_nada.mp3`
 
 ```text
 [deadpan] Nada. Pensaba en voz alta.
 ```
 
-- [ ] `ev_art12.mp3`
+- [x] `ev_art12.mp3`
 
 ```text
 [deadpan] Artículo doce: todo útil sin uso en cuarenta años es basura.
 ```
 
-- [ ] `ev_queria.mp3`
+- [x] `ev_queria.mp3`
 
 ```text
 [deadpan] Quería que lo usara.
 ```
 
-- [ ] `ev_vapor.mp3`
+- [x] `ev_vapor.mp3`
 
 ```text
 [deadpan] Vapor seco. Me planchó el traje. Por una vez, el edificio me hizo un favor.
@@ -400,49 +400,49 @@ Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a g
 
 ### Ventanillero
 
-- [ ] `ve_sellos.mp3`
+- [x] `ve_sellos.mp3`
 
 ```text
 [monotone] Tengo dos sellos. El de goma dice "Rechazado". El de bronce dice "Aprobado".
 ```
 
-- [ ] `ve_bronce.mp3`
+- [x] `ve_bronce.mp3`
 
 ```text
 [monotone] El de bronce no se usa. Nunca se usó. Por eso está tan bien conservado.
 ```
 
-- [ ] `ve_art9.mp3`
+- [x] `ve_art9.mp3`
 
 ```text
 [monotone] Nadie corrió. Acá nadie corre desde mil novecientos veintitrés.
 ```
 
-- [ ] `ve_art11.mp3`
+- [x] `ve_art11.mp3`
 
 ```text
 [monotone] Usted no es un charco. Todavía.
 ```
 
-- [ ] `ve_art13.mp3`
+- [x] `ve_art13.mp3`
 
 ```text
 [monotone] El artículo trece no existe. Por eso se lo respeta tanto.
 ```
 
-- [ ] `ve_art12.mp3`
+- [x] `ve_art12.mp3`
 
 ```text
 [monotone] Cuarenta y un años. Reglamento es reglamento.
 ```
 
-- [ ] `ve_bailarin.mp3`
+- [x] `ve_bailarin.mp3`
 
 ```text
 [monotone] Y yo quería ser bailarín. Siguiente.
 ```
 
-- [ ] `ve_ya_no.mp3`
+- [x] `ve_ya_no.mp3`
 
 ```text
 [monotone] Sin sello no hay trámite. Y el sello ya no está. Siguiente.
@@ -507,7 +507,7 @@ Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a g
 - [ ] `ti_valvula_sello.mp3`
 
 ```text
-[excited] Justito. Ahora sí, a afinarla.
+[proud] Justito. [curious] A ver si ahora se escapa el aire.
 ```
 
 - [ ] `ti_valvula_lista.mp3`
@@ -516,52 +516,34 @@ Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a g
 [excited] Firme como una roca. Una roca que dice "Aprobado".
 ```
 
-- [ ] `ti_sin_presion.mp3`
-
-```text
-[excited] Así no. Con la válvula abierta se va todo por arriba.
-```
-
 - [ ] `ti_caldera_afinar.mp3`
 
 ```text
 [excited] Cuando está contenta canta un la limpito. Hoy, ni eso.
 ```
 
-- [ ] `ti_ronca.mp3`
+- [ ] `ti_aire_escapa.mp3`
 
 ```text
-[excited] Ronca. Igual que mi tío.
+[worried] Esa válvula es muy débil. Deja escapar todo el aire.
 ```
 
-- [ ] `ti_tos.mp3`
+- [ ] `ti_aire_baja.mp3`
 
 ```text
-[excited] ¡Salud!
+[satisfied] Ahora casi no escapa nada. Así está bien.
 ```
 
-- [ ] `ti_apaga.mp3`
+- [ ] `ti_aire_listo.mp3`
 
 ```text
-[excited] ¡No! ...Ah, no. Sigue viva.
-```
-
-- [ ] `ti_humo.mp3`
-
-```text
-[excited] ¡Cof! Demasiado entusiasmo.
+[firm] No, esa palanca no se sube más. [satisfied] Así está bien.
 ```
 
 - [ ] `ti_desafina.mp3`
 
 ```text
-[excited] Casi. Está desafinada.
-```
-
-- [ ] `ti_chilla.mp3`
-
-```text
-[excited] ¡Mis oídos!
+[disappointed] Canta, pero no en la escala que me gusta. [thoughtful] Le falta aire.
 ```
 
 - [ ] `ti_nota.mp3`

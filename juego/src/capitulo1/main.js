@@ -21,7 +21,7 @@ addEventListener('resize', resize); resize();
 // ---- estado del capítulo ----
 // `pideSeco` y `extravioAvisado`: lo que el ventanillero ya le dijo a Manny; antes de eso no tiene por qué saberlo.
 const estado = { pideSeco: false, extravioAvisado: false, formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false, reglamentoLeido: false, sellosVistos: false, selloTirado: false,
-  tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, carbon: 0, aire: 0, notaPerfecta: false, tostadoraRota: false };
+  tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, aire: false, notaPerfecta: false, tostadoraRota: false };
 const [pjEvaristo, pjTizon, ventanillero] = await Promise.all([EVARISTO, TIZON, VENTANILLERO].map(f => cargarPersonaje(f, scene)));
 const quienes = {
   evaristo: { pj: pjEvaristo, sala: 'pasillo', inv: ['formulario'], rumbo: Math.PI / 2, aviso: false },
@@ -34,8 +34,10 @@ const yo = () => quienes[activo], otro = () => (activo === 'evaristo' ? 'tizon' 
 const mostrar = () => { for (const k in quienes) quienes[k].pj.obj.visible = k === activo; };
 
 // ---- cámaras ----
-const mira = new THREE.Vector3(); let cam = null;
+const mira = new THREE.Vector3(); let cam = null, toma = null; // `toma`: cámara puntual que manda sobre la de la zona
 const elegir = () => camaraEn(yo().sala, yo().pj.obj.position, cam);
+/** Muestra una toma durante `ms` y vuelve a la cámara de la zona. */
+async function enfocar(t, ms) { toma = SALAS.tomas[t]; await new Promise(r => setTimeout(r, ms)); toma = null; }
 function cortarA(c) { cam = c; camera.position.set(...c.pos); mira.set(...c.mira); camera.lookAt(mira); }
 
 // ---- cambio de personaje: la cámara recorre el conducto ----
@@ -141,7 +143,8 @@ const PUNTOS = [
     if (estado.tieneDuplicado) return mirar('ev_archivador_vacio');
     if (!estado.extravioAvisado) return mirar('ev_archivador_preguntar');
     return enEscena(async () => {
-      decir('ev_archivador'); await hacer('alcanzar', { contacto() { sonidos.tocar('cajon_abrir'); } }); await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' }); sonidos.tocar('cajon_cerrar');
+      const excusas = decir('ev_archivador'); await hacer('alcanzar', { contacto() { sonidos.tocar('cajon_abrir'); } }); await excusas; // recién cuando termina de leer saca el papel
+      await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' }); sonidos.tocar('cajon_cerrar');
       estado.tieneDuplicado = true; yo().inv.push('duplicado'); hud(); await decir('ev_duplicado');
     });
   } },
@@ -162,7 +165,7 @@ const PUNTOS = [
     if (estado.tieneAceitera) return mirar(estado.fugaTapada ? 'ti_banco_vacio' : 'ti_banco');
     return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.tomarAceitera(); } }); estado.tieneAceitera = true; yo().inv.push('aceitera'); hud(); await decir('ti_aceitera'); });
   } },
-  // paso 5: la tolva suelta el sello, el sello sujeta la válvula y las palancas afinan la caldera
+  // paso 5: la tolva suelta el sello, el sello sujeta la válvula, la palanca le da aire a la caldera y el botón la hace cantar
   { id: 'tolva', sala: 'taller', cursor: 'usar', frente: true, x: 1, z: -2.7, zona: [1, 1.05, .7, 1, 1.63, -3.55], usar() {
     if (!estado.selloTirado) return mirar('ti_tolva');
     if (estado.tolvaAceitada) return mirar('ti_tolva_vacia');
@@ -181,23 +184,29 @@ const PUNTOS = [
     con: { sello: () => enEscena(async () => {
       await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sujetarValvula(); sonar('clank'); } }); quitar('sello'); estado.selloEnValvula = true; hud(); await decir('ti_valvula_sello');
     }) } },
-  ...['carbon', 'aire'].map((id, i) => ({ id, sala: 'taller', cursor: 'usar', frente: true, x: -5.75 - .15 + i * .3, z: -.7, zona: [.25, .6, .3, -5.9 + i * .3, 1.05, -1.15], usar: () => moverPalanca(i) })),
+  { id: 'aire', sala: 'taller', cursor: 'usar', frente: true, x: -6.5, z: -.7, alcance: 2.7, zona: [.34, .95, .4, -5.97, 1.1, -1.1], usar: bajarAire },
+  { id: 'cantar', sala: 'taller', cursor: 'usar', frente: true, x: -6.2, z: -.65, alcance: 2.7, zona: [.42, .95, .3, -5.58, 1.1, -1.15], usar: hacerCantar },
   // gag: no ayuda en nada, pero cada vez sale distinto; a la tercera se cae y no se usa más
   { id: 'tostadora', sala: 'taller', cursor: 'usar', frente: true, x: 6.1, z: -.8, zona: [1, 1.5, 1, 7.1, .75, -.8], si: () => !estado.tostadoraRota, usar: tostar,
     con: { formulario: () => mirar('ti_tostar_papel'), duplicado: () => mirar('ti_tostar_papel') } },
   { id: 'tostadora_rota', sala: 'taller', cursor: 'mirar', x: 6.4, z: .5, zona: [.8, .6, .8, 7.1, .3, .15], si: () => estado.tostadoraRota, usar: () => mirar('ti_tostadora_rota') },
 ];
-/** Qué hace la caldera con cada combinación: fila = carbón (poco, medio, mucho), columna = aire. */
-const TABLA = [['ronca', 'ronca', 'apaga'], ['tos', 'desafina', 'nota'], ['humo', 'tos', 'chilla']];
-const TIEMBLA = { ronca: .3, apaga: .1, tos: .6, desafina: .5, humo: .9, chilla: .8, nota: 1 };
-function moverPalanca(i) {
-  if (!estado.selloEnValvula) return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('palanca'); } }); await decir('ti_sin_presion'); });
-  if (estado.notaPerfecta) return mirar('ti_valvula_lista');
+/** Palanca del aire: sin el sello sobre la válvula se escapa todo y vuelve a subir sola; con el sello queda baja para siempre. */
+function bajarAire() {
+  if (estado.aire) return mirar('ti_aire_listo');
   return enEscena(async () => {
-    const k = i ? 'aire' : 'carbon';
-    await hacer('alcanzar', { mitad: 'primera', contacto() { estado[k] = (estado[k] + 1) % 3; edificio.palanca(i, estado[k]); sonar('palanca'); } });
-    const r = TABLA[estado.carbon][estado.aire]; sonar(r); edificio.caldera(TIEMBLA[r], r === 'nota');
-    if (r !== 'nota') return decir('ti_' + r);
+    await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.palancaAire(true); sonar('palanca'); } });
+    if (estado.selloEnValvula) { estado.aire = true; edificio.escapar(1.2, .35); sonar('fuguita'); await enfocar('valvula', 1400); return decir('ti_aire_baja'); }
+    edificio.escapar(1.8, 1); sonar('vapor'); await enfocar('valvula', 1700);
+    await new Promise(r => setTimeout(r, 250)); edificio.palancaAire(false); sonar('palanca'); await decir('ti_aire_escapa');
+  });
+}
+/** Botón de cantar: sin aire, la caldera desafina; con aire, da la nota y se resuelve el paso. */
+function hacerCantar() {
+  return enEscena(async () => {
+    const bien = estado.aire; await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.pulsarCantar(); sonar('palanca'); sonar(bien ? 'nota' : 'desafina'); edificio.caldera(bien ? 1 : .5, bien); if (bien) sonrisa = 5; } });
+    if (!bien) { await enfocar('caldera', 1300); return decir('ti_desafina'); }
+    await enfocar('caldera', 1900); if (estado.notaPerfecta) return;
     estado.notaPerfecta = true; hud(); await decir('ti_nota');
     // el vapor sube por el conducto: arriba plancha a Manny
     await cambiar(); edificio.vaporRejilla(4); sonar('vapor'); hud(); await decir('ev_vapor');
@@ -231,15 +240,11 @@ function sonar(cual) {
   if (cual === 'clank' || cual === 'tiro') { tono('triangle', 1300, 1250, .35, .1); tono('triangle', 1940, 1900, .3, .06); ruido(.05, .6, 4000); }
   if (cual === 'tolva') for (let i = 0; i < 5; i++) { ruido(.08, .5 - i * .08, 900, .15 + i * .18); tono('triangle', 700 - i * 90, 500 - i * 80, .12, .07 - i * .01, .15 + i * .18); }
   if (cual === 'golpe_tolva') { ruido(.3, .9, 500); tono('sine', 110, 45, .4, .3); tono('triangle', 900, 860, .5, .05, .05); }
+  if (cual === 'fuguita') ruido(1, .15, 7000);
   if (cual === 'vapor') { ruido(1.8, .5, 6000); ruido(1.2, .4, 2500, .3); }
-  // ---- la caldera según carbón y aire ----
+  // ---- la caldera cantando ----
   const zumbido = (fs, dur, v, tipo = 'sawtooth') => fs.forEach(f => tono(tipo, f, f * 1.003, dur, v));
-  if (cual === 'ronca') for (let i = 0; i < 4; i++) { tono('sawtooth', 55, 48, .35, .2, i * .42); ruido(.3, .25, 300, i * .42); }
-  if (cual === 'apaga') { tono('sawtooth', 90, 30, 1.4, .2); ruido(.8, .3, 400); }
-  if (cual === 'tos') for (const d of [0, .3, .55]) { ruido(.18, .9, 800, d); tono('square', 160, 90, .15, .08, d); }
-  if (cual === 'humo') { ruido(1.6, .8, 250); tono('sawtooth', 45, 38, 1.6, .2); }
   if (cual === 'desafina') { zumbido([440, 466], 1.6, .08); zumbido([220, 233], 1.6, .06, 'triangle'); }
-  if (cual === 'chilla') { tono('square', 1800, 2400, 1.2, .07); tono('sawtooth', 2600, 3100, 1.2, .04); }
   if (cual === 'nota') { zumbido([220, 440, 660, 880], 3.2, .09, 'sine'); zumbido([110], 3.2, .12, 'triangle'); ruido(2.5, .35, 5000, .3); }
 }
 /** Bloquea los controles mientras dura una acción. */
@@ -308,7 +313,7 @@ function apuntar() {
     rayo.setFromCamera(new THREE.Vector2(raton.x / innerWidth * 2 - 1, 1 - raton.y / innerHeight * 2), camera);
     apuntado = rayo.intersectObjects(zonas).map(i => i.object.userData.punto).find(q => q.sala === yo().sala && (!q.si || q.si())) ?? null;
   }
-  const p = yo().pj.obj.position; alcanza = !!apuntado && Math.hypot(apuntado.x - p.x, apuntado.z - p.z) < ALCANCE;
+  const p = yo().pj.obj.position; alcanza = !!apuntado && Math.hypot(apuntado.x - p.x, apuntado.z - p.z) < (apuntado.alcance ?? ALCANCE);
   const c = cursor(enMano ?? apuntado?.cursor ?? 'flecha', !!apuntado && !alcanza); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
   const e = $('etiqueta'); e.hidden = !apuntado; if (!apuntado) return;
   const nombre = texto(apuntado.id); e.textContent = !alcanza ? `${nombre} (${texto('lejos')})` : enMano ? `${texto('usar')} ${texto(enMano)} → ${nombre}` : nombre;
@@ -346,12 +351,12 @@ function hud() {
   $('aviso').hidden = !quienes[otro()].aviso || !!viaje;
 }
 
-// ---- panel de introducción y pausa ----
-function abrirPanel(inicio) {
+// ---- panel de pausa ----
+function abrirPanel() {
   pausa = true; teclas.clear(); $('ptitulo').textContent = texto('titulo');
-  $('ptexto').replaceChildren(...[...texto('intro').slice(0, inicio ? 3 : 2), ...(inicio ? [] : [`${texto('objetivo')}: ${texto(objetivo())}`]), texto('intro_teclas'), texto('teclas')].map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
-  $('seguir').textContent = texto(inicio ? 'empezar' : 'seguir'); $('salir').textContent = texto('menu');
-  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); if (inicio) decir('ev_inicio'); };
+  $('ptexto').replaceChildren(...[...texto('intro'), `${texto('objetivo')}: ${texto(objetivo())}`, texto('intro_teclas'), texto('teclas')].map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  $('seguir').textContent = texto('seguir'); $('salir').textContent = texto('menu');
+  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); };
   $('panel').hidden = false; $('seguir').focus();
 }
 $('salir').onclick = () => { location.href = '/'; };
@@ -362,7 +367,7 @@ let musica; // se crea cuando termina el video, para no pisarlo
 addEventListener('keydown', async e => {
   if (pausa) { if (e.code === 'Escape' && !e.repeat) $('seguir').click(); return; } // con el panel abierto mandan sus botones
   if (!$('mochila').hidden) { if (['Escape', 'KeyI'].includes(e.code) && !e.repeat) cerrarInventario(); return; }
-  if (e.code === 'Escape') { if (enMano) { enMano = null; return hud(); } return abrirPanel(false); }
+  if (e.code === 'Escape') { if (enMano) { enMano = null; return hud(); } return abrirPanel(); }
   if (!$('opciones').hidden) { const b = [...$('opciones').querySelectorAll('button')], paso = { ArrowDown: 1, KeyS: 1, ArrowUp: -1, KeyW: -1 }[e.code];
     if (paso) { e.preventDefault(); const i = b.indexOf(document.activeElement); b[i < 0 ? 0 : (i + paso + b.length) % b.length].focus(); } else if (!e.repeat) b[+e.key - 1]?.click();
     return;
@@ -403,10 +408,10 @@ function atender(dt) {
   const a = cerca ? THREE.MathUtils.clamp(Math.atan2(p.x - PUESTO.x, p.z - PUESTO.z), -.6, .6) : 0; ventanillero.obj.rotation.y += (a - ventanillero.obj.rotation.y) * (1 - Math.exp(-4 * dt)); if (gestoVent && (gestoVent.t -= dt) <= 0) gestoVent = null; ventanillero.animar(gestoVent?.clip ?? (hablante() === 'ventanillero' ? 'hablar' : 'idle')); ventanillero.actualizar(dt);
 }
 /** Boca de quien habla: sigue la voz, abriendo rápido y cerrando un poco más lento. */
-let boca = 0;
+let boca = 0, sonrisa = 0; // `sonrisa`: segundos que le quedan a Glottis mostrando los dientes de contento
 function moverBocas(dt, t) {
   const quiere = apertura(t); boca += (quiere - boca) * (1 - Math.exp(-(quiere > boca ? 40 : 30) * dt));
-  for (const [k, pj] of [...Object.entries(quienes).map(([k, q]) => [k, q.pj]), ['ventanillero', ventanillero]]) pj.boca(k === hablante() ? boca : 0);
+  for (const [k, pj] of [...Object.entries(quienes).map(([k, q]) => [k, q.pj]), ['ventanillero', ventanillero]]) pj.boca(Math.max(k === hablante() ? boca : 0, k === 'tizon' ? Math.min(1, sonrisa * 2) * .45 : 0)); sonrisa = Math.max(0, sonrisa - dt);
 }
 function paso(dt, t) {
   mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
@@ -418,10 +423,11 @@ function paso(dt, t) {
     edificio.papel.position.x += Math.sin(c.t * 12) * .18 * (1 - c.t); edificio.papel.rotation.z = Math.sin(c.t * 12) * .5 * (1 - c.t);
     if (c.t === 1) { caida = null; c.listo(); }
   }
-  edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
+  edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = toma ?? elegir(); if (c !== cam) cortarA(c); }
 }
 mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .75); abrirPanel(true);
+await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .75);
 let atenuada = false; const sonidos = crearSonidos();
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
+pausa = false; reloj.update(); decir('ev_inicio'); // el video ya contó todo: se empieza jugando
 if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };

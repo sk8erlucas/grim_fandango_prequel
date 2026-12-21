@@ -315,7 +315,7 @@ function sonreir(geo, H, { linea, sonrisa }) {
  * Dos filas de colmillos de punta redondeada a lo largo de los labios; los de abajo bajan con la mandíbula y encajan entre los de arriba.
  * `dientes`: { paso, largo } en fracciones de la altura. Se achican hacia las comisuras, donde la boca abre menos.
  */
-function hacerDientes(geo, H, { linea, bisagra, abre, reposo = 0, dientes: { paso, largo } }) {
+function hacerDientes(geo, H, { linea, bisagra, abre, dientes: { paso, largo } }) {
   const P = geo.attributes.position, I = geo.attributes.skinIndex, W = geo.attributes.skinWeight, labio = alturaLabio(linea, H), zh = bisagra * H, borde = [];
   for (let k = -80; k <= 80; k++) { // perfil del labio visto desde arriba: el punto más saliente para cada x
     const x = k * .002 * H; let v = -1; for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - x) < .006 * H && Math.abs(P.getY(i) - labio(x)) < .006 * H && (v < 0 || P.getZ(i) > P.getZ(v))) v = i;
@@ -326,12 +326,12 @@ function hacerDientes(geo, H, { linea, bisagra, abre, reposo = 0, dientes: { pas
   const pos = [], mor = [], col = [], si = [], sw = [], idx = [], ANILLOS = 7, LADOS_D = 8, c = Math.cos(-abre), s = Math.sin(-abre), azar = n => { const v = Math.sin(n * 91.7) * 43758.5; return v - Math.floor(v); };
   for (const abajo of [0, 1]) for (let n = 0, a = paso * H * (abajo ? 1 : .5); a < arco.at(-1); n++, a += paso * H) {
     const i = Math.min(borde.length - 2, Math.max(1, arco.findIndex(v => v >= a))), b = borde[i], tx = borde[i + 1].x - borde[i - 1].x, tz = borde[i + 1].zs - borde[i - 1].zs, l = Math.hypot(tx, tz), ux = tx / l, uz = tz / l;
-    const f = suave((b.zs - zh) / (.09 * H)), r = azar(n + abajo * 50), alto = Math.min(largo * H * (.12 + .88 * f) * (.8 + .4 * r) * (abajo ? .9 : 1), abajo ? (b.zs - zh) * Math.sin(abre * reposo) + .004 * H : Infinity), ancho = paso * H * (.46 + .08 * r), hondo = ancho * .55, dentro = hondo + (.004 + .016 * (1 - f)) * H; if (b.zs < zh + .03 * H) continue;
+    const f = suave((b.zs - zh) / (.09 * H)), r = azar(n + abajo * 50), alto = Math.min(largo * H * (.12 + .88 * f) * (.8 + .4 * r) * (abajo ? .9 : 1), abajo ? (b.zs - zh) * Math.sin(abre) * .8 : Infinity), ancho = paso * H * (.46 + .08 * r), hondo = ancho * .55, dentro = hondo + (.004 + .016 * (1 - f)) * H; if (b.zs < zh + .03 * H) continue;
     const ox = b.x + uz * dentro, oz = b.zs - ux * dentro, l0 = labio(b.x), inclina = (azar(n * 3 + abajo) - .5) * .25 * alto, w = suave((b.zs - zh) / (.03 * H)), base = pos.length / 3; // (uz, -ux) apunta hacia adentro
     for (let j = 0; j <= ANILLOS; j++) for (let k = 0; k < LADOS_D; k++) {
       const t = j / ANILLOS, g = Math.max(.001, (1 - t ** 1.9) ** .6), ang = k / LADOS_D * 2 * Math.PI, e = Math.cos(ang) * ancho * g + inclina * t * t, d = Math.sin(ang) * hondo * g, sg = abajo ? 1 : -1;
-      const x = ox + ux * e - uz * d, z = oz + uz * e + ux * d, y = l0 - sg * .006 * H + sg * t * (alto + .006 * H), dy = y - l0, dz = z - zh;
-      pos.push(x, y, z); mor.push(0, abajo * (dy * c + dz * s - dy) * w, abajo * (-dy * s + dz * c - dz) * w);
+      const x = ox + ux * e - uz * d, z = oz + uz * e + ux * d, y = l0 - sg * .006 * H + sg * t * (alto + .006 * H), dy = y - l0, dz = z - zh, y0 = abajo ? l0 - .006 * H : y; // los de abajo crecen al abrir: cerrada, no atraviesan los cachetes
+      pos.push(x, y0, z); mor.push(0, y - y0 + abajo * (dy * c + dz * s - dy) * w, abajo * (-dy * s + dz * c - dz) * w);
       const m = suave((t - .08) / .4); col.push(.42 + .53 * m, .27 + .63 * m, .25 + .54 * m); // la raíz, más oscura
       for (let q = 0; q < 4; q++) { si.push(I.getComponent(b.v, q)); sw.push(W.getComponent(b.v, q)); }
       if (j < ANILLOS) { const p = base + j * LADOS_D, k2 = (k + 1) % LADOS_D, cara = [p + k, p + k2, p + LADOS_D + k, p + k2, p + LADOS_D + k2, p + LADOS_D + k]; idx.push(...cara); }

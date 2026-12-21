@@ -90,15 +90,14 @@ El burócrata tiene dos sellos: el de goma, RECHAZADO, gastadísimo, y el de bro
 
 El sello se traba en la tolva oxidada. **Aceitera en la bisagra**, y cae. Después, **sello sobre la válvula** para mantenerla cerrada.
 
-Ahora se regula la caldera con dos controles de tres posiciones, carbón y aire:
+Al costado de la caldera hay una palanca (**Aire**) y un botón grande (**Cantar**):
 
-| | Poco aire | Aire medio | Mucho aire |
-|---|---|---|---|
-| **Poco carbón** | Ronquido | Ronquido | Se apaga |
-| **Carbón medio** | Tos | Zumbido desafinado | **Nota perfecta** |
-| **Mucho carbón** | Humo negro | Tos | Chillido |
+| | Sin el sello en la válvula | Con el sello |
+|---|---|---|
+| **Aire** | Se escapa todo y la palanca vuelve a subir. "Esa válvula es muy débil" | Escapa apenas y la palanca queda baja. Glottis ya no la sube |
+| **Cantar** | Desafina: no es la escala que le gusta | Desafina hasta bajar el aire; después, **nota perfecta** |
 
-No se puede perder: un error produce un ruido gracioso y vuelve a empezar. Glottis tararea la nota buscada y la aguja tiembla más cuanto más cerca está.
+No se puede perder: se puede probar en cualquier orden.
 
 **Efecto arriba:** un chorro de vapor seco sale por la rejilla, plancha el traje de Manny y despeja el humo del pasillo.
 
@@ -168,7 +167,7 @@ A los 3 minutos sin avanzar, el personaje activo comenta algo. A los 5, si el pa
 
 ## Estado para programar
 
-`pideSeco`, `extravioAvisado`, `formularioCaido`, `fugaTapada`, `tieneDuplicado`, `reglamentoLeido`, `selloTirado`, `tolvaAceitada`, `selloEnValvula`, `carbon` (0-2), `aire` (0-2), `notaPerfecta`, `firmado`, `trapoHumedo`, `selloColgado`.
+`pideSeco`, `extravioAvisado`, `formularioCaido`, `fugaTapada`, `tieneDuplicado`, `reglamentoLeido`, `selloTirado`, `tolvaAceitada`, `selloEnValvula`, `aire`, `notaPerfecta`, `firmado`, `trapoHumedo`, `selloColgado`.
 
 El cruce final se dispara con `firmado && selloColgado`.
 
@@ -184,7 +183,7 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Orden de construcción
 
-1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 5 (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Sello, aceitera, válvula y palancas son geometría provisoria.
+1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 5 (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Sello, aceitera, válvula, palanca y botón son geometría provisoria.
 2. Interacción, inventario y diálogos.
 3. Pasos 1 a 8 completos, todavía con cajas.
 4. Reemplazo por los modelos de Meshy.
