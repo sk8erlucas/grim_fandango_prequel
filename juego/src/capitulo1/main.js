@@ -200,7 +200,7 @@ function tostar() {
 }
 /** Ruidos chicos hechos con el sintetizador, para cosas que todavía no tienen sonido grabado. */
 function sonar(cual) {
-  if (!audio) return; const t = audio.currentTime, g = audio.createGain(); g.gain.value = 1.8; g.connect(audio.destination); // por encima de la música
+  if (!audio) return; const t = audio.currentTime, g = audio.createGain(); g.gain.value = 1.1; g.connect(audio.destination);
   const tono = (tipo, f0, f1, dur, v, desde = 0) => { const o = audio.createOscillator(), e = audio.createGain(); o.type = tipo; o.frequency.setValueAtTime(f0, t + desde); o.frequency.exponentialRampToValueAtTime(f1, t + desde + dur); e.gain.setValueAtTime(v, t + desde); e.gain.exponentialRampToValueAtTime(.0001, t + desde + dur); o.connect(e).connect(g); o.start(t + desde); o.stop(t + desde + dur); };
   const ruido = (dur, v, filtro, desde = 0) => { const b = audio.createBuffer(1, audio.sampleRate * dur, audio.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; const s = audio.createBufferSource(), f = audio.createBiquadFilter(), e = audio.createGain(); f.frequency.value = filtro; e.gain.value = v; s.buffer = b; s.connect(f).connect(e).connect(g); s.start(t + desde); };
   if (cual === 'palanca') { ruido(.06, .5, 2500); tono('square', 900, 300, .05, .05); tono('triangle', 140, 90, .25, .12, .04); }
@@ -398,7 +398,7 @@ function paso(dt, t) {
   edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = elegir(); if (c !== cam) cortarA(c); }
 }
 mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .38); abrirPanel(true);
+await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .75); abrirPanel(true);
 let atenuada = false; const sonidos = crearSonidos();
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };
