@@ -29,8 +29,10 @@ export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo
 } };
 // Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
 export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
+// La secretaria lechuza del pasillo, de pie detrás de su escritorio. Vino en pose A; tiene pico, así que por ahora no mueve la boca.
+export const SECRETARIA = { nombre: 'Secretaria', archivo: 'secretaria', esqueleto: 'evaristo', zancada: { walk: 1.3, run: 1.2 }, malla: { carpeta: '/personajes/secretaria/malla', altura: 1.7, giro: 0, liviano: true } };
 export const PERSONAJES = [
-  EVARISTO, TIZON, VENTANILLERO,
+  EVARISTO, TIZON, VENTANILLERO, SECRETARIA,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },
 ];
 // Velocidad de juego (m/s), igual para todos. La animación se acelera para acompañarla, hasta `tope` veces.

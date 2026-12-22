@@ -1,7 +1,8 @@
 // Sonidos del capítulo (public/sonidos, preparados por arte/sonidos/sonidos.py): ambiente de cada sala, fuego, aire de la rejilla y pasos.
 // Van por su propio canal, más fuerte que la música.
 const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'fuego', 'rejilla_aire', 'paso_manny_baldosa', 'paso_glottis_cemento',
-  'cajon_abrir', 'cajon_cerrar', 'gota_aceite', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
+  'cajon_abrir', 'cajon_cerrar', 'gota_aceite', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto',
+  'tos', 'firma_pluma', 'puerta_batiente', 'golpe_conducto', 'papel_agarrar', 'parche_fuga'];
 const BUCLES = { amb_pasillo: 'pasillo', amb_taller: 'taller', fuego: 'taller', rejilla_aire: 'pasillo' };
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 

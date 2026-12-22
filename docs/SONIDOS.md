@@ -72,7 +72,7 @@ Single slow shuffling footstep of an old man in slippers on a wooden floor, clos
 
 Cortos, de **0,5 a 2 segundos**, salvo que diga otra cosa.
 
-- [ ] `papel_agarrar.mp3`: Sacar o guardar un papel.
+- [x] `papel_agarrar.mp3`: Sacar o guardar un papel.
 
 ```text
 Picking up a sheet of paper, short crisp rustle, close
@@ -120,7 +120,7 @@ Single ding of a brass service desk bell, clear, short ring out
 Heavy rubber stamp pressed hard on paper on a wooden desk, firm thump
 ```
 
-- [ ] `parche_fuga.mp3`: Glottis tapa la fuga con el papel.
+- [x] `parche_fuga.mp3`: Glottis tapa la fuga con el papel.
 
 ```text
 Pressing a wet sheet of paper onto a leaking oil pipe, squelch followed by a short metal creak
@@ -146,7 +146,7 @@ Old wooden office door with frosted glass opening, creaky hinge and glass rattle
 
 ## El conducto y el cambio de personaje
 
-- [ ] `golpe_conducto.mp3`: Algo pasó del otro lado: hoy es un sonido hecho por código.
+- [x] `golpe_conducto.mp3`: Algo pasó del otro lado: hoy es un sonido hecho por código.
 
 ```text
 Two dull knocks echoing inside a long metal ventilation duct, hollow and resonant
@@ -191,3 +191,50 @@ Fabric rustle of closing a suit jacket and a soft pat, short, close
 ```text
 Short low muted wooden thud, gentle negative UI sound
 ```
+
+## Pasos 6 a 8: la firma, el sello caliente y el cruce
+
+Los que faltan están hechos por código con `sonar()` en `main.js`. Cuando lleguen, se cambian por los grabados. Las tomas largas se recortan en `RECORTE` de `juego/arte/sonidos/sonidos.py`.
+
+- [x] `tos.mp3`: La secretaria tose detrás del humo, tres golpes secos.
+
+```text
+Middle-aged woman coughing three times behind a cloud of smoke, dry and annoyed, muffled, short
+```
+
+- [x] `firma_pluma.mp3`: La secretaria firma con pluma, rápido y con un rulo al final.
+
+```text
+Fountain pen signing paper quickly, scratchy nib, one long flourish at the end, close
+```
+
+- [ ] `trapo_balde.mp3`: Glottis moja el trapo en el balde y lo escurre.
+
+```text
+Dunking a cloth rag into a metal bucket of water and wringing it out, splashes and drips
+```
+
+- [ ] `sello_chirria.mp3`: El trapo mojado toca el sello al rojo.
+
+```text
+Wet cloth touching red hot metal, sharp loud sizzle and hiss of steam, 1.5 seconds
+```
+
+- [x] `puerta_batiente.mp3`: La puerta batiente del taller se abre de golpe.
+
+```text
+Heavy swinging metal door slammed open with force, loud bang, hinges rattling, then swinging back and forth
+```
+
+- [ ] `golpe_papel.mp3`: La puerta le estampa el sello en el papel a Manny.
+
+```text
+Heavy bronze stamp slapping hard onto a sheet of paper held in the air, comic thwack, short
+```
+
+- [ ] `tostada_quemada.mp3`: Del otro lado de la puerta, una tostada que se quema.
+
+```text
+Toast burning and crackling on hot coals, small flare of fire, smoke hiss, short
+```
+

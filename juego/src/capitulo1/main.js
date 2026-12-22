@@ -5,7 +5,7 @@ import { cargarPapeles, imagen } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
 import { GOTERA } from './texturas.js';
-import { EVARISTO, TIZON, VENTANILLERO, cargarPersonaje } from '../personajes.js';
+import { EVARISTO, TIZON, VENTANILLERO, SECRETARIA, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 
@@ -21,8 +21,9 @@ addEventListener('resize', resize); resize();
 // ---- estado del capítulo ----
 // `pideSeco` y `extravioAvisado`: lo que el ventanillero ya le dijo a Manny; antes de eso no tiene por qué saberlo.
 const estado = { pideSeco: false, extravioAvisado: false, formularioCaido: false, papelRecogido: false, fugaTapada: false, tieneDuplicado: false, reglamentoLeido: false, sellosVistos: false, selloTirado: false,
-  tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, aire: false, notaPerfecta: false, tostadoraRota: false };
-const [pjEvaristo, pjTizon, ventanillero] = await Promise.all([EVARISTO, TIZON, VENTANILLERO].map(f => cargarPersonaje(f, scene)));
+  tieneAceitera: false, tolvaAceitada: false, selloEnPiso: false, selloEnValvula: false, aire: false, notaPerfecta: false, tostadoraRota: false,
+  firmado: false, secretariaVista: false, tieneTrapo: false, selloColgado: false, final: false };
+const [pjEvaristo, pjTizon, ventanillero, secretaria] = await Promise.all([EVARISTO, TIZON, VENTANILLERO, SECRETARIA].map(f => cargarPersonaje(f, scene)));
 const quienes = {
   evaristo: { pj: pjEvaristo, sala: 'pasillo', inv: ['formulario'], rumbo: Math.PI / 2, aviso: false },
   tizon: { pj: pjTizon, sala: 'taller', inv: [], rumbo: 0, aviso: false },
@@ -61,14 +62,7 @@ function viajar(dt) {
 }
 /** Algo cambió para quien no se controla: lamparita y golpe en el conducto. */
 let audio;
-function avisar(quien) { if (quien === activo) return; quienes[quien].aviso = true; hud(); golpe(); }
-function golpe() {
-  if (!audio) return; const t = audio.currentTime;
-  for (const [f, v] of [[190, .12], [287, .07], [463, .04]]) {
-    const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
-    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .9);
-  }
-}
+function avisar(quien) { if (quien === activo) return; quienes[quien].aviso = true; hud(); sonidos.tocar('golpe_conducto'); }
 
 // ---- gestos: acercarse, mirar hacia el objeto y hacer el movimiento ----
 let gesto = null, camino = null;
@@ -135,7 +129,7 @@ const PUNTOS = [
   { id: 'afiche', sala: 'pasillo', cursor: 'mirar', frente: true, x: .62, z: -.7, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => mirar('ev_afiche') },
   { id: 'puerta', sala: 'pasillo', cursor: 'usar', frente: true, x: -5.75, z: -.8, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar(estado.pideSeco ? 'ev_puerta' : 'ev_puerta_antes') },
   { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', frente: true, x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar() { sonidos.tocar('timbre'); return hablarVentanillero(); }, con: {
-    formulario: () => entregar('formulario', ...rechazo()), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente') } },
+    formulario: () => entregar('formulario', ...rechazo()), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente'), duplicado_firmado: () => entregar('duplicado_firmado', 've_firmado') } },
   { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, hasta: .74, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: () => estado.pideSeco ? perderFormulario() : mirar('ev_formulario_antes') },
     usar: () => mirar(estado.formularioCaido ? 'ev_rejilla_despues' : estado.pideSeco ? 'ev_rejilla_mirar' : 'ev_rejilla_antes') },
   { id: 'archivador', sala: 'pasillo', cursor: 'usar', frente: true, x: -3.5, z: -.42, zona: [2.15, 1.75, .8, -3.5, 5.87, -1.2], usar() {
@@ -144,24 +138,29 @@ const PUNTOS = [
     if (!estado.extravioAvisado) return mirar('ev_archivador_preguntar');
     return enEscena(async () => {
       const excusas = decir('ev_archivador'); await hacer('alcanzar', { contacto() { sonidos.tocar('cajon_abrir'); } }); await excusas; // recién cuando termina de leer saca el papel
-      await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda' }); sonidos.tocar('cajon_cerrar');
+      await hacer('alcanzar', { papel: 'duplicado', mitad: 'segunda', contacto() { sonidos.tocar('papel_agarrar'); } }); sonidos.tocar('cajon_cerrar');
       estado.tieneDuplicado = true; yo().inv.push('duplicado'); hud(); await decir('ev_duplicado');
     });
   } },
+  // paso 6: la secretaria, tapada por el humo hasta que sube el vapor; después, la escalera a Mantenimiento
+  { id: 'secretaria', sala: 'pasillo', cursor: 'hablar', frente: true, x: -5.05, z: .42, haciaZ: .42, zona: [1.4, 1.5, 1.4, -6.2, 5.9, .42], usar: hablarSecretaria, con: { duplicado: firmarDuplicado } },
+  { id: 'escalera', sala: 'pasillo', cursor: 'usar', frente: true, x: 6.1, z: .5, zona: [.2, 2.3, 1, 6.85, 6.15, .5], usar: bajarEscalera },
   { id: 'papel', sala: 'taller', cursor: 'usar', ...DUCTO, hasta: .85, zona: [.5, .12, .6, DUCTO.x, .05, DUCTO.z], si: () => estado.formularioCaido && !estado.papelRecogido, usar() {
     return enEscena(async () => {
-      await hacer('agacharse', { papel: 'formulario', mitad: 'segunda', contacto() { edificio.papel.visible = false; } });
+      await hacer('agacharse', { papel: 'formulario', mitad: 'segunda', contacto() { edificio.papel.visible = false; sonidos.tocar('papel_agarrar'); } });
       estado.papelRecogido = true; yo().inv.push('formulario'); hud(); hacer('pensar', { papel: 'formulario' }); await decir('ti_recoger');
     });
   } },
   { id: 'fuga', sala: 'taller', cursor: 'usar', frente: true, x: -.95, z: -1.1, zona: [.8, .7, .5, -.95, 1.2, -1.95],
     usar: () => mirar(estado.fugaTapada ? 'ti_fuga_despues' : estado.papelRecogido ? 'ti_fuga_papel' : 'ti_fuga_antes'),
     con: { formulario: () => enEscena(async () => {
-      await hacer('alcanzar', { papel: 'formulario', mitad: 'primera', contacto() { edificio.tapar(); } });
+      await hacer('alcanzar', { papel: 'formulario', mitad: 'primera', contacto() { edificio.tapar(); sonidos.tocar('parche_fuga'); } });
       estado.fugaTapada = true; quitar('formulario'); hud(); await decir('ti_tapar'); await cambiar();
     }) } },
-  { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => mirar(estado.selloEnValvula && !estado.notaPerfecta ? 'ti_caldera_afinar' : 'ti_caldera') },
+  { id: 'caldera', sala: 'taller', cursor: 'mirar', x: -3.5, z: -1, zona: [2.8, 3.1, 2.6, -3.5, 1.75, -2.4], usar: () => mirar(estado.notaPerfecta ? (estado.selloEnValvula ? 'ti_sello_rojo' : 'ti_caldera_canta') : estado.selloEnValvula ? 'ti_caldera_afinar' : 'ti_caldera') },
   { id: 'banco', sala: 'taller', cursor: 'usar', frente: true, x: 4.4, z: -2.6, haciaX: 4.4, zona: [2.6, 1.7, .9, 5, .85, -3.4], usar() {
+    const conTrapo = ['trapo', 'trapo_humedo', 'sello_rojo'].some(o => yo().inv.includes(o)) || estado.selloColgado; // la pila no se acaba: se puede volver a buscar uno
+    if (estado.notaPerfecta && !conTrapo) return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera' }); const otro = estado.tieneTrapo; estado.tieneTrapo = true; yo().inv.push('trapo'); hud(); await decir(otro ? 'ti_trapo_otro' : 'ti_trapo'); });
     if (estado.tieneAceitera) return mirar(estado.fugaTapada ? 'ti_banco_vacio' : 'ti_banco');
     return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.tomarAceitera(); } }); estado.tieneAceitera = true; yo().inv.push('aceitera'); hud(); await decir('ti_aceitera'); });
   } },
@@ -180,15 +179,30 @@ const PUNTOS = [
   { id: 'sello_piso', sala: 'taller', cursor: 'usar', x: 1, z: -2.3, hasta: .55, zona: [.45, .3, .45, 1, .1, -2.8], si: () => estado.selloEnPiso, usar() {
     return enEscena(async () => { await hacer('agacharse', { mitad: 'segunda', contacto() { edificio.levantarSello(); } }); estado.selloEnPiso = false; yo().inv.push('sello'); hud(); await decir('ti_sello'); });
   } },
-  { id: 'valvula', sala: 'taller', cursor: 'usar', frente: true, x: -1.45, z: -1.5, zona: [.8, .6, .5, -1.75, 2.4, -2.05], usar: () => mirar(estado.selloEnValvula ? 'ti_valvula_lista' : 'ti_valvula'),
-    con: { sello: () => enEscena(async () => {
+  { id: 'valvula', sala: 'taller', cursor: 'usar', frente: true, x: -1.45, z: -1.5, zona: [.8, .6, .5, -1.75, 2.4, -2.05], usar() {
+    if (estado.notaPerfecta && estado.selloEnValvula) return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('chispa'); } }); hacer('susto', { libre: true }); await decir('ti_quema'); });
+    return mirar(estado.notaPerfecta ? 'ti_valvula_sola' : estado.selloEnValvula ? 'ti_valvula_lista' : 'ti_valvula');
+  }, con: {
+    sello: () => enEscena(async () => {
       await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sujetarValvula(); sonar('clank'); } }); quitar('sello'); estado.selloEnValvula = true; hud(); await decir('ti_valvula_sello');
-    }) } },
+    }),
+    // paso 7: el sello quedó al rojo; seco el trapo se prende, mojado sirve de agarradera
+    trapo: () => !estado.notaPerfecta || !estado.selloEnValvula ? mirar('ti_no') : enEscena(async () => {
+      await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.quemarTrapo(); sonar('chispa'); } }); quitar('trapo'); hud(); hacer('susto', { libre: true }); await decir('ti_trapo_seco');
+    }),
+    trapo_humedo: () => !estado.notaPerfecta || !estado.selloEnValvula ? mirar('ti_no') : enEscena(async () => {
+      await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sacarSelloValvula(); sonar('chispa'); } }); quitar('trapo_humedo'); yo().inv.push('sello_rojo'); estado.selloEnValvula = false; hud(); await decir('ti_sacar_sello');
+    }),
+  } },
+  { id: 'balde', sala: 'taller', cursor: 'usar', frente: true, x: 6.9, z: -2.75, zona: [.45, .45, .45, 6.9, .2, -3.3], usar: () => mirar('ti_balde'), con: { trapo: () => enEscena(async () => {
+    await hacer('agacharse', { mitad: 'primera', contacto() { sonar('agua'); } }); quitar('trapo'); yo().inv.push('trapo_humedo'); hud(); await decir('ti_mojar');
+  }) } },
+  { id: 'puerta_taller', sala: 'taller', cursor: 'usar', frente: true, x: 3.05, z: -3.2, zona: [.95, 2.2, .2, 3.05, 1.1, -3.92], usar: () => mirar(estado.selloColgado ? 'ti_puerta_despues' : 'ti_puerta'), con: { sello_rojo: colgarSello } },
   { id: 'aire', sala: 'taller', cursor: 'usar', frente: true, x: -6.5, z: -.7, alcance: 2.7, zona: [.34, .95, .4, -5.97, 1.1, -1.1], usar: bajarAire },
   { id: 'cantar', sala: 'taller', cursor: 'usar', frente: true, x: -6.2, z: -.65, alcance: 2.7, zona: [.42, .95, .3, -5.58, 1.1, -1.15], usar: hacerCantar },
   // gag: no ayuda en nada, pero cada vez sale distinto; a la tercera se cae y no se usa más
   { id: 'tostadora', sala: 'taller', cursor: 'usar', frente: true, x: 6.1, z: -.8, zona: [1, 1.5, 1, 7.1, .75, -.8], si: () => !estado.tostadoraRota, usar: tostar,
-    con: { formulario: () => mirar('ti_tostar_papel'), duplicado: () => mirar('ti_tostar_papel') } },
+    con: { formulario: () => mirar('ti_tostar_papel'), duplicado: () => mirar('ti_tostar_papel'), trapo: () => mirar('ti_tostar_papel') } },
   { id: 'tostadora_rota', sala: 'taller', cursor: 'mirar', x: 6.4, z: .5, zona: [.8, .6, .8, 7.1, .3, .15], si: () => estado.tostadoraRota, usar: () => mirar('ti_tostadora_rota') },
 ];
 /** Palanca del aire: sin el sello sobre la válvula se escapa todo y vuelve a subir sola; con el sello queda baja para siempre. */
@@ -209,8 +223,79 @@ function hacerCantar() {
     await enfocar('caldera', 1900); if (estado.notaPerfecta) return;
     estado.notaPerfecta = true; hud(); await decir('ti_nota');
     // el vapor sube por el conducto: arriba plancha a Manny
-    await cambiar(); edificio.vaporRejilla(4); sonar('vapor'); hud(); await decir('ev_vapor');
+    edificio.calentarSello(); await cambiar(); edificio.vaporRejilla(4); edificio.despejarHumo(); sonar('vapor'); hud(); await decir('ev_vapor');
   });
+}
+// ---- paso 6: la firma ----
+/** Antes del vapor, entre el humo solo se oye una tos. Después, la secretaria atiende. */
+function hablarSecretaria() {
+  if (!estado.notaPerfecta) { sonidos.tocar('tos'); return mirar('ev_humo'); }
+  if (estado.firmado) return charlar('se_ya');
+  if (!estado.secretariaVista) { estado.secretariaVista = true; return charlar('se_espera', 'ev_muerte', 'se_recien', 'se_traiga'); }
+  return charlar('se_traiga');
+}
+function firmarDuplicado() {
+  if (!estado.notaPerfecta) { sonidos.tocar('tos'); return charlar('se_bultos'); }
+  return enEscena(async () => {
+    if (!estado.secretariaVista) { estado.secretariaVista = true; await charlar('se_espera', 'ev_muerte', 'se_recien'); }
+    await hacer('entregar', { papel: 'duplicado' }); gestoSecretaria('alcanzar'); sonidos.tocar('firma_pluma'); await new Promise(r => setTimeout(r, 1600));
+    quitar('duplicado'); yo().inv.push('duplicado_firmado'); estado.firmado = true; hud();
+    await charlar('se_firma', 'ev_sello_tolva', 'se_escalera', 'ev_emergencia');
+    // abajo: el sello sigue al rojo sobre la válvula
+    await cambiar(); await decir('ti_sello_rojo');
+  });
+}
+// ---- paso 7: el sello caliente ----
+function colgarSello() {
+  return enEscena(async () => {
+    await hacer('alcanzar', { mitad: 'primera' }); sonar('chirrido'); await edificio.colgarSello(); sonar('clank');
+    quitar('sello_rojo'); estado.selloColgado = true; hud(); await decir('ti_colgar');
+    if (estado.firmado) await cambiar(); // arriba: Manny ya puede bajar
+  });
+}
+// ---- paso 8: el cruce fallido ----
+function bajarEscalera() {
+  if (!estado.firmado) return mirar('ev_escalera_antes');
+  if (!estado.selloColgado) return mirar('ev_escalera_ruido');
+  return cruce();
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+/** Pantalla negra que entra o sale. */
+const fundido = negro => { $('negro').classList.toggle('on', negro); return esperar(750); };
+let paseo = null, leyendo = null; // `paseo`: camino que sigue un personaje en una escena; `leyendo`: el papel que Manny lleva delante de la cara
+const recorrer = (q, puntos, vel) => new Promise(listo => { paseo = { q, puntos: puntos.map(p => new THREE.Vector3(...p)), vel, listo }; });
+function pasear(dt) {
+  const s = paseo, p = s.q.pj.obj.position, d = s.puntos[0].clone().sub(p), l = d.length(), v = s.vel * dt;
+  if (l <= v) { p.copy(s.puntos.shift()); if (!s.puntos.length) { paseo = null; s.listo(); return 'idle'; } return 'walk'; }
+  girar(s.q, Math.atan2(d.x, d.z), dt); p.addScaledVector(d, v / l); return 'walk';
+}
+/** Manny baja leyendo, Glottis sale corriendo con la tostada y la puerta le estampa el sello en el papel. Nunca están en el mismo plano. */
+function cruce() {
+  return enEscena(async () => {
+    const q = quienes.evaristo; await fundido(true);
+    q.sala = 'escalera'; q.pj.obj.position.set(6.45, 2.34, -4.75); q.rumbo = -Math.PI / 2; leyendo = 'duplicado_firmado'; cortarA(elegir());
+    await fundido(false);
+    const lee = decir('ev_leyendo'); await recorrer(q, [[4.05, 0, -4.75], [3.2, 0, -4.75]], 1.25); await lee;
+    edificio.humoPuerta(); sonar('chispa'); await decir('ti_tostada_quema'); // del otro lado de la puerta: se lo oye, no se lo ve
+    sonidos.tocar('puerta_batiente'); await edificio.abrirDeGolpe(); sonidos.tocar('sello_golpe'); leyendo = 'duplicado_sellado';
+    quitar('duplicado_firmado'); q.inv.push('duplicado_sellado'); hud();
+    const cierra = edificio.cerrarBatiendo(); await esperar(250); leyendo = null; await hacer('susto'); await cierra;
+    hacer('pensar', { papel: 'duplicado_sellado' }); await decir('ev_eficiencia');
+    // última toma: la ventanilla
+    await fundido(true);
+    q.sala = 'pasillo'; q.pj.obj.position.set(4.75, SALAS.pasillo.y, -.1); q.rumbo = Math.PI; cortarA(elegir());
+    await fundido(false);
+    hacer('entregar', { papel: 'duplicado_sellado', libre: true }); await charlar('ev_final', 've_revisa');
+    await esperar(900); await charlar('ve_siguiente_miedo'); quitar('duplicado_sellado'); await charlar('ev_deuda');
+    estado.final = true; hud(); finDeCapitulo();
+  });
+}
+function finDeCapitulo() {
+  pausa = true; teclas.clear(); $('ptitulo').textContent = texto('fin_titulo');
+  $('ptexto').replaceChildren(...texto('fin_texto').map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  $('seguir').textContent = texto('seguir'); $('salir').textContent = texto('menu');
+  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); };
+  $('panel').hidden = false; $('seguir').focus();
 }
 let tostadas = 0;
 function tostar() {
@@ -242,6 +327,9 @@ function sonar(cual) {
   if (cual === 'golpe_tolva') { ruido(.3, .9, 500); tono('sine', 110, 45, .4, .3); tono('triangle', 900, 860, .5, .05, .05); }
   if (cual === 'fuguita') ruido(1, .15, 7000);
   if (cual === 'vapor') { ruido(1.8, .5, 6000); ruido(1.2, .4, 2500, .3); }
+  // ---- pasos 6 a 8 ----
+  if (cual === 'agua') { for (let i = 0; i < 6; i++) tono('sine', 500 + Math.random() * 600, 1400 + Math.random() * 600, .07, .05, i * .09); ruido(.6, .25, 2500); }
+  if (cual === 'chispa') { ruido(1.2, .4, 8000); ruido(.3, .5, 3000); }
   // ---- la caldera cantando ----
   const zumbido = (fs, dur, v, tipo = 'sawtooth') => fs.forEach(f => tono(tipo, f, f * 1.003, dur, v));
   if (cual === 'desafina') { zumbido([440, 466], 1.6, .08); zumbido([220, 233], 1.6, .06, 'triangle'); }
@@ -254,6 +342,7 @@ let charla = 0;
 /** El ventanillero rechaza el papel mojado. La primera vez, Manny se queda pensando dónde secarlo. */
 function rechazo() { const primera = !estado.pideSeco; estado.pideSeco = true; hud(); return ['ve_mojado', 'ev_llueve', 've_clima', ...(primera ? ['ev_inicio2'] : [])]; }
 function hablarVentanillero() {
+  if (estado.firmado) return charlar('ve_firmado');
   if (estado.selloTirado) return charlar('ve_ya_no');
   if (estado.tieneDuplicado) return pedirSello();
   if (estado.formularioCaido) { estado.extravioAvisado = true; return charlar('ev_perdido', 've_perdido', 've_excusas'); }
@@ -297,8 +386,9 @@ async function perderFormulario() {
 function objetivo() {
   const e = estado, manny = activo === 'evaristo';
   if (!e.formularioCaido) return e.pideSeco ? 'ob_secar' : 'ob_entregar';
-  if (!manny) return !e.fugaTapada ? 'ob_caldera' : e.notaPerfecta ? 'ob_fin' : 'ob_cantar';
-  if (e.notaPerfecta) return 'ob_fin';
+  if (e.final) return 'ob_fin';
+  if (!manny) return !e.fugaTapada ? 'ob_caldera' : !e.notaPerfecta ? 'ob_cantar' : 'ob_enfriar';
+  if (e.notaPerfecta && !e.firmado) return 'ob_firma';
   return !e.tieneDuplicado ? 'ob_tramite' : 'ob_sello';
 }
 
@@ -385,7 +475,8 @@ const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Time
 function mover(dt) {
   const q = yo(), { pj } = q; let x = 0, z = 0, quiere = conversando && hablante() === activo ? 'hablar' : 'idle';
   if (!escena && !viaje) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
-  if (camino) quiere = caminar(dt);
+  if (paseo?.q === q) quiere = pasear(dt);
+  else if (camino) quiere = caminar(dt);
   else if (gesto && !(gesto.libre && (x || z))) { quiere = gesto.clip; gesticular(dt); }
   else if (x || z) {
     if (gesto) soltarGesto();
@@ -402,6 +493,16 @@ function mover(dt) {
   pj.animar(quiere);
 }
 const PUESTO = { x: 4.75, y: 5, z: -1.14 }; ventanillero.obj.position.copy(PUESTO);
+// la secretaria, de pie detrás de su escritorio, mirando al pasillo
+const ESCRITORIO = { x: -6.62, y: 5, z: .42 }; secretaria.obj.position.copy(ESCRITORIO); secretaria.obj.rotation.y = Math.PI / 2;
+let gestoSec = null;
+const gestoSecretaria = clip => { gestoSec = { clip, t: secretaria.duracion(clip) }; };
+/** Mira a Manny cuando se acerca; firma con un gesto; habla con el cuerpo. */
+function despachar(dt) {
+  const p = quienes.evaristo.pj.obj.position, cerca = activo === 'evaristo' && estado.notaPerfecta && Math.hypot(p.x - ESCRITORIO.x, p.z - ESCRITORIO.z) < 3;
+  const a = Math.PI / 2 + (cerca ? THREE.MathUtils.clamp(Math.atan2(p.x - ESCRITORIO.x, p.z - ESCRITORIO.z) - Math.PI / 2, -.7, .7) : 0); secretaria.obj.rotation.y += (a - secretaria.obj.rotation.y) * (1 - Math.exp(-3 * dt));
+  if (gestoSec && (gestoSec.t -= dt) <= 0) gestoSec = null; secretaria.animar(gestoSec?.clip ?? (hablante() === 'secretaria' ? 'hablar' : 'idle')); secretaria.actualizar(dt);
+}
 /** El ventanillero sigue a Manny con la mirada, sin moverse de su puesto. */
 function atender(dt) {
   const p = quienes.evaristo.pj.obj.position, cerca = activo === 'evaristo' && Math.hypot(p.x - PUESTO.x, p.z - PUESTO.z) < 3.5;
@@ -414,7 +515,8 @@ function moverBocas(dt, t) {
   for (const [k, pj] of [...Object.entries(quienes).map(([k, q]) => [k, q.pj]), ['ventanillero', ventanillero]]) pj.boca(Math.max(k === hablante() ? boca : 0, k === 'tizon' ? Math.min(1, sonrisa * 2) * .45 : 0)); sonrisa = Math.max(0, sonrisa - dt);
 }
 function paso(dt, t) {
-  mover(dt); atender(dt); for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
+  mover(dt); atender(dt); despachar(dt);
+  if (leyendo) { const h = edificio.enMano, q = quienes.evaristo, p = q.pj.obj.position; h.poner(leyendo); h.visible = true; h.position.set(p.x + Math.sin(q.rumbo) * .27, p.y + 1.24, p.z + Math.cos(q.rumbo) * .27); h.rotation.set(1.4, q.rumbo, 0); } for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
   const p = yo().pj.obj.position, cerca = (x, z, r) => Math.max(0, 1 - Math.hypot(p.x - x, p.z - z) / r);
   sonidos.actualizar(viaje ? null : yo().sala, { caldera: cerca(-3.5, -1.5, 6), rejilla: cerca(DUCTO.x, DUCTO.z, 4) }); sonidos.pisar(activo, yo().pj.actual, dt);
   if (!viaje && edificio.gotas.agua && yo().sala === 'pasillo') sonidos.tocar('gota_agua', cerca(GOTERA.x, GOTERA.z, 5)); if (!viaje && edificio.gotas.aceite && yo().sala === 'taller') sonidos.tocar('gota_aceite', cerca(-.95, -2, 5));
@@ -430,4 +532,4 @@ await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .75);
 let atenuada = false; const sonidos = crearSonidos();
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 pausa = false; reloj.update(); decir('ev_inicio'); // el video ya contó todo: se empieza jugando
-if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; } };
+if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; }, cruce, finDeCapitulo };

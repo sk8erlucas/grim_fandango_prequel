@@ -12,7 +12,7 @@ Manny necesita que su formulario esté **seco, firmado y sellado**. Glottis nece
 
 | Regla | Decisión |
 |---|---|
-| Cuándo | Por ahora, solo en momentos de la historia: al caer el formulario, al tapar la fuga, al tirar el sello por la tolva y al lograr la nota perfecta. Sin `Tab` |
+| Cuándo | Por ahora, solo en momentos de la historia: al caer el formulario, al tapar la fuga, al tirar el sello por la tolva, al lograr la nota perfecta, al firmar el duplicado y al colgar el sello. Sin `Tab` |
 | Cambios forzados | Todos, mientras la historia sea lineal |
 | Transición | La cámara baja o sube por el conducto, como en un corte del edificio (1,5 s) |
 | El que no se controla | Sigue con su rutina y no avanza ni pierde nada: no hay tiempo límite |
@@ -28,9 +28,9 @@ Manny necesita que su formulario esté **seco, firmado y sellado**. Glottis nece
 | Lugar | Personaje | Lo importante | Cámaras fijas |
 |---|---|---|---|
 | Recepción | Manny | Fila, ventanilla, tolva de basura | General desde el techo; plano bajo en la ventanilla |
-| Pasillo de archivos | Manny | Ventanilla (por ahora está acá), rejilla, reglamento, archivador, secretaria entre humo | A lo largo del pasillo; cenital sobre la rejilla |
-| Taller de calderas | Glottis | Caldera, válvula, tostadora, salida de la tolva, puerta batiente | General ancha; cercana al manómetro |
-| Escalera de emergencia | Manny | Solo para el cruce final | Contrapicado hacia la puerta |
+| Pasillo de archivos | Manny | Ventanilla (por ahora está acá), rejilla, reglamento, archivador, secretaria entre humo (al entrar, a la izquierda), puerta de la escalera (pared derecha) | A lo largo del pasillo; una cámara para el escritorio y otra para la escalera |
+| Taller de calderas | Glottis | Caldera, válvula, tostadora, salida de la tolva, balde, puerta batiente en la pared del fondo | General ancha; cercana al manómetro |
+| Escalera de emergencia | Manny | Detrás de la pared del fondo del taller. Solo para el cruce final | Contrapicado desde abajo hacia la puerta |
 
 - **Rejilla:** pasillo → taller. Bajan objetos; suben vapor y ruido.
 - **Tolva:** recepción → taller. Solo bajan objetos.
@@ -111,15 +111,27 @@ Con el humo no se veía a la secretaria, ni ella veía a nadie. Ahora sí.
 
 **Solución:** darle el duplicado rosa. Si se intenta antes del vapor, se oye una tos y "No atiendo a bultos".
 
-Falta el sello. Ella le indica la escalera: "Los sellos los repone Mantenimiento".
+Falta el sello. Ella le indica la escalera: "Lo que se tira, lo repone Mantenimiento. Escalera de emergencia, al fondo". Cambio automático a Glottis.
+
+La secretaria es una mujer lechuza de traje ciruela (modelo de Meshy), de pie detrás de su escritorio. Gira hacia Manny cuando se acerca.
 
 ### 7. El sello caliente (Glottis)
 
-La caldera ya se sostiene sola, pero el sello está al rojo. **Tomarlo con el trapo húmedo** (trapo + balde) y **colgarlo en el gancho de la puerta** para que se enfríe, con la cara hacia la escalera.
+La caldera ya se sostiene sola, pero el sello está al rojo y Glottis teme que se derrita: es su sello de la suerte.
+
+1. **Trapo** de la pila del banco de trabajo (solo después de la nota perfecta). La pila no se acaba.
+2. **Trapo seco en la válvula:** se prende fuego y se pierde. Se puede buscar otro y volver a probar todas las veces que se quiera. El juego no da pistas: hay que darse cuenta de mojarlo. Con la mano, Glottis se quema.
+3. **Trapo en el balde** con agua que gotea del techo: trapo húmedo.
+4. **Trapo húmedo en la válvula:** saca el sello.
+5. **Sello en la puerta batiente:** el ojo de buey está roto y en su borde quedó un gancho, a la vista desde el taller. Glottis cuelga el sello, que se resbala por el hueco y queda colgando del otro lado, con la cara hacia la escalera.
+
+Cambio automático a Manny.
 
 ### 8. El primer cruce fallido (escena)
 
 Empieza cuando están cumplidos los pasos 6 y 7, sin importar el orden.
+
+Se dispara al usar la puerta de la escalera del pasillo con el duplicado firmado y el sello colgado.
 
 1. Manny baja leyendo el duplicado, que le tapa la cara.
 2. La tostada se quema. Glottis: "¡Mi tostada de carbón!".
@@ -127,9 +139,13 @@ Empieza cuando están cumplidos los pasos 6 y 7, sin importar el orden.
 4. El sello colgado golpea el papel contra la cara de Manny: **APROBADO**.
 5. La puerta tapa a Glottis al pasar. Cuando vuelve a cerrarse, no hay nadie.
 
+A Glottis solo se lo oye: la cámara está del lado de la escalera y él nunca entra en el plano.
+
 > **Manny:** Qué eficiencia. Violenta, pero eficiencia.
 
 Última toma: el burócrata recibe el papel seco, firmado y sellado. Busca una objeción, no la encuentra y, por primera vez en cuarenta años, dice "Siguiente" con miedo. Manny recibe su expediente. La primera hoja es una deuda.
+
+Después aparece el cartel "Fin del capítulo 1" y se puede seguir caminando o volver al menú.
 
 ## Dependencias
 
@@ -158,6 +174,10 @@ Siempre hay algo para hacer con al menos un personaje, y ningún objeto necesari
 | Tostada | Glottis | Tostadora | Intento fallido y final |
 | Aceitera | Glottis | Banco de trabajo | Destrabar la tolva |
 | Sello de bronce | Burócrata → Glottis | Tolva | Peso de la válvula y cruce final |
+| Balde | Glottis (fijo) | Al lado del banco | Mojar el trapo |
+| Trapo | Glottis | Pila del banco, sin límite | Quemarse, mojarlo y tomar el sello |
+| Sello al rojo | Glottis | Válvula, con el trapo húmedo | Colgarlo en la puerta |
+| Duplicado firmado y sellado | Manny | Secretaria, después la puerta | Entregarlo en la ventanilla |
 
 El trapo quemado del paso 2 no bloquea: hay una pila de trapos.
 
@@ -167,7 +187,7 @@ A los 3 minutos sin avanzar, el personaje activo comenta algo. A los 5, si el pa
 
 ## Estado para programar
 
-`pideSeco`, `extravioAvisado`, `formularioCaido`, `fugaTapada`, `tieneDuplicado`, `reglamentoLeido`, `selloTirado`, `tolvaAceitada`, `selloEnValvula`, `aire`, `notaPerfecta`, `firmado`, `trapoHumedo`, `selloColgado`.
+`pideSeco`, `extravioAvisado`, `formularioCaido`, `fugaTapada`, `tieneDuplicado`, `reglamentoLeido`, `selloTirado`, `tolvaAceitada`, `selloEnValvula`, `aire`, `notaPerfecta`, `secretariaVista`, `firmado`, `tieneTrapo`, `selloColgado`, `final`. El trapo húmedo y el sello al rojo son objetos del inventario (`trapo_humedo`, `sello_rojo`), no estados.
 
 El cruce final se dispara con `firmado && selloColgado`.
 
@@ -183,7 +203,7 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Orden de construcción
 
-1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 5 (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Sello, aceitera, válvula, palanca y botón son geometría provisoria.
+1. **Hecho:** pasillo y taller, transición por el conducto y pasos 1 a 8, de punta a punta (el ventanillero hace de burócrata; la tolva sale detrás de la ventanilla). Válvula, palanca, botón, balde, puerta batiente, escalera y escritorio son geometría provisoria.
 2. Interacción, inventario y diálogos.
 3. Pasos 1 a 8 completos, todavía con cajas.
 4. Reemplazo por los modelos de Meshy.

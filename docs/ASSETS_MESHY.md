@@ -6,7 +6,7 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
 > stylized hand-painted look, chunky simplified shapes, slightly crooked proportions, worn edges, dark iron, aged wood and brass accents, single isolated object, plain background
 
-**Próximos dos, en este orden:** `escritorio`, `maquina_escribir`.
+**Próximos dos, en este orden:** `escritorio` y `balde`. Los dos ya están en el juego como geometría provisoria y se ven en los pasos 6 y 7.
 
 ## Cómo entregarlos
 
@@ -50,12 +50,12 @@ El frente del objeto tiene que mirar hacia la cámara.
   > oversized round pressure gauge, blank dial face, brass rim, no needle
 - [x] **`aceitera`**: destraba la tolva. Está en el banco de trabajo. Alto 0,3 m, 3.000 triángulos.
   > long spout oil can, bulbous body, copper
-- [ ] **`balde`**: para humedecer el trapo. Alto 0,35 m, 3.000 triángulos.
+- [ ] **`balde`**: para humedecer el trapo. Está al lado del banco de trabajo, por ahora hecho por código. Alto 0,35 m, 3.000 triángulos.
   > dented metal bucket with water, thick handle, patched side
 
 ### Pasillo
 
-- [ ] **`escritorio`**: el de la secretaria. Ancho 1,6 m, 6.000 triángulos.
+- [ ] **`escritorio`**: el de la secretaria, contra la pared izquierda del pasillo, por ahora hecho por código. Ancho 1,3 m, 6.000 triángulos.
   > curved wooden secretary desk, side drawers, rounded corners, empty top
 - [ ] **`maquina_escribir`**: ancho 0,45 m, 6.000 triángulos.
   > chunky vintage typewriter, round keys, crooked carriage
@@ -74,7 +74,7 @@ El frente del objeto tiene que mirar hacia la cámara.
 Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétrico, en pose A, con **los brazos bien separados del cuerpo**, sin cola, capa, base ni objetos en las manos. Entre 15.000 y 30.000 triángulos.
 
 - [x] **`tizon`, segunda versión**: Glottis en pose A, con la boca cerrada. La mandíbula la corta el adaptador.
-- [ ] **`secretaria`**: firma el duplicado en el pasillo.
+- [x] **`secretaria`**: firma el duplicado en el pasillo, de pie detrás de su escritorio. Usa el esqueleto y las animaciones de Manny; todavía no mueve el pico al hablar.
   > full body humanoid owl woman, barn owl face, round copper glasses, plum 1940s office suit with wide shoulders, feathered forearms, short sturdy legs, unimpressed expression, A-pose, arms away from body
 - [ ] **`alma_fila_a`**: extra de la fila.
   > full body elderly humanoid ghost made of pale wax, melted drips on shoulders, striped pajamas, slippers, sleepy face, A-pose, arms away from body
@@ -105,6 +105,6 @@ Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétri
 - [x] Caños, conducto, gotera, charcos y aceite
 - [x] Resplandor de la rejilla y aire caliente
 - [x] Iconos del inventario y cursores
-- [ ] Vapor y humo
-- [ ] Escalera de emergencia y puerta batiente
-- [ ] Cuerda de la fila, gancho y trapos
+- [x] Vapor y humo
+- [x] Escalera de emergencia, puerta batiente con el ojo de buey roto y gancho
+- [ ] Cuerda de la fila y trapos

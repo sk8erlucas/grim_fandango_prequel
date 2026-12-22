@@ -59,6 +59,17 @@ const DIBUJOS = {
     for (const [x, y] of [[300, 36]]) for (const s of [-70, 70]) { g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(x + s, y, 9, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; }
     for (const [a, b, c, d, f] of [[0, 268, 600, 266, 1], [0, 534, 600, 536, 1], [540, 800, 600, 730, 1.3]]) pliegue(g, a, b, c, d, f);
   },
+  // el duplicado con la firma de la secretaria, y después con el sello de bronce
+  duplicado_firmado(g) {
+    DIBUJOS.duplicado(g); g.strokeStyle = '#1b2a6b'; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); // rúbrica con un rulo de lechuza
+    g.moveTo(74, 618); g.bezierCurveTo(100, 560, 130, 640, 150, 596); g.bezierCurveTo(165, 566, 190, 566, 186, 598); g.bezierCurveTo(182, 630, 150, 616, 176, 594); g.bezierCurveTo(205, 570, 230, 628, 262, 584); g.stroke();
+    g.beginPath(); g.moveTo(82, 634); g.quadraticCurveTo(170, 612, 268, 630); g.stroke();
+  },
+  duplicado_sellado(g) {
+    DIBUJOS.duplicado_firmado(g); g.save(); g.translate(433, 600); g.rotate(-.14); g.globalAlpha = .82; g.strokeStyle = g.fillStyle = '#7d1a12'; g.lineWidth = 5;
+    g.strokeRect(-100, -44, 200, 88); g.lineWidth = 2; g.strokeRect(-92, -36, 184, 72); letra(g, 'APROBADO', 0, 13, 36, 'bold', 'center');
+    g.globalCompositeOperation = 'destination-out'; const r = azar(5); for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(-100 + r() * 200, -44 + r() * 88, 1 + r() * 2.5, 0, 7); g.fill(); } g.restore(); // tinta despareja
+  },
 };
 /** Brillo metálico vertical para objetos redondeados. */
 const metal = (g, x0, x1, oscuro, medio, claro) => { const d = g.createLinearGradient(x0, 0, x1, 0); d.addColorStop(0, oscuro); d.addColorStop(.35, claro); d.addColorStop(.55, medio); d.addColorStop(1, oscuro); return d; };
@@ -82,7 +93,28 @@ Object.assign(DIBUJOS, {
     g.fillStyle = '#2a1a0c'; g.beginPath(); g.ellipse(560, 96, 6, 10, .6, 0, 7); g.fill(); g.fillStyle = '#1a1208cc'; g.beginPath(); g.ellipse(566, 112, 7, 14, 0, 0, 7); g.fill(); // gota
     g.fillStyle = '#ffffff40'; g.fillRect(160, 500, 20, 180);
   },
+  trapo: g => trapo(g, false),
+  trapo_humedo: g => trapo(g, true),
+  /** El sello, encendido de calor, sobre el trapo mojado. */
+  sello_rojo(g) {
+    trapo(g, true); const s = document.createElement('canvas'); s.width = W; s.height = H; const x = s.getContext('2d');
+    x.drawImage(papel('sello'), 0, 0); x.globalCompositeOperation = 'source-atop'; const r = x.createRadialGradient(300, 560, 40, 300, 480, 420); r.addColorStop(0, '#ffe08acc'); r.addColorStop(.45, '#ff5a14b0'); r.addColorStop(1, '#8a120090'); x.fillStyle = r; x.fillRect(0, 0, W, H);
+    g.save(); g.shadowColor = '#ff6a1c'; g.shadowBlur = 60; g.drawImage(s, 60, -40, 480, 640); g.restore();
+    g.strokeStyle = '#ffffff55'; g.lineWidth = 6; g.lineCap = 'round'; for (const [x0, y0] of [[210, 120], [300, 90], [390, 130]]) { g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 - 30, y0 - 40, x0 + 30, y0 - 70, x0, y0 - 110); g.stroke(); } // vapor
+  },
 });
+/** Trapo arrugado de rayas; mojado es más oscuro, brilla y gotea. */
+function trapo(g, mojado) {
+  const r = azar(mojado ? 13 : 12); g.fillStyle = '#0006'; g.beginPath(); g.ellipse(300, 720, 230, 34, 0, 0, 7); g.fill();
+  g.save(); g.beginPath(); for (let i = 0; i <= 28; i++) { const t = i / 28 * Math.PI * 2, m = 1 + .1 * Math.sin(t * 5) + .06 * Math.sin(t * 9 + 1); g.lineTo(300 + Math.cos(t) * 240 * m, 560 + Math.sin(t) * 150 * m); } g.closePath(); g.clip();
+  g.fillStyle = mojado ? '#5d6670' : '#b9ad92'; g.fillRect(0, 0, W, H);
+  g.fillStyle = mojado ? '#3c3448' : '#8a3a2a'; for (let y = 400; y < 740; y += 46) { g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= W; x += 30) g.lineTo(x, y + Math.sin(x * .02 + y) * 12); g.lineTo(W, y + 14); for (let x = W; x >= 0; x -= 30) g.lineTo(x, y + 14 + Math.sin(x * .02 + y) * 12); g.fill(); }
+  for (let i = 0; i < 14; i++) { const x = 80 + r() * 440, y = 430 + r() * 250; pliegue(g, x, y, x + 60 + r() * 90, y + (r() - .5) * 120, 1.6); } // arrugas
+  for (let i = 0; i < 500; i++) { g.fillStyle = r() > .5 ? '#ffffff12' : '#0000001a'; g.fillRect(r() * W, 380 + r() * 360, 2 + r() * 8, 1.5); } g.restore();
+  if (!mojado) return;
+  g.fillStyle = '#ffffff30'; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(120 + r() * 360, 470 + r() * 170, 12 + r() * 30, 4 + r() * 6, -.2, 0, 7); g.fill(); } // brillo del agua
+  for (const x of [170, 300, 410]) { g.fillStyle = '#8fb6d0cc'; g.beginPath(); g.ellipse(x, 742, 7, 11, 0, 0, 7); g.fill(); g.fillStyle = '#ffffffaa'; g.beginPath(); g.arc(x - 2, 738, 2.5, 0, 7); g.fill(); } // gotas
+}
 const imagenes = {};
 /** Carga las imágenes de public/inventario; el papel que no tenga imagen se dibuja por código. */
 export const cargarPapeles = () => Promise.all(Object.keys(DIBUJOS).map(async id => { const i = new Image(); i.src = `/inventario/${id}.webp`; try { await i.decode(); imagenes[id] = i; } catch { /* queda el dibujo */ } }));

@@ -14,7 +14,7 @@ function cerrar() {
 function tecla(e) { if (!e.repeat && ['Space', 'Enter', 'Escape'].includes(e.code)) { e.preventDefault(); ver.hidden ? cerrar() : ver.click(); } }
 
 if (new URLSearchParams(location.search).has('intro')) {
-  video.src = '/video/intro.mp4';
+  video.src = '/video/intro_musica.mp4'; // copia con la música de arte/musica/intro.py; intro.mp4 queda sin tocar
   video.onended = cerrar; video.onerror = () => { if (video.getAttribute('src')) cerrar(); };
   saltar.onclick = cerrar; addEventListener('keydown', tecla);
   let cuadros = 0; const contar = () => ++cuadros < 4 ? video.requestVideoFrameCallback(contar) : arrancar();

@@ -522,32 +522,252 @@ Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a g
 [excited] Cuando está contenta canta un la limpito. Hoy, ni eso.
 ```
 
-- [ ] `ti_aire_escapa.mp3`
+- [x] `ti_aire_escapa.mp3`
 
 ```text
 [worried] Esa válvula es muy débil. Deja escapar todo el aire.
 ```
 
-- [ ] `ti_aire_baja.mp3`
+- [x] `ti_aire_baja.mp3`
 
 ```text
 [satisfied] Ahora casi no escapa nada. Así está bien.
 ```
 
-- [ ] `ti_aire_listo.mp3`
+- [x] `ti_aire_listo.mp3`
 
 ```text
 [firm] No, esa palanca no se sube más. [satisfied] Así está bien.
 ```
 
-- [ ] `ti_desafina.mp3`
+- [x] `ti_desafina.mp3`
 
 ```text
 [disappointed] Canta, pero no en la escala que me gusta. [thoughtful] Le falta aire.
 ```
 
-- [ ] `ti_nota.mp3`
+- [x] `ti_nota.mp3`
 
 ```text
 [excited] ¡Esa es! ¡La nota perfecta!
+```
+
+## Pasos 6 a 8: la firma, el sello caliente y el cruce
+
+Líneas nuevas (34). Las etiquetas entre corchetes son una sugerencia: ajustarlas a gusto. Las voces de Manny, Glottis y el ventanillero son las mismas de arriba.
+
+### Manny
+
+- [ ] `ev_humo.mp3`
+
+```text
+[curious] Detrás de tanto humo tose alguien. O algo con muchos papeles.
+```
+
+- [ ] `ev_muerte.mp3`
+
+```text
+[deadpan] Desde que me morí.
+```
+
+- [ ] `ev_sello_tolva.mp3`
+
+```text
+[tired] El de bronce se fue por la tolva.
+```
+
+- [ ] `ev_emergencia.mp3`
+
+```text
+[dry, relieved] Por fin alguien reconoce que esto es una emergencia.
+```
+
+- [ ] `ev_escalera_antes.mp3`
+
+```text
+[deadpan] Escalera de emergencia. Lo mío es urgente, pero todavía no es una emergencia.
+```
+
+- [ ] `ev_escalera_ruido.mp3`
+
+```text
+[listening] Abajo alguien golpea caños. Mejor espero a que termine.
+```
+
+- [ ] `ev_leyendo.mp3`
+
+```text
+[reading, distracted] "Copia rosa para el interesado". Interesado estoy. Mantenimiento, no sé dónde está.
+```
+
+- [ ] `ev_eficiencia.mp3`
+
+```text
+[stunned] ... [deadpan] Qué eficiencia. Violenta, pero eficiencia.
+```
+
+- [ ] `ev_final.mp3`
+
+```text
+[proud, calm] Seco, firmado y sellado. Con el de bronce.
+```
+
+- [ ] `ev_deuda.mp3`
+
+```text
+[reading] ... [resigned] Mi expediente. Primera hoja: "Deuda pendiente". Bueno, por algo se empieza.
+```
+
+### Secretaria
+
+Personaje nuevo: una mujer lechuza que firma todo sin mirar. **Falta elegir su voz** en ElevenLabs: grave, aburrida y con autoridad, como de jefa de oficina de toda la vida. Cuando la tengas, anotá acá el id.
+
+Voz: `(falta elegirla)`
+
+- [ ] `se_bultos.mp3`
+
+```text
+[coughing, annoyed] No atiendo a bultos.
+```
+
+- [ ] `se_espera.mp3`
+
+```text
+[bored] ¿Hace mucho que espera?
+```
+
+- [ ] `se_recien.mp3`
+
+```text
+[bored] Entonces recién llega.
+```
+
+- [ ] `se_traiga.mp3`
+
+```text
+[flatly] Si trae algo para firmar, démelo. Lo rosa lo firmo sin leer.
+```
+
+- [ ] `se_firma.mp3`
+
+```text
+[businesslike] Firmado. Ahora le falta el sello.
+```
+
+- [ ] `se_escalera.mp3`
+
+```text
+[flatly] Lo que se tira, lo repone Mantenimiento. Escalera de emergencia, al fondo.
+```
+
+- [ ] `se_ya.mp3`
+
+```text
+[impatient] Ya está firmado. La escalera, al fondo. No corra, que es de emergencia.
+```
+
+### Ventanillero
+
+- [ ] `ve_firmado.mp3`
+
+```text
+[monotone] Firmado y sin sello. Existe a medias, como casi todos acá.
+```
+
+- [ ] `ve_revisa.mp3`
+
+```text
+[slowly, searching for a flaw] Seco… Firmado… Sellado…
+```
+
+- [ ] `ve_siguiente_miedo.mp3`
+
+```text
+[nervous, scared] S… siguiente.
+```
+
+### Glottis
+
+- [ ] `ti_caldera_canta.mp3`
+
+```text
+[tender] Escúchala. Afinadita, como recién salida de fábrica.
+```
+
+- [ ] `ti_sello_rojo.mp3`
+
+```text
+[alarmed] ¡El sello está al rojo! Si sigue ahí, se derrite. Y era mi sello de la suerte.
+```
+
+- [ ] `ti_quema.mp3`
+
+```text
+[pained, yelping] ¡Ay! ¡Quema! Ni con estas manos.
+```
+
+- [ ] `ti_valvula_sola.mp3`
+
+```text
+[proud] Ya no salta. Aprendió a quedarse quieta solita.
+```
+
+- [ ] `ti_trapo.mp3`
+
+```text
+[cheerful] Un trapo de la pila. Con esto lo agarro sin quemarme.
+```
+
+- [ ] `ti_trapo_otro.mp3`
+
+```text
+[cheerful] Otro trapo. Por suerte, trapos me sobran.
+```
+
+- [ ] `ti_balde.mp3`
+
+```text
+[thoughtful] Agua que gotea del techo. Nunca supe de dónde viene, pero no se la desprecia.
+```
+
+- [ ] `ti_mojar.mp3`
+
+```text
+[satisfied] Bien mojadito. Así no hay fuego que lo agarre.
+```
+
+- [ ] `ti_trapo_seco.mp3`
+
+```text
+[panicked] ¡Fuego! ¡Fuego! [resigned] …Bueno. Un trapo menos.
+```
+
+- [ ] `ti_sacar_sello.mp3`
+
+```text
+[hissing] ... [triumphant] ¡Ssss! Lo tengo. Y la caldera sigue cantando sola.
+```
+
+- [ ] `ti_puerta.mp3`
+
+```text
+[happy] La puerta de la escalera. El vidrio se rompió hace años y quedó el gancho. Por ahí entra un aire fresquito.
+```
+
+- [ ] `ti_colgar.mp3`
+
+```text
+[surprised] ¡Uy! Se me fue para el otro lado. [shrugging] Bueno, quedó colgado. Allá también hace fresco.
+```
+
+- [ ] `ti_puerta_despues.mp3`
+
+```text
+[protective] Ahí se está enfriando mi sello. Que nadie lo toque.
+```
+
+- [ ] `ti_tostada_quema.mp3`
+
+```text
+[panicked, shouting] ¡Mi tostada de carbón!
 ```
