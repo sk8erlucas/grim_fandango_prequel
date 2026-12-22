@@ -59,8 +59,8 @@ export async function crearEdificio(scene, renderer) {
   scene.background = new THREE.Color('#050403'); scene.add(new THREE.HemisphereLight('#c9a878', '#2a1c14', .55));
   const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .16; pmrem.dispose(); // reflejos suaves en metales y piso
 
-  const [caldera, archivador, banco, rejilla, lampara, tostadora, colgante, tolva] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
-    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 }), cargarObjeto('tostadora', { alto: .55 }), cargarObjeto('lampara_techo', { alto: .85 }), cargarObjeto('tolva', { alto: .95 })]);
+  const [caldera, archivador, banco, rejilla, lampara, tostadora, colgante, tolva, aceitera, selloMeshy] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
+    cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 }), cargarObjeto('tostadora', { alto: .55 }), cargarObjeto('lampara_techo', { alto: .85 }), cargarObjeto('tolva', { alto: .95 }), cargarObjeto('aceitera', { alto: .3 }), cargarObjeto('sello', { alto: .17 })]);
 
   // ======== pasillo ========
   const F = -1.6, D = 6, M = F + D / 2; // fondo, profundidad y centro
@@ -190,8 +190,8 @@ export async function crearEdificio(scene, renderer) {
     if (quietas === 2) { salto = null; s.listo(); }
   }
 
-  // ======== paso 4 y 5: sellos, tolva, aceitera, válvula y palancas (la tolva es de Meshy; el resto, geometría propia hasta que lleguen los modelos) ========
-  /** Sello de oficina: base rectangular, cuello y mango redondo. */
+  // ======== paso 4 y 5: sellos, tolva, aceitera, válvula y tablero (tolva, aceitera y sello de bronce son de Meshy) ========
+  /** Sello de oficina de goma: base rectangular, cuello y mango redondo. */
   function crearSello(base, mango, k = 1) {
     const g = new THREE.Group(), p = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.y = y * k; o.castShadow = true; g.add(o); return o; };
     p(new RoundedBoxGeometry(.12 * k, .035 * k, .08 * k, 2, .008 * k), base, .018); p(new THREE.CylinderGeometry(.012 * k, .018 * k, .07 * k, 12), mango, .07);
@@ -199,9 +199,11 @@ export async function crearEdificio(scene, renderer) {
   }
   const goma = mat('#6e1f17', { roughness: .7 }), madera2 = mat('#3a2416', { roughness: .6 });
   const selloGoma = crearSello(goma, madera2); selloGoma.position.set(4.3, 6.115, -.5);
-  const selloBronce = crearSello(G.bronce, G.bronce); selloBronce.position.set(5.12, 6.115, -.52);
+  /** Copia del sello de bronce (la polilla de Meshy), apoyada en su base. */
+  const bronce = () => { const o = selloMeshy.clone(); scene.add(o); return o; };
+  const selloBronce = bronce(); selloBronce.position.set(5.12, 6.06, -.52);
   const telaraña = new THREE.Mesh(new THREE.CircleGeometry(.07, 8), new THREE.MeshBasicMaterial({ color: '#d8d2c0', transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false }));
-  telaraña.position.set(0, .1, .03); selloBronce.add(telaraña);
+  telaraña.position.set(0, .55, .2); telaraña.scale.setScalar(1 / selloBronce.scale.x); selloBronce.add(telaraña);
   // boca de la tolva en la pared de atrás de la ventanilla
   { const o = tolva.clone(), k = .44 / .95; o.scale.multiplyScalar(k); o.position.set(5.3, 6.36, F + .04 + tolva.userData.medidas.z * k / 2); scene.add(o); }
   // salida de la tolva en el taller (Meshy): escotilla en la pared, con un conducto que baja del techo y una manivela que gira
@@ -209,15 +211,13 @@ export async function crearEdificio(scene, renderer) {
   tolva.position.set(TOLVA.x, TOLVA.y, TOLVA.z); scene.add(tolva); box(.5, 2.5, .2, chapa('#3a4744', .5, 2.5), TOLVA.x, 3.32, -3.8); box(.58, .06, .26, G.bronce, TOLVA.x, 2.9, -3.8);
   const sacudir = (k, a) => { tolva.position.x = TOLVA.x + Math.sin(k * 55) * a * (1 - k); };
   // aceitera en el banco
-  const aceitera = new THREE.Group(); aceitera.position.set(4.25, .98, -3.18); scene.add(aceitera);
-  { const cob = G.cobre, o = pon(new THREE.CylinderGeometry(.07, .09, .12, 20), cob, 0, .06, 0, aceitera); pon(new THREE.ConeGeometry(.07, .08, 20), cob, 0, .16, 0, aceitera);
-    const pico = pon(new THREE.CylinderGeometry(.006, .012, .26, 8), cob, .09, .22, 0, aceitera); pico.rotation.z = -1.05; o.castShadow = true; }
+  aceitera.position.set(4.25, .93, -3.18); aceitera.rotation.y = -.5; scene.add(aceitera);
   // válvula de escape sobre un caño que sale de la caldera; el brazo salta solo hasta que algo lo sujeta
   const VALV = { x: -1.95, y: 2.35, z: -2.05 };
   cano(.06, 1.1, G.hierro, VALV.x, VALV.y - .55, VALV.z); cano(.06, .5, G.hierro, VALV.x - .25, 1.8, VALV.z, 'x'); pon(new THREE.SphereGeometry(.11, 18, 12), G.bronce, VALV.x, VALV.y, VALV.z);
   const brazo = new THREE.Group(); brazo.position.set(VALV.x, VALV.y + .1, VALV.z); scene.add(brazo);
   box(.55, .035, .04, G.hierro, .26, 0, 0, brazo); pon(new THREE.SphereGeometry(.035, 12, 8), G.bronce, 0, 0, 0, brazo);
-  const selloValvula = crearSello(G.bronce, G.bronce); selloValvula.visible = false; brazo.add(selloValvula); selloValvula.position.set(.44, .018, 0);
+  const selloValvula = bronce(); selloValvula.visible = false; brazo.add(selloValvula); selloValvula.position.set(.44, .018, 0);
   // tablero al costado de la caldera: palanca del aire y botón grande para que cante
   const tablero = { x: -5.75, z: -1.25 }; box(.84, 1.2, .12, chapa('#2d3b35', .84, 1.2), tablero.x, 1, tablero.z); box(.5, .5, .1, G.hierro, tablero.x, .2, tablero.z);
   const rotulo = (t, x, w) => lamina(w, .13, cartel(w, .13, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, a, h) => letra(c, t, a / 2, h * .55, h * .72, { max: a * .9 })), x, 1.49, tablero.z + .065);
@@ -231,7 +231,7 @@ export async function crearEdificio(scene, renderer) {
     for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: nube, transparent: true, depthWrite: false, opacity: .5 })); s.position.set(x + (Math.random() - .5) * .2, y, z + (Math.random() - .5) * .2); s.userData = { v: (.8 + Math.random() * .6) * fuerza, t: 0, vida: 1.2 + Math.random() * .6, tam }; scene.add(s); bocanadas.push(s); }
   }
   let chorro = 0, escape = 0, fuerzaEscape = 0, aireBajo = false, pulsado = 0, temblor = 0, tiempoTemblor = 0, rejillaVapor = 0;
-  const selloPiso = crearSello(G.bronce, G.bronce); selloPiso.visible = false;
+  const selloPiso = bronce(); selloPiso.visible = false;
   const animaciones = [], animar = (seg, f) => new Promise(listo => animaciones.push({ t: 0, seg, f, listo }));
   /** Lleva un objeto de `a` a `b` en `seg` segundos, en arco de `alto` metros, girando `giro`. */
   const mover = (o, a, b, seg, alto = 0, giro = 0) => animar(seg, k => { o.position.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(k * Math.PI) * alto * (alto > 0 ? .3 : 0), a[2] + (b[2] - a[2]) * k); o.rotation.z = giro * k + (alto ? k * 4 : 0); });
@@ -286,7 +286,7 @@ export async function crearEdificio(scene, renderer) {
     },
     get temblando() { return !!salto && salto.t < TIEMBLA; },
     /** El ventanillero tira el sello de bronce por la tolva: vuela del mostrador a la boca de la pared. */
-    tirarSello: () => mover(selloBronce, [5.12, 6.115, -.52], [5.3, 6.62, F + .2], .7, 1.1).then(() => { selloBronce.visible = false; }),
+    tirarSello: () => mover(selloBronce, [5.12, 6.06, -.52], [5.3, 6.62, F + .2], .7, 1.1).then(() => { selloBronce.visible = false; }),
     /** Prueba la manivela trabada: apenas se mueve. */
     trabarTolva: () => animar(.5, k => { manivela.rotation.x = Math.sin(k * Math.PI * 3) * .12 * (1 - k); sacudir(k, .008); }),
     /** Abajo: la manivela da dos vueltas y el sello sale por la escotilla y cae al piso. */

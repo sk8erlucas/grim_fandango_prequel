@@ -450,73 +450,73 @@ Líneas nuevas. Las etiquetas entre corchetes son una sugerencia: ajustarlas a g
 
 ### Glottis
 
-- [ ] `ti_tolva_ruido.mp3`
+- [x] `ti_tolva_ruido.mp3`
 
 ```text
 [excited] ¿Y eso? La tolva se tragó algo pesado... y no lo quiere soltar.
 ```
 
-- [ ] `ti_tolva.mp3`
+- [x] `ti_tolva.mp3`
 
 ```text
 [excited] La salida de la tolva. Por acá baja todo lo que arriba no quieren.
 ```
 
-- [ ] `ti_tolva_trabada.mp3`
+- [x] `ti_tolva_trabada.mp3`
 
 ```text
 [excited] Trabada. La bisagra no gira ni a los golpes.
 ```
 
-- [ ] `ti_tolva_vacia.mp3`
+- [x] `ti_tolva_vacia.mp3`
 
 ```text
 [excited] Ya no chirría. Ni come.
 ```
 
-- [ ] `ti_aceitera.mp3`
+- [x] `ti_aceitera.mp3`
 
 ```text
 [excited] Mi aceitera. Para lo que chirría, lo que se traba y lo que me mira feo.
 ```
 
-- [ ] `ti_banco_vacio.mp3`
+- [x] `ti_banco_vacio.mp3`
 
 ```text
 [excited] Trapos y más trapos. La aceitera ya la tengo.
 ```
 
-- [ ] `ti_aceitar.mp3`
+- [x] `ti_aceitar.mp3`
 
 ```text
 [excited] Un poquito de cariño y...
 ```
 
-- [ ] `ti_sello.mp3`
+- [x] `ti_sello.mp3`
 
 ```text
 [excited] ¡Un sello de bronce! Pesadito. Y dice "Aprobado". ¡Qué optimista!
 ```
 
-- [ ] `ti_valvula.mp3`
+- [x] `ti_valvula.mp3`
 
 ```text
 [excited] La válvula de escape salta sola. Así no hay presión que aguante.
 ```
 
-- [ ] `ti_valvula_sello.mp3`
+- [x] `ti_valvula_sello.mp3`
 
 ```text
 [proud] Justito. [curious] A ver si ahora se escapa el aire.
 ```
 
-- [ ] `ti_valvula_lista.mp3`
+- [x] `ti_valvula_lista.mp3`
 
 ```text
 [excited] Firme como una roca. Una roca que dice "Aprobado".
 ```
 
-- [ ] `ti_caldera_afinar.mp3`
+- [x] `ti_caldera_afinar.mp3`
 
 ```text
 [excited] Cuando está contenta canta un la limpito. Hoy, ni eso.

@@ -27,7 +27,7 @@ footer{margin-top:34px;font-size:14px;color:#cfc3a8}
 #rollo{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:76px;padding:0 24px;will-change:transform}
 #rollo img{display:block;width:min(620px,86vw);height:auto}#rollo p{margin:0;max-width:none}#rollo h3{margin:0 0 12px;font:400 17px/1.3 Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ambar)}
 #rollo b{display:block;font:400 clamp(26px,3.4vw,38px)/1.35 Limelight,Georgia,serif}#rollo small{display:block;margin-top:6px;font-size:17px;color:#cfc3a8}#rollo a{color:inherit;text-decoration:none}#rollo a:hover{color:var(--ambar)}
-#rollo .aviso{max-width:56ch;font-size:16px;color:#cfc3a8}#rollo .fin{font:400 clamp(34px,5vw,56px)/1.2 Limelight,Georgia,serif}
+#rollo .porque{max-width:58ch}#rollo .porque p{font-size:19px;line-height:1.55;color:#e6dcc4;margin-top:14px}#rollo .aviso{max-width:56ch;font-size:16px;color:#cfc3a8}#rollo .fin{font:400 clamp(34px,5vw,56px)/1.2 Limelight,Georgia,serif}
 #creditos button{position:absolute;right:28px;bottom:16px}
 @media(prefers-reduced-motion:reduce){#pantalla{overflow:auto;-webkit-mask-image:none;mask-image:none}#rollo{padding:12vh 24px 18vh}}
 body,main{transition:opacity .9s,background-color .9s}#escena::after{transition:opacity .8s .35s}.sale{background:#000;overflow:hidden}.sale main,.sale #escena::after{opacity:0;pointer-events:none}
@@ -44,6 +44,10 @@ body,main{transition:opacity .9s,background-color .9s}#escena::after{transition:
 <div id="creditos" role="dialog" aria-modal="true" aria-label="Créditos" hidden><div id="pantalla"><div id="rollo">
 <img src="/menu/titulo.webp" width="1200" height="430" alt="Grim Fandango - La precuela">
 <div><h3>Un proyecto de</h3><b><a href="https://github.com/sk8erlucas" target="_blank" rel="noopener">sk8erlucas</a></b></div>
+<div class="porque"><h3>¿Por qué una precuela?</h3>
+<p>A muchos este juego nos enamoró, y nunca se nos borró de la memoria. Lo primero que pensamos fue una secuela, pero aquel final era tan perfecto que nada de lo que viniera después iba a estar a su altura.</p>
+<p>Igual queríamos volver a ver a esos personajes que tanto queremos. Así llegó la idea de una precuela: la historia que sigue ya está contada, y eso nos dejaba libres para imaginar la que vino antes.</p>
+<p>Y nos regaló algo que nos encanta. Como Manny y Glottis todavía no se conocen, podemos jugar con los dos: trabajan en el mismo edificio, siempre a pocos metros, y nunca llegan a cruzarse.</p></div>
 <div><h3>Personajes y escenario en 3D</h3><b><a href="https://www.meshy.ai/" target="_blank" rel="noopener">Meshy</a></b><small>modelos y texturas generados con IA y adaptados para el juego</small></div>
 <div><h3>Voces</h3><b><a href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs</a></b><small>generadas con IA</small></div>
 <div><h3>Imágenes</h3><b>Generadas con IA</b><small>título, papeles, inventario, retratos, afiches y pantalla de carga</small></div>

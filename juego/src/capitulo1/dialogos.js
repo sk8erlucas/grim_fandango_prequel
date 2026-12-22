@@ -8,7 +8,7 @@ fetch('/voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VO
 export const opciones = { subtitulos: true, idiomaTexto: 'es', idiomaVoz: 'es' };
 export const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
-const caja = document.getElementById('sub'), RETRATOS = new Set(['evaristo', 'tizon']); // public/retratos/<quien>.webp
+const caja = document.getElementById('sub'), RETRATOS = new Set(['evaristo', 'tizon', 'ventanillero']); // public/retratos/<quien>.webp
 let turno = 0, cortar = null, habla = null;
 /** Quién está hablando ahora, o null. */
 export const hablante = () => habla;

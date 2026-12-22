@@ -42,13 +42,13 @@ El frente del objeto tiene que mirar hacia la cámara.
 
 - [x] **`tolva_basura`**: por donde cae el sello, con la manivela separada para que gire. La misma, más chica, está detrás del ventanillero. En el juego se llama `tolva`.
   > wall-mounted metal trash chute outlet, hinged flap, dented funnel
-- [ ] **`sello_bronce`**: el peso de la válvula. Alto 0,25 m, 4.000 triángulos.
+- [x] **`sello_bronce`**: el peso de la válvula. En el juego se llama `sello`: es el del mostrador del ventanillero, el que cae por la tolva y el que sujeta la válvula. Alto 0,25 m, 4.000 triángulos.
   > heavy bronze office stamp, moth-shaped handle, thick square base
 - [ ] **`valvula`**: hay que mantenerla cerrada con peso. Alto 0,5 m, 5.000 triángulos.
   > large brass steam escape valve with hinged flat lid and lever, mounted on short pipe
 - [ ] **`manometro`**: la aguja se hace por código, para poder moverla. Ancho 0,6 m, 3.000 triángulos.
   > oversized round pressure gauge, blank dial face, brass rim, no needle
-- [ ] **`aceitera`**: destraba la tolva. Alto 0,3 m, 3.000 triángulos.
+- [x] **`aceitera`**: destraba la tolva. Está en el banco de trabajo. Alto 0,3 m, 3.000 triángulos.
   > long spout oil can, bulbous body, copper
 - [ ] **`balde`**: para humedecer el trapo. Alto 0,35 m, 3.000 triángulos.
   > dented metal bucket with water, thick handle, patched side

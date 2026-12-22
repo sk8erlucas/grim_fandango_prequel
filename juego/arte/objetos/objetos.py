@@ -5,7 +5,8 @@ import bpy, bmesh, glob, math, mathutils, os, subprocess, sys
 OBJETOS = {'archivador': ('Vintage_Filing_Cabinet', 6000, 1024), 'lampara_pared': ('Wall_Lamp', 4000, 512),
            'rejilla': ('Floor_Grate', 9000, 1024), 'banco_trabajo': ('Workbench', 10000, 1024),
            'tostadora': ('toaster_3d', 6000, 1024), 'lampara_techo': ('lampara_techo', 4000, 512),
-           'tolva': ('Chute_Hatch', 9000, 1024)}
+           'tolva': ('Chute_Hatch', 9000, 1024),
+           'aceitera': ('Copper_Oil_Can', 3000, 512), 'sello': ('Bronze_Moth_Stamp', 3000, 512)}
 descargas, salida, *pedidos = sys.argv[sys.argv.index('--') + 1:]
 
 def abrir_rejilla(o):
