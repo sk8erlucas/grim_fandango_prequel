@@ -2,6 +2,8 @@
 
 Guion y diseño jugable. Año -2. Duración objetivo: 40 minutos, 11 puzles y un cruce. Contiene todas las soluciones.
 
+**Cómo se juega:** en `/capitulo3`. No hay enlace desde el menú: por ahora es solo para el equipo. En desarrollo, `/capitulo3?prueba` no guarda la partida.
+
 **Tono:** intriga, lluvia y faroles amarillos. Es el capítulo más oscuro: los chistes siguen, pero Manny empieza a reírse menos.
 
 ## Resumen
@@ -324,3 +326,27 @@ Comentario a los 3 minutos y lamparita a los 5. En las ruedas y en la grúa, des
 `tieneRamo`, `libroLeido`, `depositoAbierto`, `cintaEncendida`, `cajaRoja`, `chasisListo`, `ruedasListas`, `cablePuesto`, `motorVerde`, `telefonoCortado`, `farolVerde`, `taxiEnCallejon`, `sombraVista`, `barreraAbierta`, `tieneRecibo`, `baulAceitado`, `frenoPuesto`, `tablaEnjabonada`, `cajaAtada`, `baneraLlena`, `calzasSueltas`.
 
 El cruce se dispara con `cajaAtada && calzasSueltas`.
+
+## Cómo quedó hecho
+
+| Archivo | Qué hace |
+|---|---|
+| `juego/capitulo3.html` | La página |
+| `juego/src/capitulo3/main.js` | Estado (`NUEVO`), puntos que se tocan (`PUNTOS`), los 12 pasos, cámaras y controles |
+| `juego/src/capitulo3/escenario.js` | Los cuatro lugares, la pendiente (`suelo`), cámaras (`SALAS`), primeros planos (`TOMAS`), luces, lluvia y animaciones |
+| `juego/src/capitulo3/escenografia.js` | Superficies: adoquines, fachadas, azulejos, barro, chapas, tablones y mar |
+| `juego/src/capitulo3/textos.js`, `papeles.js`, `sonidos.js` | Diálogos, papeles que se leen y sonidos |
+| `juego/arte/capitulo3/gente.py`, `modelos.py` | Generan con Blender los personajes y los objetos, con las herramientas del capítulo 2 |
+| `juego/arte/capitulo3/voces3.py` | Prepara las voces. La lista para grabar es [VOCES_3.md](VOCES_3.md) |
+
+**Cambios respecto del guion**
+
+- **Cambio de personaje:** se puede cambiar con Tab desde que Glottis llega a la chatarrería. Hay cambio automático después de los pasos 2 y 5. En los demás, un aviso dice que pasó algo del otro lado.
+- **El cruce** se dispara con `cajaAtada && autoListo`: además de soltar las calzas, hay que poner el bastón.
+- **El sombrero:** Manny no usa sombrero. Lo que queda en el aire es un folleto, y la mano vuelve a buscarlo.
+- **Grúa:** la bañera va al patio y la heladera adentro de la bañera. El imán no tiene límite de peso.
+- **La flor del escape** no se saca con pinza: sale volando y cae sobre el cepillo.
+- **La lista de la sombra** se lee en tres pasos, acercando el farol.
+- **Pistas:** están los comentarios a los 3 minutos y los consejos de Doña Tuerca. Falta la lamparita de los 5.
+
+**Música:** suena la misma pista del capítulo 2 (`public/audio/capitulo2.mp3`). Falta elegir una propia, más oscura.
