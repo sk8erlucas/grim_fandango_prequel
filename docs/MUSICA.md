@@ -93,7 +93,7 @@ Emotional finale, begins with a lone whistle and a soft hummed melody in A minor
 
 ## Videos entre capítulos
 
-Cada una dura lo mismo que su video. Los guiones están en [VIDEOS.md](VIDEOS.md).
+Cada una dura lo mismo que su video. Por ahora suena una versión provisoria, sintetizada por `juego/arte/videos/sonido.py`. En [GUION_VIDEOS.md](GUION_VIDEOS.md) están los prompts con los momentos exactos de cada video, incluida la intro, y dónde dejar los archivos.
 
 - [ ] `video_1_2.mp3`: 45 s. La fila eterna.
 

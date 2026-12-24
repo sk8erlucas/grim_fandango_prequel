@@ -253,5 +253,5 @@ export const UI = U({
   o_no_se_que: 'No sé qué hay adentro.', o_credencial: 'Soy agente de viajes. Aquí está mi credencial.', o_lemans: 'Me manda LeMans.', o_flores: 'Son flores para usted, Olmedo.', o_volver: 'Ya vuelvo.',
   o_paraguas: '«... y yo no traje paraguas».', o_tierra: '«... y yo cargo una caja más fría que la tierra».', o_taxi: '«... y no pasa ni un taxi».',
   // final
-  fin_titulo: 'Fin del capítulo 3', fin_texto: 'Manny tiene una oficina, media corbata y un recibo que no debería existir. Glottis tiene la otra media, y diez segundos que nadie le va a quitar. La caja ya está en el mar.', fin_otra: 'Jugar otra vez',
+  fin_titulo: 'Fin del capítulo 3', fin_texto: 'Manny tiene una oficina, media corbata y un recibo que no debería existir. Glottis tiene la otra media, y diez segundos que nadie le va a quitar. La caja ya está en el mar.', fin_seguir: 'Seguir',
 });

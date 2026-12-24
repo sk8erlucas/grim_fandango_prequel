@@ -26,6 +26,9 @@ No hay tests automáticos. Para probar, abrir `capitulo1.html` en el navegador. 
 | `juego/src/capitulo1/papeles.js` | Papeles e íconos del inventario, dibujados por código o cargados de `public/inventario/` |
 | `juego/src/personajes.js`, `juego/src/adaptador.js` | Carga de personajes. El adaptador viste el esqueleto de Manny con las mallas de Meshy y arma la boca |
 | `juego/src/objetos.js` | `cargarObjeto(nombre, { alto })` para los objetos de `public/objetos/` |
+| `juego/src/dialogos.js`, `juego/src/rendimiento.js` | Diálogos, reparto de sombras y nitidez automática de los capítulos 2 a 4 |
+| `juego/video.html`, `juego/src/video.js`, `juego/src/videos.js` | Videos entre capítulos: reproductor, tiempos y subtítulos |
+| `juego/cine.html`, `juego/src/cine/` | Estudio que filma los videos provisorios. Solo en desarrollo |
 | `juego/index.html`, `juego/src/menu.js` | Menú y créditos |
 | `juego/arte/` | Originales y scripts que generan lo de `public/` (ver [juego/arte/LEEME.md](juego/arte/LEEME.md)) |
 
@@ -49,6 +52,7 @@ En el código y en los archivos, Manny es `evaristo` y Glottis es `tizon`.
 - **Voces:** el usuario deja los mp3 en `juego/arte/voces/es/` con el id de la línea como nombre. Después, desde `juego/arte/voces/`, se corre `python voces.py`. Una voz se usa solo si su texto en `public/voces/voces.json` coincide con el de `textos.js`: si se cambia una línea, hay que volver a grabarla. Cada línea nueva se agrega a `docs/VOCES.md`, y las que ya están en el juego se marcan con `[x]`.
 - **Íconos del inventario:** `public/inventario/<id>.webp`, de 600 × 800 y con fondo transparente. Los originales van en `juego/arte/imagenes/`.
 - **Retratos de los subtítulos:** `public/retratos/<quien>.webp`, y el personaje se agrega a `RETRATOS` en `dialogos.js`.
+- **Videos:** el guion de producción está en `docs/GUION_VIDEOS.md`. Los clips, voces y música del usuario van en `juego/arte/videos/{clips,voces,musica}/` y se arman con `python sonido.py <video>` desde `juego/arte/videos/`.
 - **Sonidos:** ver `docs/SONIDOS.md` y `juego/src/capitulo1/sonidos.js`. Los que todavía no están grabados se sintetizan con `sonar()` en `main.js`.
 
 Blender 5.3 y ffmpeg se usan desde la línea de comandos. No se borra nada de la raíz que haya dejado el usuario sin preguntar antes. Lo ya procesado se puede mover a `juego/arte/`.

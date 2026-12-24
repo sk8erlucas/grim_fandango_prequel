@@ -1,0 +1,13 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Grim Fandango - La precuela</title>
+<link rel="preload" href="/fuentes/limelight.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Limelight;src:url(/fuentes/limelight.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#f1e6cb;font:18px/1.45 Georgia,serif;overflow:hidden}[hidden]{display:none!important}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}.sale video,.sale #sub,.sale button{opacity:0}
+#sub{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);width:max-content;max-width:min(820px,90vw);padding:10px 20px;background:#0b1220d9;border:1px solid #f5a21b66;border-radius:10px;font-size:clamp(17px,2.1vw,24px);text-align:center}#sub b{font-weight:400;color:#f5a21b}
+button{position:fixed;font:inherit;color:inherit;background:#101a2bd9;border:1px solid #f5a21b66;border-radius:6px;padding:9px 18px;cursor:pointer}button:hover,button:focus-visible{background:#f5a21b;color:#1a1420;outline:none}
+#saltar{right:24px;top:20px;opacity:.75;font-size:16px}#ver{left:50%;top:50%;transform:translate(-50%,-50%);font:400 30px/1.3 Limelight,Georgia,serif;padding:16px 34px}
+@view-transition{navigation:auto}
+</style></head><body>
+<video playsinline preload="auto"></video><div id="sub" role="status" hidden></div><button id="ver" hidden></button><button id="saltar">Saltar (Espacio)</button>
+<script type="module" src="/src/video.js"></script></body></html>

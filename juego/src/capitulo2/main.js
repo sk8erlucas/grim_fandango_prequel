@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { cursor } from './iconos.js';
+import { cursor } from '../capitulo1/iconos.js';
+import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, papel, PIZARRA } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, camaraEn, choca } from './escenario.js';
@@ -304,7 +305,8 @@ const parrafos = l => $('ptexto').replaceChildren(...l.map(t => { const p = docu
 function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo').textContent = titulo; parrafos(textos); for (const [id, [t, f]] of [['seguir', a], ['salir', b]]) { $(id).textContent = t; $(id).onclick = f; } $('panel').hidden = false; $('seguir').focus(); }
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
-function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_otra'), () => location.reload()], [texto('menu'), alMenu]); }
+/** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap2_cap3.mp4). */
+function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = '/video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica;
@@ -335,7 +337,8 @@ function paso(dt, t) {
 poner(quienes.evaristo, 'oficinas', -5.6, .6, .5); poner(quienes.tizon, 'garaje', -.6, .7, .2); colocar();
 // se preparan los materiales de cada ambiente antes de empezar, para que no se trabe al cambiar
 for (const s in SALAS) { esc.ver(s); const c = SALAS[s].camaras[0]; cortarA(s, c.pos, c.mira); renderer.render(scene, camera); } cam = null; encuadrar(); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-let atenuada = false, reloj2 = 0; renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } renderer.render(scene, camera); });
+const sombras = repartirSombras(scene), fluidez = cuidarFluidez(renderer);
+let atenuada = false, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
 /** Escena de apertura. */
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => { plano('entrada'); await espera(.4); await decir('c2_ma_inicio'); sonar('altavoz'); await decir('c2_co_venta', 'c2_ma_que_vendo', 'c2_co_cajon'); plano(null); }); };
 musica = crearMusica('/audio/capitulo2.mp3', () => {}, .5);

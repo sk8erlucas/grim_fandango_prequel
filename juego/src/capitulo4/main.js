@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { cursor } from './iconos.js';
+import { cursor } from '../capitulo1/iconos.js';
+import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, marcarPedido, papel } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, AUTO, camaraEn, choca } from './escenario.js';
@@ -378,7 +379,7 @@ const parrafos = l => $('ptexto').replaceChildren(...l.map(t => { const p = docu
 function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo').textContent = titulo; parrafos(textos); for (const [id, [t, f]] of [['seguir', a], ['salir', b]]) { $(id).textContent = t; $(id).onclick = f; } $('panel').hidden = false; $('seguir').focus(); }
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
-function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_otra'), () => location.reload()], [texto('menu'), alMenu]); const p = document.createElement('p'), a = document.createElement('a'); a.href = 'https://www.gog.com/en/game/grim_fandango_remastered'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = texto('fin_tienda'); p.append(a); $('ptexto').append(p); }
+function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_otra'), () => location.reload()], [texto('menu'), alMenu]); const p = document.createElement('p'), a = document.createElement('a'); a.href = 'https://www.gog.com/en/game/grim_fandango_remastered'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = texto('fin_tienda'); p.append(a); const q = document.createElement('p'), v = document.createElement('a'); v.href = '/video.html?v=final'; v.textContent = texto('fin_video'); q.append(v); $('ptexto').append(p, q); }
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica;
@@ -409,7 +410,8 @@ function paso(dt, t) {
 poner(quienes.evaristo, 'oficina', .15, .35, -1.9); poner(quienes.tizon, 'garaje', 3.0, -.2, -1.2); colocar();
 // se preparan los materiales de cada ambiente antes de empezar, para que no se trabe al cambiar
 for (const s in SALAS) { esc.ver(s, 0); const c = SALAS[s].camaras[0]; cortarA(s, c.pos, c.mira); renderer.render(scene, camera); } cam = null; encuadrar(); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-let atenuada = 1, reloj2 = 0; renderer.setAnimationLoop(() => { reloj.update(); apuntar(); { const f = fondoMusical() * (hablante() ? .5 : 1); if (f !== atenuada) musica?.atenuar(atenuada = f); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } renderer.render(scene, camera); });
+const sombras = repartirSombras(scene), fluidez = cuidarFluidez(renderer);
+let atenuada = 1, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); { const f = fondoMusical() * (hablante() ? .5 : 1); if (f !== atenuada) musica?.atenuar(atenuada = f); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
 /** Escena de apertura: Manny frente a la ciudad encendida, Glottis colgando papel picado, y una clienta que espera. */
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => {
   const m = quienes.evaristo, g = quienes.tizon; poner(m, 'oficina', -2.35, -.7, Math.PI); plano('ciudad', true); await espera(1.6); plano('ventana'); await decir('c4_ma_apertura'); await telon(true, .5); activo = 'tizon'; poner(g, 'garaje', 2.0, -.25, Math.PI + .3); plano('colgar'); await telon(false, .5); hacer('alcanzar'); sonar('papel'); await espera(1.1); await decir('c4_gl_apertura');

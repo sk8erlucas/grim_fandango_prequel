@@ -230,6 +230,6 @@ export const UI = U({
   o_cara: 'Mire esta cara.', o_volver: 'Ya vuelvo con algo mejor.',
   o_bolsillo: 'Esconderla en el bolsillo', o_escritorio: 'Esconderla detrás de la espalda', o_baston: 'Enrollarla en el bastón', o_zapatos: 'Meterla en los zapatos gastados',
   // final
-  fin_titulo: 'Fin del capítulo 2', fin_texto: 'Manny vendió un bastón que era una llave. Glottis tiene una palanca que era un bastón. Y alguien, en una mesa del fondo, ya sabe un apellido.', fin_otra: 'Jugar otra vez',
+  fin_titulo: 'Fin del capítulo 2', fin_texto: 'Manny vendió un bastón que era una llave. Glottis tiene una palanca que era un bastón. Y alguien, en una mesa del fondo, ya sabe un apellido.', fin_seguir: 'Seguir',
   leer_cerrar: 'Clic o Espacio para cerrar',
 });

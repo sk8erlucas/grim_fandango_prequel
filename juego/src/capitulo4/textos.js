@@ -274,5 +274,5 @@ export const UI = U({
   o_mano: 'Con la mano', o_folleto: 'Con un folleto de la agencia', o_bufanda: 'Con la bufanda de seda de Domino', o_se: 'Sé lo que haces.', o_denuncia: 'Voy a denunciarte.', o_recibo: 'Tengo un recibo. Con fecha. ¿Quieres que alguien pregunte por los otros?',
   o_bajar: 'Pedir que bajen la música', o_disco: 'Sacar el disco', o_corneta: 'Desenroscar la corneta', o_nada: 'Nada, solo miraba.',
   // final
-  fin_frase: 'Se conocieron al día siguiente.', fin_titulo: 'Fin', fin_texto: 'Una precuela hecha por fans, sin fines de lucro, para darles las gracias a quienes hicieron Grim Fandango en 1998. Lo que pasa al día siguiente ya está contado, y es mejor que cualquier cosa que podamos inventar. Si aún no lo jugaste, esta es la puerta:', fin_tienda: 'Jugar Grim Fandango Remastered (tienda oficial)', fin_otra: 'Jugar otra vez',
+  fin_frase: 'Se conocieron al día siguiente.', fin_titulo: 'Fin', fin_texto: 'Una precuela hecha por fans, sin fines de lucro, para darles las gracias a quienes hicieron Grim Fandango en 1998. Lo que pasa al día siguiente ya está contado, y es mejor que cualquier cosa que podamos inventar. Si aún no lo jugaste, esta es la puerta:', fin_tienda: 'Jugar Grim Fandango Remastered (tienda oficial)', fin_otra: 'Jugar otra vez', fin_video: 'Ver la mañana siguiente',
 });

@@ -5,10 +5,14 @@ Cuatro videos cortos que unen los capítulos. Cada uno arranca donde termina el 
 | Video | Archivo | Duración | Qué cuenta |
 |---|---|---|---|
 | Intro | `intro.mp4` | — | `[x]` Ya está: el auto salpica a Manny |
-| 1 → 2 | `cap1_cap2.mp4` | 45 s | `[ ]` Un año de fila |
-| 2 → 3 | `cap2_cap3.mp4` | 50 s | `[ ]` Un folleto cambia de manos |
-| 3 → 4 | `cap3_cap4.mp4` | 55 s | `[ ]` La caja llega. Pasa otro año |
-| Final | `final.mp4` | 40 s | `[ ]` Opcional. La mañana siguiente |
+| 1 → 2 | `cap1_cap2.mp4` | 45 s | `[~]` Un año de fila |
+| 2 → 3 | `cap2_cap3.mp4` | 50 s | `[~]` Un folleto cambia de manos |
+| 3 → 4 | `cap3_cap4.mp4` | 55 s | `[~]` La caja llega. Pasa otro año |
+| Final | `final.mp4` | 40 s | `[~]` Opcional. La mañana siguiente |
+
+`[x]` definitivo · `[~]` provisorio: filmado con el motor del juego, con música sintetizada y sin voces
+
+**Para generar los definitivos, usar [GUION_VIDEOS.md](GUION_VIDEOS.md)**: tiene cada video partido en clips de 8 segundos o menos, con prompts, cámara, cuadro inicial y final, voces, música y sonidos.
 
 ## Reglas
 
@@ -25,7 +29,7 @@ Cuatro videos cortos que unen los capítulos. Cada uno arranca donde termina el 
 2. **Animar cada imagen** por separado, en clips de 5 a 8 segundos. El movimiento de cámara va escrito en cada plano; uno solo por clip.
 3. **Voces aparte**, en ElevenLabs, con las mismas voces del juego. Las líneas que no muestran la boca son a propósito: evitan tener que sincronizarla.
 4. **Editar**: planos, voces, sonido y música ([MUSICA.md](MUSICA.md)), en ese orden.
-5. **Exportar** en MP4 (H.264), 1280 × 720, 24 cuadros, menos de 15 MB. Dejarlos en la raíz del proyecto con el nombre de la tabla.
+5. **Exportar** en MP4 (H.264), 1280 × 720, 24 cuadros, menos de 15 MB. Van en `juego/public/video/` con el nombre de la tabla.
 
 **Estilo común.** Agregarlo al final de cada prompt:
 
@@ -187,6 +191,23 @@ En el plano 9 están los dos, pero solo como luces. Es lo más cerca que llegan 
 | `vf_gl_escuchando` | Glottis | ¡Estaba escuchando! |
 | `vf_ma_conozco` | Manny | Qué raro. Esa la conozco. |
 
-## Para integrarlos
+## Cómo están conectados
 
-Todavía no están conectados al juego: cada capítulo termina en su propio panel. Cuando esté el primero, se reproduce al terminar el capítulo y sigue con el siguiente, igual que la intro.
+`/video.html?v=<video>` reproduce un video con sus subtítulos, deja saltarlo (Espacio, Enter o Escape) y sigue con el capítulo siguiente.
+
+| Después de | Video | Estado |
+|---|---|---|
+| Capítulo 1 | `/video.html?v=cap1_cap2` | Falta: conectarlo cuando esté el final del capítulo, con `location.href = '/video.html?v=cap1_cap2'` |
+| Capítulo 2 | `/video.html?v=cap2_cap3` | Conectado, botón «Seguir» |
+| Capítulo 3 | `/video.html?v=cap3_cap4` | Conectado, botón «Seguir» |
+| Capítulo 4 | `/video.html?v=final` | Conectado, enlace «Ver la mañana siguiente». Al terminar abre los créditos |
+
+- `juego/src/videos.js`: duración de cada plano, subtítulos y a dónde sigue. Es lo único que hay que tocar si cambian los tiempos.
+- `juego/src/video.js`: el reproductor.
+- `juego/src/cine/` y `juego/cine.html`: el estudio que filmó los provisorios. No va en el juego publicado.
+- `juego/arte/videos/`: `prueba.mjs` (hoja de contactos), `filmar.mjs` (filma los planos) y `sonido.py` (une planos, música, efectos y voces).
+
+Para volver a filmar un plano, con `npm run dev` andando y Playwright instalado, desde `juego/arte/videos/`:
+
+    node filmar.mjs cap1_cap2 3
+    python sonido.py cap1_cap2

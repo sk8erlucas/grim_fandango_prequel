@@ -17,6 +17,7 @@ Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia,
 - [Imágenes para generar](docs/IMAGENES.md)
 - [Voces para generar](docs/VOCES.md)
 - [Sonidos para conseguir](docs/SONIDOS.md)
+- [Guion de producción de los videos](docs/GUION_VIDEOS.md)
 - [Organización del arte](juego/arte/LEEME.md)
 
 ## Estado
