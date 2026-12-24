@@ -2,8 +2,9 @@
 // Van por su propio canal, más fuerte que la música.
 const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'fuego', 'rejilla_aire', 'paso_manny_baldosa', 'paso_glottis_cemento',
   'cajon_abrir', 'cajon_cerrar', 'gota_aceite', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto',
-  'tos', 'firma_pluma', 'puerta_batiente', 'golpe_conducto', 'papel_agarrar', 'parche_fuga'];
-const BUCLES = { amb_pasillo: 'pasillo', amb_taller: 'taller', fuego: 'taller', rejilla_aire: 'pasillo' };
+  'tos', 'firma_pluma', 'puerta_batiente', 'golpe_conducto', 'papel_agarrar', 'parche_fuga',
+  'papel_cae', 'papel_aterriza', 'papel_mojado', 'reloj', 'objeto_no', 'trapo_balde', 'sello_chirria', 'golpe_papel', 'tostada_quemada'];
+const BUCLES = { amb_pasillo: 'pasillo', amb_taller: 'taller', fuego: 'taller', rejilla_aire: 'pasillo', reloj: 'pasillo' };
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 
 export function crearSonidos() {
@@ -22,11 +23,11 @@ export function crearSonidos() {
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
   let paso = 0;
   return {
-    /** Una vez por cuadro. `cerca`: 0 a 1 según la distancia a la caldera y a la rejilla. */
-    actualizar(sala, { caldera = 0, rejilla = 0 }) {
+    /** Una vez por cuadro. `cerca`: 0 a 1 según la distancia a la caldera, a la rejilla y al reloj. */
+    actualizar(sala, { caldera = 0, rejilla = 0, reloj = 0 }) {
       if (!listo) return; const t = ctx.currentTime, a = (n, v) => bucles[n]?.gain.setTargetAtTime(v, t, .35);
       a('amb_pasillo', sala === 'pasillo' ? .9 : 0); a('amb_taller', sala === 'taller' ? .8 : 0);
-      a('fuego', sala === 'taller' ? .25 + .75 * caldera : 0); a('rejilla_aire', sala === 'pasillo' ? .15 + .85 * rejilla : 0);
+      a('fuego', sala === 'taller' ? .25 + .75 * caldera : 0); a('rejilla_aire', sala === 'pasillo' ? .15 + .85 * rejilla : 0); a('reloj', sala === 'pasillo' ? .1 + .7 * reloj : 0);
     },
     /** Un sonido suelto. `v`: volumen, 1 = como quedó preparado. */
     tocar(n, v = 1) { if (!listo || !buf[n] || v <= 0) return; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); },

@@ -83,17 +83,18 @@ function acercarse(p) {
 /**
  * Hace un gesto y se cumple cuando termina. `papel`: objeto que se ve en la mano; `hasta` / `desde`: solo en la primera o la segunda mitad.
  * `contacto`: se llama en el medio del movimiento, con la posición de la mano. `libre`: caminar lo interrumpe.
+ * `hacia`: punto del mundo al que se acerca el papel; llega justo en el contacto y vuelve a la mano.
  */
-function hacer(clip, { papel, mitad, contacto, libre, giro = .75 } = {}) {
+function hacer(clip, { papel, mitad, contacto, libre, giro = .75, hacia } = {}) {
   soltarGesto(); if (papel) edificio.enMano.poner(papel);
-  return new Promise(listo => { gesto = { q: yo(), clip, papel, mitad, contacto, libre, giro, t: 0, dur: yo().pj.duracion(clip), listo }; });
+  return new Promise(listo => { gesto = { q: yo(), clip, papel, mitad, contacto, libre, giro, hacia, t: 0, dur: yo().pj.duracion(clip), listo }; });
 }
 function soltarGesto() { const g = gesto; gesto = null; edificio.enMano.visible = false; g?.listo(); }
 const mano = new THREE.Vector3();
 function gesticular(dt) {
   const g = gesto; g.t += dt; const k = g.t / g.dur, antes = k < .5;
   g.q.pj.mano(mano); const h = edificio.enMano; h.visible = !!g.papel && k > .1 && k < .92 && (g.mitad === 'primera' ? antes : g.mitad === 'segunda' ? !antes : true);
-  h.position.copy(mano); h.rotation.set(g.giro, g.q.rumbo, 0); h.position.x += Math.sin(g.q.rumbo) * .07; h.position.z += Math.cos(g.q.rumbo) * .07;
+  h.position.copy(mano); h.rotation.set(g.giro, g.q.rumbo, 0); h.position.x += Math.sin(g.q.rumbo) * .07; h.position.z += Math.cos(g.q.rumbo) * .07; if (g.hacia) h.position.lerp(g.hacia, Math.sin(Math.PI * Math.min(1, k)));
   if (!antes && g.contacto) { const f = g.contacto; g.contacto = null; f(mano.clone()); }
   if (k >= 1 && gesto === g) soltarGesto();
 }
@@ -192,11 +193,11 @@ const PUNTOS = [
       await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.quemarTrapo(); sonar('chispa'); } }); quitar('trapo'); hud(); hacer('susto', { libre: true }); await decir('ti_trapo_seco');
     }),
     trapo_humedo: () => !estado.notaPerfecta || !estado.selloEnValvula ? mirar('ti_no') : enEscena(async () => {
-      await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sacarSelloValvula(); sonar('chispa'); } }); quitar('trapo_humedo'); yo().inv.push('sello_rojo'); estado.selloEnValvula = false; hud(); await decir('ti_sacar_sello');
+      await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sacarSelloValvula(); sonidos.tocar('sello_chirria'); } }); quitar('trapo_humedo'); yo().inv.push('sello_rojo'); estado.selloEnValvula = false; hud(); await decir('ti_sacar_sello');
     }),
   } },
   { id: 'balde', sala: 'taller', cursor: 'usar', frente: true, x: 6.9, z: -2.75, zona: [.45, .45, .45, 6.9, .2, -3.3], usar: () => mirar('ti_balde'), con: { trapo: () => enEscena(async () => {
-    await hacer('agacharse', { mitad: 'primera', contacto() { sonar('agua'); } }); quitar('trapo'); yo().inv.push('trapo_humedo'); hud(); await decir('ti_mojar');
+    await hacer('agacharse', { mitad: 'primera', contacto() { sonidos.tocar('trapo_balde'); } }); quitar('trapo'); yo().inv.push('trapo_humedo'); hud(); await decir('ti_mojar');
   }) } },
   { id: 'puerta_taller', sala: 'taller', cursor: 'usar', frente: true, x: 3.05, z: -3.2, zona: [.95, 2.2, .2, 3.05, 1.1, -3.92], usar: () => mirar(estado.selloColgado ? 'ti_puerta_despues' : 'ti_puerta'), con: { sello_rojo: colgarSello } },
   { id: 'aire', sala: 'taller', cursor: 'usar', frente: true, x: -6.5, z: -.7, alcance: 2.7, zona: [.34, .95, .4, -5.97, 1.1, -1.1], usar: bajarAire },
@@ -283,10 +284,10 @@ function cruce() {
     const q = quienes.evaristo; await fundido(true);
     q.sala = 'escalera'; q.pj.obj.position.set(6.45, 2.34, -4.75); q.rumbo = -Math.PI / 2; llevando = 'duplicado_firmado'; edificio.abrirArriba(); cortarA(elegir());
     await fundido(false); edificio.cerrarArriba().then(() => sonar('clank'));
-    const lee = decir('ev_leyendo'); await recorrer(q, [[4.05, 0, -4.75], [3.06, 0, -4.75]], 1.25, 0); await lee; // al pie, de frente al sello
+    const lee = decir('ev_leyendo'); await recorrer(q, [[4.05, 0, -4.75], [3.06, 0, -4.6]], 1.25, 0); await lee; // al pie, de frente al sello
     llevando = null;
-    await hacer('entregar', { papel: 'duplicado_firmado', giro: 1.45, contacto() {
-      sonidos.tocar('sello_golpe'); sonar('chispa'); edificio.chispaSello(); edificio.enMano.poner('duplicado_sellado'); quitar('duplicado_firmado'); q.inv.push('duplicado_sellado'); hud();
+    await hacer('entregar', { papel: 'duplicado_firmado', giro: 1.45, hacia: new THREE.Vector3(3.05, 1.3, -4.25), contacto() {
+      sonidos.tocar('sello_golpe'); sonidos.tocar('golpe_papel'); sonar('chispa'); edificio.chispaSello(); edificio.enMano.poner('duplicado_sellado'); quitar('duplicado_firmado'); q.inv.push('duplicado_sellado'); hud();
     } });
     hacer('pensar', { papel: 'duplicado_sellado' }); await decir('ev_eficiencia');
     // última toma: la ventanilla
@@ -311,7 +312,7 @@ function tostar() {
   return enEscena(async () => {
     const ultima = vez === 2;
     await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('palanca'); } });
-    const listas = edificio.tostar(vez); setTimeout(() => sonar(ultima ? 'resorte' : 'pop'), 1300);
+    const listas = edificio.tostar(vez); setTimeout(() => { sonar(ultima ? 'resorte' : 'pop'); sonidos.tocar('tostada_quemada', .7); }, 1300);
     await listas;
     if (ultima) { setTimeout(() => { sonar('golpe_tolva'); sonar('clank'); hacer('susto', { libre: true }); }, 780); await edificio.tirarTostadora(); estado.tostadoraRota = true; }
     await decir(['ti_tostadora', 'ti_tostada2', 'ti_tostada3'][vez]);
@@ -345,7 +346,7 @@ function sonar(cual) {
 }
 /** Bloquea los controles mientras dura una acción. */
 async function enEscena(f) { escena = true; hud(); try { await f(); } finally { escena = false; hud(); } }
-function entregar(id, ...ids) { hacer('entregar', { papel: id, libre: true }); return charlar(...ids); }
+function entregar(id, ...ids) { if (id === 'formulario') sonidos.tocar('papel_mojado'); hacer('entregar', { papel: id, libre: true }); return charlar(...ids); }
 let charla = 0;
 /** El ventanillero rechaza el papel mojado. La primera vez, Manny se queda pensando dónde secarlo. */
 function rechazo() { const primera = !estado.pideSeco; estado.pideSeco = true; hud(); return ['ve_mojado', 'ev_llueve', 've_clima', ...(primera ? ['ev_inicio2'] : [])]; }
@@ -384,10 +385,10 @@ async function perderFormulario() {
   escena = true; const { x, z } = DUCTO;
   await decir('ev_rejilla1');
   let cayo;
-  await hacer('agacharse', { papel: 'formulario', mitad: 'primera', contacto(p) { cayo = caer([p.x, p.y, p.z], [x, 4.93, z], .55).then(() => { edificio.papel.visible = false; }); } });
+  await hacer('agacharse', { papel: 'formulario', mitad: 'primera', contacto(p) { sonidos.tocar('papel_mojado'); cayo = caer([p.x, p.y, p.z], [x, 4.93, z], .55).then(() => { edificio.papel.visible = false; }); } });
   await cayo; estado.formularioCaido = true; quitar('formulario'); hud();
   hacer('susto'); await decir('ev_rejilla2'); await cambiar();
-  await caer([x, 3.2, z], [x, .02, z], 1.6);
+  sonidos.tocar('papel_cae'); await caer([x, 3.2, z], [x, .02, z], 1.6); sonidos.tocar('papel_aterriza');
   escena = false; hud(); decir('ti_papel');
 }
 // ---- objetivo: qué hacer ahora ----
@@ -423,7 +424,7 @@ renderer.domElement.addEventListener('pointerleave', () => { raton.dentro = fals
 renderer.domElement.addEventListener('click', e => {
   audio ??= new AudioContext(); seguir(e); apuntar(); if (!apuntado || !alcanza) return;
   const q = apuntado, llevaba = enMano, hacerlo = llevaba ? q.con?.[llevaba] : () => q.usar(); enMano = null;
-  if (!hacerlo) { hud(); mirar(activo === 'evaristo' ? 'ev_no' : 'ti_no'); return; }
+  if (!hacerlo) { hud(); sonidos.tocar('objeto_no'); mirar(activo === 'evaristo' ? 'ev_no' : 'ti_no'); return; }
   callar(); enEscena(() => acercarse(q)).then(hacerlo);
 });
 addEventListener('contextmenu', e => { e.preventDefault(); enMano = null; hud(); }); // clic derecho: guardar lo que hay en la mano
@@ -540,9 +541,9 @@ function moverBocas(dt, t) {
 }
 function paso(dt, t) {
   mover(dt); atender(dt); despachar(dt);
-  if (llevando) { const h = edificio.enMano, q = quienes.evaristo; q.pj.mano(mano); h.poner(llevando); h.visible = true; h.position.copy(mano); h.rotation.set(0, q.rumbo, Math.PI / 2); /* de canto, pegado a la pierna */ } for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
+  if (llevando) { const h = edificio.enMano, q = quienes.evaristo; q.pj.mano(mano); h.poner(llevando); h.visible = true; h.position.copy(mano); h.rotation.set(0, q.rumbo, Math.PI / 2); /* de canto, pegado a la pierna */ } for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); if (gesto?.hacia && gesto.q === q) q.pj.estirar(gesto.hacia, Math.sin(Math.PI * Math.min(1, gesto.t / gesto.dur))); } moverBocas(dt, t);
   const p = yo().pj.obj.position, cerca = (x, z, r) => Math.max(0, 1 - Math.hypot(p.x - x, p.z - z) / r);
-  sonidos.actualizar(viaje ? null : yo().sala, { caldera: cerca(-3.5, -1.5, 6), rejilla: cerca(DUCTO.x, DUCTO.z, 4) }); sonidos.pisar(activo, yo().pj.actual, dt);
+  sonidos.actualizar(viaje ? null : yo().sala, { caldera: cerca(-3.5, -1.5, 6), rejilla: cerca(DUCTO.x, DUCTO.z, 4), reloj: cerca(2.35, -1.56, 5) }); sonidos.pisar(activo, yo().pj.actual, dt);
   if (!viaje && edificio.gotas.agua && yo().sala === 'pasillo') sonidos.tocar('gota_agua', cerca(GOTERA.x, GOTERA.z, 5)); if (!viaje && edificio.gotas.aceite && yo().sala === 'taller') sonidos.tocar('gota_aceite', cerca(-.95, -2, 5));
   if (caida) {
     const c = caida; c.t = Math.min(1, c.t + dt / c.seg); edificio.papel.position.set(...c.desde).lerp(new THREE.Vector3(...c.hasta), c.t);

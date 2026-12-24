@@ -1,10 +1,11 @@
 import { silabas } from './silabas.js';
+import { precargarVoces } from './precarga.js';
 // Diálogos de los capítulos 2 a 4: subtítulos, voces, retratos y boca. Cada capítulo pone sus textos en su propio dialogos.js.
 // Subtítulos y voces son independientes: se puede escuchar en un idioma y leer en otro. `voces` es el .json que anota qué voces hay y con qué texto se grabaron.
 export function crearDialogos({ LINEAS, UI, voces, retratos }) {
-  const VOCES = { es: new Set(), en: new Set() };
+  const VOCES = { es: new Set(), en: new Set() }, URL_VOZ = {};
   // Solo se usa una voz si se grabó con el texto actual.
-  fetch('voces/' + voces).then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); }).catch(e => console.warn('Sin voces:', e));
+  fetch('voces/' + voces).then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); URL_VOZ.es = precargarVoces(Object.keys(LINEAS).filter(id => VOCES.es.has(id)), 'voces/es'); }).catch(e => console.warn('Sin voces:', e));
   const opciones = { subtitulos: true, idiomaTexto: 'es', idiomaVoz: 'es' };
   const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
@@ -38,7 +39,7 @@ export function crearDialogos({ LINEAS, UI, voces, retratos }) {
       const porTiempo = () => { clearTimeout(reloj); conVoz = false; reloj = setTimeout(fin, lectura(t)); };
       cortar = fin;
       if (!VOCES[opciones.idiomaVoz].has(id)) return porTiempo();
-      audio = new Audio(`voces/${opciones.idiomaVoz}/${id}.mp3`);
+      audio = new Audio(URL_VOZ[opciones.idiomaVoz]?.(id) ?? `voces/${opciones.idiomaVoz}/${id}.mp3`);
       conVoz = analizar(audio) && ctx.state === 'running';
       audio.onended = fin; audio.onerror = porTiempo; audio.play().catch(porTiempo);
     });

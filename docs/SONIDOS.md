@@ -10,7 +10,7 @@ Cada bloque es un prompt para **ElevenLabs › Sound Effects**: se copia entero 
 2. Si dice **Loop**, activar esa opción antes de generar, para que el final empalme con el principio.
 3. Dejar los archivos en una carpeta `sonidos` en la raíz del proyecto, con el nombre exacto, por ejemplo `amb_pasillo.mp3`. Al integrarlos se ajustan los volúmenes.
 
-**Prioridad:** los que faltan del primer puzle: `papel_agarrar`, `papel_cae`, `papel_aterriza` y `parche_fuga`.
+**Prioridad:** ya están todos los del primer puzle. Los que bajaste de Pixabay dicen de dónde salieron, para los créditos.
 
 ## Ambiente (en bucle)
 
@@ -28,7 +28,7 @@ Quiet old office corridor at night, faint electrical hum of lamps, distant muffl
 Industrial boiler room ambience, deep low rumble of a coal boiler, soft roaring fire behind an iron door, occasional metal pipe ticks and gurgles, seamless loop
 ```
 
-- [ ] `reloj.mp3`: Reloj del pasillo, detenido a las doce menos cinco: el tic-tac suena pero se traba.
+- [x] `reloj.mp3`: Reloj del pasillo, detenido a las doce menos cinco: el tic-tac suena pero se traba. Pixabay: «Old Clock Ticking», de Universfield (352288). No se traba.
 
 ```text
 Old wall clock ticking slowly, one tick every second, wooden echo, occasionally the tick stutters as if the mechanism is stuck, seamless loop
@@ -62,7 +62,7 @@ Single footstep of a dress shoe on a tiled floor, light and dry, with a tiny bon
 Single heavy footstep of a large clumsy creature in work boots on a concrete floor, deep thud, close
 ```
 
-- [ ] `paso_ventanillero.mp3`: Por si alguna vez sale de la ventanilla.
+- [ ] `paso_ventanillero.mp3`: Por si alguna vez sale de la ventanilla. Pixabay: «Footsteps, Rug, Slippers, Slow Pace», de SpliceSound (73912). Todavía no suena en el juego.
 
 ```text
 Single slow shuffling footstep of an old man in slippers on a wooden floor, close
@@ -78,19 +78,19 @@ Cortos, de **0,5 a 2 segundos**, salvo que diga otra cosa.
 Picking up a sheet of paper, short crisp rustle, close
 ```
 
-- [ ] `papel_mojado.mp3`: El formulario empapado al moverlo.
+- [x] `papel_mojado.mp3`: El formulario empapado al moverlo. Pixabay: «Wet Squelch Impact», de Universfield (352302). Es un chapoteo más que un papel.
 
 ```text
 Handling a soaking wet sheet of paper, soft soggy peel and drip, close
 ```
 
-- [ ] `papel_cae.mp3`: El papel que se cuela por la rejilla y cae por el conducto (unos 2 segundos).
+- [x] `papel_cae.mp3`: El papel que se cuela por la rejilla y cae por el conducto (unos 2 segundos). Pixabay: «Paper Falling», de freesound_community (43334). Quizás le falte el eco del conducto.
 
 ```text
 A sheet of paper sliding through a metal floor grate and fluttering down a long metal air duct, papery flaps echoing in the duct, about two seconds
 ```
 
-- [ ] `papel_aterriza.mp3`: El papel cae al piso del taller.
+- [x] `papel_aterriza.mp3`: El papel cae al piso del taller. Pixabay: «Paper landing», de freesound_community (42033).
 
 ```text
 A single sheet of paper landing softly on a concrete floor
@@ -138,7 +138,7 @@ Single thick drop of oil falling into a small oil puddle, dull viscous plip
 Single water drop falling into a small puddle on a tiled floor, clear plink
 ```
 
-- [ ] `puerta_recepcion.mp3`: Por si se abre la puerta de recepción.
+- [ ] `puerta_recepcion.mp3`: Por si se abre la puerta de recepción. Pixabay: «Old Door Creak», de Alex_Jauk (202546). Todavía no suena en el juego.
 
 ```text
 Old wooden office door with frosted glass opening, creaky hinge and glass rattle
@@ -186,7 +186,7 @@ Fabric rustle of opening a suit jacket, short, close
 Fabric rustle of closing a suit jacket and a soft pat, short, close
 ```
 
-- [ ] `objeto_no.mp3`: Usar algo donde no va.
+- [x] `objeto_no.mp3`: Usar algo donde no va. Pixabay: «Wooden Thud (Mono)», de freesound_community (6244).
 
 ```text
 Short low muted wooden thud, gentle negative UI sound
@@ -208,13 +208,13 @@ Middle-aged woman coughing three times behind a cloud of smoke, dry and annoyed,
 Fountain pen signing paper quickly, scratchy nib, one long flourish at the end, close
 ```
 
-- [ ] `trapo_balde.mp3`: Glottis moja el trapo en el balde y lo escurre.
+- [x] `trapo_balde.mp3`: Glottis moja el trapo en el balde y lo escurre. Pixabay: «Wringing wet cloth onto paving», de freesound_community (96523).
 
 ```text
 Dunking a cloth rag into a metal bucket of water and wringing it out, splashes and drips
 ```
 
-- [ ] `sello_chirria.mp3`: El trapo mojado toca el sello al rojo.
+- [x] `sello_chirria.mp3`: El trapo mojado toca el sello al rojo. Pixabay: «Pouring water on hot frying pan», de AudioPapkin (325674).
 
 ```text
 Wet cloth touching red hot metal, sharp loud sizzle and hiss of steam, 1.5 seconds
@@ -226,13 +226,13 @@ Wet cloth touching red hot metal, sharp loud sizzle and hiss of steam, 1.5 secon
 Heavy swinging metal door slammed open with force, loud bang, hinges rattling, then swinging back and forth
 ```
 
-- [ ] `golpe_papel.mp3`: La puerta le estampa el sello en el papel a Manny.
+- [x] `golpe_papel.mp3`: La puerta le estampa el sello en el papel a Manny. Pixabay: «Rolled paper, slapping 10», de freesound_community (90805).
 
 ```text
 Heavy bronze stamp slapping hard onto a sheet of paper held in the air, comic thwack, short
 ```
 
-- [ ] `tostada_quemada.mp3`: Del otro lado de la puerta, una tostada que se quema.
+- [x] `tostada_quemada.mp3`: Del otro lado de la puerta, una tostada que se quema. Pixabay: «Match Sizzle 02», de squareal (104778). Suena cuando saltan las tostadas de carbón.
 
 ```text
 Toast burning and crackling on hot coals, small flare of fire, smoke hiss, short

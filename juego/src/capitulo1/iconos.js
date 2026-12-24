@@ -10,9 +10,9 @@ const CURSORES = {
   usar: [`<path d="M15 37c-4-5-8-10-9-13 0-3 3-3 5-1l2 2V7c0-4 5-4 5 0v10c0-3 5-3 5 0v2c0-3 5-2 5 0v2c0-2 5-2 5 1v7c0 4-2 6-3 8z" fill="#f5a21b" ${L}/>`, 15, 5],
 };
 const guardados = {};
-/** Valor CSS de cursor. `lejos` lo muestra apagado. */
-export function cursor(id, lejos = false) {
+/** Valor CSS de cursor. `lejos` lo muestra apagado. `dibujo`: el `imagen` de los papeles del capítulo, para el objeto en la mano. */
+export function cursor(id, lejos = false, dibujo = imagen) {
   return guardados[id + lejos] ??= CURSORES[id]
     ? `url("data:image/svg+xml,${encodeURIComponent(svg(CURSORES[id][0], 40, lejos ? .5 : 1))}") ${CURSORES[id][1]} ${CURSORES[id][2]}, ${id === 'flecha' ? 'default' : 'pointer'}`
-    : `url("${imagen(id, 72, lejos ? .5 : 1)}") 27 36, pointer`;
+    : `url("${dibujo(id, 72, lejos ? .5 : 1)}") 27 36, pointer`;
 }

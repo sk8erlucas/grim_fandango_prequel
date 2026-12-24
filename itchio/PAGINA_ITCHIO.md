@@ -2,7 +2,7 @@
 
 ## Archivo a subir
 
-`itchio/juego_html5.zip` (145 MB, 592 archivos). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
+`itchio/juego_html5.zip` (147 MB, 634 archivos). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
 
 ## Configuración del proyecto (Edit game)
 

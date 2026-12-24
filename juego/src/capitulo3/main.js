@@ -340,7 +340,7 @@ let apuntado = null, alcanza = false, enMano = null, ultimoCursor = ''; const li
 const disponible = q => q.sala === vista() && (q.detalle ?? null) === (detalle?.nombre ?? null) && (!q.si || q.si());
 function apuntar() {
   apuntado = null; if (raton.dentro && libre()) { rayo.setFromCamera(new THREE.Vector2(raton.x / innerWidth * 2 - 1, 1 - raton.y / innerHeight * 2), camera); apuntado = rayo.intersectObjects(zonas.filter(o => disponible(o.userData.punto))).map(i => i.object.userData.punto)[0] ?? null; }
-  const p = yo().pj.obj.position; alcanza = !!apuntado && (!!detalle || Math.hypot(apuntado.x - p.x, apuntado.z - p.z) < (apuntado.alcance ?? ALCANCE)); const c = cursor(enMano ?? (apuntado ? apuntado.cursor ?? 'usar' : 'flecha'), !!apuntado && !alcanza); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
+  const p = yo().pj.obj.position; alcanza = !!apuntado && (!!detalle || Math.hypot(apuntado.x - p.x, apuntado.z - p.z) < (apuntado.alcance ?? ALCANCE)); const c = cursor(enMano ?? (apuntado ? apuntado.cursor ?? 'usar' : 'flecha'), !!apuntado && !alcanza, imagen); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
   const e = $('etiqueta'); e.hidden = !apuntado; if (!apuntado) return; const n = texto(apuntado.id); e.textContent = !alcanza ? `${n} (${texto('lejos')})` : enMano ? `${texto('usar')} ${texto(enMano)} → ${n}` : n; e.style.left = Math.min(raton.x + 26, innerWidth - e.offsetWidth - 12) + 'px'; e.style.top = Math.min(raton.y + 22, innerHeight - e.offsetHeight - 12) + 'px';
 }
 /** Usa un punto, con lo que haya en la mano. */

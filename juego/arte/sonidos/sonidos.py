@@ -4,11 +4,12 @@ Uso: python sonidos.py   (necesita ffmpeg). Sonidos de Pixabay: anotarlos en los
 import re, shutil, subprocess
 from pathlib import Path
 aqui = Path(__file__).parent; raiz = aqui.parents[2]; destino = raiz/'juego/public/sonidos'; destino.mkdir(parents=True, exist_ok=True)
-VOLUMEN = {'paso': -11, 'amb': -17, 'fuego': -15, 'rejilla': -15, 'menu': -24, 'inventario': -24, 'gota': -26, 'cajon': -20, 'timbre': -23, 'sello': -18, 'viaje': -22, 'papel': -20, 'firma': -20, 'tos': -18, 'golpe': -18}   # LUFS según el prefijo del nombre
-RECORTE = {'tos': (.35, 3.95), 'firma_pluma': (.5, 2.4), 'parche_fuga': (0, 1.8), 'golpe_conducto': (.5, 1.2), 'puerta_batiente': (0, 1.2)}   # segundos que se usan de las tomas largas; el original queda entero acá
+VOLUMEN = {'paso': -11, 'amb': -17, 'fuego': -15, 'rejilla': -15, 'menu': -24, 'inventario': -24, 'gota': -26, 'cajon': -20, 'timbre': -23, 'sello': -18, 'viaje': -22, 'papel': -20, 'firma': -20, 'tos': -18, 'golpe': -18, 'reloj': -24, 'objeto': -26, 'trapo': -20, 'tostada': -22, 'puerta': -20}   # LUFS según el prefijo del nombre
+RECORTE = {'tos': (.35, 3.95), 'firma_pluma': (.5, 2.4), 'parche_fuga': (0, 1.8), 'golpe_conducto': (.5, 1.2), 'puerta_batiente': (0, 1.2),
+           'papel_cae': (.4, 1.2), 'papel_aterriza': (2.85, 3.3), 'papel_mojado': (0, 1.15), 'golpe_papel': (0, .45), 'tostada_quemada': (0, 1.35), 'sello_chirria': (0, 1.5), 'trapo_balde': (0, 2.5)}   # segundos que se usan de las tomas largas; el original queda entero acá
 for f in [*raiz.glob('*.mp3'), *raiz.glob('*.wav')]:
     if f.stem.split('_')[0] in VOLUMEN: shutil.move(f, aqui/f.name)
-SIN_USO = {'paso_ventanillero'}   # todavía no suena en el juego
+SIN_USO = {'paso_ventanillero', 'puerta_recepcion'}   # todavía no suena en el juego
 for f in sorted([*aqui.glob('*.mp3'), *aqui.glob('*.wav')]):
     if f.stem in SIN_USO: continue
     meta = VOLUMEN.get(f.stem.split('_')[0], -14)

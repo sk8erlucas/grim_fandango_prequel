@@ -85,6 +85,16 @@ export async function cargarPersonaje(ficha, scene) {
     posar(n, u) { pj.animar(n); const a = acc[n]; a.paused = true; a.time = u * a.getClip().duration; },
     /** Abre la boca de 0 (cerrada) a 1. */
     boca(n) { for (const m of morph) m[0] = abierta ? 1 : n; if (dientes) dientes.visible = abierta || n > .03; },
+    /** Después de la animación, gira brazo y antebrazo derechos para que la mano llegue a `punto` (en el mundo); `peso` de 0 a 1 la mezcla con la animación. */
+    estirar(punto, peso) {
+      if (peso <= 0) return; const mano = obj.getObjectByName('handR'), h = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Quaternion(), w = new THREE.Quaternion(), pw = new THREE.Quaternion();
+      obj.updateWorldMatrix(true, true);
+      for (let i = 0; i < 3; i++) for (const n of ['forearmR', 'upperarmR']) {
+        const hueso = obj.getObjectByName(n); hueso.getWorldPosition(b); mano.getWorldPosition(h);
+        q.setFromUnitVectors(h.sub(b).normalize(), punto.clone().sub(b).normalize()); q.slerp(w.identity(), 1 - peso);
+        hueso.getWorldQuaternion(w); hueso.parent.getWorldQuaternion(pw); hueso.quaternion.copy(pw.invert().multiply(q.multiply(w))); hueso.updateWorldMatrix(false, true);
+      }
+    },
     /** posición en el mundo de la mano derecha */
     mano: v => obj.getObjectByName('handR').localToWorld(v.set(0, .09, 0)),
     /** avanza la animación; devuelve true cuando termina un gesto */
