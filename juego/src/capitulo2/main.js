@@ -6,6 +6,7 @@ import { crearEscenario, SALAS, TOMAS, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
+import { acomodar } from '../postura.js';
 // Capítulo 2. Mismas reglas que el capítulo 1, y tres cosas nuevas: los secundarios se mueven (NPC), hay primeros planos donde se trabaja con las manos (`detalle`)
 // y, desde que ruge el motor, se cambia de personaje con Tab. La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
@@ -135,7 +136,7 @@ const PUNTOS = [
   { id: 'p_tambor', sala: 'garaje', x: 4.3, z: -1.35, zona: [.55, .5, .3, 4.3, .46, -2.2], alcance: 2.6, si: () => !estado.limusinaArriba, usar: () => mirar(estado.correaPuesta ? 'c2_gl_unido' : 'c2_gl_tambor'), con: { correa: ponerCorrea } },
   { id: 'p_cartel', sala: 'garaje', cursor: 'mirar', x: 3.9, z: 0, quieto: true, zona: [.75, .36, .1, 3.35, 2.1, -3.36], alcance: 4.5, usar: () => mirar('c2_gl_cartel') },
   { id: 'p_ventilador', sala: 'garaje', x: -4.15, z: -2.05, zona: [1.15, 1.3, .3, -4.35, 2.3, -3.25], alcance: 2.4, usar() { if (estado.tieneCorrea) return mirar('c2_gl_ventilador'); return tomar('correa', 'c2_gl_correa', () => { sonar('trapo'); esc.E.correaPuesta.visible = false; estado.tieneCorrea = true; dar('correa'); }); } },
-  { id: 'p_triciclo', sala: 'garaje', x: -2.1, z: 1.1, zona: [1.6, 1.0, .9, -2.05, .55, .55], si: () => !estado.tricicloEnRodillos, usar: () => enEscena(async () => { await hacer('alcanzar', { mitad: 'primera' }); plano('elevador', true); sonar('empujar'); await esc.empujarTriciclo(); sonar('clank'); poner(yo(), 'garaje', 5.6, -.6, Math.PI); plano(null); estado.tricicloEnRodillos = true; await decir('c2_gl_empujar'); }) },
+  { id: 'p_triciclo', sala: 'garaje', x: -2.1, z: 1.1, zona: [1.6, 1.0, .9, -2.05, .55, .55], si: () => !estado.tricicloEnRodillos, usar: () => enEscena(async () => { await hacer('alcanzar', { mitad: 'primera' }); postura = empujando; empujando.clip = 'walk'; plano('elevador'); sonar('empujar'); await esc.empujarTriciclo(); postura = null; sonar('clank'); poner(yo(), 'garaje', 5.6, -.6, Math.PI); plano(null); estado.tricicloEnRodillos = true; await decir('c2_gl_empujar'); }) },
   { id: 'p_triciclo', sala: 'garaje', x: 5.6, z: -.75, zona: [1.6, 1.1, .8, 5.98, .65, -1.6], si: () => estado.tricicloEnRodillos, alcance: 2.6, usar: pedalear, con: { correa: ponerCorrea } },
   { id: 'p_limusina', sala: 'garaje', cursor: 'mirar', x: .2, z: .1, zona: [5.6, 1.5, 1.0, .5, .95, -1.6], si: () => !estado.faroPuesto && !estado.limusinaArriba && !estado.motorRuge, alcance: 4, quieto: true, usar: () => mirar('c2_gl_limusina') },
   { id: 'p_motor', sala: 'garaje', x: 2.0, z: .05, zona: [2.0, 1.0, .8, 2.15, 2.0, -1.4], si: () => estado.limusinaArriba && !estado.motorRuge, alcance: 2.6, usar() { abrirDetalle('motor'); if (!estado.carburadorSacado && !estado.tornillos.length) return decir('c2_gl_motor'); }, con: Object.fromEntries(['llave_maestra', 'cafetera', 'lata_llena', 'trapo'].map(o => [o, () => { abrirDetalle('motor'); enMano = o; hud(); }])) },
@@ -169,12 +170,17 @@ function atenderTacio() {
   });
 }
 // ---- paso 2 ----
+/** Glottis sobre el triciclo (o empujándolo desde atrás): se acomoda en cada cuadro, siguiendo los pedales y el manubrio. */
+let postura = null; const punto = (o, x, y, z) => o.localToWorld(new THREE.Vector3(x, y, z));
+function montado() { const t = esc.E.triciclo, g = quienes.tizon, p = esc.E.pedales; t.updateWorldMatrix(true, true); g.rumbo = g.pj.obj.rotation.y = t.rotation.y + Math.PI / 2; acomodar(g.pj, { cadera: punto(t, -.46, 1.14, 0), inclina: .16, pies: [punto(p, .15, 0, -.17), punto(p, -.15, 0, .17)].map(v => v.setY(v.y + .10)), manos: [punto(t, -.14, 1.02, -.33), punto(t, -.14, 1.02, .33)] }); }
+function empujando() { const t = esc.E.triciclo, g = quienes.tizon, o = g.pj.obj; t.updateWorldMatrix(true, true); const c = t.rotation.y; g.rumbo = o.rotation.y = c + Math.PI / 2; o.position.set(t.position.x - Math.cos(c) * 1.45, 0, t.position.z + Math.sin(c) * 1.45); acomodar(g.pj, { inclina: .22, manos: [punto(t, -.5, .92, -.2), punto(t, -.5, .92, .2)] }); }
 function ponerCorrea() { if (!estado.tricicloEnRodillos) return mirar('c2_gl_tambor_antes'); return enEscena(async () => { await hacer('agacharse', { contacto() { sonar('trapo'); sonar('clank'); esc.E.correaUnida.visible = true; } }); quitar('correa'); estado.correaPuesta = true; hud(); await decir('c2_gl_unido'); }); }
+const bajarse = () => { postura = null; poner(quienes.tizon, 'garaje', 5.6, -.6, Math.PI); };
 function pedalear() {
   if (estado.limusinaArriba) return mirar('c2_gl_triciclo');
   return enEscena(async () => {
-    plano('pedal', true); esc.pedalear(1); sonar('empujar'); await espera(1.2); if (!estado.correaPuesta) { await espera(.8); esc.pedalear(0); plano(null); return decir('c2_gl_pedalear_solo'); }
-    const g = decir('c2_gl_pedalear'); esc.pedalear(1.8); await espera(1.4); plano('elevador', true); sonar('elevador'); await esc.subir(3.2); sonar('clank'); esc.pedalear(0); await g; await esc.abrirMotor(); estado.limusinaArriba = true; plano(null); await decir('c2_gl_arriba');
+    postura = montado; plano('pedal'); esc.pedalear(1); sonar('empujar'); await espera(1.2); if (!estado.correaPuesta) { await espera(.8); esc.pedalear(0); bajarse(); plano(null); return decir('c2_gl_pedalear_solo'); }
+    const g = decir('c2_gl_pedalear'); esc.pedalear(1.8); await espera(1.4); plano('elevador'); sonar('elevador'); await esc.subir(3.2); sonar('clank'); esc.pedalear(0); await g; await esc.abrirMotor(); estado.limusinaArriba = true; bajarse(); plano(null); await decir('c2_gl_arriba');
     // arriba salta el fusible y Domino muda la reunión
     await telon(true); poner(quienes.evaristo, 'oficinas', -.9, .75, 1.5); parar('domino', 'oficinas', 2.35, -.9, 0); estado.limusinaArriba = false; esc.aplicar({ ...estado, limusinaArriba: false }); plano('cafetera', true); await telon(false); await espera(.5); sonar('apagon'); esc.E.testigo.visible = false; await esc.apagon(); await espera(.4); sonar('puerta'); plano('pasillo', true); await andar('domino', [[2.1, .3]], { rumbo: -.6 }); await decir('c2_do_apagon'); await andar('domino', [[4.3, .2], [4.35, -.9]], { corre: true }); sonar('puerta');
     estado.limusinaArriba = true; activo = 'evaristo'; colocar(); plano(null); await decir('c2_ma_apagon');
@@ -316,13 +322,13 @@ addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', 
 // ---- bucle ----
 const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Timer(); let ejes = null, boca = 0, prisa = 1;
 function mover(dt) {
-  const q = yo(), { pj } = q; let x = 0, z = 0, quiere = conversando && hablante() === activo ? 'hablar' : 'idle'; if (!escena && !viajando && !detalle && !cerrarLectura) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
+  const q = yo(), { pj } = q; let x = 0, z = 0, quiere = postura?.clip ?? (conversando && hablante() === activo ? 'hablar' : 'idle'); if (!escena && !viajando && !detalle && !cerrarLectura) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
   if (camino) quiere = caminar(dt); else if (gesto && !(gesto.libre && (x || z))) { quiere = gesto.clip; gesticular(dt); }
   else if (x || z) { if (gesto) soltarGesto(); if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); } mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x; const d = girar(q, Math.atan2(mv.x, mv.z), dt); quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk'; const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z; p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax; p.z += Math.cos(q.rumbo) * v; if (choca(q.sala, p)) p.z = az; if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle'; } else ejes = null;
   pj.animar(quiere);
 }
 function paso(dt, t) {
-  mover(dt); for (const k in quienes) { const q = quienes[k]; q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } for (const k in npc) moverNpc(k, dt);
+  mover(dt); for (const k in quienes) { const q = quienes[k]; q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } postura?.(); for (const k in npc) moverNpc(k, dt);
   const quiere = apertura(t); boca += (quiere - boca) * (1 - Math.exp(-(quiere > boca ? 40 : 30) * dt)); for (const [k, q] of [...Object.entries(quienes), ...Object.entries(npc)]) q.pj.boca(k === hablante() ? boca : 0);
   sonidos.actualizar(cortina ? null : vista()); if (!detalle) sonidos.pisar(activo, yo().pj.actual, dt); const tiembla = esc.actualizar(t); if (!viajando) { encuadrar(); if (tiembla) { const [ox, oy] = SALAS[vista()].o, p = cam.pos ?? cam[1]; camera.position.set(p[0] + ox + Math.sin(t * 61) * .02 * tiembla, p[1] + oy + Math.sin(t * 47) * .02 * tiembla, p[2]); } }
 }

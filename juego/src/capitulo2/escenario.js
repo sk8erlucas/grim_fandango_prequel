@@ -20,7 +20,7 @@ export const SALAS = {
 };
 /** Tomas para escenas y primeros planos: [sala, posición, hacia dónde mira]. */
 export const TOMAS = {
-  motor: ['garaje', [2.1, 2.22, -.02], [2.1, 1.98, -1.6]], pedal: ['garaje', [6.6, 1.15, 1.0], [5.1, .5, -1.7]], elevador: ['garaje', [-2.9, 1.0, 4.2], [.8, 1.5, -1.5]], faro: ['garaje', [5.2, 1.4, 1.7], [2.7, .95, -1.2]], salida: ['garaje', [-6.2, 1.5, 3.4], [-1.2, .9, -1.5]], caida: ['garaje', [-4.0, 1.5, 3.4], [-4.75, 2.08, .3]], baston: ['garaje', [6.5, 1.65, 3.7], [5.35, 1.15, -.6]],
+  motor: ['garaje', [2.1, 2.22, -.02], [2.1, 1.98, -1.6]], pedal: ['garaje', [7.0, 1.55, 1.95], [5.35, 1.02, -1.75]], elevador: ['garaje', [-2.9, 1.0, 4.2], [.8, 1.5, -1.5]], faro: ['garaje', [5.2, 1.4, 1.7], [2.7, .95, -1.2]], salida: ['garaje', [-6.2, 1.5, 3.4], [-1.2, .9, -1.5]], caida: ['garaje', [-4.0, 1.5, 3.4], [-4.75, 2.08, .3]], baston: ['garaje', [6.5, 1.65, 3.7], [5.35, 1.15, -.6]],
   tazas: ['cafe', [-2.62, 1.58, .98], [-2.3, 1.08, -.25]], mesa: ['cafe', [3.6, 1.55, 2.3], [4.62, .95, -.8]], mesa_final: ['cafe', [4.05, 1.42, 1.55], [4.7, 1.08, -.8]], domino: ['cafe', [4.5, 1.45, 1.2], [4.62, 1.25, -1]], fregadero: ['cafe', [.9, 1.65, 1.0], [.05, 1.12, -.5]], corre: ['cafe', [1.6, 1.7, 3.2], [5.2, 1.0, 0]],
   alcantarilla: ['callejon', [.95, .75, 1.7], [0, .25, .1]], pared: ['callejon', [-1.6, 1.55, 3.3], [.6, 1.05, -.8]], callejon: ['callejon', [1.75, 1.65, 4.7], [-.35, 1.4, -.8]],
   caja: ['despacho', [1.78, 1.58, -.46], [1.78, 1.5, -1.8]], retratos: ['despacho', [-.7, 1.75, 1.9], [1.1, 1.75, -1.5]], cafetera: ['oficinas', [-1.7, 1.5, 1.5], [-2.95, 1.1, -1.2]], encuentro: ['oficinas', [.75, 1.6, 3.4], [1.6, 1.12, -.3]], pasillo: ['oficinas', [-2.2, 1.75, 3.9], [1.9, 1.15, -.8]], campana: ['oficinas', [-4.0, 1.25, .75], [-4.9, .9, -.6]], entrada: ['oficinas', [-1.2, 2.4, 4.4], [-4.6, .9, -.8]],
@@ -217,7 +217,7 @@ export async function crearEscenario(scene, renderer) {
     },
     // ---- garaje ----
     probarElevador: () => animar(1.1, k => alturaLimo(Math.sin(k * Math.PI) * .03)),
-    empujarTriciclo: () => { giros = 1.8; return animar(1.8, k => triciclo(suave(k))).then(() => { giros = 0; }); },
+    empujarTriciclo: () => { giros = 1.1; return animar(4.6, k => triciclo(k < .9 ? k * 1.05 : .945 + .055 * (1 - (1 - (k - .9) / .1) ** 2))).then(() => { giros = 0; }); },
     pedalear: v => { giros = v; }, async subir(seg) { await animar(seg, k => alturaLimo(suave(k) + Math.sin(k * 40) * .004)); alturaLimo(1); }, abrirMotor: () => animar(.7, k => abrirPanel(suave(k))), async bajar() { await animar(.5, k => abrirPanel(1 - suave(k))); await animar(1.8, k => alturaLimo(1 - suave(k))); },
     caerLlave: () => { const o = E.llaveGaraje; o.visible = true; return animar(.55, k => { o.position.y = 4.3 - (4.3 - 2.15) * k * k; o.rotation.z = k * 9; }).then(() => animar(.4, k => { o.position.set(-4.75 + k * .5, 2.15 + Math.sin(k * Math.PI) * .25 - 2.1 * k * k, .35 + k * .4); o.rotation.z = 9 + k * 8; })).then(() => { o.visible = false; }); },
     sacarTornillo: i => { const o = E.tornillos[i], z = o.position.z; return animar(.55, k => { o.rotation.z = -k * 12; o.position.z = z + k * .09; }).then(() => { o.visible = false; o.position.z = z; o.rotation.z = 0; }); },

@@ -1,0 +1,1454 @@
+# Voces del Capítulo 4 para ElevenLabs
+
+Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera por separado y se descarga con el nombre que figura arriba.
+
+1. Modelo: **Eleven v3**, idioma español. Lo que está entre corchetes es la actuación. Es una sugerencia por personaje: se puede cambiar en cada línea.
+2. **Español neutro**, sin voseo. Una línea por audio, en MP3.
+3. Dejar los MP3 en una carpeta `voices4` en la raíz del proyecto y correr `python voces4.py` desde `juego/arte/capitulo4/`.
+4. Esta lista se rehace con `python voces4.py --lista`. No conviene editarla a mano.
+
+`[x]` ya está en el juego · `[ ]` falta generarla
+
+## Manny (98 líneas)
+
+Voz: `NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)
+
+Seco, cansado y educado. Hace los chistes sin reírse.
+
+### Apertura
+
+- [ ] `c4_ma_apertura.mp3`
+
+```text
+[deadpan] Mañana los vivos se acuerdan de nosotros. Es el único día del año en que alguien nos espera.
+```
+
+### 1. una vida impecable
+
+- [ ] `c4_ma_caminar.mp3`
+
+```text
+[deadpan] ¿Caminar? Déjeme ver los papeles. A esta hora hasta el sistema se equivoca.
+```
+
+- [ ] `c4_ma_ficha.mp3`
+
+```text
+[deadpan] Maestra. Noventa y ocho puntos. Viaje asignado: a pie. Alguien leyó esto al revés.
+```
+
+- [ ] `c4_ma_meritos.mp3`
+
+```text
+[deadpan] Con noventa puntos ya corresponde primera clase. Está escrito, sellado y olvidado.
+```
+
+- [ ] `c4_ma_copia.mp3`
+
+```text
+[deadpan] La lista que copié el año pasado. Primera clase, un nombre tras otro, y al lado de casi todos, «H. L.».
+```
+
+- [ ] `c4_ma_leer_antes.mp3`
+
+```text
+[deadpan] Antes de acusar a un papel quiero leer los tres: la ficha, la tabla y la lista.
+```
+
+- [ ] `c4_ma_q_ficha.mp3`
+
+```text
+[deadpan] A ver, la ficha. ¿Qué dato no debería estar donde está?
+```
+
+- [ ] `c4_ma_q_tabla.mp3`
+
+```text
+[deadpan] Bien. ¿Y qué dice la tabla sobre eso?
+```
+
+- [ ] `c4_ma_q_lista.mp3`
+
+```text
+[deadpan] Entonces el boleto existió. ¿Qué dice la lista que pasó con él?
+```
+
+- [ ] `c4_ma_no_ficha.mp3`
+
+```text
+[deadpan] Eso está en orden. Demasiado en orden, incluso.
+```
+
+- [ ] `c4_ma_no_tabla.mp3`
+
+```text
+[deadpan] Con noventa y ocho puntos, esa fila le queda chica.
+```
+
+- [ ] `c4_ma_no_lista.mp3`
+
+```text
+[deadpan] Si fuera eso, no habría dos letras escritas a mano al lado del nombre.
+```
+
+- [ ] `c4_ma_contradiccion.mp3`
+
+```text
+[deadpan] Noventa y ocho puntos, primera clase, y las letras H. L. Su boleto no se perdió. Se lo llevaron.
+```
+
+- [ ] `c4_ma_error.mp3`
+
+```text
+[deadpan] Hay un error. Pero no es suyo.
+```
+
+- [ ] `c4_ma_hotel.mp3`
+
+```text
+[deadpan] Espere en el hotel. No firme nada y no viaje todavía. Sin una prueba, no puedo hacer más que eso.
+```
+
+- [ ] `c4_ma_nadie.mp3`
+
+```text
+[deadpan] Necesito un cliente que nadie haya tocado antes. Uno que vaya a buscar yo mismo.
+```
+
+### La oficina
+
+- [ ] `c4_ma_marco.mp3`
+
+```text
+[deadpan] «Mi primer ascenso». La otra mitad se la llevó una noche con mucha niebla.
+```
+
+- [ ] `c4_ma_velas.mp3`
+
+```text
+[deadpan] Velas en todas las ventanas. Desde aquí arriba, la ciudad parece una torta que nadie sopla.
+```
+
+- [ ] `c4_ma_ventilador.mp3`
+
+```text
+[deadpan] El ventilador revuelve el calor para que me toque de todos lados.
+```
+
+- [ ] `c4_ma_tubo.mp3`
+
+```text
+[deadpan] El tubo neumático. Uno mete un pedido y abajo una máquina contesta. O eso dice el folleto.
+```
+
+- [ ] `c4_ma_tubo_vacio.mp3`
+
+```text
+[deadpan] No hay nada en la bandeja. La máquina estará pensando.
+```
+
+- [ ] `c4_ma_cajon_nada.mp3`
+
+```text
+[deadpan] Clips, un caramelo del siglo pasado y formularios. Muchos formularios.
+```
+
+### 2. orden de salida
+
+- [ ] `c4_ma_turno.mp3`
+
+```text
+[deadpan] Quiero salir mañana. Al mundo de los vivos. En persona.
+```
+
+- [ ] `c4_ma_y_si.mp3`
+
+```text
+[deadpan] ¿Y si me falta algo?
+```
+
+- [ ] `c4_ma_orden.mp3`
+
+```text
+[deadpan] Tres casillas. En esta empresa, tres casillas es casi una carrera.
+```
+
+- [ ] `c4_ma_pedido.mp3`
+
+```text
+[deadpan] Un pedido de materiales. Color, acabado y uso. Betún para zapatos: hay que ser preciso con las máquinas.
+```
+
+- [ ] `c4_ma_mandar.mp3`
+
+```text
+[deadpan] Allá va. Buen viaje, pedacito de papel.
+```
+
+- [ ] `c4_ma_pintura.mp3`
+
+```text
+[deadpan] Pintura amarilla de señalización. Con esto no me lustro: me convierto en una advertencia.
+```
+
+- [ ] `c4_ma_carbon.mp3`
+
+```text
+[deadpan] Un puñado de carbón. Más mate, imposible.
+```
+
+- [ ] `c4_ma_ensalada.mp3`
+
+```text
+[deadpan] Aceite para ensaladeras. Uso interior, claro. Muy interior.
+```
+
+- [ ] `c4_ma_maquina_rara.mp3`
+
+```text
+[deadpan] Qué máquina tan rara. Pero contesta más rápido que Copal.
+```
+
+- [ ] `c4_ma_nada_tubo.mp3`
+
+```text
+[deadpan] Eso no entra en el tubo, o no debería.
+```
+
+- [ ] `c4_ma_sin_pedido.mp3`
+
+```text
+[deadpan] Primero tengo que saber qué pedir.
+```
+
+### 4. lustre de primera
+
+- [ ] `c4_ma_llego_betun.mp3`
+
+```text
+[deadpan] Betún. Negro, brillante, y huele a auto. Vino con mi pedido adentro, y algo escrito del otro lado.
+```
+
+- [ ] `c4_ma_estrella.mp3`
+
+```text
+[deadpan] Me lo dijo una máquina de lustrar. Por lo menos fue directa.
+```
+
+- [ ] `c4_ma_banquito.mp3`
+
+```text
+[deadpan] El banquito de lustrar. Tengo los pies. Me falta el resto.
+```
+
+- [ ] `c4_ma_con_que.mp3`
+
+```text
+[deadpan] Tengo el betún. Ahora, ¿con qué lo paso?
+```
+
+- [ ] `c4_ma_mano.mp3`
+
+```text
+[deadpan] Los zapatos, opacos. La mano, impecable. Podría saludar a un rey, de lejos.
+```
+
+- [ ] `c4_ma_folleto.mp3`
+
+```text
+[deadpan] Ahora tengo un zapato que dice «Viaje hoy». Al revés, pero se entiende.
+```
+
+- [ ] `c4_ma_lustre.mp3`
+
+```text
+[deadpan] Domino siempre dice que quiere dejar una marca en esta empresa.
+```
+
+- [ ] `c4_ma_listos.mp3`
+
+```text
+[deadpan] Me veo la cara en los zapatos. Y se la ve bastante bien, para la hora que es.
+```
+
+- [ ] `c4_ma_bufanda.mp3`
+
+```text
+[deadpan] La bufanda de seda de Domino. Suave como sus excusas. Se la devuelvo cuando la extrañe.
+```
+
+- [ ] `c4_ma_bufanda_antes.mp3`
+
+```text
+[deadpan] La bufanda de seda de Domino. Todavía no tengo un motivo. Tengo ganas, que no es lo mismo.
+```
+
+- [ ] `c4_ma_zapatos_ya.mp3`
+
+```text
+[deadpan] Ya brillan. Un poco más y encandilo a alguien.
+```
+
+### 5. ¿tiene bujías?
+
+- [ ] `c4_ma_dorso.mp3`
+
+```text
+[deadpan] «¿Tiene bujías?». Y un dibujo. Debe de ser el recibo: la máquina exige una pieza a cambio. Una máquina con gusto.
+```
+
+- [ ] `c4_ma_bujia_ver.mp3`
+
+```text
+[deadpan] Una bujía, de pisapapeles. En este edificio cada cosa trabaja de otra.
+```
+
+- [ ] `c4_ma_cuanto.mp3`
+
+```text
+[deadpan] ¿Hace cuánto?
+```
+
+- [ ] `c4_ma_reglamento_ver.mp3`
+
+```text
+[deadpan] El reglamento. Me lo sé de memoria desde la noche del formulario. Ahora nivela el escritorio: es lo más útil que hizo.
+```
+
+- [ ] `c4_ma_reglamento.mp3`
+
+```text
+[deadpan] Pesa como un lunes. Y termina mal. El escritorio va a tener que aprender a mantenerse solo.
+```
+
+- [ ] `c4_ma_cambio.mp3`
+
+```text
+[deadpan] Le ofrezco algo que pesa más y dura más.
+```
+
+- [ ] `c4_ma_un_hombre.mp3`
+
+```text
+[deadpan] De un hombre que esperaba una firma.
+```
+
+- [ ] `c4_ma_mandar_bujia.mp3`
+
+```text
+[deadpan] Una bujía, y su papel con el dibujo. Quedamos a mano, máquina.
+```
+
+- [ ] `c4_ma_falta_bujia.mp3`
+
+```text
+[deadpan] El papel solo, no. La máquina pidió una bujía, y la dibujó con mucho sentimiento.
+```
+
+### 7. la bandeja de los urgentes
+
+- [ ] `c4_ma_firma.mp3`
+
+```text
+[deadpan] Zapatos listos. Falta la firma de Don Copal.
+```
+
+- [ ] `c4_ma_pila.mp3`
+
+```text
+[deadpan] De abajo hacia arriba: gris, azul, amarillo, rojo. Ella ordena por color y él firma lo de arriba.
+```
+
+- [ ] `c4_ma_en_carpeta.mp3`
+
+```text
+[deadpan] La orden está en la carpeta gris de Don Copal. O sea, en el sótano de la pila.
+```
+
+- [ ] `c4_ma_orden_adentro.mp3`
+
+```text
+[deadpan] Mi orden ya está adentro de la carpeta. Ahora falta que alguien la vea.
+```
+
+- [ ] `c4_ma_cinta.mp3`
+
+```text
+[deadpan] Un regalo de Domino para Domino. No le va a faltar el moño: le va a faltar una sorpresa.
+```
+
+- [ ] `c4_ma_cinta_antes.mp3`
+
+```text
+[deadpan] Un regalo envuelto, de Domino para Domino. La cinta roja es lo único sincero.
+```
+
+- [ ] `c4_ma_cinta_puesta.mp3`
+
+```text
+[deadpan] Una cinta roja, un nudo de vendedor, y de golpe la carpeta parece importante. Como la gente.
+```
+
+- [ ] `c4_ma_cinta_sin_orden.mp3`
+
+```text
+[deadpan] Primero la orden adentro. Después, el maquillaje.
+```
+
+- [ ] `c4_ma_ventana.mp3`
+
+```text
+[deadpan] Un dedo de ventana. Lo justo para que se vaya el humo y entre la noche.
+```
+
+- [ ] `c4_ma_ventana_antes.mp3`
+
+```text
+[deadpan] Da a la avenida. Velas en cada balcón. Está cerrada, y se nota.
+```
+
+- [ ] `c4_ma_ventana_ya.mp3`
+
+```text
+[deadpan] Ya está abierta. Un dedo. Con dos, Eva me cobra el abrigo.
+```
+
+- [ ] `c4_ma_perfecta.mp3`
+
+```text
+[deadpan] Roja, arriba de todo y a la vista. No hay carpeta más urgente en toda la torre.
+```
+
+- [ ] `c4_ma_ronca.mp3`
+
+```text
+[deadpan] Un año esperando este turno, y mi futuro ronca.
+```
+
+- [ ] `c4_ma_puerta_copal.mp3`
+
+```text
+[deadpan] La puerta de Don Copal. Nunca la vi abierta. Empiezo a creer que es un cuadro.
+```
+
+- [ ] `c4_ma_intercom.mp3`
+
+```text
+[deadpan] El intercomunicador. Don Copal está hecho de esto: un botón, una luz y un mal humor.
+```
+
+- [ ] `c4_ma_repisa.mp3`
+
+```text
+[deadpan] La carpeta, en la repisa, a la altura de la boca del tubo. Perfecta. Sin firmar, pero perfecta.
+```
+
+- [ ] `c4_ma_ofrenda.mp3`
+
+```text
+[deadpan] Eva arma el altar todos los años. La foto está de espaldas a propósito: dice que él ya sabe.
+```
+
+### 8. el recibo
+
+- [ ] `c4_ma_cancelaste.mp3`
+
+```text
+[deadpan] ¿Con qué permiso?
+```
+
+- [ ] `c4_ma_un_cliente.mp3`
+
+```text
+[deadpan] Me alcanza con un cliente.
+```
+
+- [ ] `c4_ma_sin_pruebas.mp3`
+
+```text
+[deadpan] Sin pruebas otra vez. Pero con turno. En esta ciudad, eso es un empate.
+```
+
+### 10. se acabó la fiesta
+
+- [ ] `c4_ma_gramofono.mp3`
+
+```text
+[deadpan] El gramófono de Domino. Dorado, enorme, y no para nunca. Igual que él.
+```
+
+- [ ] `c4_ma_ruido_copal.mp3`
+
+```text
+[deadpan] Cada vez que la música sube, Copal se despierta a gritar que no firma nada. Así no va a firmar nunca.
+```
+
+- [ ] `c4_ma_mirar_otro.mp3`
+
+```text
+[deadpan] Mientras me mire, no la puedo tocar. Tiene que mirar algo que le guste más que yo. O que le guste mucho menos.
+```
+
+- [ ] `c4_ma_dejo_ficha.mp3`
+
+```text
+[deadpan] Domino dejó una ficha puesta. La máquina revisa la bufanda y saca sus conclusiones.
+```
+
+- [ ] `c4_ma_maquina_antes.mp3`
+
+```text
+[deadpan] Mejor no hacerla gritar hasta tener un buen motivo. Y ahora no lo tengo.
+```
+
+- [ ] `c4_ma_corneta.mp3`
+
+```text
+[deadpan] Media vuelta, otra media... Silencio. Qué lindo suena el silencio en este piso.
+```
+
+- [ ] `c4_ma_tolva.mp3`
+
+```text
+[deadpan] La tolva. Desde que alguien le aceitó la bisagra ni se queja. Me cae bien ese alguien.
+```
+
+- [ ] `c4_ma_tolva_corneta.mp3`
+
+```text
+[deadpan] Aquí no la va a buscar nadie. Adiós, música.
+```
+
+- [ ] `c4_ma_tolva_no.mp3`
+
+```text
+[deadpan] Eso todavía me sirve arriba.
+```
+
+- [ ] `c4_ma_eva_llave.mp3`
+
+```text
+[deadpan] Tengo los zapatos y el turno. Me falta la guadaña.
+```
+
+- [ ] `c4_ma_ascensor_no.mp3`
+
+```text
+[deadpan] Todavía no tengo nada que hacer abajo.
+```
+
+- [ ] `c4_ma_ascensor.mp3`
+
+```text
+[deadpan] Vamos, ascensor. La flecha baja muy despacio. Debe de estar pensando si vale la pena.
+```
+
+- [ ] `c4_ma_espera.mp3`
+
+```text
+[deadpan] Ya viene. O eso dice la flecha.
+```
+
+### 12. la convergencia
+
+- [ ] `c4_ma_eficiencia.mp3`
+
+```text
+[deadpan] Qué eficiencia. ... Ruidosa, pero eficiencia.
+```
+
+### Negativas y pistas
+
+- [ ] `c4_ma_no.mp3`
+
+```text
+[deadpan] No creo que eso ayude.
+```
+
+- [ ] `c4_pi_alma.mp3`
+
+```text
+[deadpan] Tres papeles en el escritorio. Uno de ellos miente, y no es la señora.
+```
+
+- [ ] `c4_pi_orden.mp3`
+
+```text
+[deadpan] La orden de salida la da Eva. Todo lo que no está cerrado con llave lo da Eva.
+```
+
+- [ ] `c4_pi_zapatos.mp3`
+
+```text
+[deadpan] Necesito betún. Los pedidos se llenan en mi escritorio y se mandan por el tubo.
+```
+
+- [ ] `c4_pi_lustrar.mp3`
+
+```text
+[deadpan] El betún ya lo tengo. Falta algo suave para pasarlo. De seda, si puede ser. Y ajeno, mejor.
+```
+
+- [ ] `c4_pi_bujia.mp3`
+
+```text
+[deadpan] La máquina pidió una bujía. Vi una trabajando de pisapapeles.
+```
+
+- [ ] `c4_pi_cambio.mp3`
+
+```text
+[deadpan] Eva no regala la bujía. Pero necesita algo pesado y algo para leer. Con suerte, lo mismo.
+```
+
+- [ ] `c4_pi_firma.mp3`
+
+```text
+[deadpan] La carpeta tiene que parecer urgente. El rojo siempre parece urgente. Y ese humo molesta a Eva.
+```
+
+- [ ] `c4_pi_turno.mp3`
+
+```text
+[deadpan] Domino sabe lo que hizo. Tengo que mostrarle que yo también, y con fecha.
+```
+
+- [ ] `c4_pi_musica.mp3`
+
+```text
+[deadpan] La lustradora trata mal a cualquiera. Me pregunto qué diría si le pongo una bufanda sucia.
+```
+
+- [ ] `c4_pi_guadana.mp3`
+
+```text
+[deadpan] La guadaña está en el armario del garaje. Eva tiene la llave, y al fondo del pasillo hay un ascensor.
+```
+
+## Glottis (77 líneas)
+
+Voz: `QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)
+
+Enorme, tierno y entusiasta. Todo motor le parece una persona.
+
+### Apertura
+
+- [ ] `c4_gl_apertura.mp3`
+
+```text
+[excited] ¡Listo! Papel picado en el capó. Ahora es un auto con invitados.
+```
+
+### 3. negro brillante
+
+- [ ] `c4_gl_crecio.mp3`
+
+```text
+[excited] ¡Creció otro! Los formularios maduran de noche.
+```
+
+- [ ] `c4_gl_poema.mp3`
+
+```text
+[excited] «Negro, brillante, exterior». ¡Un poema!
+```
+
+- [ ] `c4_gl_lata.mp3`
+
+```text
+[excited] La lata para mezclar. Limpia, casi. Tres ingredientes y mucho cariño.
+```
+
+- [ ] `c4_gl_cera.mp3`
+
+```text
+[excited] Cera de carrocería. La etiqueta dice: «Base. No agregue polvo sin algo que lo atrape».
+```
+
+- [ ] `c4_gl_aceite.mp3`
+
+```text
+[excited] Aceite tibio. Durmió la siesta arriba del compresor.
+```
+
+- [ ] `c4_gl_hollin.mp3`
+
+```text
+[excited] Hollín del escape. Es el color negro en su estado más sincero.
+```
+
+- [ ] `c4_gl_falta_ingrediente.mp3`
+
+```text
+[excited] Todavía me falta algo. Un poema de tres palabras lleva tres ingredientes.
+```
+
+- [ ] `c4_gl_primero_aceite.mp3`
+
+```text
+[excited] El aceite fue primero y ahora resbala todo lo demás. ¡Hasta la lata! Empiezo de nuevo.
+```
+
+- [ ] `c4_gl_primero_hollin.mp3`
+
+```text
+[excited] ¡Achís! Salió volando. El polvo no se queda si no hay algo que lo atrape. Empiezo de nuevo.
+```
+
+- [ ] `c4_gl_segundo_hollin.mp3`
+
+```text
+[excited] La cera está dura y el polvo le rebota. Le falta algo que la ablande. Empiezo de nuevo.
+```
+
+- [ ] `c4_gl_va_cera.mp3`
+
+```text
+[excited] La cera primero. Es la que pone el brillo.
+```
+
+- [ ] `c4_gl_va_aceite.mp3`
+
+```text
+[excited] El aceite la ablanda. Mira cómo suspira.
+```
+
+- [ ] `c4_gl_va_hollin.mp3`
+
+```text
+[excited] Y ahora la noche entera, de a cucharaditas.
+```
+
+- [ ] `c4_gl_espejo.mp3`
+
+```text
+[excited] Un poquito en el guardabarros... ¡Ahí estoy! Hola, guapo. ¿Y ese pelo?
+```
+
+- [ ] `c4_gl_mandar_betun.mp3`
+
+```text
+[excited] Al tubo. Y en el dorso les escribo: «¿Tiene bujías?». Con dibujito, por si leen poco.
+```
+
+- [ ] `c4_gl_probar_antes.mp3`
+
+```text
+[excited] Eso no lo pide el papel. El papel sabe lo que quiere.
+```
+
+- [ ] `c4_gl_tubo.mp3`
+
+```text
+[excited] El tubo de los formularios. Hoy no maduró ninguno.
+```
+
+- [ ] `c4_gl_tubo_no.mp3`
+
+```text
+[excited] Eso no lo voy a plantar ahí. ¿Y si crece otro?
+```
+
+### 6. diagnóstico de oído
+
+- [ ] `c4_gl_bujia.mp3`
+
+```text
+[excited] ¡Una bujía! ¡Les pedí y me dieron! Este tubo es mejor que un hermano mayor.
+```
+
+- [ ] `c4_gl_suena_mal.mp3`
+
+```text
+[excited] Arranca, pero le duele algo. Tres cosas a la vez. Con el destornillador en la oreja oigo cada parte solita.
+```
+
+- [ ] `c4_gl_o_bujias.mp3`
+
+```text
+[excited] Tac, tac... nada. Tac, tac... nada. Falta uno en el coro.
+```
+
+- [ ] `c4_gl_o_correa.mp3`
+
+```text
+[excited] Un chillido agudo. Está floja y le da vergüenza.
+```
+
+- [ ] `c4_gl_o_escape.mp3`
+
+```text
+[excited] Fuuuu. Un silbido grave, por un agujerito. Se le escapa el alma por ahí.
+```
+
+- [ ] `c4_gl_o_filtro.mp3`
+
+```text
+[excited] Respira parejo, profundo. Por aquí está todo bien.
+```
+
+- [ ] `c4_gl_o_aspas.mp3`
+
+```text
+[excited] Ronronea y da airecito. Las aspas están contentas.
+```
+
+- [ ] `c4_gl_a_bujia.mp3`
+
+```text
+[excited] Calza justo. ¡Ahora cantan los cuatro!
+```
+
+- [ ] `c4_gl_a_correa.mp3`
+
+```text
+[excited] Una vuelta a la tuerca... y otra. Ya no chilla. Ahora hasta sonríe.
+```
+
+- [ ] `c4_gl_a_escape.mp3`
+
+```text
+[excited] Otra vez el papel. Ni se quema, ni se rompe. Alguien debería fabricar autos con esto.
+```
+
+- [ ] `c4_gl_escape_cera.mp3`
+
+```text
+[excited] El papel tapa el agujero, pero se resbala. Con una mano de cera se queda pegado. ¿Dónde dejé la lata?
+```
+
+- [ ] `c4_gl_escape_solo_cera.mp3`
+
+```text
+[excited] La cera sola se derrite. Tiene que haber algo abajo que aguante el calor.
+```
+
+- [ ] `c4_gl_protesta.mp3`
+
+```text
+[excited] ¡Ay! Le toqué algo que estaba sano. Protestó y se me aflojó todo. Perdón, perdón. De nuevo.
+```
+
+- [ ] `c4_gl_no_va.mp3`
+
+```text
+[excited] Eso no va ahí. Me lo está diciendo él.
+```
+
+- [ ] `c4_gl_ya_sano.mp3`
+
+```text
+[excited] Esa parte ya está curada.
+```
+
+- [ ] `c4_gl_suave.mp3`
+
+```text
+[excited] Escucha... No, escucha. No se oye casi nada. Eso es un motor feliz.
+```
+
+- [ ] `c4_gl_dibujo.mp3`
+
+```text
+[excited] Tú no. Tú, algún día.
+```
+
+- [ ] `c4_gl_dibujo_ver.mp3`
+
+```text
+[excited] Mi dibujo. Larguísimo, imposible, todo de huesos. Nadie lo construyó todavía. Nadie me preguntó, tampoco.
+```
+
+- [ ] `c4_gl_auto.mp3`
+
+```text
+[excited] El auto de la empresa. Serio, responsable. Le puse papel picado para que se relaje.
+```
+
+- [ ] `c4_gl_auto_falta.mp3`
+
+```text
+[excited] Está casi listo para mañana, pero le falta una bujía. Ya la pedí. Con dibujo.
+```
+
+- [ ] `c4_gl_auto_listo.mp3`
+
+```text
+[excited] Ya está. Mañana va a llevar a alguien importante. Ojalá salude.
+```
+
+### 9. todo el ruido del mundo
+
+- [ ] `c4_gl_silencio.mp3`
+
+```text
+[excited] Falta probar la bocina. Pero una bocina se prueba en silencio total, si no, no se sabe quién gritó. Oigo cuatro ruidos.
+```
+
+- [ ] `c4_gl_compresor.mp3`
+
+```text
+[excited] Abro la válvula y que se desahogue. Ffff... Eso. Suéltalo todo.
+```
+
+- [ ] `c4_gl_compresor_ver.mp3`
+
+```text
+[excited] El compresor. Late todo el día. Encima deja el aceite tibio.
+```
+
+- [ ] `c4_gl_compresor_ya.mp3`
+
+```text
+[excited] Vacío y tranquilo. Que descanse.
+```
+
+- [ ] `c4_gl_radio.mp3`
+
+```text
+[excited] Le tapé los ojos y se quedó dormida. Con los loros también funciona.
+```
+
+- [ ] `c4_gl_radio_ver.mp3`
+
+```text
+[excited] La radio no tiene perilla. Nunca aprendió a callarse. Habría que taparla con algo.
+```
+
+- [ ] `c4_gl_radio_ya.mp3`
+
+```text
+[excited] Shhh. Duerme.
+```
+
+- [ ] `c4_gl_gota.mp3`
+
+```text
+[excited] Un trapo en la lata. Ahora la gota cae en la cama.
+```
+
+- [ ] `c4_gl_gota_ver.mp3`
+
+```text
+[excited] Una gotera en una lata. Plin. Plin. Habría que ponerle algo blandito adentro.
+```
+
+- [ ] `c4_gl_gota_ya.mp3`
+
+```text
+[excited] Sigue cayendo, pero ya no hace ruido. Muy educada.
+```
+
+- [ ] `c4_gl_trapos.mp3`
+
+```text
+[excited] Una pila de trapos. Nunca faltan. Es lo único que nunca falta.
+```
+
+- [ ] `c4_gl_trapo_ya.mp3`
+
+```text
+[excited] Ya tengo uno en la mano. De a uno, que se ponen celosos.
+```
+
+- [ ] `c4_gl_musica.mp3`
+
+```text
+[excited] Arriba hay fiesta. ... Nunca me invitan. Debe de ser que no saben que estoy.
+```
+
+- [ ] `c4_gl_musica2.mp3`
+
+```text
+[excited] La música viene por la tolva y desde aquí no la puedo apagar.
+```
+
+- [ ] `c4_gl_ruido.mp3`
+
+```text
+[excited] Con tanto ruido no sé si la bocina suena o si soy yo.
+```
+
+- [ ] `c4_gl_pato.mp3`
+
+```text
+[excited] ¡Cuac! ... Suena como un pato resfriado. Le falta una corneta. Una corneta grande, de las que saben hablar.
+```
+
+### 10. se acabó la fiesta
+
+- [ ] `c4_gl_corneta.mp3`
+
+```text
+[excited] ¡Una corneta! ... Este edificio me quiere.
+```
+
+- [ ] `c4_gl_canasto.mp3`
+
+```text
+[excited] El canasto de la tolva. A veces caen cosas buenas. Hoy, paja.
+```
+
+### 11. la bocina
+
+- [ ] `c4_gl_pera.mp3`
+
+```text
+[excited] La pera de goma. Se aprieta y dice lo que siente.
+```
+
+- [ ] `c4_gl_capsula.mp3`
+
+```text
+[excited] Una cápsula del tubo. Gordita, hueca. Podría unir dos cosas que no se conocen.
+```
+
+- [ ] `c4_gl_armar.mp3`
+
+```text
+[excited] Pera de un lado, corneta del otro, y algo en el medio que las presente.
+```
+
+- [ ] `c4_gl_no_calza.mp3`
+
+```text
+[excited] No calza. La boca de una es más ancha que la de la otra. Hace falta una unión.
+```
+
+- [ ] `c4_gl_primero_pera.mp3`
+
+```text
+[excited] Primero la pera en el pie. Sin aire no hay canción.
+```
+
+- [ ] `c4_gl_union.mp3`
+
+```text
+[excited] ¡Entró! La cápsula las presenta y ellas se dan la mano.
+```
+
+- [ ] `c4_gl_armada.mp3`
+
+```text
+[excited] Es hermosa. Ahora hay que elegir hacia dónde canta.
+```
+
+- [ ] `c4_gl_pared.mp3`
+
+```text
+[excited] ¡Rebotó! Se me movieron los dientes. Los conté: están todos, pero en otro orden.
+```
+
+- [ ] `c4_gl_rampa.mp3`
+
+```text
+[excited] Se fue a la calle... y le contestó un perro. Fue amable, pero no era para él.
+```
+
+- [ ] `c4_gl_al_tubo.mp3`
+
+```text
+[excited] Hacia la boca del tubo. Así la escucho dos veces: cuando sale y cuando vuelve.
+```
+
+- [ ] `c4_gl_espero.mp3`
+
+```text
+[excited] Todavía no. Oigo pasos arriba. Una bocina así se toca cuando está todo listo.
+```
+
+- [ ] `c4_gl_uno.mp3`
+
+```text
+[excited] Qué silencio tan lindo. Da pena usarlo. Uno... dos...
+```
+
+### La escena final
+
+- [ ] `c4_gl_tipo.mp3`
+
+```text
+[excited] Me gusta ese tipo... No sé quién es, pero tiene estilo.
+```
+
+- [ ] `c4_gl_nah.mp3`
+
+```text
+[excited] Nah.
+```
+
+### Negativas y pistas
+
+- [ ] `c4_gl_no.mp3`
+
+```text
+[excited] Mmm, no. Eso no quiere ir ahí.
+```
+
+- [ ] `c4_pi_betun.mp3`
+
+```text
+[excited] La etiqueta de la cera dice que es la base. El polvo va último, cuando haya algo que lo atrape.
+```
+
+- [ ] `c4_pi_motor.mp3`
+
+```text
+[excited] Escucho cada parte y curo solo las que se quejan. Al que está sano no hay que tocarlo.
+```
+
+- [ ] `c4_pi_silencio.mp3`
+
+```text
+[excited] El compresor se vacía por la válvula. Y con los trapos se calla casi todo.
+```
+
+- [ ] `c4_pi_bocina.mp3`
+
+```text
+[excited] Pera, cápsula y corneta. Y después, que cante hacia donde vuelva.
+```
+
+## Eva (22 líneas)
+
+Voz: a elegir
+
+Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.
+
+### 2. orden de salida
+
+- [ ] `c4_ev_hola.mp3`
+
+```text
+[dry, unimpressed] Si vienes por un milagro, los firmo los jueves.
+```
+
+- [ ] `c4_ev_orden.mp3`
+
+```text
+[dry, unimpressed] Orden de salida. Zapatos lustrados, guadaña y firma de Don Copal.
+```
+
+- [ ] `c4_ev_paseo.mp3`
+
+```text
+[dry, unimpressed] Entonces es un paseo.
+```
+
+- [ ] `c4_ev_zapatos.mp3`
+
+```text
+[dry, unimpressed] Empecemos por los zapatos. ... No. Eso no es calzado, es una confesión.
+```
+
+- [ ] `c4_ev_betun.mp3`
+
+```text
+[dry, unimpressed] El betún del piso se lo llevó Domino, para una emergencia estética. Pide más por el tubo: tienes pedidos en tu cajón.
+```
+
+- [ ] `c4_ev_recuerda.mp3`
+
+```text
+[dry, unimpressed] Zapatos, firma, guadaña. En ese orden, que es el orden en que la gente se rinde.
+```
+
+### 5. ¿tiene bujías?
+
+- [ ] `c4_ev_recuerdo.mp3`
+
+```text
+[dry, unimpressed] No se toca. Es un recuerdo. Me la dio un hombre que decía que volvía en cinco minutos.
+```
+
+- [ ] `c4_ev_optimista.mp3`
+
+```text
+[dry, unimpressed] Todavía no son cinco minutos, si uno es optimista.
+```
+
+- [ ] `c4_ev_novela.mp3`
+
+```text
+[dry, unimpressed] Lo peor es que terminé la novela. Se casan. Y ahora no tengo nada que leer ni nada más pesado que un suspiro.
+```
+
+- [ ] `c4_ev_de_que.mp3`
+
+```text
+[dry, unimpressed] ¿De qué trata?
+```
+
+- [ ] `c4_ev_terror.mp3`
+
+```text
+[dry, unimpressed] Terror, entonces. Llévate la bujía. Cinco minutos ya son bastantes.
+```
+
+- [ ] `c4_ev_regalo_no.mp3`
+
+```text
+[dry, unimpressed] ¿Y eso para qué lo quiero?
+```
+
+### 7. la bandeja de los urgentes
+
+- [ ] `c4_ev_martes.mp3`
+
+```text
+[dry, unimpressed] Dejó de firmar lo urgente el martes. Ahora firma lo que está arriba de lo urgente.
+```
+
+- [ ] `c4_ev_carpeta.mp3`
+
+```text
+[dry, unimpressed] Pon la orden en su carpeta, la gris con las letras D. C. Lo que yo haga con la pila es por color. Una secretaria también tiene arte.
+```
+
+- [ ] `c4_ev_rojo.mp3`
+
+```text
+[dry, unimpressed] ¿Rojo? Los rojos van arriba. No hago las reglas. Bueno, sí, las hago yo.
+```
+
+- [ ] `c4_ev_humo.mp3`
+
+```text
+[dry, unimpressed] Ese humo de cigarro sale por debajo de la puerta desde el almuerzo. Un día voy a firmar una carta con la tos.
+```
+
+- [ ] `c4_ev_vuelan.mp3`
+
+```text
+[dry, unimpressed] Gracias. Se respira. Pero así se me vuela la pila. La dejo en la repisa, al lado del tubo.
+```
+
+- [ ] `c4_ev_duerme.mp3`
+
+```text
+[dry, unimpressed] Se durmió. Hasta que no lo despierte algo grande, hoy no firma nadie.
+```
+
+### 10. se acabó la fiesta
+
+- [ ] `c4_ev_llave.mp3`
+
+```text
+[dry, unimpressed] Está abajo, en tu armario. Todo lo importante está abajo; lo que pasa es que nadie baja. Toma la llave.
+```
+
+- [ ] `c4_ev_silencio.mp3`
+
+```text
+[dry, unimpressed] Qué silencio. Hacía años que no oía mis propias páginas.
+```
+
+- [ ] `c4_ev_falta.mp3`
+
+```text
+[dry, unimpressed] Te falta algo todavía, y no es encanto. Eso ya lo di por perdido.
+```
+
+### 12. la convergencia
+
+- [ ] `c4_ev_si.mp3`
+
+```text
+[dry, unimpressed] Sí, Don Copal.
+```
+
+## Alma Buendía (5 líneas)
+
+Voz: a elegir
+
+Maestra rural. Corrige con dulzura, pero corrige.
+
+### 1. una vida impecable
+
+- [ ] `c4_al_hola.mp3`
+
+```text
+[warm] Buenas noches, joven. Alma Buendía. Cuarenta años enseñando a leer y ni una deuda. Dicen que me toca caminar.
+```
+
+- [ ] `c4_al_charla.mp3`
+
+```text
+[warm] Tómese su tiempo. Esperé a que leyeran niños más lentos que usted.
+```
+
+- [ ] `c4_al_error.mp3`
+
+```text
+[warm] ¿Hay un error?
+```
+
+- [ ] `c4_al_examenes.mp3`
+
+```text
+[warm] Corregí exámenes cuarenta años, joven. Los errores siempre son de alguien.
+```
+
+- [ ] `c4_al_chau.mp3`
+
+```text
+[warm] Esperar sé. Usted estudie.
+```
+
+## Domino Hurley (14 líneas)
+
+Voz: (la misma del capítulo 2)
+
+Vendedor estrella. Sonríe hasta con la voz.
+
+### 8. el recibo
+
+- [ ] `c4_do_cancele.mp3`
+
+```text
+[smug] ¿Mañana, campeón? Vi tu nombre en la bandeja de Eva. No. Mañana salgo yo. Cancelé tu turno.
+```
+
+- [ ] `c4_do_permiso.mp3`
+
+```text
+[smug] Con el que me doy yo. Es más rápido.
+```
+
+- [ ] `c4_do_pagan.mp3`
+
+```text
+[smug] Yo también. Por eso me pagan más.
+```
+
+- [ ] `c4_do_juez.mp3`
+
+```text
+[smug] ¿A quién? ¿Al juez? ¡Al juez! Ay, Calavera. Esa la cuento en la fiesta.
+```
+
+- [ ] `c4_do_noche.mp3`
+
+```text
+[smug] Una noche, Calavera. Te regalo una noche.
+```
+
+- [ ] `c4_do_quema.mp3`
+
+```text
+[smug] Y esto me lo quedo. Los papeles viejos se incendian solos, ¿sabías?
+```
+
+- [ ] `c4_do_fiesta.mp3`
+
+```text
+[smug] ¡Calavera! Primera clase, treinta boletos esta semana. Te invitaría, pero es una fiesta de triunfadores.
+```
+
+- [ ] `c4_do_insiste.mp3`
+
+```text
+[smug] Tu turno es mío, campeón. ¿O tienes algo más que decir?
+```
+
+- [ ] `c4_do_disfruta.mp3`
+
+```text
+[smug] Disfruta tu noche. Yo tengo música.
+```
+
+### 10. se acabó la fiesta
+
+- [ ] `c4_do_suben.mp3`
+
+```text
+[smug] ¿Más bajo? ¡Claro! ¡Suban eso!
+```
+
+- [ ] `c4_do_discos.mp3`
+
+```text
+[smug] ¿Buscas otro? Tengo cuarenta. Todos dedicados a mí.
+```
+
+- [ ] `c4_do_mirando.mp3`
+
+```text
+[smug] Las manos donde las vea, campeón. Esa corneta es de oro. Bueno, dorada.
+```
+
+- [ ] `c4_do_que.mp3`
+
+```text
+[smug] ¿QUÉ? ¿Qué dijo? ¡Repítemelo en la cara, lata!
+```
+
+- [ ] `c4_do_discute.mp3`
+
+```text
+[smug] ¡Treinta boletos! ¡Treinta! ¡Quiero hablar con tu encargado!
+```
+
+## Don Copal (4 líneas)
+
+Voz: (la misma del capítulo 2, si ya se eligió)
+
+Siempre detrás de una puerta o de un intercomunicador: conviene que suene a parlante viejo.
+
+### 7. la bandeja de los urgentes
+
+- [ ] `c4_co_urgente.mp3`
+
+```text
+[shouting, irritated] ¡Eva! No firmo nada que no sea urgente.
+```
+
+- [ ] `c4_co_ronca.mp3`
+
+```text
+[shouting, irritated] Zzz... ggghhh... firmo... zzz...
+```
+
+### 10. se acabó la fiesta
+
+- [ ] `c4_co_nofirmo.mp3`
+
+```text
+[shouting, irritated] ¿Qué es ese escándalo? ¡No firmo nada! ... zzz...
+```
+
+### 12. la convergencia
+
+- [ ] `c4_co_despierta.mp3`
+
+```text
+[shouting, irritated] ¡URGENTE! ¡QUE ALGUIEN FIRME ESO!
+```
+
+## La lustradora (3 líneas)
+
+Voz: a elegir
+
+Grabación de feria, alegre y sin piedad.
+
+### 4. lustre de primera
+
+- [ ] `c4_mq_estrella.mp3`
+
+```text
+[cheerful announcer] Inserte su ficha de vendedor estrella. ¿No tiene? Usted no es una estrella.
+```
+
+### 10. se acabó la fiesta
+
+- [ ] `c4_mq_ya_no.mp3`
+
+```text
+[cheerful announcer] ¡Atención, atención! ¡Betún en la ficha! ¡Usted ya no es una estrella!
+```
+
+- [ ] `c4_mq_repite.mp3`
+
+```text
+[cheerful announcer] Usted ya no es una estrella. Gracias por participar.
+```

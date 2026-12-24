@@ -6,6 +6,7 @@ import { crearEscenario, SALAS, TOMAS, EJES, RUEDAS, RADIO, camaraEn, choca, sue
 import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
+import { acomodar } from '../postura.js';
 // Capítulo 3. Mismas reglas que el 2. Lo nuevo: la calle está en pendiente (`suelo`), lo que pasa arriba baja, y se cambia de personaje con Tab desde el paso 3.
 // La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
@@ -33,7 +34,7 @@ const poner = (q, sala, x, z, rumbo, y = 0) => { q.sala = sala; q.alza = y; if (
 const vista = () => toma?.[0] ?? detalle?.[0] ?? yo().sala;
 /** Qué juego de luces corresponde a un lugar: en la calle y en la chatarrería hay uno por cámara. */
 const luzDe = (sala, x) => Math.max(0, SALAS[sala].camaras.findIndex(c => x >= c.x[0] && x < c.x[1]));
-function mostrar() { const v = vista(), t = toma ?? detalle; for (const k in quienes) quienes[k].pj.obj.visible = k === activo && !detalle && !(toma && toma.sin) && quienes[k].sala === v; for (const k in npc) npc[k].pj.obj.visible = !!npc[k].sala; esc.ver(v, t ? luzDe(v, t[2][0]) : Math.max(0, SALAS[v].camaras.indexOf(cam))); document.body.classList.toggle('cine', cortina || estado.terminado || (escena && !!toma)); }
+function mostrar() { const v = vista(), t = toma ?? detalle; for (const k in quienes) quienes[k].pj.obj.visible = k === activo && (toma || !detalle) && !(toma && toma.sin) && quienes[k].sala === v; for (const k in npc) npc[k].pj.obj.visible = !!npc[k].sala; esc.ver(v, t ? luzDe(v, t[2][0]) : Math.max(0, SALAS[v].camaras.indexOf(cam))); document.body.classList.toggle('cine', cortina || estado.terminado || (escena && !!toma)); }
 
 // ---- cámaras ----
 const mira = new THREE.Vector3(); let cam = null;
@@ -214,10 +215,12 @@ function usarAuto() {
 function calzar(e, n) { const r = estado.ruedas; if (r[e]) quienes.tizon.inv.push(r[e]); quitar(n); r[e] = n; sonar('tornillo'); esc.calzarRuedas(r); hud(); }
 /** Un clic en un eje pone la primera rueda libre, o la cambia por la siguiente. Si no queda ninguna libre, la saca. */
 function girarEje(e) { const r = estado.ruedas, i = RUEDAS.indexOf(r[e]), libres = n => quienes.tizon.inv.includes(n); for (let k = 1; k <= 4; k++) { const n = RUEDAS[(i + k + 4) % 4]; if (libres(n)) return calzar(e, n); } if (r[e]) { quienes.tizon.inv.push(r[e]); r[e] = null; sonar('clank'); esc.calzarRuedas(r); hud(); } }
+/** Glottis empuja el auto desde atrás. */
+let postura = null; function empujando() { const a = esc.E.auto, g = quienes.tizon, o = g.pj.obj; a.updateWorldMatrix(true, true); g.rumbo = o.rotation.y = Math.PI / 2; o.position.set(a.position.x - 2.35, 0, a.position.z); acomodar(g.pj, { inclina: .26, manos: [-.32, .32].map(z => a.localToWorld(new THREE.Vector3(-1.5, .95, z))) }); } empujando.clip = 'walk';
 function empujar() {
   const e = estado, r = e.ruedas; if (!Object.values(r).every(Boolean)) return mirar('c3_gl_faltan');
   return enEscena(async () => {
-    const falla = !GRANDES.includes(r.dd) || !GRANDES.includes(r.td) ? 'lado' : r.dd !== 'rueda_carretilla' || r.di !== 'rueda_piano' ? 'trompa' : null; plano('prueba', true); sonar('empujar'); await esc.empujar(falla); plano(null); if (falla) { e.pruebas++; await decir(falla === 'lado' ? 'c3_gl_lado' : 'c3_gl_trompa'); if (e.pruebas % 4 === 0) await decir('c3_tu_consejo_ruedas'); return; }
+    const falla = !GRANDES.includes(r.dd) || !GRANDES.includes(r.td) ? 'lado' : r.dd !== 'rueda_carretilla' || r.di !== 'rueda_piano' ? 'trompa' : null; postura = empujando; plano('prueba'); sonar('empujar'); await esc.empujar(falla); postura = null; poner(yo(), 'chatarra', 2.4, -.55, Math.PI); plano(null); if (falla) { e.pruebas++; await decir(falla === 'lado' ? 'c3_gl_lado' : 'c3_gl_trompa'); if (e.pruebas % 4 === 0) await decir('c3_tu_consejo_ruedas'); return; }
     detalle = null; e.ruedasListas = true; colocar(); cam = null; encuadrar(); await decir('c3_gl_derecho');
   });
 }
@@ -227,7 +230,7 @@ function cargar_(que) {
   const e = estado; if (!e.carburadorPuesto || !e.cablePuesto) return mirar('c3_gl_falta_cable');
   return enEscena(async () => {
     sonar('liquido'); quitar(que); hud(); await espera(.9); if (que !== 'petalos') { sonar('tosemotor'); esc.temblarTodo(.4); esc.soplar('chatarra', .5, 1, -2.2, { n: 5, color: '#8a8a90', tam: .3 }); if (que === 'cafe') esc.E.termo.visible = true; return decir('c3_gl_' + que); }
-    detalle = null; sonar('motivo'); plano('prueba', true); await espera(1.2); sonidos.motor(1); esc.rugir(1); esc.temblarTodo(3); esc.chispas('chatarra', .5, 1.1, -2.3, 40); await decir('c3_gl_ruge'); esc.soplar('chatarra', .5, 1.1, -2.2, { n: 8, color: '#d9708c', tam: .09, fuerza: 1.4, op: 1, cae: 1.2 }); sonar('plink'); await decir('c3_gl_no_flores'); sonidos.motor(0); esc.rugir(0); plano('cepillo', true); sonar('plink'); await esc.florecerCepillo(); await decir('c3_gl_cepillo'); plano(null); hacer('pensar'); await decir('c3_gl_no_gusto'); e.motorVerde = true; colocar();
+    detalle = null; sonar('motivo'); poner(yo(), 'chatarra', .35, -.35, 2.2); plano('prueba'); await espera(1.2); sonidos.motor(1); esc.rugir(1); esc.temblarTodo(3); esc.chispas('chatarra', .5, 1.1, -2.3, 40); await decir('c3_gl_ruge'); esc.soplar('chatarra', .5, 1.1, -2.2, { n: 8, color: '#d9708c', tam: .09, fuerza: 1.4, op: 1, cae: 1.2 }); sonar('plink'); await decir('c3_gl_no_flores'); sonidos.motor(0); esc.rugir(0); plano('cepillo', true); sonar('plink'); await esc.florecerCepillo(); await decir('c3_gl_cepillo'); plano(null); hacer('pensar'); await decir('c3_gl_no_gusto'); e.motorVerde = true; colocar();
     await cambiar(); if (yo().sala !== 'calle') return; await decir('c3_ma_muerto');
   });
 }
@@ -376,7 +379,7 @@ addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', 
 // ---- bucle ----
 const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Timer(); let ejes = null, boca = 0, prisa = 1;
 function mover(dt) {
-  const q = yo(), { pj } = q; let x = 0, z = 0, quiere = conversando && hablante() === activo ? 'hablar' : 'idle'; if (!escena && !viajando && !detalle && !cerrarLectura) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
+  const q = yo(), { pj } = q; let x = 0, z = 0, quiere = postura?.clip ?? (conversando && hablante() === activo ? 'hablar' : 'idle'); if (!escena && !viajando && !detalle && !cerrarLectura) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
   if (camino) quiere = caminar(dt); else if (gesto && !(gesto.libre && (x || z))) { quiere = gesto.clip; gesticular(dt); }
   else if (x || z) { if (gesto) soltarGesto(); if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); } mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x; const d = girar(q, Math.atan2(mv.x, mv.z), dt); quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk'; const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z; p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax; p.z += Math.cos(q.rumbo) * v; if (choca(q.sala, p)) p.z = az; if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle'; } else ejes = null;
   pj.animar(quiere);
@@ -384,7 +387,7 @@ function mover(dt) {
 /** En la calle, los pies siguen la pendiente. */
 const pisar = q => { if (q.sala === 'calle') { const p = q.pj.obj.position; p.y = suelo('calle', p.x) + (q.alza ?? 0); } };
 function paso(dt, t) {
-  mover(dt); for (const k in quienes) { const q = quienes[k]; pisar(q); q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } for (const k in npc) { moverNpc(k, dt); pisar(npc[k]); }
+  mover(dt); for (const k in quienes) { const q = quienes[k]; pisar(q); q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } postura?.(); for (const k in npc) { moverNpc(k, dt); pisar(npc[k]); }
   const quiere = apertura(t); boca += (quiere - boca) * (1 - Math.exp(-(quiere > boca ? 40 : 30) * dt)); for (const [k, q] of [...Object.entries(quienes), ...Object.entries(npc)]) q.pj.boca(k === hablante() ? boca : 0);
   sonidos.actualizar(cortina ? null : vista()); if (!detalle && vista() === yo().sala) sonidos.pisar(activo, yo().pj.actual, dt); const tiembla = esc.actualizar(t); if (!viajando && !esc.bajando) { encuadrar(); if (tiembla) { const [ox, oy] = SALAS[vista()].o, p = cam.pos ?? cam[1]; camera.position.set(p[0] + ox + Math.sin(t * 61) * .02 * tiembla, p[1] + oy + Math.sin(t * 47) * .02 * tiembla, p[2]); } } pista(dt);
 }

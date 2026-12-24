@@ -2,6 +2,8 @@
 
 Guion y diseño jugable. Año -1, víspera del Día de los Muertos. Duración objetivo: 40 minutos, 11 puzles y la escena final. Contiene todas las soluciones.
 
+**Cómo se juega:** en `/capitulo4`. No hay enlace desde el menú: por ahora es solo para el equipo. En desarrollo, `/capitulo4?prueba` no guarda la partida.
+
 **Tono:** melancolía y preparación. Una noche larga en un edificio casi vacío. Es el capítulo más silencioso, y el silencio es también un puzle.
 
 ## Resumen
@@ -348,3 +350,26 @@ Comentario a los 3 minutos y lamparita a los 5. En el diagnóstico de oído hay 
 `contradiccionVista`, `tieneOrden`, `pedidoEnviado`, `betunListo`, `zapatosListos`, `tieneBujia`, `bujiaEnviada`, `correaTensa`, `escapeRemendado`, `motorSuave`, `carpetaUrgente`, `carpetaEnRepisa`, `turnoRecuperado`, `compresorApagado`, `radioApagada`, `goteraApagada`, `cornetaCaida`, `tieneLlaveArmario`, `bocinaArmada`, `bocinaHaciaTubo`.
 
 La convergencia se dispara con `zapatosListos && carpetaEnRepisa && turnoRecuperado && tieneLlaveArmario && bocinaHaciaTubo`.
+
+## Cómo quedó hecho
+
+| Archivo | Qué hace |
+|---|---|
+| `juego/capitulo4.html` | La página |
+| `juego/src/capitulo4/main.js` | Estado (`NUEVO`), puntos que se tocan (`PUNTOS`), los 12 pasos, la escena final, cámaras y controles |
+| `juego/src/capitulo4/escenario.js` | Oficina, recepción, pasillo y garaje, con sus cámaras (`SALAS`), primeros planos (`TOMAS`), luces, tubo neumático y ondas de los ruidos |
+| `juego/src/capitulo4/textos.js`, `papeles.js`, `sonidos.js` | Diálogos, papeles que se leen y sonidos |
+| `juego/src/postura.js` | Posturas sin animación propia: agacharse, acomodarse la corbata, pedalear, empujar |
+| `juego/arte/capitulo4/gente.py`, `modelos.py` | Generan con Blender a Eva, a Alma y los objetos, con las herramientas del capítulo 2 |
+| `juego/arte/capitulo4/voces4.py` | Prepara las voces. La lista para grabar es [VOCES_4.md](VOCES_4.md) |
+
+**Cambios respecto del guion**
+
+- **Cambio de personaje:** es automático al mandar el pedido y al mandar el betún. Desde ahí se cambia con Tab, y un aviso dice que pasó algo del otro lado.
+- **La convergencia** pide dos cosas más: que la corneta haya caído por la tolva y que Manny haya llamado el ascensor. Si falta algo arriba, Glottis espera.
+- **La ventana** se puede abrir desde que Eva habla de la firma. La pila pasa a la repisa cuando además la carpeta está arriba de todo.
+- **La cera** vuelve al banco después del betún: hay que buscarla otra vez para remendar el escape.
+- **Escena final:** la cámara es fija y de Manny solo se dibuja la sombra. El espejo es opcional. Si el jugador va directo a la salida, la sombra pasa antes por el capó, porque Glottis repite esos golpecitos.
+- **Pistas:** están los comentarios a los 3 minutos. Falta la lamparita de los 5.
+
+**Música:** suena la pista del capítulo 2, y se calla en el silencio del garaje y en el final. La fiesta de Domino y la melodía completa están sintetizadas en `sonidos.js`. Lo que falta conseguir está en [MUSICA.md](MUSICA.md).

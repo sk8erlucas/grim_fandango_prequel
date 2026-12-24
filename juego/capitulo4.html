@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>La precuela · Capítulo 4</title><meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Limelight;src:url(/fuentes/limelight.woff2) format('woff2');font-display:swap}
+@view-transition{navigation:auto}
+body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Georgia,serif}canvas{display:block}
+.caja{position:fixed;pointer-events:none;text-shadow:0 0 2px #000,0 1px 3px #000,0 0 9px #000,0 0 18px #000c}
+#inv{left:28px;top:22px;color:#e8d9b4}#objetivo{left:28px;top:48px;max-width:min(560px,80vw);color:#f5b74a;font-style:italic}
+#panel{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#0b1220b8}#panel>div{max-width:620px;max-height:100%;overflow:auto;background:#101a2b;border:1px solid #f5a21b66;border-radius:10px;padding:28px 34px;font-size:18px}
+#panel h1{margin:0 0 12px;font-size:30px;font-weight:400}#panel p{margin:0 0 14px}#panel button{font:inherit;color:inherit;background:#14263a;border:1px solid #f5a21b66;border-radius:6px;padding:9px 18px;margin:8px 10px 0 0;cursor:pointer}#panel button:hover,#panel button:focus-visible{background:#f5a21b;color:#1a1420;outline:none}
+#etiqueta{white-space:nowrap;font-size:17px}#cargando{inset:0;display:grid;place-items:end center;padding-bottom:7vh;font-size:22px;background:#000 url(/menu/carga.webp) center/contain no-repeat}
+#mochila{position:fixed;inset:0;display:grid;place-items:center;background:#000c;animation:ver .25s}
+#mochila>div{position:relative;box-sizing:border-box;width:min(1100px,96vw,170vh);aspect-ratio:16/9;padding:3% 10% 2.5%;display:flex;flex-direction:column;align-items:center;text-align:center;color:#f3e6c8;border-radius:10px;box-shadow:0 30px 90px #000;background:url(/inventario/bolsillo_evaristo.webp) center/cover #3a1418}
+#mochila.tizon>div{background-image:url(/inventario/bolsillo_tizon.webp)}#mochila>div::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 120px #000c;pointer-events:none}
+#mochila h2{position:relative;z-index:1;margin:0;font:400 clamp(22px,3.2vw,36px)/1.1 Limelight,Georgia,serif;color:#e6c276;text-shadow:0 2px 0 #000,0 0 18px #000}
+#objetos{position:relative;z-index:1;flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 54px;margin:12px 0 0}
+#objetos button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;width:200px;outline:none}#objetos img{display:block;height:min(300px,34vw,40vh);margin:0 auto 16px;filter:drop-shadow(0 14px 12px #000b);transform:rotate(-4deg);transition:transform .22s,filter .22s}#objetos button:nth-child(even) img{transform:rotate(3deg)}
+#objetos span{display:block;font:400 19px/1.2 Limelight,Georgia,serif;text-shadow:0 2px 6px #000}#objetos span::first-letter{text-transform:uppercase}#objetos button:hover img,#objetos button:focus-visible img{transform:translateY(-12px) scale(1.06);filter:drop-shadow(0 26px 16px #000c) drop-shadow(0 0 14px #f5b74a88)}#objetos button:hover span,#objetos button:focus-visible span{color:#f5b74a}
+#mdetalle{position:relative;z-index:1;margin:8px auto 0;padding:6px 18px;border-radius:8px;background:radial-gradient(#000a,#0000 75%);max-width:52ch;min-height:3em;font-style:italic;font-size:18px;text-shadow:0 1px 4px #000}@keyframes ver{from{opacity:0}}
+#sub{left:50%;bottom:48px;transform:translateX(-50%);width:max-content;max-width:min(760px,80vw);box-sizing:border-box;text-align:center;font-size:24px;line-height:1.35}
+#sub img{float:left;width:84px;height:84px;margin:-18px 16px 0 0;border-radius:50%;border:2px solid #f5a21b88;box-shadow:0 4px 18px #000c}#sub:has(img){text-align:left;min-height:66px}#sub b{font-weight:400;color:#f5b74a}#sub.tizon b{color:#7fc4e8}#sub.ventanillero b{color:#8fd19a}
+#aviso{right:28px;top:24px;display:flex;align-items:center;gap:10px}#aviso i{width:16px;height:16px;border-radius:50%;background:#f5a21b;box-shadow:0 0 16px 5px #f5a21b;animation:p 1s infinite alternate}
+@keyframes p{to{opacity:.35}}@media(prefers-reduced-motion:reduce){#aviso i{animation:none}#mochila{animation:none}#objetos img{transition:none}}
+#telon{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease;z-index:1}#telon.baja{opacity:1}#sub,#opciones,#panel{z-index:2}
+.cine #inv,.cine #objetivo,.cine #aviso{visibility:hidden}body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;transition:height .35s;z-index:1;pointer-events:none}body::before{top:0}body::after{bottom:0}body.cine::before,body.cine::after{height:7vh}
+#lectura{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#000b;cursor:pointer;animation:ver .2s;z-index:1}#hoja canvas{height:min(74vh,120vw);filter:drop-shadow(0 24px 40px #000);transform:rotate(-1.2deg)}#lectura p{margin:8px 0 0;color:#e8d9b4;font-style:italic;text-shadow:0 1px 4px #000}#lectura.pregunta{place-content:center start;padding-left:9vw;cursor:default}#lectura.pregunta p{display:none}body:has(#lectura.pregunta:not([hidden])) #opciones{left:auto;right:4vw;bottom:36vh;transform:none}
+#volver{position:fixed;left:28px;bottom:26px;font:400 20px/1.2 Limelight,Georgia,serif;color:#f1e6cb;background:#0009;border:1px solid #f5a21b66;border-radius:6px;padding:9px 16px;cursor:pointer}#volver:hover,#volver:focus-visible{background:#f5a21b;color:#1a1420;outline:none}
+#novedad{left:50%;top:16%;transform:translateX(-50%);font:400 26px/1.3 Limelight,Georgia,serif;color:#f5b74a;text-align:center;max-width:80vw;animation:ver .6s}
+#objetos.muchos{gap:4px 26px}#objetos.muchos button{width:150px}#objetos.muchos img{height:min(170px,20vw,24vh);margin-bottom:8px}#objetos.muchos span{font-size:16px}
+#objetos.lleno{gap:2px 20px}#objetos.lleno button{width:140px}#objetos.lleno img{height:min(120px,15vh);margin-bottom:4px}#objetos.lleno span{font-size:14px}
+#sub.eva b{color:#8fe0c4}#sub.alma b{color:#d8b0e0}#sub.domino b{color:#f0954a}#sub.copal b{color:#ff8a72}#sub.maquina b{color:#f0cf4a}#sub.copal,#sub.maquina{font-style:italic}
+#frase{position:fixed;inset:0;display:grid;place-items:center;font:400 34px/1.3 Limelight,Georgia,serif;color:#f1e6cb;text-align:center;z-index:2;opacity:0;transition:opacity 1.6s;pointer-events:none}#frase.ver{opacity:1}#ptexto a{color:#f5b74a}
+body.niebla #sub{background:#1a1420b8;border-radius:12px;box-shadow:0 0 0 12px #1a1420b8}
+#humo{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(ellipse at 30% 40%,#e9edf2 0,#cfd6e0 45%,#aeb8c8 100%)}
+#opciones{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;width:min(420px,86vw)}
+#opciones button{position:relative;font:400 27px/1.2 Limelight,Georgia,serif;color:#f1e6cb;text-align:left;background:none;border:0;padding:7px 12px 7px 0;cursor:pointer;outline:none;text-shadow:0 0 3px #000,0 2px 6px #000,0 0 16px #000;transition:padding .18s,color .18s}
+#opciones button::before{content:"";position:absolute;left:0;top:13px;width:52px;height:21px;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32"><g fill="%23f1e6cb"><circle cx="9" cy="10" r="7"/><circle cx="9" cy="22" r="7"/><circle cx="71" cy="10" r="7"/><circle cx="71" cy="22" r="7"/><path d="M8 11h64v10H8z"/></g></svg>') center/contain no-repeat;filter:drop-shadow(0 1px 3px #000);opacity:0;transform:translateX(-14px) rotate(-25deg);transition:.18s}
+#opciones button:focus{padding-left:66px;color:#f0a63a}#opciones button:focus::before{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){#opciones button,#opciones button::before{transition:none}}
+[hidden]{display:none!important}
+#inv::before{content:"";position:fixed;left:0;top:0;width:620px;height:130px;background:radial-gradient(ellipse at 0 0,#000d,#0008 45%,#0000 72%);z-index:-1}#objetos img{filter:brightness(1.2) drop-shadow(0 0 7px #ffdca066) drop-shadow(0 3px 4px #000a)}
+</style></head><body>
+<div id="inv" class="caja"></div><div id="objetivo" class="caja"></div><div id="aviso" class="caja" hidden><i></i><span></span></div>
+<div id="etiqueta" class="caja" hidden></div><div id="opciones" hidden></div><div id="sub" class="caja" role="status" aria-live="polite" hidden></div>
+<div id="mochila" role="dialog" aria-modal="true" aria-labelledby="mtitulo" hidden><div><h2 id="mtitulo"></h2><div id="objetos"></div><p id="mdetalle"></p></div></div>
+<div id="cargando" class="caja">Cargando…</div>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitulo" hidden><div><h1 id="ptitulo"></h1><div id="ptexto"></div><button id="seguir"></button><button id="salir"></button></div></div>
+<div id="lectura" hidden><div id="hoja"></div><p>Clic o Espacio para cerrar</p></div><button id="volver" hidden>Volver (clic derecho)</button><div id="novedad" class="caja" hidden></div><div id="frase"></div><div id="telon"></div>
+<script type="module" src="/src/capitulo4/main.js"></script></body></html>
