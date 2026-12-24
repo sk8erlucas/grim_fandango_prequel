@@ -1,11 +1,42 @@
 import { crearMusica } from './musica.js';
+import { idioma, elegirIdioma, tr } from './idioma.js';
+
+// ---- idioma: el HTML está escrito en español; en inglés se cambia cada texto por su traducción ----
+// Las voces del juego siguen en español: en inglés se juega con subtítulos.
+const INGLES = {
+  'Jugar': 'Play', 'Elegir capítulo': 'Choose chapter', 'Créditos': 'Credits', 'Tributo hecho por fans, sin fines de lucro.': 'A non-profit fan tribute.',
+  'Un proyecto de': 'A project by', '¿Por qué una precuela?': 'Why a prequel?',
+  'A muchos este juego nos enamoró, y nunca se nos borró de la memoria. Lo primero que pensamos fue una secuela, pero aquel final era tan perfecto que nada de lo que viniera después iba a estar a su altura.':
+    'Many of us fell in love with this game, and it never left our memory. Our first thought was a sequel, but that ending was so perfect that nothing coming after it could live up to it.',
+  'Igual queríamos volver a ver a esos personajes que tanto queremos. Así llegó la idea de una precuela: la historia que sigue ya está contada, y eso nos dejaba libres para imaginar la que vino antes.':
+    'Still, we wanted to see those characters we love so much again. That is how the idea of a prequel came about: the story that follows has already been told, and that left us free to imagine the one that came before.',
+  'Y nos regaló algo que nos encanta. Como Manny y Glottis todavía no se conocen, podemos jugar con los dos: trabajan en el mismo edificio, siempre a pocos metros, y nunca llegan a cruzarse.':
+    'And it gave us something we love. Since Manny and Glottis haven’t met yet, we can play with both of them: they work in the same building, always a few meters apart, and never quite cross paths.',
+  'Personajes y escenario en 3D': '3D characters and set', 'modelos y texturas generados con IA y adaptados para el juego': 'AI-generated models and textures, adapted for the game',
+  'Voces': 'Voices', 'generadas con IA': 'AI-generated, in Spanish', 'Imágenes': 'Images', 'Generadas con IA': 'AI-generated',
+  'título, papeles, inventario, retratos, afiches y pantalla de carga': 'title, papers, inventory, portraits, posters and loading screen',
+  'Música': 'Music', 'de lnplusmusic, en': 'by lnplusmusic, on', 'de aurec, en': 'by aurec, on', 'de softsuicide, en': 'by softsuicide, on',
+  'Sonidos': 'Sounds', 'ambientes, pasos, fuego y aire; papel, reloj, trapo, sello y tostada de freesound_community, Universfield, AudioPapkin y squareal':
+    'ambience, footsteps, fire and air; paper, clock, rag, stamp and toast by freesound_community, Universfield, AudioPapkin and squareal',
+  'Tipografía': 'Typeface', 'licencia SIL Open Font': 'SIL Open Font License', 'Hecho con': 'Made with', 'Código': 'Code',
+  'Tributo hecho por fans, sin fines de lucro, a': 'A non-profit fan tribute to',
+  '(LucasArts, 1998). No es un producto oficial ni está afiliado a Lucasfilm, Disney ni Double Fine.': '(LucasArts, 1998). It is not an official product and is not affiliated with Lucasfilm, Disney or Double Fine.',
+  ', sus personajes y sus marcas pertenecen a sus dueños.': ', its characters and its trademarks belong to their owners.',
+  'Gracias por jugar': 'Thanks for playing', 'Volver': 'Back',
+};
+if (idioma === 'en') {
+  const recorrido = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = recorrido.nextNode());) { const t = n.nodeValue.trim(), en = INGLES[t]; if (en) n.nodeValue = n.nodeValue.replace(t, en); } // conserva los espacios de los bordes
+  document.getElementById('creditos').setAttribute('aria-label', 'Credits');
+}
+document.querySelector('#idioma b').textContent = tr('Idioma: español', 'Language: English');
 
 // Los capítulos sin `url` todavía no se pueden jugar.
 const CAPITULOS = [
-  { nombre: 'El sótano y la ventanilla', url: 'capitulo1.html' },
-  { nombre: 'El nacimiento del negocio' },
-  { nombre: 'El primer encargo de LeMans' },
-  { nombre: 'El día antes' },
+  { nombre: tr('El sótano y la ventanilla', 'The Basement and the Window'), url: 'capitulo1.html' },
+  { nombre: tr('El nacimiento del negocio', 'The Birth of the Business') },
+  { nombre: tr('El primer encargo de LeMans', 'LeMans’s First Job') },
+  { nombre: tr('El día antes', 'The Day Before') },
 ];
 
 // ---- opciones ----
@@ -15,8 +46,8 @@ function boton(destino, titulo, { nota, ir, ver, clase = '' }) {
   if (nota) { const n = document.createElement('small'); n.textContent = nota; b.append(n); }
   if (ir) b.dataset.ir = ir; if (ver) b.dataset.ver = ver; b.disabled = !ir && !ver; document.getElementById(destino).append(b);
 }
-CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? 'Primer tramo jugable' : 'Próximamente', ir: c.url }));
-for (const s of secciones.slice(1)) boton(s.id, 'Volver', { ver: 'inicio', clase: 'volver' });
+CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? tr('Primer tramo jugable', 'First playable part') : tr('Próximamente', 'Coming soon'), ir: c.url }));
+for (const s of secciones.slice(1)) boton(s.id, tr('Volver', 'Back'), { ver: 'inicio', clase: 'volver' });
 
 // ---- sonidos del menú ----
 const ruido = (n, v) => { const a = new Audio(`sonidos/${n}.mp3`); a.volume = v; a.play().catch(() => {}); }; // antes del primer clic el navegador no deja
@@ -29,10 +60,10 @@ const visible = () => secciones.find(s => !s.hidden), botones = () => [...visibl
 function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[0].focus(); }
 addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || saliendo) return; elegir();
-  if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos();
+  if (b.id === 'idioma') { elegirIdioma(tr('en', 'es')); return location.reload(); } if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos();
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
-const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = `· M: música ${si ? 'sí' : 'no'}`; }, .85, 'musica_menu');
+const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = tr(`· M: música ${si ? 'sí' : 'no'}`, `· M: music ${si ? 'on' : 'off'}`); }, .85, 'musica_menu');
 
 // ---- créditos: suben como en el cine, con la misma música del menú ----
 const cine = document.getElementById('creditos'), rollo = document.getElementById('rollo'), VELOCIDAD = 62; let pasada = null; // píxeles por segundo

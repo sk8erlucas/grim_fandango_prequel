@@ -1,5 +1,7 @@
 // Los papeles del capítulo, dibujados por código a 600 × 800. El mismo dibujo se usa en el inventario, en el cursor y en la mano del personaje.
-// Si hay una imagen en public/inventario/<id>.webp (600 × 800, fondo transparente), se usa esa.
+// Si hay una imagen en public/inventario/<id>.webp (600 × 800, fondo transparente), se usa esa. Las que tienen texto escrito solo valen en español: en inglés se dibujan.
+import { idioma, tr } from '../idioma.js';
+const CON_TEXTO = new Set(['formulario', 'duplicado']);
 const W = 600, H = 800, hechos = {};
 const azar = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
@@ -23,20 +25,21 @@ function impreso(g, tinta, titulo, numero) {
   g.save(); g.translate(92, 92); // escudo: calavera entre laureles
   g.beginPath(); g.arc(0, 0, 38, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 33, 0, 7); g.stroke(); g.beginPath(); g.arc(0, -5, 17, 0, 7); g.rect(-10, 6, 20, 13); g.fill();
   g.globalCompositeOperation = 'destination-out'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 7, -4, 4.5, 6, 0, 0, 7); g.fill(); } for (const x of [-4, 1, 6]) g.fillRect(x - 1.5, 11, 2, 8); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#cdbf95'; g.fillRect(-36, -36, 72, 72); g.restore();
-  g.fillStyle = tinta; letra(g, 'DIRECCIÓN GENERAL DE TRÁMITES', 148, 72, 21, 'bold'); letra(g, 'Mesa de Entradas · Ventanilla Única', 148, 98, 17, 'italic'); letra(g, numero, 552, 126, 17, 'bold', 'right');
+  g.fillStyle = tinta; letra(g, tr('DIRECCIÓN GENERAL DE TRÁMITES', 'BUREAU OF PROCEDURES'), 148, 72, 21, 'bold'); letra(g, tr('Mesa de Entradas · Ventanilla Única', 'Front Desk · Service Window'), 148, 98, 17, 'italic'); letra(g, numero, 552, 126, 17, 'bold', 'right');
   g.fillRect(48, 142, 504, 4); g.fillRect(48, 149, 504, 1); letra(g, titulo, W / 2, 190, 30, 'bold', 'center');
 }
 function campos(g, tinta, lista, y0 = 238, paso = 58) { g.strokeStyle = g.fillStyle = tinta; lista.forEach((t, i) => { const y = y0 + i * paso; letra(g, t, 52, y, 16); g.fillRect(52 + g.measureText(t).width + 10, y + 3, 490 - g.measureText(t).width, 1.4); }); }
+const CAMPOS = tr(['Nombre:', 'Motivo:', 'Fecha de defunción:', 'Útil en uso:', 'Observaciones:'], ['Name:', 'Reason:', 'Date of death:', 'Tool in use:', 'Remarks:']), FIRMA = tr('firma', 'signature'), SELLO = tr('sello', 'stamp'), SOLICITUD = tr('SOLICITUD DE TRÁMITE', 'PROCEDURE REQUEST');
 function recuadro(g, x, y, w, h, t) { g.setLineDash([7, 5]); g.lineWidth = 1.6; g.strokeRect(x, y, w, h); g.setLineDash([]); letra(g, t, x + w / 2, y + h - 10, 14, 'italic', 'center'); }
-const PIE = ['Este documento no puede ser destruido,', 'solo demorado.'];
+const PIE = tr(['Este documento no puede ser destruido,', 'solo demorado.'], ['This document cannot be destroyed,', 'only delayed.']);
 
 const DIBUJOS = {
   formulario(g) {
-    const r = azar(41); hoja(g, r, '#d9c999', '#6b4a1ca8', 9); impreso(g, '#3a3020', 'SOLICITUD DE TRÁMITE', 'N.º 0000017');
-    campos(g, '#3a3020', ['Nombre:', 'Motivo:', 'Fecha de defunción:', 'Útil en uso:', 'Observaciones:']);
-    recuadro(g, 52, 540, 230, 120, 'firma'); recuadro(g, 318, 540, 230, 120, 'sello'); letra(g, PIE[0], W / 2, 715, 17, 'italic', 'center'); letra(g, PIE[1], W / 2, 738, 17, 'italic', 'center');
+    const r = azar(41); hoja(g, r, '#d9c999', '#6b4a1ca8', 9); impreso(g, '#3a3020', SOLICITUD, tr('N.º 0000017', 'No. 0000017'));
+    campos(g, '#3a3020', CAMPOS);
+    recuadro(g, 52, 540, 230, 120, FIRMA); recuadro(g, 318, 540, 230, 120, SELLO); letra(g, PIE[0], W / 2, 715, 17, 'italic', 'center'); letra(g, PIE[1], W / 2, 738, 17, 'italic', 'center');
     // lo escrito a mano, con la tinta corrida hacia abajo
-    const mano = [['Manuel Calavera', 130, 232], ['viaje', 130, 290], ['ayer (creo)', 222, 348], ['traje gris', 170, 406], ['un charco', 190, 464]];
+    const mano = [['Manuel Calavera', 130, 232], [tr('viaje', 'travel'), 130, 290], [tr('ayer (creo)', 'yesterday (I think)'), 222, 348], [tr('traje gris', 'gray suit'), 170, 406], [tr('un charco', 'a puddle'), 190, 464]];
     for (let k = 26; k >= 0; k--) { g.globalAlpha = k ? .05 * (1 - k / 27) + .012 : .62; g.fillStyle = '#1f3f7a'; g.font = 'italic 32px "Segoe Script", "Brush Script MT", cursive'; g.textAlign = 'left'; for (const [t, x, y] of mano) g.fillText(t, x + Math.sin(k * .5) * k * .12, y + k * 2.5); }
     g.globalAlpha = 1;
     for (const [x, y, w, h] of [[168, 250, 46, 170], [300, 300, 34, 210], [250, 420, 60, 190], [380, 240, 26, 130]]) { const d = g.createLinearGradient(0, y, 0, y + h); d.addColorStop(0, '#1f3f7a3d'); d.addColorStop(1, '#1f3f7a00'); g.fillStyle = d; g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x - 4, y + h * .5, x - w * .3, y + h * .8, x + w * .3, y + h); g.bezierCurveTo(x + w, y + h * .8, x + w * .7, y + h * .4, x + w * .8, y); g.fill(); }
@@ -53,9 +56,9 @@ const DIBUJOS = {
   },
   duplicado(g) {
     const r = azar(97); hoja(g, r, '#e2a0ab', '#8a3f5090', 3);
-    g.save(); g.translate(W / 2, 450); g.rotate(-.62); g.globalAlpha = .13; g.fillStyle = '#7a1f38'; letra(g, 'DUPLICADO', 0, 0, 112, 'bold', 'center'); g.restore();
-    impreso(g, '#5a2434', 'SOLICITUD DE TRÁMITE', 'N.º 0000017 bis'); campos(g, '#5a2434', ['Nombre:', 'Motivo:', 'Fecha de defunción:', 'Útil en uso:', 'Observaciones:']);
-    recuadro(g, 52, 540, 230, 120, 'firma'); recuadro(g, 318, 540, 230, 120, 'sello'); letra(g, 'Archivado en: «Se lo tragó el edificio»', W / 2, 715, 17, 'italic', 'center'); letra(g, 'Copia rosa para el interesado', W / 2, 738, 15, '', 'center');
+    g.save(); g.translate(W / 2, 450); g.rotate(-.62); g.globalAlpha = .13; g.fillStyle = '#7a1f38'; letra(g, tr('DUPLICADO', 'DUPLICATE'), 0, 0, 112, 'bold', 'center'); g.restore();
+    impreso(g, '#5a2434', SOLICITUD, tr('N.º 0000017 bis', 'No. 0000017-B')); campos(g, '#5a2434', CAMPOS);
+    recuadro(g, 52, 540, 230, 120, FIRMA); recuadro(g, 318, 540, 230, 120, SELLO); letra(g, tr('Archivado en: «Se lo tragó el edificio»', 'Filed under: “The building swallowed it”'), W / 2, 715, 17, 'italic', 'center'); letra(g, tr('Copia rosa para el interesado', 'Pink copy for the applicant'), W / 2, 738, 15, '', 'center');
     for (const [x, y] of [[300, 36]]) for (const s of [-70, 70]) { g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(x + s, y, 9, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over'; }
     for (const [a, b, c, d, f] of [[0, 268, 600, 266, 1], [0, 534, 600, 536, 1], [540, 800, 600, 730, 1.3]]) pliegue(g, a, b, c, d, f);
   },
@@ -67,7 +70,7 @@ const DIBUJOS = {
   },
   duplicado_sellado(g) {
     DIBUJOS.duplicado_firmado(g); g.save(); g.translate(433, 600); g.rotate(-.14); g.globalAlpha = .82; g.strokeStyle = g.fillStyle = '#7d1a12'; g.lineWidth = 5;
-    g.strokeRect(-100, -44, 200, 88); g.lineWidth = 2; g.strokeRect(-92, -36, 184, 72); letra(g, 'APROBADO', 0, 13, 36, 'bold', 'center');
+    g.strokeRect(-100, -44, 200, 88); g.lineWidth = 2; g.strokeRect(-92, -36, 184, 72); letra(g, tr('APROBADO', 'APPROVED'), 0, 13, 36, 'bold', 'center');
     g.globalCompositeOperation = 'destination-out'; const r = azar(5); for (let i = 0; i < 70; i++) { g.beginPath(); g.arc(-100 + r() * 200, -44 + r() * 88, 1 + r() * 2.5, 0, 7); g.fill(); } g.restore(); // tinta despareja
   },
 };
@@ -78,7 +81,7 @@ Object.assign(DIBUJOS, {
   sello(g) {
     g.fillStyle = '#0006'; g.beginPath(); g.ellipse(300, 700, 200, 34, 0, 0, 7); g.fill();
     g.fillStyle = metal(g, 110, 490, '#5a3a14', '#a9803a', '#f1d08a'); g.beginPath(); g.roundRect(110, 520, 380, 150, 18); g.fill(); // base
-    g.fillStyle = '#3a2410'; g.fillRect(110, 640, 380, 30); g.fillStyle = '#e6c276'; g.font = 'bold 34px Georgia, serif'; g.textAlign = 'center'; g.fillText('APROBADO', 300, 610);
+    g.fillStyle = '#3a2410'; g.fillRect(110, 640, 380, 30); g.fillStyle = '#e6c276'; g.font = 'bold 34px Georgia, serif'; g.textAlign = 'center'; g.fillText(tr('APROBADO', 'APPROVED'), 300, 610);
     g.fillStyle = metal(g, 250, 350, '#5a3a14', '#a9803a', '#f1d08a'); g.beginPath(); g.moveTo(260, 520); g.lineTo(275, 330); g.lineTo(325, 330); g.lineTo(340, 520); g.fill(); // cuello
     const r = g.createRadialGradient(270, 220, 10, 300, 260, 120); r.addColorStop(0, '#fbe3a8'); r.addColorStop(.5, '#b98a42'); r.addColorStop(1, '#4a2e10'); g.fillStyle = r; g.beginPath(); g.arc(300, 260, 110, 0, 7); g.fill(); // mango
     g.strokeStyle = '#ffffff55'; g.lineWidth = 2; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(300, 260); g.lineTo(300 + Math.cos(i * .7) * 150, 260 + Math.sin(i * .7) * 150); g.stroke(); } // telaraña
@@ -117,7 +120,7 @@ function trapo(g, mojado) {
 }
 const imagenes = {};
 /** Carga las imágenes de public/inventario; el papel que no tenga imagen se dibuja por código. */
-export const cargarPapeles = () => Promise.all(Object.keys(DIBUJOS).map(async id => { const i = new Image(); i.src = `inventario/${id}.webp`; try { await i.decode(); imagenes[id] = i; } catch { /* queda el dibujo */ } }));
+export const cargarPapeles = () => Promise.all(Object.keys(DIBUJOS).filter(id => idioma === 'es' || !CON_TEXTO.has(id)).map(async id => { const i = new Image(); i.src = `inventario/${id}.webp`; try { await i.decode(); imagenes[id] = i; } catch { /* queda el dibujo */ } }));
 /** Lienzo con el papel pedido (se prepara una sola vez). */
 export function papel(id) {
   if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (imagenes[id]) g.drawImage(imagenes[id], 0, 0, W, H); else DIBUJOS[id](g); g.restore(); }

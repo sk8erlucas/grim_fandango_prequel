@@ -1,5 +1,9 @@
+import { tr } from '../idioma.js';
 // Video de introducción. Con ?intro en la URL se reproduce a pantalla completa mientras el capítulo carga por detrás.
 const capa = document.getElementById('intro'), video = capa.querySelector('video'), saltar = document.getElementById('saltar'), ver = document.getElementById('ver');
+// lo que viene escrito en capitulo1.html está en español: acá se traduce antes de que se vea
+saltar.textContent = tr('Saltar (Espacio)', 'Skip (Space)'); ver.textContent = tr('Ver la introducción', 'Watch the intro');
+document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, document.title.replace('Capítulo', 'Chapter'));
 let terminar, arrancar;
 /** Se cumple cuando el video termina, se salta o no se puede reproducir. */
 export const fin = new Promise(listo => { terminar = listo; });

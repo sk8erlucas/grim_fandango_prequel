@@ -77,11 +77,14 @@ El burócrata tiene dos sellos: el de goma, RECHAZADO, gastadísimo, y el de bro
 
 **Solución:** leer el reglamento del pasillo y citarle el artículo correcto.
 
+Manny elige qué artículo citar entre cuatro, o "Mejor nada". El reglamento del pasillo tiene los artículos 9 a 14.
+
 | Artículo | Respuesta |
 |---|---|
-| 7: "El público tiene razón los días 30 de febrero" | "Vuelva ese día" |
-| 9: "Todo trámite iniciado debe continuar" | "Y continúa. No termina" |
-| **12: "Todo útil sin uso en cuarenta años es basura"** | Mira el sello. Mira el reglamento. Lo tira por la tolva |
+| 9: "Prohibido correr" | "Nadie corrió. Acá nadie corre desde 1923". Sella RECHAZADO |
+| 11: "Los charcos no son motivo de queja" | "Usted no es un charco. Todavía". Sella RECHAZADO |
+| **12: "Todo útil sin uso en cuarenta años es basura"** | "Cuarenta y un años. Reglamento es reglamento". Lo tira por la tolva |
+| 13: "No hay artículo 13" | "El artículo 13 no existe. Por eso se lo respeta tanto". Sella RECHAZADO |
 
 > **Manny:** Quería que lo usara.
 > **Burócrata:** Y yo quería ser bailarín. Siguiente.
@@ -181,9 +184,15 @@ Siempre hay algo para hacer con al menos un personaje, y ningún objeto necesari
 
 El trapo quemado del paso 2 no bloquea: hay una pila de trapos.
 
+## Controles
+
+Con el mouse se apunta y se hace clic: el personaje camina solo hasta el objeto, esquivando los muebles, y lo usa. Lo que solo se mira y no tiene un lugar fijo para pararse (la caldera, los restos de la tostadora) se comenta desde donde está. Si algo lo frena antes de llegar, dice que no llega. También se puede caminar con WASD o las flechas.
+
 ## Pistas
 
-A los 3 minutos sin avanzar, el personaje activo comenta algo. A los 5, si el paso pendiente es del otro, se enciende la lamparita.
+A los 3 minutos sin avanzar, el personaje activo comenta qué le falta (`pista()` en `main.js`, líneas `*_pista_*`). Avanzar es cualquier cambio en el estado o en los bolsillos, y el tiempo solo corre mientras se puede jugar. Las pistas van de menos a más concretas según el estado: primero la meta, después dónde buscar.
+
+La lamparita de "algo pasó del otro lado" queda para cuando exista el cambio libre de personaje. Con los cambios forzados, el paso pendiente siempre es del personaje activo, así que nunca se enciende.
 
 ## Estado para programar
 
@@ -193,13 +202,14 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Idiomas
 
-**Ahora:** subtítulos en español y las primeras voces de Manny (ver [VOCES.md](VOCES.md)).
+**Ahora:** se juega en español o en inglés; se elige en el menú, en "Idioma", y queda guardado en el navegador. La primera vez se usa el idioma del navegador. En inglés cambian la interfaz, los subtítulos, los carteles del escenario y los papeles dibujados; las voces siguen en español (ver [VOCES.md](VOCES.md)).
 
-**Meta:** voces y subtítulos en español e inglés, elegibles por separado (por ejemplo, voz en inglés con subtítulos en español).
+**Meta:** voces en inglés, elegibles aparte de los subtítulos (por ejemplo, voz en inglés con subtítulos en español).
 
 - Los textos están en `juego/src/capitulo1/textos.js`. Cada línea tiene un id; para traducirla se agrega `en` al lado de `es`.
 - Las voces van en `juego/public/voces/<es|en>/<id>.mp3` y se anotan en `voces.json`; lo hace `juego/arte/voces/voces.py`. Sin voz, el subtítulo dura según su largo.
-- Falta: traducir, grabar y hacer el menú para elegir idioma.
+- Los carteles (`edificio.js`) y los papeles (`papeles.js`) usan `tr(es, en)` de `juego/src/idioma.js`. El formulario y el duplicado tienen imagen con texto en español; en inglés se dibujan por código.
+- Falta: grabar las voces en inglés y traducir los capítulos 2 a 4 y los videos entre capítulos.
 
 ## Orden de construcción
 

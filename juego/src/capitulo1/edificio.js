@@ -5,6 +5,7 @@ import { crearCalor } from './calor.js';
 import { crearFuego, crearGoteo } from './fuego.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { papel as dibujo } from './papeles.js';
+import { tr } from '../idioma.js';
 import { GOTERA, cartel, chapa, friso, letra, madera, paredPasillo, paredTaller, pisoPasillo, pisoTaller, retrato, techo } from './texturas.js';
 // Pasillo arriba y taller abajo, abiertos hacia la cámara (+z) como un corte del edificio. Metros.
 // Estética: art déco y cine negro. Ocres y verdes, mucha sombra, cámaras bajas y cercanas.
@@ -85,7 +86,7 @@ export async function crearEdificio(scene, renderer) {
   { const x = -5.75; for (const s of [-1, 1]) box(.12, 2.3, .14, G.marco, x + s * .52, 6.15, -1.55); box(1.3, .16, .18, G.marco, x, 7.35, -1.54);
     box(.92, 2.24, .06, madera('#4a3020', .92, 2.24), x, 6.12, -1.58); box(.68, .9, .03, G.marco, x, 6.62, -1.545); box(.58, .8, .03, G.vidrioFrio, x, 6.62, -1.535); box(.62, .62, .03, G.marco, x, 5.66, -1.545);
     pon(new THREE.SphereGeometry(.045, 16, 12), G.bronce, x + .38, 6.02, -1.5);
-    lamina(.5, .13, cartel(.5, .13, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, w, h) => letra(c, 'RECEPCIÓN', w / 2, h * .54, h * .55)), x, 7.36, -1.445); }
+    lamina(.5, .13, cartel(.5, .13, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, w, h) => letra(c, tr('RECEPCIÓN', 'RECEPTION'), w / 2, h * .54, h * .55)), x, 7.36, -1.445); }
 
   // ventanilla: un puesto de madera que sale de la pared; adentro atiende el ventanillero (ver main.js)
   { const x = 4.75, z = -.55, caoba = madera('#5a2c16', 1.9, 1.05), hueco = mat('#2a160c');
@@ -97,14 +98,15 @@ export async function crearEdificio(scene, renderer) {
     const arco = pon(new THREE.TorusGeometry(.62, .028, 8, 40, Math.PI), G.bronce, x, 7.16, z); arco.castShadow = false; const a2 = pon(new THREE.TorusGeometry(.26, .02, 8, 30, Math.PI), G.bronce, x, 7.16, z); a2.castShadow = false; box(1.7, .04, .06, G.bronce, x, 7.16, z);
     for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8, o = cano(.011, .37, G.bronce, x + Math.cos(a) * .44, 7.16 + Math.sin(a) * .44, z); o.rotation.z = a - Math.PI / 2; }
     [[2.1, 7.84], [1.7, 7.92]].forEach(([w, y]) => box(w, .08, .3, G.verde, x, y, z - .02));
-    lamina(1.1, .2, cartel(1.1, .2, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, 'VENTANILLA ÚNICA', w / 2, h * .55, h * .6, { max: w * .92 })), x, 5.5, z + .065);
-    lamina(.34, .22, cartel(.34, .22, { fondo: '#e2d3a5', tinta: '#8a2318' }, (g, w, h) => { letra(g, 'TURNO', w / 2, h * .26, h * .2); letra(g, '0000017', w / 2, h * .62, h * .4, { max: w * .84 }); }), x - .72, 6.24, z + .2).rotation.x = -.18;
+    lamina(1.1, .2, cartel(1.1, .2, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('VENTANILLA ÚNICA', 'SERVICE WINDOW'), w / 2, h * .55, h * .6, { max: w * .92 })), x, 5.5, z + .065);
+    lamina(.34, .22, cartel(.34, .22, { fondo: '#e2d3a5', tinta: '#8a2318' }, (g, w, h) => { letra(g, tr('TURNO', 'NUMBER'), w / 2, h * .26, h * .2); letra(g, '0000017', w / 2, h * .62, h * .4, { max: w * .84 }); }), x - .72, 6.24, z + .2).rotation.x = -.18;
     pon(new THREE.SphereGeometry(.05, 20, 10, 0, 6.3, 0, 1.6), G.bronce, x + .62, 6.115, z + .14); // timbre
     for (let i = 0; i < 5; i++) box(.24, .025, .32, G.papel, x + .5, 6.13 + i * .025, z - .06).rotation.y = i * .3; }
 
   // archivadores (Meshy): el mismo mueble cuatro veces, uno con el cajón abierto
   { const ficha = t => cartel(.1, .05, { ppm: 1200 }, (g, w, h) => letra(g, t, w / 2, h * .55, h * .6, { max: w * .9 }));
-    const F = ['PERRO', 'LLUVIA', 'TÍA', 'SIESTA', 'VIENTO', 'CORREO', 'EDIFICIO', 'OLVIDO', 'FUEGO', 'RATÓN', 'LUNES', 'OTROS', 'ABUELA', 'TRÁNSITO', 'GRIPE', 'MAREA'];
+    const F = tr(['PERRO', 'LLUVIA', 'TÍA', 'SIESTA', 'VIENTO', 'CORREO', 'EDIFICIO', 'OLVIDO', 'FUEGO', 'RATÓN', 'LUNES', 'OTROS', 'ABUELA', 'TRÁNSITO', 'GRIPE', 'MAREA'],
+      ['DOG', 'RAIN', 'AUNT', 'NAP', 'WIND', 'MAIL', 'BUILDING', 'FORGOT', 'FIRE', 'MOUSE', 'MONDAY', 'OTHER', 'GRANDMA', 'TRAFFIC', 'FLU', 'TIDE']);
     const alto = 1.7, z0 = -1.22;
     for (let i = 0; i < 4; i++) {
       const x = -4.295 + i * .53, o = archivador.clone(), abierto = i === 1; o.position.set(x, 5, z0); scene.add(o);
@@ -113,21 +115,22 @@ export async function crearEdificio(scene, renderer) {
     }
     const carpeta = mat('#b98d5a'); for (let i = 0; i < 7; i++) box(.44, .04, .32, i % 3 ? G.papel : carpeta, -4.2 + (i % 2) * .03, 6.74 + i * .04, -1.22).rotation.y = (i * 1.7) % .5 - .2;
     box(.4, .3, .34, mat('#8a6a42'), -2.66, 6.87, -1.25);
-    lamina(.72, .17, cartel(.72, .17, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (g, w, h) => letra(g, 'ARCHIVO  DE  EXCUSAS', w / 2, h * .54, h * .36, { max: w * .9 })), -3.5, 7.08, -1.585); }
+    lamina(.72, .17, cartel(.72, .17, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (g, w, h) => letra(g, tr('ARCHIVO  DE  EXCUSAS', 'EXCUSE  FILES'), w / 2, h * .54, h * .36, { max: w * .9 })), -3.5, 7.08, -1.585); }
 
   // reglamento enmarcado y afiche
   { const x = -.75, y = 6.6, w0 = .84, h0 = 1.12;
     for (const s of [-1, 1]) { box(.05, h0 + .1, .05, G.marco, x + s * (w0 / 2 + .025), y, -1.58); box(w0, .05, .05, G.marco, x, y + s * (h0 / 2 + .025), -1.58); }
     lamina(w0, h0, cartel(w0, h0, {}, (g, w, h) => {
-      letra(g, 'REGLAMENTO', w / 2, h * .09, h * .085); letra(g, 'INTERNO', w / 2, h * .165, h * .05); g.fillRect(w * .1, h * .205, w * .8, 3);
-      const art = ['Art. 9. Prohibido correr.', 'Art. 10. Prohibido llegar.', 'Art. 11. Los charcos no son', 'motivo de queja.', 'Art. 12. Todo útil sin uso', 'en cuarenta años es basura.', 'Art. 13. No hay artículo 13.', 'Art. 14. Ver artículo 13.'];
+      letra(g, tr('REGLAMENTO', 'REGULATIONS'), w / 2, h * .09, h * .085, { max: w * .86 }); letra(g, tr('INTERNO', 'INTERNAL'), w / 2, h * .165, h * .05); g.fillRect(w * .1, h * .205, w * .8, 3);
+      const art = tr(['Art. 9. Prohibido correr.', 'Art. 10. Prohibido llegar.', 'Art. 11. Los charcos no son', 'motivo de queja.', 'Art. 12. Todo útil sin uso', 'en cuarenta años es basura.', 'Art. 13. No hay artículo 13.', 'Art. 14. Ver artículo 13.'],
+        ['Art. 9. No running.', 'Art. 10. No arriving.', 'Art. 11. Puddles are not', 'grounds for complaint.', 'Art. 12. Any tool unused', 'for forty years is garbage.', 'Art. 13. There is no article 13.', 'Art. 14. See article 13.']);
       g.textAlign = 'left'; art.forEach((t, i) => letra(g, t, w * .1, h * (.27 + i * .065), h * .037, { peso: i === 4 || i === 5 ? 'bold' : 'normal' }));
-      g.textAlign = 'center'; g.strokeStyle = g.fillStyle = '#9b2a1c'; g.lineWidth = 6; g.save(); g.translate(w * .68, h * .88); g.rotate(-.18); g.strokeRect(-w * .24, -h * .045, w * .48, h * .09); letra(g, 'VIGENTE', 0, 0, h * .055); g.restore();
+      g.textAlign = 'center'; g.strokeStyle = g.fillStyle = '#9b2a1c'; g.lineWidth = 6; g.save(); g.translate(w * .68, h * .88); g.rotate(-.18); g.strokeRect(-w * .24, -h * .045, w * .48, h * .09); letra(g, tr('VIGENTE', 'IN FORCE'), 0, 0, h * .055); g.restore();
     }), x, y, -1.575);
     lamina(.62, .88, cartel(.62, .88, { fondo: '#1f4a4d', tinta: '#e9c777' }, (g, w, h) => { // luna y pila de carpetas
       g.beginPath(); g.arc(w / 2, h * .36, w * .25, 0, 7); g.fill(); g.fillStyle = '#1f4a4d'; g.beginPath(); g.arc(w * .59, h * .32, w * .22, 0, 7); g.fill();
       g.fillStyle = '#c4573a'; for (let i = 0; i < 5; i++) g.fillRect(w * (.12 + i * .155), h * (.56 - (i % 2) * .05), w * .13, h * .16 + (i % 2) * h * .05);
-      g.fillStyle = '#e9c777'; letra(g, 'SILENCIO', w / 2, h * .81, h * .1); letra(g, 'los expedientes duermen', w / 2, h * .9, h * .042, { peso: 'italic' });
+      g.fillStyle = '#e9c777'; letra(g, tr('SILENCIO', 'SILENCE'), w / 2, h * .81, h * .1); letra(g, tr('los expedientes duermen', 'the files are sleeping'), w / 2, h * .9, h * .042, { peso: 'italic' });
     }), .62, 6.68, -1.585).rotation.z = .025; }
 
   // afiches de viaje en las paredes laterales
@@ -150,7 +153,7 @@ export async function crearEdificio(scene, renderer) {
   // El escritorio es provisorio hasta tener `escritorio` de Meshy. La secretaria es un personaje (ver main.js), de pie detrás, mirando al pasillo (+x).
   { const x = -6.2, z = .42, caoba = madera('#4a2a18', 1.3, .8);
     box(.66, .05, 1.3, G.mesa, x + .1, 5.78, z); box(.04, .74, 1.24, caoba, x + .42, 5.39, z); for (const s of [-1, 1]) box(.6, .74, .04, caoba, x + .1, 5.39, z + s * .62); // tapa, frente y costados
-    lamina(.72, .13, cartel(.72, .13, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, 'SECRETARÍA', w / 2, h * .55, h * .6, { max: w * .9 })), x + .445, 5.6, z, 'izq');
+    lamina(.72, .13, cartel(.72, .13, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('SECRETARÍA', 'SECRETARY'), w / 2, h * .55, h * .6, { max: w * .9 })), x + .445, 5.6, z, 'izq');
     for (let i = 0; i < 9; i++) box(.24, .025, .32, G.papel, x + .15, 5.82 + i * .026, z - .38).rotation.y = (i * 1.3) % .6 - .3; // pila por firmar
     pon(new THREE.CylinderGeometry(.035, .04, .06, 14), G.negro, x + .2, 5.835, z + .4); } // tintero
   // pluma de escribir, aparte para que la secretaria la tome (main.js): la punta en el origen y el cañón hacia +y
@@ -166,7 +169,7 @@ export async function crearEdificio(scene, renderer) {
   // puerta de la escalera de emergencia, en la pared derecha
   { const x = 6.87, z = .5; for (const s of [-1, 1]) box(.14, 2.3, .12, G.marco, x, 6.15, z + s * .47); box(.18, .16, 1.1, G.marco, x, 7.35, z);
     box(.05, 2.22, .84, chapa('#3d5248', .84, 2.22), x + .02, 6.11, z); box(.04, .05, .5, G.bronce, x - .03, 6.05, z); // chapa verde y barral antipánico
-    lamina(.6, .17, cartel(.6, .17, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => { letra(g, 'ESCALERA', w / 2, h * .36, h * .36); letra(g, 'de emergencia', w / 2, h * .76, h * .26, { peso: 'italic' }); }), x - .03, 6.82, z, 'der');
+    lamina(.6, .17, cartel(.6, .17, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => { letra(g, tr('ESCALERA', 'STAIRS'), w / 2, h * .36, h * .36); letra(g, tr('de emergencia', 'emergency exit'), w / 2, h * .76, h * .26, { peso: 'italic' }); }), x - .03, 6.82, z, 'der');
     foco('#8fe0a0', 1.2, 2.2, x - .4, 7.2, z); }
 
   // rejilla (Meshy) sobre el pozo encendido
@@ -196,7 +199,7 @@ export async function crearEdificio(scene, renderer) {
   box(VANO.x0 + 7.9, .22, .06, piedra, (VANO.x0 - 7.9) / 2, .11, -3.87); box(7.9 - VANO.x1, .22, .06, piedra, (VANO.x1 + 7.9) / 2, .11, -3.87); for (const s of [-1, 1]) box(.06, .22, 10.4, piedra, s * 7.87, .11, 1.2);
   for (const x of [-7.6, -.1, 7.6]) { box(.4, 4.5, .24, pilar, x, 2.25, -3.8); box(.56, .5, .34, pilar, x, .25, -3.78); [[.52, 3.9], [.68, 4.05], [.84, 4.2]].forEach(([w, y], i) => box(w, .16, .28 + i * .06, pilar, x, y, -3.78)); for (let y = .7; y < 3.8; y += .31) for (const d of [-.14, .14]) pon(new THREE.SphereGeometry(.018, 8, 6), G.bronce, x + d, y, -3.675); }
   for (const [y, r, m] of [[3.75, .09, G.cobre], [3.5, .06, G.hierro], [4.05, .13, G.hierro]]) { cano(r, 15.8, m, 0, y, -3.66, 'x'); for (let x = -6.5; x < 7; x += 2.6) cano(r * 1.35, .09, G.bronce, x, y, -3.66, 'x'); }
-  lamina(1.3, .34, cartel(1.3, .34, { fondo: '#5c1d14', tinta: '#ecd08d', ppm: 350 }, (g, w, h) => { letra(g, 'CALDERAS', w / 2, h * .4, h * .5); letra(g, 'no alimentar de noche', w / 2, h * .8, h * .18, { peso: 'italic' }); }), 2.15, 2.75, -3.89);
+  lamina(1.3, .34, cartel(1.3, .34, { fondo: '#5c1d14', tinta: '#ecd08d', ppm: 350 }, (g, w, h) => { letra(g, tr('CALDERAS', 'BOILERS'), w / 2, h * .4, h * .5); letra(g, tr('no alimentar de noche', 'do not feed at night'), w / 2, h * .8, h * .18, { peso: 'italic' }); }), 2.15, 2.75, -3.89);
 
   // caldera (Meshy), con chimenea al techo
   caldera.position.set(-3.5, 0, -2.4); scene.add(caldera);
@@ -257,9 +260,9 @@ export async function crearEdificio(scene, renderer) {
   // tablero al costado de la caldera: palanca del aire y botón grande para que cante
   const tablero = { x: -5.75, z: -1.25 }; box(.84, 1.2, .12, chapa('#2d3b35', .84, 1.2), tablero.x, 1, tablero.z); box(.5, .5, .1, G.hierro, tablero.x, .2, tablero.z);
   const rotulo = (t, x, w) => lamina(w, .13, cartel(w, .13, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, a, h) => letra(c, t, a / 2, h * .55, h * .72, { max: a * .9 })), x, 1.49, tablero.z + .065);
-  const ARRIBA = .2, ABAJO = 1.5, palanca = new THREE.Group(); palanca.position.set(-5.97, .95, tablero.z + .09); palanca.rotation.x = ARRIBA; scene.add(palanca); rotulo('AIRE', -5.97, .3);
+  const ARRIBA = .2, ABAJO = 1.5, palanca = new THREE.Group(); palanca.position.set(-5.97, .95, tablero.z + .09); palanca.rotation.x = ARRIBA; scene.add(palanca); rotulo(tr('AIRE', 'AIR'), -5.97, .3);
   box(.12, .16, .06, G.hierro, -5.97, .95, tablero.z + .08); pon(new THREE.CylinderGeometry(.018, .018, .34, 10), G.bronce, 0, .19, 0, palanca); pon(new THREE.SphereGeometry(.055, 16, 12), mat('#8a2a1a', { roughness: .45 }), 0, .38, 0, palanca);
-  rotulo('CANTAR', -5.58, .4); cano(.17, .05, G.bronce, -5.58, 1.1, tablero.z + .08, 'z'); const botonCantar = cano(.13, .09, mat('#c2301c', { roughness: .35, emissive: '#7a1408', emissiveIntensity: .5 }), -5.58, 1.1, tablero.z + .13, 'z');
+  rotulo(tr('CANTAR', 'SING'), -5.58, .4); cano(.17, .05, G.bronce, -5.58, 1.1, tablero.z + .08, 'z'); const botonCantar = cano(.13, .09, mat('#c2301c', { roughness: .35, emissive: '#7a1408', emissiveIntensity: .5 }), -5.58, 1.1, tablero.z + .13, 'z');
   // vapor: bocanadas blancas que suben y se abren
   const nube = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#ffffffcc'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const bocanadas = [];
@@ -311,7 +314,7 @@ export async function crearEdificio(scene, renderer) {
     for (const s of [-1, 1]) box(.1, VA.alto + .08, .1, G.marco, xb - .05, VA.y + (VA.alto + .08) / 2, VA.z + s * (VA.ancho / 2 + .05)); box(.1, .1, VA.ancho + .2, G.marco, xb - .05, VA.y + VA.alto + .05, VA.z);
     puertaArriba.position.set(xb - .035, VA.y, VA.z + VA.ancho / 2); box(.04, VA.alto - .02, VA.ancho - .02, chapa('#3d5248', VA.ancho, VA.alto), 0, VA.alto / 2, -VA.ancho / 2, puertaArriba);
     box(.03, .04, .16, G.bronce, -.035, 1.02, -VA.ancho + .12, puertaArriba); box(.03, .3, .03, G.bronce, -.035, 1.02, -VA.ancho + .2, puertaArriba); // manija y placa
-    lamina(1.1, .2, cartel(1.1, .2, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => letra(g, 'MANTENIMIENTO', w / 2, h * .55, h * .55, { max: w * .9 })), (VANO.x0 + VANO.x1) / 2, VANO.alto + .32, -4.125).rotation.y = Math.PI;
+    lamina(1.1, .2, cartel(1.1, .2, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => letra(g, tr('MANTENIMIENTO', 'MAINTENANCE'), w / 2, h * .55, h * .55, { max: w * .9 })), (VANO.x0 + VANO.x1) / 2, VANO.alto + .32, -4.125).rotation.y = Math.PI;
     sinSombra(pon(new THREE.SphereGeometry(.07, 14, 10), G.luz, 2.2, 3.4, -5.6)); foco('#ffc27e', 7, 7, 2.2, 3.3, -5.6); foco('#8fe0a0', 2, 4, 5.5, 3.6, -6.2); }
 
   // conducto que baja de la rejilla

@@ -1,12 +1,14 @@
 import { LINEAS, UI } from './textos.js';
 import { silabas } from '../silabas.js';
 import { precargarVoces } from '../precarga.js';
+import { idioma } from '../idioma.js';
 // Subtítulos y voces son independientes: se puede escuchar en un idioma y leer en otro.
 // Para sumar voces: ver docs/VOCES.md. arte/voces/voces.py las prepara y anota cuáles hay en voces.json.
 const VOCES = { es: new Set(), en: new Set() }, URL_VOZ = {};
 // Solo se usa una voz si se grabó con el texto actual.
 fetch('voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); URL_VOZ.es = precargarVoces(Object.keys(LINEAS).filter(id => VOCES.es.has(id)), 'voces/es'); }).catch(e => console.warn('Sin voces:', e));
-export const opciones = { subtitulos: true, idiomaTexto: 'es', idiomaVoz: 'es' };
+// Los textos siguen el idioma del menú; las voces, por ahora, siempre en español (no hay grabaciones en inglés).
+export const opciones = { subtitulos: true, idiomaTexto: idioma, idiomaVoz: 'es' };
 export const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
 const caja = document.getElementById('sub'), RETRATOS = new Set(['evaristo', 'tizon', 'ventanillero', 'secretaria']); // public/retratos/<quien>.webp

@@ -766,3 +766,154 @@ Voz: `(falta elegirla)`
 [protective] Ahí se está enfriando mi sello. Que nadie lo toque.
 ```
 
+## Pistas y «no llego»
+
+Las dice el personaje activo a los tres minutos sin avanzar, o cuando algo lo frena antes de llegar a lo que se tocó. Mismas voces que arriba.
+
+### Manny
+
+- [ ] `ev_lejos.mp3`
+
+```text
+[resigned] Desde acá no llego.
+```
+
+- [ ] `ev_pista_entregar.mp3`
+
+```text
+[to himself] El formulario no se va a entregar solo. La ventanilla está a la derecha, pasando la rejilla.
+```
+
+- [ ] `ev_pista_secar.mp3`
+
+```text
+[thoughtful] Mojado no lo aceptan. Algo en este pasillo tiene que largar calor.
+```
+
+- [ ] `ev_pista_avisar.mp3`
+
+```text
+[deadpan] Perdí el formulario. Alguien en la ventanilla debería enterarse.
+```
+
+- [ ] `ev_pista_archivador.mp3`
+
+```text
+[thoughtful] Lo perdido se archiva por excusa. ¿Y cuál es la mía?
+```
+
+- [ ] `ev_pista_sello.mp3`
+
+```text
+[to himself] Ya tengo el duplicado. A ver si en la ventanilla me lo sellan.
+```
+
+- [ ] `ev_pista_reglamento.mp3`
+
+```text
+[dry] Ese hombre solo respeta las reglas. Alguna tiene que estar colgada en una pared.
+```
+
+- [ ] `ev_pista_articulo.mp3`
+
+```text
+[thoughtful] Un sello sin usar en cuarenta años... El reglamento algo dice de eso.
+```
+
+- [ ] `ev_pista_secretaria.mp3`
+
+```text
+[curious] Ahora que se fue el humo, hay alguien en el escritorio del fondo.
+```
+
+- [ ] `ev_pista_firma.mp3`
+
+```text
+[dry] Ella firma lo rosa sin leer. Y yo tengo algo rosa.
+```
+
+- [ ] `ev_pista_escalera.mp3`
+
+```text
+[to himself] Mantenimiento, por la escalera de emergencia. Eso dijo la secretaria.
+```
+
+### Glottis
+
+- [ ] `ti_lejos.mp3`
+
+```text
+[straining] No llego. Y eso que tengo brazos largos.
+```
+
+- [ ] `ti_pista_papel.mp3`
+
+```text
+[curious] Algo cayó debajo de la rejilla del techo. Las cartas no se dejan tiradas.
+```
+
+- [ ] `ti_pista_fuga.mp3`
+
+```text
+[thinking] Un papel que no se quema ni se rompe... A la fuga le vendría bien.
+```
+
+- [ ] `ti_pista_aceitera.mp3`
+
+```text
+[thinking] La tolva está trabada. En el banco tengo algo para lo que se traba.
+```
+
+- [ ] `ti_pista_tolva.mp3`
+
+```text
+[cheerful] Aceitera en mano y una tolva trabada. Esto es amor a primera vista.
+```
+
+- [ ] `ti_pista_sello_piso.mp3`
+
+```text
+[curious] Algo brilla en el piso, debajo de la tolva.
+```
+
+- [ ] `ti_pista_valvula.mp3`
+
+```text
+[thinking] La válvula salta sola. Le falta algo pesado encima.
+```
+
+- [ ] `ti_pista_aire.mp3`
+
+```text
+[cheerful] Para cantar hay que tomar aire. La caldera también.
+```
+
+- [ ] `ti_pista_cantar.mp3`
+
+```text
+[excited] Ya tiene aire. Solo falta que cante.
+```
+
+- [ ] `ti_pista_trapo.mp3`
+
+```text
+[worried] Con las manos no se puede. En el banco hay trapos.
+```
+
+- [ ] `ti_pista_mojar.mp3`
+
+```text
+[thinking] Un trapo seco se prende fuego. Uno mojado, quizás no.
+```
+
+- [ ] `ti_pista_sacar.mp3`
+
+```text
+[determined] Trapo mojado en mano. A rescatar el sello.
+```
+
+- [ ] `ti_pista_colgar.mp3`
+
+```text
+[thinking] El sello necesita aire fresco para enfriarse. Por la puerta del fondo entra una brisa.
+```
