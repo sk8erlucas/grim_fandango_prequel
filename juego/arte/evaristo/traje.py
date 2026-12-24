@@ -1,5 +1,5 @@
 """Pinta de gris el traje de Manny. Saco y cráneo comparten color en la textura: se distinguen por su lugar en el cuerpo.
-Uso: blender -b --factory-startup -P traje.py -- ../../public/personajes/evaristo/malla/color.png   (necesita python con numpy, scipy y pillow)"""
+Uso: blender -b --factory-startup -P traje.py -- color_gris.png   (necesita python con numpy, scipy y pillow)"""
 import glob, os, subprocess, sys, tempfile
 import numpy as np
 aqui = os.path.dirname(os.path.abspath(__file__)); original, = glob.glob(aqui+'/meshy_original/*-texture.fbx')

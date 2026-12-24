@@ -75,6 +75,7 @@ addEventListener('keydown', e => {
   e.preventDefault(); const b = botones(), i = b.indexOf(document.activeElement); b[(i + paso + b.length) % b.length].focus();
 });
 botones()[0].focus();
+if (new URLSearchParams(location.search).has('creditos')) { history.replaceState(null, '', '/'); abrirCreditos(); } // al terminar el video final
 
 // ---- adorno: calavera con huesos ----
 /** Calavera centrada en (0, 0), de unos 40 de ancho. `h` es el color de los huecos. */

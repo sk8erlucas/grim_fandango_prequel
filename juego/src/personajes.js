@@ -10,7 +10,7 @@ import { adaptar, cargarMalla } from './adaptador.js';
 //   `sonrisa` levanta las comisuras, `dientes` agrega dos filas de colmillos, que solo se ven con la boca abierta;
 //   si `linea` es una curva, la mandíbula gira sobre las comisuras; `cerrada` si los labios vienen juntos (ver hacerMandibula).
 export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk: 1.6, run: 1.3 }, malla: {
-  carpeta: '/personajes/evaristo/malla', altura: 1.5, giro: 0,
+  carpeta: '/personajes/evaristo/malla', altura: 1.5, giro: 0, liviano: true,
   boca: { linea: .797, menton: .755, ancho: .1, fondo: 1, abre: .2, tapas: true, comisura: [.018, .0345, .02] },
   ajuste: {
     cuello: .768, entrepierna: .30,

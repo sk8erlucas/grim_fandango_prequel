@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 // Adaptador: viste el esqueleto y los clips de un personaje (.glb) con una malla externa (.fbx + texturas).
 // No supone nada de la malla salvo que es un humanoide de pie: la voxeliza, estima las articulaciones,
 // coloca ahí los huesos, calcula los pesos por distancia interior y adapta los clips a sus proporciones.
@@ -12,7 +12,7 @@ const FILAS = 60; // vóxeles de alto
 export async function cargarMalla({ carpeta, giro = 0, liviano = false }) {
   const tl = new THREE.TextureLoader(), tex = n => tl.loadAsync(`${carpeta}/${n}.${liviano ? 'jpg' : 'png'}`);
   const [fbx, map, normalMap, roughnessMap, metalnessMap] = await Promise.all(
-    [liviano ? new GLTFLoader().loadAsync(`${carpeta}/modelo.glb`).then(g => g.scene) : new FBXLoader().loadAsync(`${carpeta}/modelo.fbx`), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
+    [liviano ? new GLTFLoader().loadAsync(`${carpeta}/modelo.glb`).then(g => g.scene) : import('three/addons/loaders/FBXLoader.js').then(m => new m.FBXLoader().loadAsync(`${carpeta}/modelo.fbx`)), tex('color'), tex('normal'), tex('roughness'), tex('metallic')]);
   map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   fbx.rotation.y += giro;
   return { objeto: fbx, material: new THREE.MeshStandardMaterial({ map, normalMap, roughnessMap, metalnessMap, roughness: 1, metalness: 1 }) };
@@ -44,6 +44,11 @@ function unir(objeto, altura) {
   return geo;
 }
 
+/** Une los vértices repetidos: la placa mueve la quinta parte de puntos en cada cuadro, también en las sombras. Los de los labios quedan separados si la boca los mueve distinto. */
+function soldar(geo) {
+  const boca = geo.morphAttributes.position?.[0]; if (boca) geo.setAttribute('mueve', boca);
+  const g = mergeVertices(geo, 1e-4); g.deleteAttribute('mueve'); g.morphTargetsRelative = geo.morphTargetsRelative; geo.deleteAttribute('mueve'); return g;
+}
 const suave = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 /** Distancia horizontal (m) a la línea que separa brazo y torso: positiva hacia el brazo. */
 function aLaLinea(x, y, linea, H) {
@@ -450,6 +455,7 @@ export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca
     const o = new THREE.SkinnedMesh(hacerDientes(geo, altura, boca), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .4, side: THREE.DoubleSide }));
     o.name = 'Dientes'; raiz.add(o); o.bind(malla.skeleton, new THREE.Matrix4());
   }
+  for (const n of ['MallaAdaptada', 'InteriorBoca']) { const m = raiz.getObjectByName(n); if (m?.isSkinnedMesh) m.geometry = soldar(m.geometry); }
   for (const m of viejas) { m.removeFromParent(); m.geometry.dispose(); for (const x of [m.material].flat()) x.dispose(); }
 
   // los clips conservan los giros; solo la cadera se desplaza, en proporción al largo de pierna
