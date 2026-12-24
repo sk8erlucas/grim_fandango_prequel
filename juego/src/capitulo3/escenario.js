@@ -48,7 +48,7 @@ for (const c of SALAS.calle.camaras) { const d = suelo('calle', c.mira[0]); c.po
 for (const k in TOMAS) if (TOMAS[k][0] === 'calle') { const [, p, m] = TOMAS[k], d = suelo('calle', m[0]); p[1] += d; m[1] += d; }
 for (const L of LUCES.calle) { for (const l of [...L.a, ...L.b]) l[4] = deCalle(l[3], l[4]); L.s[4] = deCalle(L.s[3], L.s[4]); L.s[7] = deCalle(L.s[6], L.s[7]); }
 /** Cámara para una posición. La actual se mantiene hasta pasar un poco el límite, para que no parpadee. */
-export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]); }
+export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]) ?? c.reduce((a, k) => (Math.max(k.x[0] - p.x, p.x - k.x[1]) < Math.max(a.x[0] - p.x, p.x - a.x[1]) ? k : a)); } // fuera de todas: la más cercana
 export function choca(sala, p, r = .27) { const s = SALAS[sala]; return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r); }
 export const RUEDAS = ['rueda_avion', 'rueda_carretilla', 'rueda_piano', 'rueda_cochecito'], RADIO = { rueda_avion: .44, rueda_carretilla: .36, rueda_piano: .12, rueda_cochecito: .24 };
 /** Los cuatro ejes: adelante o atrás (d, t) e izquierda o derecha (i, d). El auto mira hacia +x, así que su derecha es la que se ve. */

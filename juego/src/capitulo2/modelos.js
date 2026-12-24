@@ -18,7 +18,7 @@ function material(m) {
 }
 export async function cargarModelos() {
   const l = new GLTFLoader();
-  await Promise.all(NOMBRES.map(async n => { const g = (await l.loadAsync(`/objetos2/${n}.glb`)).scene; g.traverse(o => { if (o.isMesh) { o.material = material(o.material); o.castShadow = o.receiveShadow = true; } }); originales[n] = g; }));
+  await Promise.all(NOMBRES.map(async n => { const g = (await l.loadAsync(`objetos2/${n}.glb`)).scene; g.traverse(o => { if (o.isMesh) { o.material = material(o.material); o.castShadow = o.receiveShadow = true; } }); originales[n] = g; }));
 }
 export const materiales = listos;
 /** Copia de un objeto. Las piezas con nombre se piden con `pieza(obj, nombre)`. */

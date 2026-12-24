@@ -5,3 +5,5 @@ dist/
 .env*
 # descargas de Meshy sin revisar
 /Meshy_AI_*/
+# el zip de itch.io pesa más de 100 MB (límite de GitHub): se rearma desde juego/dist
+itchio/*.zip

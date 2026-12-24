@@ -2,7 +2,7 @@ import { crearMusica } from './musica.js';
 
 // Los capítulos sin `url` todavía no se pueden jugar.
 const CAPITULOS = [
-  { nombre: 'El sótano y la ventanilla', url: '/capitulo1.html' },
+  { nombre: 'El sótano y la ventanilla', url: 'capitulo1.html' },
   { nombre: 'El nacimiento del negocio' },
   { nombre: 'El primer encargo de LeMans' },
   { nombre: 'El día antes' },
@@ -19,7 +19,7 @@ CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: 
 for (const s of secciones.slice(1)) boton(s.id, 'Volver', { ver: 'inicio', clase: 'volver' });
 
 // ---- sonidos del menú ----
-const ruido = (n, v) => { const a = new Audio(`/sonidos/${n}.mp3`); a.volume = v; a.play().catch(() => {}); }; // antes del primer clic el navegador no deja
+const ruido = (n, v) => { const a = new Audio(`sonidos/${n}.mp3`); a.volume = v; a.play().catch(() => {}); }; // antes del primer clic el navegador no deja
 let elegido = 0; const elegir = () => { elegido = performance.now(); ruido('menu_elegir', .6); };
 addEventListener('focusin', e => { if (e.target.matches('button') && performance.now() - elegido > 700) ruido('menu_pasar', .5); });
 
@@ -32,7 +32,7 @@ addEventListener('click', e => {
   if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos();
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
-const musica = crearMusica('/audio/menu.mp3', si => { document.getElementById('musica').textContent = `· M: música ${si ? 'sí' : 'no'}`; }, .85, 'musica_menu');
+const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = `· M: música ${si ? 'sí' : 'no'}`; }, .85, 'musica_menu');
 
 // ---- créditos: suben como en el cine, con la misma música del menú ----
 const cine = document.getElementById('creditos'), rollo = document.getElementById('rollo'), VELOCIDAD = 62; let pasada = null; // píxeles por segundo

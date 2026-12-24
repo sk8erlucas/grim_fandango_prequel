@@ -49,6 +49,9 @@ function soldar(geo) {
   const boca = geo.morphAttributes.position?.[0]; if (boca) geo.setAttribute('mueve', boca);
   const g = mergeVertices(geo, 1e-4); g.deleteAttribute('mueve'); g.morphTargetsRelative = geo.morphTargetsRelative; geo.deleteAttribute('mueve'); return g;
 }
+/** Cede el hilo cada 12 ms: adaptar un personaje lleva un segundo de cálculo y, de corrido, congela el video que se ve mientras el capítulo carga. */
+let ultimoRespiro = 0;
+const respiro = () => performance.now() - ultimoRespiro < 12 ? null : new Promise(r => setTimeout(r)).then(() => { ultimoRespiro = performance.now(); });
 const suave = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 /** Distancia horizontal (m) a la línea que separa brazo y torso: positiva hacia el brazo. */
 function aLaLinea(x, y, linea, H) {
@@ -114,12 +117,12 @@ function voxelizar(geo, altura) {
   for (let k = -1; k <= 1; k++) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++)
     if (i || j || k) vecinos.push([i, j, k, id(i, j, k), [0, 10, 14, 17][Math.abs(i) + Math.abs(j) + Math.abs(k)]]);
   /** Distancia en metros desde las semillas por dentro del cuerpo. Cruzar aire es posible (piezas sueltas) pero cuesta 20 veces más. */
-  function distancias(semillas) {
+  async function distancias(semillas) {
     const d = new Int32Array(total).fill(1e9), cubos = [];
     const poner = (c, v) => { if (v < d[c]) { d[c] = v; (cubos[v] ??= []).push(c); } };
     for (const s of semillas) poner(s, 0);
     for (let v = 0; v < cubos.length; v++) {
-      const cubo = cubos[v]; if (!cubo) continue; cubos[v] = undefined;
+      const cubo = cubos[v]; if (!cubo) continue; cubos[v] = undefined; if (!(v & 7)) await respiro();
       for (const c of cubo) {
         if (d[c] !== v) continue;
         const i = c % nx, j = Math.floor(c / nx) % ny, k = Math.floor(c / (nx * ny));
@@ -150,7 +153,7 @@ function buscarEntrepierna(geo, cx, H) {
 }
 
 /** Estima las articulaciones. `ajuste` corrige cualquiera a mano, en fracciones de la altura. */
-function medir(geo, vx, H, ajuste = {}) {
+async function medir(geo, vx, H, ajuste = {}) {
   const { h, n: [nx, ny, nz], solido, celda, centro, total, vecinos, distancias } = vx, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const solidos = []; for (let c = 0; c < total; c++) if (solido[c]) solidos.push(centro(c));
   const media = (f, si) => { const s = solidos.filter(f); return s.length ? s.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(s.length) : si; };
@@ -173,7 +176,7 @@ function medir(geo, vx, H, ajuste = {}) {
   const J = {}, yc = (entre + .03) * H, yn = cuello * H;
   J.hips = eje(yc); J.neck = eje(yn - .02 * H); J.head = eje(yn + .02 * H); J.coronilla = V(cx, H * .97, J.head.z);
   J.spine = eje(yc + (yn - yc) * .2); J.chest = eje(yc + (yn - yc) * .58);
-  const pecho = eje(yn - .09 * H), dPecho = distancias([celda(pecho.x, pecho.y, pecho.z)]), dCabeza = distancias([celda(cx, H * .95, J.head.z)]);
+  const pecho = eje(yn - .09 * H), dPecho = await distancias([celda(pecho.x, pecho.y, pecho.z)]); await respiro(); const dCabeza = await distancias([celda(cx, H * .95, J.head.z)]);
 
   for (const [S, s] of LADOS) {
     const lado = p => s * (p.x - cx) > 0;
@@ -183,7 +186,7 @@ function medir(geo, vx, H, ajuste = {}) {
     J['thigh' + S] = cad; J['foot' + S] = tob; J['shin' + S] = recentrar(cad.clone().lerp(tob, .5));
     J['punta' + S] = V(tob.x, .03 * H, tob.z + .1 * H);
     // brazo: la mano es el punto que más se aparta del camino cabeza-pie
-    const dPie = distancias([celda(tob.x, tob.y, tob.z)]); let mano = -1, mejor = -1;
+    await respiro(); const dPie = await distancias([celda(tob.x, tob.y, tob.z)]); let mano = -1, mejor = -1;
     for (let c = 0; c < total; c++) if (solido[c] && lado(centro(c)) && dCabeza[c] + dPie[c] > mejor) { mejor = dCabeza[c] + dPie[c]; mano = c; }
     const camino = [centro(mano)];
     for (let c = mano; dPecho[c] > 0;) { // baja por el gradiente hasta el pecho
@@ -206,7 +209,7 @@ function medir(geo, vx, H, ajuste = {}) {
 }
 
 /** Cuatro huesos por vértice según la distancia por dentro del cuerpo. */
-function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
+async function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
   const { h, o, n: [nx, ny, nz], solido, id, celda, distancias } = vx, m = (a, b, t) => J[a].clone().lerp(J[b], t);
   const tramos = {
     hips: [[J.hips, J.spine], [J.thighL, J.thighR]], spine: [[J.spine, J.chest]],
@@ -217,21 +220,23 @@ function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
     ['upperarm' + S]: [[J['upperarm' + S], J['forearm' + S]]], ['forearm' + S]: [[J['forearm' + S], J['hand' + S]]], ['hand' + S]: [[J['hand' + S], J['dedos' + S]]],
     ['thigh' + S]: [[J['thigh' + S], J['shin' + S]]], ['shin' + S]: [[J['shin' + S], J['foot' + S]]], ['foot' + S]: [[J['foot' + S], J['punta' + S]]],
   });
-  const nombres = Object.keys(tramos), D = nombres.map(nombre => {
-    const s = new Set();
+  const nombres = Object.keys(tramos), D = [];
+  for (const nombre of nombres) {
+    await respiro(); const s = new Set();
     for (const [a, b] of tramos[nombre]) for (let i = 0, k = Math.ceil(a.distanceTo(b) / (h * .5)) || 1; i <= k; i++) { const p = a.clone().lerp(b, i / k); s.add(celda(p.x, p.y, p.z)); }
-    return distancias(s);
-  });
+    D.push(await distancias(s));
+  }
   // peso de cada hueso en cada vóxel; `suavizar` lo promedia con los vecinos para que los bordes no salgan dentados
   let campo = !suavizar ? [] : D.map(d => Float32Array.from(d, (v, c) => solido[c] ? 1 / (v + h * .5) ** 4 : 0));
   const dentro = []; if (suavizar) for (let c = 0; c < vx.total; c++) if (solido[c]) { dentro.push(c); let t = 0; for (const f of campo) t += f[c]; for (const f of campo) f[c] /= t; }
-  for (let r = 0; r < suavizar; r++) campo = campo.map(f => {
+  for (let r = 0; r < suavizar; r++) { await respiro(); campo = campo.map(f => {
     const g = new Float32Array(f.length);
     for (const c of dentro) { let t = f[c], n = 1; for (const [, , , salto] of vx.vecinos) if (solido[c + salto]) { t += f[c + salto]; n++; } g[c] = t / n; }
     return g;
-  });
+  }); }
   const pos = geo.attributes.position, si = new Uint16Array(pos.count * 4), sw = new Float32Array(pos.count * 4);
   for (let v = 0; v < pos.count; v++) {
+    if (!(v & 1023)) await respiro();
     const x = pos.getX(v), y = pos.getY(v), z = pos.getZ(v), g = [(x - o.x) / h - .5, (y - o.y) / h - .5, (z - o.z) / h - .5], b = g.map(Math.floor), esq = [];
     for (let e = 0; e < 8; e++) { // interpola entre vóxeles vecinos para que los pesos no salgan escalonados
       const q = [e & 1, e >> 1 & 1, e >> 2], i = b[0] + q[0], j = b[1] + q[1], k = b[2] + q[2];
@@ -413,16 +418,16 @@ function hacerBoca(geo, J, H, { linea, menton, ancho = .1, fondo = .6, abre = .3
 
 /**
  * Sustituye la malla de `gltf` por `objeto` conservando esqueleto y clips.
- * Devuelve { clips, escala }: la velocidad de marcha hay que multiplicarla por `escala`.
+ * Devuelve (como promesa: cede el hilo mientras calcula) { clips, escala }: la velocidad de marcha hay que multiplicarla por `escala`.
  */
-export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca } = {}) {
+export async function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca } = {}) {
   const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
   raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
   let geo = unir(objeto, altura); const curva = Array.isArray(boca?.linea);
   if (boca?.sonrisa) boca = { ...boca, linea: sonreir(geo, altura, boca) };
   if (boca) geo = cortarBoca(geo, alturaLabio(boca.linea, altura), curva && (boca.cerrada ? () => true : buscarDientes(material.map.image, altura, boca)));
   if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
-  const vx = voxelizar(geo, altura), J = medir(geo, vx, altura, ajuste), nombres = pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
+  await respiro(); const vx = voxelizar(geo, altura); await respiro(); const J = await medir(geo, vx, altura, ajuste), nombres = await pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
   for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
   const hueco = boca && (curva ? hacerMandibula(geo, altura, boca) : hacerBoca(geo, J, altura, boca));
 
@@ -455,7 +460,7 @@ export function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca
     const o = new THREE.SkinnedMesh(hacerDientes(geo, altura, boca), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .4, side: THREE.DoubleSide }));
     o.name = 'Dientes'; raiz.add(o); o.bind(malla.skeleton, new THREE.Matrix4());
   }
-  for (const n of ['MallaAdaptada', 'InteriorBoca']) { const m = raiz.getObjectByName(n); if (m?.isSkinnedMesh) m.geometry = soldar(m.geometry); }
+  for (const n of ['MallaAdaptada', 'InteriorBoca']) { await respiro(); const m = raiz.getObjectByName(n); if (m?.isSkinnedMesh) m.geometry = soldar(m.geometry); }
   for (const m of viejas) { m.removeFromParent(); m.geometry.dispose(); for (const x of [m.material].flat()) x.dispose(); }
 
   // los clips conservan los giros; solo la cadera se desplaza, en proporción al largo de pierna

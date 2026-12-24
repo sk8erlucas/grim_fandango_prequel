@@ -540,7 +540,7 @@ function moverBocas(dt, t) {
 }
 function paso(dt, t) {
   mover(dt); atender(dt); despachar(dt);
-  if (llevando) { const h = edificio.enMano, q = quienes.evaristo; q.pj.mano(mano); h.poner(llevando); h.visible = true; h.position.copy(mano); h.rotation.set(0, q.rumbo, Math.PI / 2); } // de canto, pegado a la pierna for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
+  if (llevando) { const h = edificio.enMano, q = quienes.evaristo; q.pj.mano(mano); h.poner(llevando); h.visible = true; h.position.copy(mano); h.rotation.set(0, q.rumbo, Math.PI / 2); /* de canto, pegado a la pierna */ } for (const q of Object.values(quienes)) { q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); } moverBocas(dt, t);
   const p = yo().pj.obj.position, cerca = (x, z, r) => Math.max(0, 1 - Math.hypot(p.x - x, p.z - z) / r);
   sonidos.actualizar(viaje ? null : yo().sala, { caldera: cerca(-3.5, -1.5, 6), rejilla: cerca(DUCTO.x, DUCTO.z, 4) }); sonidos.pisar(activo, yo().pj.actual, dt);
   if (!viaje && edificio.gotas.agua && yo().sala === 'pasillo') sonidos.tocar('gota_agua', cerca(GOTERA.x, GOTERA.z, 5)); if (!viaje && edificio.gotas.aceite && yo().sala === 'taller') sonidos.tocar('gota_aceite', cerca(-.95, -2, 5));
@@ -551,8 +551,12 @@ function paso(dt, t) {
   }
   edificio.actualizar(t, camera); if (viaje) viajar(dt); else { const c = toma ?? elegir(); if (c !== cam) cortarA(c); }
 }
+// Antes del primer dibujo, con los dos protagonistas a la vista para que entren los dos: los shaders se compilan en paralelo y las texturas suben de a una, cediendo el hilo entre medio. Hechos dentro del primer render, congelaban el video unos segundos.
+cortarA(elegir()); await renderer.compileAsync(scene, camera);
+{ const texturas = new Set(); scene.traverse(o => { for (const m of [o.material ?? []].flat()) for (const v of Object.values(m)) if (v?.isTexture) texturas.add(v); });
+  for (const t of texturas) { renderer.initTexture(t); await new Promise(r => setTimeout(r)); } }
 mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-await finDelVideo; musica = crearMusica('/audio/capitulo1.mp3', () => {}, .75);
+await finDelVideo; musica = crearMusica('audio/capitulo1.mp3', () => {}, .75);
 let atenuada = false; const sonidos = crearSonidos();
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 pausa = false; reloj.update(); decir('ev_inicio'); // el video ya contó todo: se empieza jugando

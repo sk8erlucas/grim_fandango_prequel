@@ -363,7 +363,7 @@ function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo'
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap3_cap4.mp4). */
-function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = '/video.html?v=cap3_cap4'; }], [texto('menu'), alMenu]); }
+function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap3_cap4'; }], [texto('menu'), alMenu]); }
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica;
@@ -402,7 +402,7 @@ let atenuada = false, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(a
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => {
   const m = quienes.evaristo; poner(m, 'calle', -6.9, 1.62, Math.PI); plano('apertura'); sonar('autoPasa', .5); await esc.pasarAuto('limusina', -17, -7.0, 3.4, .1, k => 1 - (1 - k) ** 2.2); await espera(.5); plano('ventanilla'); sonar('retrato'); esc.soplar('calle', -7.2, 2.2, 1.1, { n: 5, tam: .2, color: '#b8c0d0', fuerza: .4 }); await charlar('c3_le_baston', 'c3_ma_suerte', 'c3_le_suerte', 'c3_ma_que_hay', 'c3_le_ascenso', 'c3_ma_de_verdad', 'c3_le_caja'); hacer('alcanzar', { papel: 'ramo', mitad: 'segunda' }); dar(...BOLSILLOS.evaristo); await espera(1.6); plano('apertura'); sonar('autoPasa', .5); await esc.pasarAuto('limusina', -7.0, 17, 4, .1, k => k * k); esc.E.limusina.visible = false; poner(m, 'calle', -6.9, .9, .4); plano(null); await decir('c3_ma_sin_salpicar'); await leer('ramo_cintas', 'c3_ma_ramo');
 }); };
-musica = crearMusica('/audio/capitulo2.mp3', () => {}, .42);
+musica = crearMusica('audio/capitulo2.mp3', () => {}, .42);
 { const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + ': empezar', comenzar], [texto('menu'), alMenu]); }
 if (import.meta.env.DEV) window.__cap3 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, RADIO, choca, plano, colocar, cargar, NUEVO, BOLSILLOS, usar, preguntar, disponible, saltar, cerrarDetalle, abrirDetalle, cambiar, poner, cruce, decir, leer, objetivo, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta,
   /** Para probar: un píxel desde el que se puede tocar el punto `id`, o null si no se ve. */

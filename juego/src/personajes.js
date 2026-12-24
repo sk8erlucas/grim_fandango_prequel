@@ -10,7 +10,7 @@ import { adaptar, cargarMalla } from './adaptador.js';
 //   `sonrisa` levanta las comisuras, `dientes` agrega dos filas de colmillos, que solo se ven con la boca abierta;
 //   si `linea` es una curva, la mandíbula gira sobre las comisuras; `cerrada` si los labios vienen juntos (ver hacerMandibula).
 export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk: 1.6, run: 1.3 }, malla: {
-  carpeta: '/personajes/evaristo/malla', altura: 1.5, giro: 0, liviano: true,
+  carpeta: 'personajes/evaristo/malla', altura: 1.5, giro: 0, liviano: true,
   boca: { linea: .797, menton: .755, ancho: .1, fondo: 1, abre: .2, tapas: true, comisura: [.018, .0345, .02] },
   ajuste: {
     cuello: .768, entrepierna: .30,
@@ -24,13 +24,13 @@ export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk:
 } };
 // Glottis no tiene .glb propio: `esqueleto` dice de qué personaje toma huesos y clips.
 export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo', zancada: { walk: 1.5, run: 1.2 }, malla: {
-  carpeta: '/personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true, ajuste: { suavizar: 4 },
+  carpeta: 'personajes/tizon/malla', altura: 2.2, giro: 0, liviano: true, ajuste: { suavizar: 4 },
   boca: { cerrada: true, linea: [[-.16, .794], [-.15, .7965], [-.14, .8013], [-.13, .806], [-.12, .809], [-.1, .8135], [-.08, .8135], [-.05, .8128], [0, .8126], [.05, .8128], [.08, .8135], [.1, .8135], [.12, .809], [.13, .806], [.14, .802], [.15, .7968], [.16, .794]], menton: .68, bisagra: .075, abre: .42, sonrisa: .035, dientes: { paso: .023, largo: .034 } },
 } };
 // Detrás de la ventanilla del capítulo 1. Vino en pose A, así que el adaptador lo mide solo.
-export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: '/personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
+export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: 'personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
 // La secretaria lechuza del pasillo, de pie detrás de su escritorio. Vino en pose A; tiene pico, así que por ahora no mueve la boca.
-export const SECRETARIA = { nombre: 'Secretaria', archivo: 'secretaria', esqueleto: 'evaristo', zancada: { walk: 1.3, run: 1.2 }, malla: { carpeta: '/personajes/secretaria/malla', altura: 1.7, giro: 0, liviano: true } };
+export const SECRETARIA = { nombre: 'Secretaria', archivo: 'secretaria', esqueleto: 'evaristo', zancada: { walk: 1.3, run: 1.2 }, malla: { carpeta: 'personajes/secretaria/malla', altura: 1.7, giro: 0, liviano: true } };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO, SECRETARIA,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },
@@ -55,9 +55,9 @@ function alargarPaso(clip, f) {
   }
 }
 export async function cargarPersonaje(ficha, scene) {
-  const origen = ficha.esqueleto ?? ficha.archivo, base = `/personajes/${origen}/${origen}`;
+  const origen = ficha.esqueleto ?? ficha.archivo, base = `personajes/${origen}/${origen}`;
   const [gltf, vel, malla] = await Promise.all([new GLTFLoader().loadAsync(`${base}.glb`), fetch(`${base}.json`).then(r => r.json()), ficha.malla && cargarMalla(ficha.malla)]);
-  if (malla) { const a = adaptar(gltf, malla, ficha.malla); gltf.animations = a.clips; for (const n in vel) vel[n] *= a.escala; }
+  if (malla) { const a = await adaptar(gltf, malla, ficha.malla); gltf.animations = a.clips; for (const n in vel) vel[n] *= a.escala; }
   for (const c of gltf.animations) if (ficha.zancada?.[c.name]) alargarPaso(c, ficha.zancada[c.name]);
   const obj = gltf.scene, mixer = new THREE.AnimationMixer(obj), acc = {};
   for (const c of gltf.animations) acc[c.name] = mixer.clipAction(c);

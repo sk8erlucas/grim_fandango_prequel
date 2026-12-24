@@ -306,7 +306,7 @@ function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo'
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap2_cap3.mp4). */
-function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = '/video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
+function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica;
@@ -341,6 +341,6 @@ const sombras = repartirSombras(scene), fluidez = cuidarFluidez(renderer);
 let atenuada = false, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
 /** Escena de apertura. */
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => { plano('entrada'); await espera(.4); await decir('c2_ma_inicio'); sonar('altavoz'); await decir('c2_co_venta', 'c2_ma_que_vendo', 'c2_co_cajon'); plano(null); }); };
-musica = crearMusica('/audio/capitulo2.mp3', () => {}, .5);
+musica = crearMusica('audio/capitulo2.mp3', () => {}, .5);
 { const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + ': empezar', comenzar], [texto('menu'), alMenu]); }
 if (import.meta.env.DEV) window.__cap2 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, choca, plano, colocar, cargar, NUEVO, usar, preguntar, disponible, saltar, cerrarDetalle, cambiar, poner, error: null, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta, get activo() { return activo; }, set activo(v) { activo = v; cam = null; }, get escena() { return escena; }, get detalle() { return detalle?.nombre ?? null; }, get toma() { return toma?.nombre ?? null; }, get viajando() { return viajando; }, get pausa() { return pausa; } };

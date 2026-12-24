@@ -42,7 +42,7 @@ const DIBUJOS = {
   placa(g) { g.beginPath(); g.roundRect(20, 170, 560, 460, 16); const d = g.createLinearGradient(0, 170, 600, 630); d.addColorStop(0, '#8a6426'); d.addColorStop(.45, '#e6c276'); d.addColorStop(1, '#7a5520'); g.fillStyle = d; g.fill(); g.strokeStyle = '#4a3010'; g.lineWidth = 4; g.strokeRect(40, 190, 520, 420); g.fillStyle = '#33200a'; letra(g, 'ORDEN DE ENCENDIDO', 300, 246, 36, 'bold', 'center');
     [1, 2, 3, 4].forEach((n, i) => { const x = 108 + i * 128; g.lineWidth = 5; g.beginPath(); g.arc(x, 350, 44, 0, 7); g.stroke(); letra(g, String(n), x, 368, 50, 'bold', 'center'); }); const X = n => 108 + (n - 1) * 128, fl = (a, b, y) => { g.lineWidth = 6; g.beginPath(); g.moveTo(X(a), 402); g.bezierCurveTo(X(a), y, X(b), y, X(b), 406); g.stroke(); const s = 10; g.beginPath(); g.moveTo(X(b), 400); g.lineTo(X(b) - s, 420); g.lineTo(X(b) + s, 420); g.fill(); }; fl(1, 3, 500); fl(3, 4, 452); g.strokeStyle = '#7a1f14'; fl(4, 2, 540); letra(g, '1 · 3 · 4 · 2', 300, 580, 40, 'bold', 'center'); },
 };
-export const cargarPapeles = () => Promise.all(FOTOS.map(async id => { const i = new Image(); i.src = `/inventario/${id}.webp`; await i.decode(); fotos[id] = i; }));
+export const cargarPapeles = () => Promise.all(FOTOS.map(async id => { const i = new Image(); i.src = `inventario/${id}.webp`; await i.decode(); fotos[id] = i; }));
 /** Lienzo con el papel o el objeto pedido (se prepara una sola vez). */
 export function papel(id) { if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (fotos[id]) g.drawImage(fotos[id], 0, 0, W, H); else DIBUJOS[id](g); g.restore(); } return hechos[id]; }
 export const esPapel = id => !!DIBUJOS[id];

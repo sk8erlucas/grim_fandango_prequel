@@ -37,7 +37,7 @@ const LUCES = { // [color, intensidad, alcance, x, y, z]; las dos primeras y el 
   ],
 };
 /** Cámara para una posición. La actual se mantiene hasta pasar un poco el límite, para que no parpadee. */
-export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]); }
+export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]) ?? c.reduce((a, k) => (Math.max(k.x[0] - p.x, p.x - k.x[1]) < Math.max(a.x[0] - p.x, p.x - a.x[1]) ? k : a)); } // fuera de todas: la más cercana
 export function choca(sala, p, r = .27) { const s = SALAS[sala]; return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r); }
 /** Dónde está cada auto, tubo y pila. */
 export const AUTO = { x: .3, z: -1.5 }, TUBOS = { oficina: [2.45, -1.44], recepcion: [3.0, -2.24], garaje: [-3.1, -2.84] };

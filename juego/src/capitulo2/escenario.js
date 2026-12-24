@@ -33,7 +33,7 @@ const LUCES = { // [color, intensidad, alcance, x, y, z]; las dos primeras y el 
   garaje: { a: [['#fff0d6', 26, 10, 1.6, 3.6, .7], ['#ffcf90', 17, 9, -5.2, 3.5, .1]], b: [['#ffd9a8', 11, 7, 6, 3.3, .2], ['#4f86d8', 14, 8, -7.4, 2.2, 1.4], ['#ffd08a', 4, 4, 6.9, 2.1, -2.7], ['#7fc4e8', 6, 5, 1.0, 3.7, -2.7], ['#7fc4e8', 5, 5, -5.6, 3.7, -2.7]], s: ['#d6e6ff', 60, 11, 1.2, 4.0, 3.2, 1.6, 1.4, -1.6] },
 };
 /** Cámara para una posición. La actual se mantiene hasta pasar un poco el límite, para que no parpadee. */
-export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]); }
+export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]) ?? c.reduce((a, k) => (Math.max(k.x[0] - p.x, p.x - k.x[1]) < Math.max(a.x[0] - p.x, p.x - a.x[1]) ? k : a)); } // fuera de todas: la más cercana
 export function choca(sala, p, r = .27) { const s = SALAS[sala]; return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r); }
 
 // ---- superficies propias del capítulo ----

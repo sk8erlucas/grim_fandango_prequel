@@ -133,7 +133,7 @@ export async function crearEdificio(scene, renderer) {
   // afiches de viaje en las paredes laterales
   { const tl = new THREE.TextureLoader();
     for (const [n, x, cara, z] of [['tren1', -6.88, 'izq', -.6], ['tren2', 6.88, 'der', -.6]]) { // corridos al fondo: adelante van el escritorio y la escalera
-      const t = tl.load(`/afiches/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const s = cara === 'izq' ? 1 : -1;
+      const t = tl.load(`afiches/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const s = cara === 'izq' ? 1 : -1;
       for (const [w, h, dy, dz] of [[.07, 1.02, 0, .34], [.07, 1.02, 0, -.34], [.75, .07, .51, 0], [.75, .07, -.51, 0]]) box(.04, h, w, G.marco, x + s * .01, 6.55 + dy, z + dz);
       lamina(.62, .88, mat('#fff', { map: t, roughness: .7 }), x + s * .03, 6.55, z, cara);
     } }

@@ -7,7 +7,7 @@ export function crearSonidos() {
   let ctx, salida, listo = false, paso = 0, motor = null, lluvia; const buf = {}, bucles = {};
   async function iniciar() {
     if (ctx) return ctx.resume(); ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = .55; salida.connect(ctx.destination);
-    await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`/sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
+    await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
     for (const n of ['amb_pasillo', 'amb_taller']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
     { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); lluvia = ctx.createGain(); s.buffer = blanco(3); s.loop = true; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .4; lluvia.gain.value = 0; s.connect(f).connect(lluvia).connect(salida); s.start(); }
     listo = true;

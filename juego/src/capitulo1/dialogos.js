@@ -4,7 +4,7 @@ import { silabas } from '../silabas.js';
 // Para sumar voces: ver docs/VOCES.md. arte/voces/voces.py las prepara y anota cuáles hay en voces.json.
 const VOCES = { es: new Set(), en: new Set() };
 // Solo se usa una voz si se grabó con el texto actual.
-fetch('/voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); }).catch(e => console.warn('Sin voces:', e));
+fetch('voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); }).catch(e => console.warn('Sin voces:', e));
 export const opciones = { subtitulos: true, idiomaTexto: 'es', idiomaVoz: 'es' };
 export const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
@@ -38,7 +38,7 @@ function esperar(id, t) {
     const porTiempo = () => { clearTimeout(reloj); conVoz = false; reloj = setTimeout(fin, lectura(t)); };
     cortar = fin;
     if (!VOCES[opciones.idiomaVoz].has(id)) return porTiempo();
-    audio = new Audio(`/voces/${opciones.idiomaVoz}/${id}.mp3`);
+    audio = new Audio(`voces/${opciones.idiomaVoz}/${id}.mp3`);
     conVoz = analizar(audio) && ctx.state === 'running';
     audio.onended = fin; audio.onerror = porTiempo; audio.play().catch(porTiempo);
   });
@@ -49,7 +49,7 @@ export async function decir(...ids) {
   for (const id of ids) {
     const l = LINEAS[id], t = l[opciones.idiomaTexto] ?? l.es, b = document.createElement('b');
     b.textContent = texto(l.quien) + ': '; caja.replaceChildren(b, t);
-    if (RETRATOS.has(l.quien)) { const r = new Image(); r.src = `/retratos/${l.quien}.webp`; r.alt = ''; caja.prepend(r); }
+    if (RETRATOS.has(l.quien)) { const r = new Image(); r.src = `retratos/${l.quien}.webp`; r.alt = ''; caja.prepend(r); }
     habla = l.quien; caja.className = 'caja ' + l.quien; caja.hidden = !opciones.subtitulos;
     await esperar(id, t);
     if (mio !== turno) return;

@@ -117,7 +117,7 @@ function trapo(g, mojado) {
 }
 const imagenes = {};
 /** Carga las imágenes de public/inventario; el papel que no tenga imagen se dibuja por código. */
-export const cargarPapeles = () => Promise.all(Object.keys(DIBUJOS).map(async id => { const i = new Image(); i.src = `/inventario/${id}.webp`; try { await i.decode(); imagenes[id] = i; } catch { /* queda el dibujo */ } }));
+export const cargarPapeles = () => Promise.all(Object.keys(DIBUJOS).map(async id => { const i = new Image(); i.src = `inventario/${id}.webp`; try { await i.decode(); imagenes[id] = i; } catch { /* queda el dibujo */ } }));
 /** Lienzo con el papel pedido (se prepara una sola vez). */
 export function papel(id) {
   if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (imagenes[id]) g.drawImage(imagenes[id], 0, 0, W, H); else DIBUJOS[id](g); g.restore(); }
