@@ -111,6 +111,8 @@ Con el humo no se veía a la secretaria, ni ella veía a nadie. Ahora sí.
 
 **Solución:** darle el duplicado rosa. Si se intenta antes del vapor, se oye una tos y "No atiendo a bultos".
 
+Manny le deja el duplicado sobre el escritorio. Ella estira el brazo, toma la pluma del tintero, firma con garabatos cortos, la devuelve al tintero y Manny se lleva el papel. La pluma siempre está en su mano mientras firma.
+
 Falta el sello. Ella le indica la escalera: "Lo que se tira, lo repone Mantenimiento. Escalera de emergencia, al fondo". Cambio automático a Glottis.
 
 La secretaria es una mujer lechuza de traje ciruela (modelo de Meshy), de pie detrás de su escritorio. Gira hacia Manny cuando se acerca.
@@ -133,19 +135,17 @@ Empieza cuando están cumplidos los pasos 6 y 7, sin importar el orden.
 
 Se dispara al usar la puerta de la escalera del pasillo con el duplicado firmado y el sello colgado.
 
-1. Manny baja leyendo el duplicado, que le tapa la cara.
-2. La tostada se quema. Glottis: "¡Mi tostada de carbón!".
-3. Corre hacia el baño de demonios. La puerta batiente se abre de golpe.
-4. El sello colgado golpea el papel contra la cara de Manny: **APROBADO**.
-5. La puerta tapa a Glottis al pasar. Cuando vuelve a cerrarse, no hay nadie.
+1. Manny entra por la puerta de arriba de la escalera (la otra cara de la puerta verde del pasillo), que se cierra sola detrás de él.
+2. Baja leyendo en voz alta, con el duplicado en la mano, al costado.
+3. Al pie, encuentra el sello colgado del ojo de buey. La puerta batiente no se mueve: Manny apoya el papel contra el sello, que todavía está tibio y chisporrotea: **APROBADO**.
 
-A Glottis solo se lo oye: la cámara está del lado de la escalera y él nunca entra en el plano.
+Glottis no aparece ni se lo oye: ya volvió a lo suyo del otro lado.
 
-> **Manny:** Qué eficiencia. Violenta, pero eficiencia.
+> **Manny:** Sellado y sin hacer fila. Qué eficiencia.
 
 Última toma: el burócrata recibe el papel seco, firmado y sellado. Busca una objeción, no la encuentra y, por primera vez en cuarenta años, dice "Siguiente" con miedo. Manny recibe su expediente. La primera hoja es una deuda.
 
-Después aparece el cartel "Fin del capítulo 1" y se puede seguir caminando o volver al menú.
+Después aparece el cartel "Fin del capítulo 1": felicita por haber completado todo lo que había que hacer, resume cómo quedaron los dos y pide estar atento a la continuación de la historia. Se puede seguir caminando o volver al menú.
 
 ## Dependencias
 

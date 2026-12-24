@@ -603,7 +603,7 @@ Líneas nuevas (34). Las etiquetas entre corchetes son una sugerencia: ajustarla
 - [ ] `ev_eficiencia.mp3`
 
 ```text
-[stunned] ... [deadpan] Qué eficiencia. Violenta, pero eficiencia.
+[pleasantly surprised, deadpan] Sellado y sin hacer fila. Qué eficiencia.
 ```
 
 - [ ] `ev_final.mp3`
@@ -766,8 +766,3 @@ Voz: `(falta elegirla)`
 [protective] Ahí se está enfriando mi sello. Que nadie lo toque.
 ```
 
-- [ ] `ti_tostada_quema.mp3`
-
-```text
-[panicked, shouting] ¡Mi tostada de carbón!
-```

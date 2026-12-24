@@ -152,7 +152,13 @@ export async function crearEdificio(scene, renderer) {
     box(.66, .05, 1.3, G.mesa, x + .1, 5.78, z); box(.04, .74, 1.24, caoba, x + .42, 5.39, z); for (const s of [-1, 1]) box(.6, .74, .04, caoba, x + .1, 5.39, z + s * .62); // tapa, frente y costados
     lamina(.72, .13, cartel(.72, .13, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, 'SECRETARÍA', w / 2, h * .55, h * .6, { max: w * .9 })), x + .445, 5.6, z, 'izq');
     for (let i = 0; i < 9; i++) box(.24, .025, .32, G.papel, x + .15, 5.82 + i * .026, z - .38).rotation.y = (i * 1.3) % .6 - .3; // pila por firmar
-    pon(new THREE.CylinderGeometry(.035, .04, .06, 14), G.negro, x + .2, 5.835, z + .4); cano(.006, .16, G.bronce, x + .2, 5.9, z + .4).rotation.z = .5; } // tintero y pluma
+    pon(new THREE.CylinderGeometry(.035, .04, .06, 14), G.negro, x + .2, 5.835, z + .4); } // tintero
+  // pluma de escribir, aparte para que la secretaria la tome (main.js): la punta en el origen y el cañón hacia +y
+  const PLUMA = { largo: .26, tintero: new THREE.Vector3(-6, 5.845, .82) }, pluma = new THREE.Group(), EJE_Y = new THREE.Vector3(0, 1, 0); scene.add(pluma);
+  { sinSombra(pon(new THREE.CylinderGeometry(.004, .0015, PLUMA.largo, 8), G.bronce, 0, PLUMA.largo / 2, 0, pluma));
+    const f = new THREE.Shape(); f.moveTo(0, 0); f.quadraticCurveTo(.032, .06, .012, .17); f.quadraticCurveTo(-.004, .1, 0, 0); // la barba, de un solo lado del cañón
+    sinSombra(pon(new THREE.ShapeGeometry(f, 8), mat('#d9cfbd', { side: THREE.DoubleSide, roughness: .9 }), 0, PLUMA.largo - .17, 0, pluma)); }
+  const plumaEnTintero = () => { pluma.position.copy(PLUMA.tintero); pluma.rotation.set(0, 0, .5); pluma.scale.setScalar(1); }; plumaEnTintero();
   // humo: nubes quietas que la tapan hasta que el vapor de la rejilla las barre
   const nubeHumo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, '#ffffffee'); r.addColorStop(.5, '#ffffff88'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const humo = Array.from({ length: 26 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: nubeHumo, color: '#d2cabb', transparent: true, depthWrite: false })); s.userData = { x: -6.75 + Math.random() * 1.3, y: 5.55 + (i % 6) * .25, z: -.15 + Math.random() * 1.4, f: Math.random() * 6, tam: 1.1 + Math.random() * .7 }; scene.add(s); return s; });
@@ -278,6 +284,7 @@ export async function crearEdificio(scene, renderer) {
   { const x = (VANO.x0 + VANO.x1) / 2; for (const s of [-1, 1]) box(.1, VANO.alto + .1, .14, G.marco, x + s * (VANO.x1 - VANO.x0 + .1) / 2, (VANO.alto + .1) / 2, -3.86); box(VANO.x1 - VANO.x0 + .3, .12, .14, G.marco, x, VANO.alto + .06, -3.86); }
   // la hoja gira sobre la bisagra izquierda; abre hacia la escalera (ángulo positivo) y también hacia el taller, porque es batiente
   const puerta = new THREE.Group(), ancho = VANO.x1 - VANO.x0 - .04; puerta.position.set(VANO.x0 + .02, 0, -4.01); scene.add(puerta);
+  const puertaArriba = new THREE.Group(); scene.add(puertaArriba); // la de arriba de la escalera, que da al pasillo: se arma con el hueco
   // la hoja tiene el ojo de buey roto: el hueco atraviesa la chapa y en el borde de abajo queda un gancho
   const OJO = { y: 1.62, r: .12 };
   { const f = new THREE.Shape([[0, 0], [ancho, 0], [ancho, VANO.alto - .04], [0, VANO.alto - .04]].map(p => new THREE.Vector2(...p))); f.holes.push(new THREE.Path().absarc(ancho / 2, OJO.y, OJO.r, 0, Math.PI * 2, true));
@@ -299,6 +306,11 @@ export async function crearEdificio(scene, renderer) {
     const n = 13, sube = .18, pisada = .2, x0 = 3.95; for (let i = 0; i < n; i++) box(pisada, (i + 1) * sube, 1, mat('#4a4038', { roughness: .8 }), x0 + i * pisada + pisada / 2, (i + 1) * sube / 2, -4.7);
     const largo = Math.hypot(n * pisada, n * sube), a = Math.atan2(n * sube, n * pisada), baranda = cano(.025, largo, G.hierro, x0 + n * pisada / 2, n * sube / 2 + .9, -5.22); baranda.rotation.z = -(Math.PI / 2 - a);
     for (let i = 0; i < n; i += 4) cano(.015, .9, G.hierro, x0 + i * pisada + .1, (i + 1) * sube + .45, -5.22);
+    // arriba, en la pared del fondo, la otra cara de la puerta verde de emergencia del pasillo: por ahí entra Manny. Abre hacia la escalera.
+    const VA = { z: -4.72, ancho: .84, alto: 2.08, y: n * sube }; lamina(VA.ancho, VA.alto, G.negro, xb - .008, VA.y + VA.alto / 2, VA.z, 'der'); // lo oscuro del otro lado
+    for (const s of [-1, 1]) box(.1, VA.alto + .08, .1, G.marco, xb - .05, VA.y + (VA.alto + .08) / 2, VA.z + s * (VA.ancho / 2 + .05)); box(.1, .1, VA.ancho + .2, G.marco, xb - .05, VA.y + VA.alto + .05, VA.z);
+    puertaArriba.position.set(xb - .035, VA.y, VA.z + VA.ancho / 2); box(.04, VA.alto - .02, VA.ancho - .02, chapa('#3d5248', VA.ancho, VA.alto), 0, VA.alto / 2, -VA.ancho / 2, puertaArriba);
+    box(.03, .04, .16, G.bronce, -.035, 1.02, -VA.ancho + .12, puertaArriba); box(.03, .3, .03, G.bronce, -.035, 1.02, -VA.ancho + .2, puertaArriba); // manija y placa
     lamina(1.1, .2, cartel(1.1, .2, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => letra(g, 'MANTENIMIENTO', w / 2, h * .55, h * .55, { max: w * .9 })), (VANO.x0 + VANO.x1) / 2, VANO.alto + .32, -4.125).rotation.y = Math.PI;
     sinSombra(pon(new THREE.SphereGeometry(.07, 14, 10), G.luz, 2.2, 3.4, -5.6)); foco('#ffc27e', 7, 7, 2.2, 3.3, -5.6); foco('#8fe0a0', 2, 4, 5.5, 3.6, -6.2); }
 
@@ -334,7 +346,12 @@ export async function crearEdificio(scene, renderer) {
   const tibia = foco('#ff7a30', 2, 2.6, DUCTO.x, 5.35, DUCTO.z), fuego = foco('#ff7a35', 13, 7, -3.6, 1.35, -.2);
 
   return {
-    papel, enMano,
+    papel, enMano, tintero: PLUMA.tintero,
+    /** La pluma, con la punta en `punta` y el cañón hacia `mano` (se alarga si no llega); sin `punta`, vuelve al tintero. */
+    sostenerPluma(punta, mano) {
+      if (!punta) return plumaEnTintero();
+      const d = mano.clone().sub(punta), l = d.length(); pluma.position.copy(punta); pluma.quaternion.setFromUnitVectors(EJE_Y, d.divideScalar(l || 1)); pluma.scale.setScalar(Math.max(1, (l + .04) / PLUMA.largo));
+    },
     tapar() { parche.visible = true; gota.visible = charco.visible = perdida.visible = false; },
     /** Baja la palanca: tiembla, saltan las tostadas y se cumple cuando caen. `vez` (0 a 2) cambia el salto; la tercera, las dos se van al piso. */
     tostar(vez) {
@@ -393,12 +410,12 @@ export async function crearEdificio(scene, renderer) {
     /** El trapo seco toca el sello al rojo y se prende: fogonazo y humo negro. */
     quemarTrapo() { llamarada = 1; soplar(VALV.x + .44, VALV.y + .1, VALV.z + .1, { n: 6, fuerza: 1.2, tam: .25 }); },
     // ---- paso 8 ----
-    /** Humo de tostada quemada que se cuela por la puerta. */
-    humoPuerta() { soplar((VANO.x0 + VANO.x1) / 2, VANO.alto, -4.2, { n: 5, fuerza: .6, tam: .3 }); },
-    /** Alguien empuja la puerta desde el taller: se abre de golpe hacia la escalera y frena contra lo que haya. */
-    abrirDeGolpe: (hasta = 1.15) => animar(.16, k => { puerta.rotation.y = hasta * k * k; }),
-    /** Después del golpe vuelve batiendo hasta quedar cerrada. */
-    cerrarBatiendo: () => { const a = puerta.rotation.y; return animar(1.8, k => { puerta.rotation.y = a * Math.exp(-k * 4) * Math.cos(k * 16); }).then(() => { puerta.rotation.y = 0; }); },
+    /** La puerta de arriba de la escalera queda abierta, como recién empujada por Manny. */
+    abrirArriba() { puertaArriba.rotation.y = 1.2; },
+    /** Se cierra sola, despacio, y se cumple cuando golpea el marco. */
+    cerrarArriba: () => { const a = puertaArriba.rotation.y; return animar(1.3, k => { puertaArriba.rotation.y = a * (1 - k * k); }); },
+    /** El sello colgado chisporrotea cuando le apoyan el papel: todavía está tibio. */
+    chispaSello() { rojoPuerta = Math.max(rojoPuerta, .5); soplar(VANO.x0 + .02 + ancho / 2, 1.3, -4.3, { n: 3, fuerza: .4, tam: .12 }); },
     /** Qué gotas tocaron el piso en este cuadro, para que suenen. */
     gotas: { agua: false, aceite: false },
 

@@ -81,6 +81,8 @@ export async function cargarPersonaje(ficha, scene) {
       a.play(); de.crossFadeTo(a, .22, false); actual = n;
     },
     duracion: n => acc[n].getClip().duration,
+    /** Se queda quieto en el momento `u` (0 a 1) del gesto `n`, para sostener una postura; el próximo `animar` lo suelta. */
+    posar(n, u) { pj.animar(n); const a = acc[n]; a.paused = true; a.time = u * a.getClip().duration; },
     /** Abre la boca de 0 (cerrada) a 1. */
     boca(n) { for (const m of morph) m[0] = abierta ? 1 : n; if (dientes) dientes.visible = abierta || n > .03; },
     /** posición en el mundo de la mano derecha */
