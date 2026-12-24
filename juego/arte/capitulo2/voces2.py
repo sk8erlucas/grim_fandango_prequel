@@ -1,5 +1,5 @@
 """Voces del capítulo 2. Es lo mismo que arte/voces/voces.py, pero con su propia carpeta y su propio índice, para no mezclarlas con las del capítulo 1:
-toma los mp3 de /voices2, los guarda en voces/, los deja todos al mismo volumen en public/voces/es y anota en voces2.json el texto de cada uno.
+toma los mp3 de /voices2, los guarda en voces/es/, los deja todos al mismo volumen en public/voces/es y anota en voces2.json el texto de cada uno.
 Uso: python voces2.py [línea regrabada...]   (necesita node y ffmpeg)
      python voces2.py --lista                rehace docs/VOCES_2.md, la lista para grabar (solo necesita node)"""
 import json, re, shutil, subprocess, sys
@@ -36,10 +36,11 @@ def lista():
     (raiz/'docs/VOCES_2.md').write_text('\n'.join(s), 'utf8'); print('docs/VOCES_2.md:', len(lineas), 'líneas,', len(al_dia), 'grabadas')
 if '--lista' in sys.argv: lista(); sys.exit()
 
+(aqui/'voces/es').mkdir(parents=True, exist_ok=True)
 nuevas = {f.stem for f in (raiz/'voices2').glob('*.mp3')} | set(sys.argv[1:]); indice = {}
-for f in (raiz/'voices2').glob('*.mp3'): shutil.move(f, aqui/'voces'/f.name)
-nuevas |= {f.stem for f in (aqui/'voces').glob('*.mp3') if f.stem not in indice_viejo}; (destino/'es').mkdir(parents=True, exist_ok=True)
-for f in sorted((aqui/'voces').glob('*.mp3')):
+for f in (raiz/'voices2').glob('*.mp3'): shutil.move(f, aqui/'voces/es'/f.name)
+nuevas |= {f.stem for f in (aqui/'voces/es').glob('*.mp3') if f.stem not in indice_viejo}; (destino/'es').mkdir(parents=True, exist_ok=True)
+for f in sorted((aqui/'voces/es').glob('*.mp3')):
     if f.stem not in lineas: print('SIN LÍNEA en textos.js:', f.name); continue
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf8').stderr
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-af', f"volume={VOLUMEN-float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])}dB,alimiter=limit=.95:level=0", '-b:a', '96k', destino/'es'/f.name], check=True)

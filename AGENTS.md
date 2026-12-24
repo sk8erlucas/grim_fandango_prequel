@@ -49,7 +49,7 @@ En el código y en los archivos, Manny es `evaristo` y Glottis es `tizon`.
   `blender -b --factory-startup -P objetos.py -- ../../.. ../../public/objetos <nombre>`
   Lo que se agrega se anota en `docs/ASSETS_MESHY.md`.
 - **Personajes de Meshy:** `juego/arte/personajes/mallas.py`.
-- **Voces:** el usuario deja los mp3 en `juego/arte/voces/es/` con el id de la línea como nombre. Después, desde `juego/arte/voces/`, se corre `python voces.py`. Una voz se usa solo si su texto en `public/voces/voces.json` coincide con el de `textos.js`: si se cambia una línea, hay que volver a grabarla. Cada línea nueva se agrega a `docs/VOCES.md`, y las que ya están en el juego se marcan con `[x]`.
+- **Voces:** el usuario deja los mp3 en `juego/arte/voces/es/` con el id de la línea como nombre. Después, desde `juego/arte/voces/`, se corre `python voces.py`. Las de los capítulos 2 a 4 van en `juego/arte/capituloN/voces/es/` y se procesan con `python vocesN.py` desde `juego/arte/capituloN/`. Una voz se usa solo si su texto en `public/voces/voces.json` coincide con el de `textos.js`: si se cambia una línea, hay que volver a grabarla. Cada línea nueva se agrega a `docs/VOCES.md`, y las que ya están en el juego se marcan con `[x]`.
 - **Íconos del inventario:** `public/inventario/<id>.webp`, de 600 × 800 y con fondo transparente. Los originales van en `juego/arte/imagenes/`.
 - **Retratos de los subtítulos:** `public/retratos/<quien>.webp`, y el personaje se agrega a `RETRATOS` en `dialogos.js`.
 - **Videos:** el guion de producción está en `docs/GUION_VIDEOS.md`. Los clips, voces y música del usuario van en `juego/arte/videos/{clips,voces,musica}/` y se arman con `python sonido.py <video>` desde `juego/arte/videos/`.

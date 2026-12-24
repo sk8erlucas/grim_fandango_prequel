@@ -17,13 +17,13 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Apertura
 
-- [ ] `c2_ma_inicio.mp3`
+- [x] `c2_ma_inicio.mp3`
 
 ```text
 [deadpan] Un año de fila para conseguir este escritorio. La fila tenía mejor vista.
 ```
 
-- [ ] `c2_ma_que_vendo.mp3`
+- [x] `c2_ma_que_vendo.mp3`
 
 ```text
 [deadpan] ¿Y qué puedo vender?
@@ -31,55 +31,55 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 1. una venta para siempre
 
-- [ ] `c2_ma_cajon.mp3`
+- [x] `c2_ma_cajon.mp3`
 
 ```text
 [deadpan] Un bastón, unos zapatos gastados y folletos. Con esto, la eternidad se va a hacer larga.
 ```
 
-- [ ] `c2_ma_cajon_vacio.mp3`
+- [x] `c2_ma_cajon_vacio.mp3`
 
 ```text
 [deadpan] Ya saqué todo. El cajón quedó más liviano que mis comisiones.
 ```
 
-- [ ] `c2_ma_ficha.mp3`
+- [x] `c2_ma_ficha.mp3`
 
 ```text
 [deadpan] «Tacio Ahorra. Murió en la escalera, a oscuras, para no encender la luz». Un hombre de principios. Y de finales.
 ```
 
-- [ ] `c2_ma_sin_mercaderia.mp3`
+- [x] `c2_ma_sin_mercaderia.mp3`
 
 ```text
 [deadpan] Antes de atenderlo tendría que ver qué tengo para vender.
 ```
 
-- [ ] `c2_ma_hola_tacio.mp3`
+- [x] `c2_ma_hola_tacio.mp3`
 
 ```text
 [deadpan] Buenas noches. ¿Un bastón para el viaje?
 ```
 
-- [ ] `c2_ma_que_busca.mp3`
+- [x] `c2_ma_que_busca.mp3`
 
 ```text
 [deadpan] Olvide el folleto. ¿Usted qué busca, don Tacio?
 ```
 
-- [ ] `c2_ma_pudrio.mp3`
+- [x] `c2_ma_pudrio.mp3`
 
 ```text
 [deadpan] Usted también se pudrió, y mírese.
 ```
 
-- [ ] `c2_ma_no_escucho.mp3`
+- [x] `c2_ma_no_escucho.mp3`
 
 ```text
 [deadpan] No lo estoy leyendo bien. Quizás su ficha lo lea mejor que yo.
 ```
 
-- [ ] `c2_ma_lista.mp3`
+- [x] `c2_ma_lista.mp3`
 
 ```text
 [deadpan] Domino no vende: elige. Dicen que guarda una lista de clientes de primera en su oficina. Me gustaría leerla.
@@ -87,7 +87,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 2. ascenso a triciclo
 
-- [ ] `c2_ma_apagon.mp3`
+- [x] `c2_ma_apagon.mp3`
 
 ```text
 [deadpan] Se cortó la luz y Domino salió corriendo. Hasta hoy pensaba que brillaba solo.
@@ -95,43 +95,43 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 3. la exención
 
-- [ ] `c2_ma_puerta_domino.mp3`
+- [x] `c2_ma_puerta_domino.mp3`
 
 ```text
 [deadpan] La oficina de Domino. Con él cerca, no llego ni a la alfombra.
 ```
 
-- [ ] `c2_ma_cafe.mp3`
+- [x] `c2_ma_cafe.mp3`
 
 ```text
 [deadpan] La Última Gota. Domino está al fondo, con dos señores que no parecen turistas.
 ```
 
-- [ ] `c2_ma_plan.mp3`
+- [x] `c2_ma_plan.mp3`
 
 ```text
 [deadpan] Si Domino tuviera que salir corriendo... Necesito algo que pique. Que pique en el alma.
 ```
 
-- [ ] `c2_ma_hola_remedios.mp3`
+- [x] `c2_ma_hola_remedios.mp3`
 
 ```text
 [deadpan] Buenas noches. ¿Qué tiene fuerte?
 ```
 
-- [ ] `c2_ma_quiero.mp3`
+- [x] `c2_ma_quiero.mp3`
 
 ```text
 [deadpan] Póngame un poco.
 ```
 
-- [ ] `c2_ma_muerto.mp3`
+- [x] `c2_ma_muerto.mp3`
 
 ```text
 [deadpan] Ya estoy muerto.
 ```
 
-- [ ] `c2_ma_firma.mp3`
+- [x] `c2_ma_firma.mp3`
 
 ```text
 [deadpan] Listo. Le dejo también un folleto, por si algún cliente quiere irse lejos.
@@ -139,31 +139,31 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 4. la taza correcta
 
-- [ ] `c2_ma_tazas.mp3`
+- [x] `c2_ma_tazas.mp3`
 
 ```text
 [deadpan] Tres tazas iguales, listas para la mesa del fondo. Una es la de Domino.
 ```
 
-- [ ] `c2_ma_comanda.mp3`
+- [x] `c2_ma_comanda.mp3`
 
 ```text
 [deadpan] «Uno con leche, uno doble, uno solo». En ese orden están en la barra.
 ```
 
-- [ ] `c2_ma_escuchar.mp3`
+- [x] `c2_ma_escuchar.mp3`
 
 ```text
 [deadpan] Hablan bajo. Yo oigo bajo.
 ```
 
-- [ ] `c2_ma_taza_no.mp3`
+- [x] `c2_ma_taza_no.mp3`
 
 ```text
 [deadpan] No sé cuál es la suya. Si pruebo al azar, alguien va a pasarla mal. O peor: no va a ser él.
 ```
 
-- [ ] `c2_ma_error.mp3`
+- [x] `c2_ma_error.mp3`
 
 ```text
 [deadpan] Ni una lágrima. Hay que ser muy muerto para eso. Me equivoqué de taza.
@@ -171,7 +171,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 7. el orden del ritmo
 
-- [ ] `c2_ma_libre.mp3`
+- [x] `c2_ma_libre.mp3`
 
 ```text
 [deadpan] Un trueno desde abajo y tres cafés sobre un traje. Este edificio, a veces, me quiere. Y la oficina de Domino quedó sola.
@@ -179,61 +179,61 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 8. tres retratos
 
-- [ ] `c2_ma_despacho.mp3`
+- [x] `c2_ma_despacho.mp3`
 
 ```text
 [deadpan] Alfombra, sillón y tres retratos de la misma persona. Hay altares más modestos.
 ```
 
-- [ ] `c2_ma_retrato1.mp3`
+- [x] `c2_ma_retrato1.mp3`
 
 ```text
 [deadpan] Domino joven, sonriendo.
 ```
 
-- [ ] `c2_ma_retrato2.mp3`
+- [x] `c2_ma_retrato2.mp3`
 
 ```text
 [deadpan] Domino maduro, sonriendo más.
 ```
 
-- [ ] `c2_ma_retrato3.mp3`
+- [x] `c2_ma_retrato3.mp3`
 
 ```text
 [deadpan] Este está torcido. Domino no deja torcido ni un pelo.
 ```
 
-- [ ] `c2_ma_nota.mp3`
+- [x] `c2_ma_nota.mp3`
 
 ```text
 [deadpan] «Combinación: mis tres mejores días. Como si pudiera olvidarlos». Los recuerda la pizarra del pasillo.
 ```
 
-- [ ] `c2_ma_pizarra.mp3`
+- [x] `c2_ma_pizarra.mp3`
 
 ```text
 [deadpan] Las ventas de Domino, día por día. Las mías no están: arruinaban el dibujo.
 ```
 
-- [ ] `c2_ma_caja.mp3`
+- [x] `c2_ma_caja.mp3`
 
 ```text
 [deadpan] Una caja fuerte de tres números. Al fin, una cuenta que me interesa.
 ```
 
-- [ ] `c2_ma_caja_mal.mp3`
+- [x] `c2_ma_caja_mal.mp3`
 
 ```text
 [deadpan] Nada. ¿Qué tres días elegiría un hombre como él?
 ```
 
-- [ ] `c2_ma_caja_orden.mp3`
+- [x] `c2_ma_caja_orden.mp3`
 
 ```text
 [deadpan] Los números están, pero no abre. Domino es vanidoso, pero ordenado: la semana va de lunes a viernes.
 ```
 
-- [ ] `c2_ma_caja_abre.mp3`
+- [x] `c2_ma_caja_abre.mp3`
 
 ```text
 [deadpan] Martes, jueves y viernes. La vanidad es la peor cerradura.
@@ -241,61 +241,61 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 9. copia fiel
 
-- [ ] `c2_ma_lista_ver.mp3`
+- [x] `c2_ma_lista_ver.mp3`
 
 ```text
 [deadpan] La lista. Si me la llevo, lo va a notar. Tengo que copiarla.
 ```
 
-- [ ] `c2_ma_papelera.mp3`
+- [x] `c2_ma_papelera.mp3`
 
 ```text
 [deadpan] Papel carbón, casi sin uso. Domino no repite nada que no sea su nombre.
 ```
 
-- [ ] `c2_ma_papelera_vacia.mp3`
+- [x] `c2_ma_papelera_vacia.mp3`
 
 ```text
 [deadpan] Borradores de discursos. Todos empiezan con «Yo».
 ```
 
-- [ ] `c2_ma_falta_papel.mp3`
+- [x] `c2_ma_falta_papel.mp3`
 
 ```text
 [deadpan] Con carbón solo voy a ensuciar la alfombra. Falta un papel donde copiar.
 ```
 
-- [ ] `c2_ma_falta_carbon.mp3`
+- [x] `c2_ma_falta_carbon.mp3`
 
 ```text
 [deadpan] Tengo el papel. Falta algo que pase la tinta de uno a otro.
 ```
 
-- [ ] `c2_ma_falta_peso.mp3`
+- [x] `c2_ma_falta_peso.mp3`
 
 ```text
 [deadpan] Lista, carbón y folleto. Ahora algo redondo, para apretar parejo.
 ```
 
-- [ ] `c2_ma_copia.mp3`
+- [x] `c2_ma_copia.mp3`
 
 ```text
 [deadpan] Primera vez que este bastón le sirve a alguien.
 ```
 
-- [ ] `c2_ma_iniciales.mp3`
+- [x] `c2_ma_iniciales.mp3`
 
 ```text
 [deadpan] Almas ejemplares, todas con derecho a primera clase. Y al lado de varias, dos letras a mano: «H. L.».
 ```
 
-- [ ] `c2_ma_sospecha.mp3`
+- [x] `c2_ma_sospecha.mp3`
 
 ```text
 [deadpan] Ninguna tiene boleto emitido. O Domino vende peor de lo que dice, o vende otra cosa.
 ```
 
-- [ ] `c2_ma_lista_lista.mp3`
+- [x] `c2_ma_lista_lista.mp3`
 
 ```text
 [deadpan] Ya tengo la copia. La lista queda como estaba: esperando.
@@ -303,31 +303,31 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 11. mercadería sin riesgo
 
-- [ ] `c2_ma_esconder.mp3`
+- [x] `c2_ma_esconder.mp3`
 
 ```text
 [deadpan] (Tengo un segundo para esconder la copia.)
 ```
 
-- [ ] `c2_ma_zapatos.mp3`
+- [x] `c2_ma_zapatos.mp3`
 
 ```text
 [deadpan] Son un modelo muy usado. Digo, muy popular.
 ```
 
-- [ ] `c2_ma_bajar.mp3`
+- [x] `c2_ma_bajar.mp3`
 
 ```text
 [deadpan] Don Tacio espera abajo, en el muelle de carga, y el ascensor sigue sin luz. Queda el montacargas.
 ```
 
-- [ ] `c2_ma_montacargas_antes.mp3`
+- [x] `c2_ma_montacargas_antes.mp3`
 
 ```text
 [deadpan] El montacargas. Todavía no tengo nada que bajar, salvo el ánimo.
 ```
 
-- [ ] `c2_ma_montacargas_espera.mp3`
+- [x] `c2_ma_montacargas_espera.mp3`
 
 ```text
 [deadpan] Está abajo, y alguien lo está cargando. Se oye hasta acá.
@@ -335,49 +335,49 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 12. el cruce
 
-- [ ] `c2_ma_oscuro.mp3`
+- [x] `c2_ma_oscuro.mp3`
 
 ```text
 [deadpan] Sin luz. Perfecto. Así no me veo entrar.
 ```
 
-- [ ] `c2_ma_noches.mp3`
+- [x] `c2_ma_noches.mp3`
 
 ```text
 [deadpan] ... Buenas noches.
 ```
 
-- [ ] `c2_ma_resfriado.mp3`
+- [x] `c2_ma_resfriado.mp3`
 
 ```text
 [deadpan] Qué resfriado. Eso se cura con té.
 ```
 
-- [ ] `c2_ma_permiso.mp3`
+- [x] `c2_ma_permiso.mp3`
 
 ```text
 [deadpan] Permiso, creo que esto es mío.
 ```
 
-- [ ] `c2_ma_salida.mp3`
+- [x] `c2_ma_salida.mp3`
 
 ```text
 [deadpan] Gente callada. Así da gusto.
 ```
 
-- [ ] `c2_ma_acero.mp3`
+- [x] `c2_ma_acero.mp3`
 
 ```text
 [deadpan] Es... un bastón de acero. Edición limitada.
 ```
 
-- [ ] `c2_ma_nosotros.mp3`
+- [x] `c2_ma_nosotros.mp3`
 
 ```text
 [deadpan] Más que nosotros.
 ```
 
-- [ ] `c2_ma_primera.mp3`
+- [x] `c2_ma_primera.mp3`
 
 ```text
 [deadpan] Mi primera venta. Alguien tendría que tocar una campana.
@@ -385,61 +385,61 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Varios
 
-- [ ] `c2_ma_no.mp3`
+- [x] `c2_ma_no.mp3`
 
 ```text
 [deadpan] No. Y eso que vendo zapatos usados.
 ```
 
-- [ ] `c2_ma_mesa_no.mp3`
+- [x] `c2_ma_mesa_no.mp3`
 
 ```text
 [deadpan] Desde la barra los escucho mejor de lo que creen.
 ```
 
-- [ ] `c2_ma_mesa_despues.mp3`
+- [x] `c2_ma_mesa_despues.mp3`
 
 ```text
 [deadpan] Los dos del fondo no se movieron. Uno habla y el otro toma nota sin papel.
 ```
 
-- [ ] `c2_ma_cafetera.mp3`
+- [x] `c2_ma_cafetera.mp3`
 
 ```text
 [deadpan] La máquina de café. Al lado de mi escritorio, para que nadie se pierda el ruido.
 ```
 
-- [ ] `c2_ma_cafetera_muerta.mp3`
+- [x] `c2_ma_cafetera_muerta.mp3`
 
 ```text
 [deadpan] Sin luz no hay café. Con luz, tampoco era café.
 ```
 
-- [ ] `c2_ma_campana.mp3`
+- [x] `c2_ma_campana.mp3`
 
 ```text
 [deadpan] La campana de las ventas. La mía tiene telarañas de fábrica.
 ```
 
-- [ ] `c2_ma_credencial.mp3`
+- [x] `c2_ma_credencial.mp3`
 
 ```text
 [deadpan] Mi credencial. «Agente de viajes. Difunto, categoría C». La foto me favorece: salí borroso.
 ```
 
-- [ ] `c2_ma_gramola.mp3`
+- [x] `c2_ma_gramola.mp3`
 
 ```text
 [deadpan] Un disco de jazz tan gastado que ya improvisa solo.
 ```
 
-- [ ] `c2_ma_callejon.mp3`
+- [x] `c2_ma_callejon.mp3`
 
 ```text
 [deadpan] El callejón. Huele a lluvia y a secretos mal guardados.
 ```
 
-- [ ] `c2_ma_salir_despacho.mp3`
+- [x] `c2_ma_salir_despacho.mp3`
 
 ```text
 [deadpan] Primero la lista. No entré hasta acá por los retratos.
@@ -453,79 +453,79 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 2. ascenso a triciclo
 
-- [ ] `c2_gl_ascenso.mp3`
+- [x] `c2_gl_ascenso.mp3`
 
 ```text
 [excited] ¡Chofer de Carga! ¡Y me dieron un triciclo! Es casi un auto. Le faltan una rueda, el motor, el techo y el auto.
 ```
 
-- [ ] `c2_gl_limusina.mp3`
+- [x] `c2_gl_limusina.mp3`
 
 ```text
 [excited] La limusina del jefe. ¡Qué motor debe de tener ahí adentro! Si la levanto, llego a tocarlo. Digo, a revisarlo.
 ```
 
-- [ ] `c2_gl_boton.mp3`
+- [x] `c2_gl_boton.mp3`
 
 ```text
 [excited] Sube dos centímetros y se cansa. Le falta fuerza. O desayuno.
 ```
 
-- [ ] `c2_gl_cartel.mp3`
+- [x] `c2_gl_cartel.mp3`
 
 ```text
 [excited] «Prohibido mover el elevador a pedal». Si está prohibido, es porque funciona.
 ```
 
-- [ ] `c2_gl_correa.mp3`
+- [x] `c2_gl_correa.mp3`
 
 ```text
 [excited] La correa del ventilador. Total, acá el aire no se mueve ni con permiso.
 ```
 
-- [ ] `c2_gl_ventilador.mp3`
+- [x] `c2_gl_ventilador.mp3`
 
 ```text
 [excited] Sin correa no gira. Descansa, ventilador.
 ```
 
-- [ ] `c2_gl_empujar.mp3`
+- [x] `c2_gl_empujar.mp3`
 
 ```text
 [excited] Arriba de los rodillos. ¡Ya no va a ningún lado, pero va rapidísimo!
 ```
 
-- [ ] `c2_gl_pedalear_solo.mp3`
+- [x] `c2_gl_pedalear_solo.mp3`
 
 ```text
 [excited] Pedaleo y pedaleo, y el elevador ni se entera. Hay que unirlos con algo.
 ```
 
-- [ ] `c2_gl_tambor.mp3`
+- [x] `c2_gl_tambor.mp3`
 
 ```text
 [excited] El tambor del elevador. Si algo lo hiciera girar con ganas, subiría lo que fuera.
 ```
 
-- [ ] `c2_gl_tambor_antes.mp3`
+- [x] `c2_gl_tambor_antes.mp3`
 
 ```text
 [excited] ¿Y el otro extremo de la correa? Primero necesito algo que gire.
 ```
 
-- [ ] `c2_gl_unido.mp3`
+- [x] `c2_gl_unido.mp3`
 
 ```text
 [excited] Triciclo, correa, tambor. ¡Es lo más lindo que hice desde que me hicieron!
 ```
 
-- [ ] `c2_gl_pedalear.mp3`
+- [x] `c2_gl_pedalear.mp3`
 
 ```text
 [excited] ¡Arriba, preciosa! ¡Uno, dos, uno, dos!
 ```
 
-- [ ] `c2_gl_arriba.mp3`
+- [x] `c2_gl_arriba.mp3`
 
 ```text
 [excited] ¡Voló! Y se fue un poquito la luz. Debe de ser la emoción.
@@ -533,55 +533,55 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 5. el carburador
 
-- [ ] `c2_gl_llave.mp3`
+- [x] `c2_gl_llave.mp3`
 
 ```text
 [excited] ¡Ay! ¡Gracias! Llueven herramientas. Qué barrio.
 ```
 
-- [ ] `c2_gl_llave2.mp3`
+- [x] `c2_gl_llave2.mp3`
 
 ```text
 [excited] Una llave de bronce, chatita en la punta. ¡El destornillador perfecto!
 ```
 
-- [ ] `c2_gl_motor.mp3`
+- [x] `c2_gl_motor.mp3`
 
 ```text
 [excited] Hola, motor. Soy Glottis. Vamos a ser muy amigos.
 ```
 
-- [ ] `c2_gl_tornillo_mano.mp3`
+- [x] `c2_gl_tornillo_mano.mp3`
 
 ```text
 [excited] Está más apretado que mi traje. Con la mano no sale.
 ```
 
-- [ ] `c2_gl_tornillo1.mp3`
+- [x] `c2_gl_tornillo1.mp3`
 
 ```text
 [excited] Salió uno. Ahora se siente solo: quiere que siga el de enfrente.
 ```
 
-- [ ] `c2_gl_tornillo2.mp3`
+- [x] `c2_gl_tornillo2.mp3`
 
 ```text
 [excited] ¡Eso! De a parejas, como en los bailes.
 ```
 
-- [ ] `c2_gl_tornillo_mal.mp3`
+- [x] `c2_gl_tornillo_mal.mp3`
 
 ```text
 [excited] ¡Se torció y se trabó! Hay que ajustarlos y empezar de nuevo. Al vecino no, al de enfrente.
 ```
 
-- [ ] `c2_gl_carburador.mp3`
+- [x] `c2_gl_carburador.mp3`
 
 ```text
 [excited] ¡Un carburador de verdad! Este me lo guardo para algo mío. Algún día.
 ```
 
-- [ ] `c2_gl_hueco.mp3`
+- [x] `c2_gl_hueco.mp3`
 
 ```text
 [excited] Quedó un agujero redondo, del tamaño de una buena idea.
@@ -589,79 +589,79 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 6. café de alto octanaje
 
-- [ ] `c2_gl_estante.mp3`
+- [x] `c2_gl_estante.mp3`
 
 ```text
 [excited] Latas, libros de motores y una cafetera que nadie quiso.
 ```
 
-- [ ] `c2_gl_cafetera.mp3`
+- [x] `c2_gl_cafetera.mp3`
 
 ```text
 [excited] Me la llevo. Tiene caldera, válvula y pico. ¡Es un motor con modales!
 ```
 
-- [ ] `c2_gl_estante_vacio.mp3`
+- [x] `c2_gl_estante_vacio.mp3`
 
 ```text
 [excited] Aceite viejo y agua. El aceite le da sueño al motor, y el agua lo ofende.
 ```
 
-- [ ] `c2_gl_banco.mp3`
+- [x] `c2_gl_banco.mp3`
 
 ```text
 [excited] Una lata con embudo y un trapo con historia. Los dos conmigo.
 ```
 
-- [ ] `c2_gl_banco_vacio.mp3`
+- [x] `c2_gl_banco_vacio.mp3`
 
 ```text
 [excited] Me llevé lo bueno. Quedan los martillos, pero a los motores no se les pega.
 ```
 
-- [ ] `c2_gl_cano_antes.mp3`
+- [x] `c2_gl_cano_antes.mp3`
 
 ```text
 [excited] El caño de la cafetería. Los domingos huele a medialuna.
 ```
 
-- [ ] `c2_gl_cano.mp3`
+- [x] `c2_gl_cano.mp3`
 
 ```text
 [excited] Gotea café con algo que me hace llorar un ojo. ¡Esto no se tira!
 ```
 
-- [ ] `c2_gl_cano_mano.mp3`
+- [x] `c2_gl_cano_mano.mp3`
 
 ```text
 [excited] Me quema los dedos y me da ideas. Necesito dónde juntarlo.
 ```
 
-- [ ] `c2_gl_llena.mp3`
+- [x] `c2_gl_llena.mp3`
 
 ```text
 [excited] Huele a desvelo y a venganza. ¡Perfecto!
 ```
 
-- [ ] `c2_gl_cafetera_puesta.mp3`
+- [x] `c2_gl_cafetera_puesta.mp3`
 
 ```text
 [excited] Entró justito. Que nadie pregunte por qué.
 ```
 
-- [ ] `c2_gl_tanque.mp3`
+- [x] `c2_gl_tanque.mp3`
 
 ```text
 [excited] El tanque. Vacío, y con cara de lunes.
 ```
 
-- [ ] `c2_gl_cargado.mp3`
+- [x] `c2_gl_cargado.mp3`
 
 ```text
 [excited] Tomó todo de un trago. ¡Abrió los faros!
 ```
 
-- [ ] `c2_gl_tanque_lleno.mp3`
+- [x] `c2_gl_tanque_lleno.mp3`
 
 ```text
 [excited] Está servido. Doble, sin azúcar.
@@ -669,31 +669,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 7. el orden del ritmo
 
-- [ ] `c2_gl_placa_sucia.mp3`
+- [x] `c2_gl_placa_sucia.mp3`
 
 ```text
 [excited] La placa tiene más grasa que letras.
 ```
 
-- [ ] `c2_gl_placa.mp3`
+- [x] `c2_gl_placa.mp3`
 
 ```text
 [excited] Uno, tres, cuatro, dos. ¡Es una canción! Siempre es una canción.
 ```
 
-- [ ] `c2_gl_cables_antes.mp3`
+- [x] `c2_gl_cables_antes.mp3`
 
 ```text
 [excited] Los cables están sueltos. Pero sin algo que quemar, la chispa se aburre.
 ```
 
-- [ ] `c2_gl_cables_mal.mp3`
+- [x] `c2_gl_cables_mal.mp3`
 
 ```text
 [excited] Tosió. Ese no era el orden. A ver, cómo iba la canción...
 ```
 
-- [ ] `c2_gl_ruge.mp3`
+- [x] `c2_gl_ruge.mp3`
 
 ```text
 [excited] ¡CANTA! ¡Canta como un trueno con hambre!
@@ -701,61 +701,61 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 10. un faro, por favor
 
-- [ ] `c2_gl_faro.mp3`
+- [x] `c2_gl_faro.mp3`
 
 ```text
 [excited] Le falta la bombilla de un faro. Así va a mirar con un solo ojo.
 ```
 
-- [ ] `c2_gl_faro_sin.mp3`
+- [x] `c2_gl_faro_sin.mp3`
 
 ```text
 [excited] ¿De dónde saco una bombilla? Tiene que ser de las que brillan en serio.
 ```
 
-- [ ] `c2_gl_linterna.mp3`
+- [x] `c2_gl_linterna.mp3`
 
 ```text
 [excited] Con esta linterna no se ve ni la linterna.
 ```
 
-- [ ] `c2_gl_bombilla_quema.mp3`
+- [x] `c2_gl_bombilla_quema.mp3`
 
 ```text
 [excited] ¡Ay! ¡Quema! Es de las buenas. Con la mano pelada, no.
 ```
 
-- [ ] `c2_gl_bombilla.mp3`
+- [x] `c2_gl_bombilla.mp3`
 
 ```text
 [excited] Con el trapo sale sin protestar. El montacargas queda a oscuras, pero total, sube y baja: no hay cómo perderse.
 ```
 
-- [ ] `c2_gl_bombilla_no.mp3`
+- [x] `c2_gl_bombilla_no.mp3`
 
 ```text
 [excited] Esa bombilla da una luz preciosa. Por ahora, que siga ahí.
 ```
 
-- [ ] `c2_gl_faro_puesto.mp3`
+- [x] `c2_gl_faro_puesto.mp3`
 
 ```text
 [excited] ¡Mira con los dos ojos! Anda, preciosa. Que te vean.
 ```
 
-- [ ] `c2_gl_subir.mp3`
+- [x] `c2_gl_subir.mp3`
 
 ```text
 [excited] Guardo el carburador y mis herramientas en el depósito. Arriba, por el montacargas.
 ```
 
-- [ ] `c2_gl_montacargas.mp3`
+- [x] `c2_gl_montacargas.mp3`
 
 ```text
 [excited] El montacargas. Sube, baja y no pregunta.
 ```
 
-- [ ] `c2_gl_espera.mp3`
+- [x] `c2_gl_espera.mp3`
 
 ```text
 [excited] Todavía tengo cosas que acomodar. Lo dejo cargado y espero un rato.
@@ -763,31 +763,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 12. el cruce
 
-- [ ] `c2_gl_mm1.mp3`
+- [x] `c2_gl_mm1.mp3`
 
 ```text
 [excited] Mmm-hmm.
 ```
 
-- [ ] `c2_gl_mm2.mp3`
+- [x] `c2_gl_mm2.mp3`
 
 ```text
 [excited] Mmm.
 ```
 
-- [ ] `c2_gl_mm3.mp3`
+- [x] `c2_gl_mm3.mp3`
 
 ```text
 [excited] Mmm-hm.
 ```
 
-- [ ] `c2_gl_baston.mp3`
+- [x] `c2_gl_baston.mp3`
 
 ```text
 [excited] ¿Y mi llave inglesa? Tengo un... palito con curva.
 ```
 
-- [ ] `c2_gl_marchas.mp3`
+- [x] `c2_gl_marchas.mp3`
 
 ```text
 [excited] Primera... segunda... ¡Tiene más marchas que mi jefe!
@@ -795,19 +795,19 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Varios
 
-- [ ] `c2_gl_no.mp3`
+- [x] `c2_gl_no.mp3`
 
 ```text
 [excited] Lo pensé con toda la cabeza, y no.
 ```
 
-- [ ] `c2_gl_porton.mp3`
+- [x] `c2_gl_porton.mp3`
 
 ```text
 [excited] El portón. Afuera hay calles enteras sin estrenar.
 ```
 
-- [ ] `c2_gl_triciclo.mp3`
+- [x] `c2_gl_triciclo.mp3`
 
 ```text
 [excited] Tres ruedas y mucha voluntad.
