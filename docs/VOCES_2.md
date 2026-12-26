@@ -1015,25 +1015,25 @@ Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.
 
 ### 3. la exención
 
-- [ ] `c2_re_pimienta.mp3`
+- [x] `c2_re_pimienta.mp3`
 
 ```text
 [dry] Pimienta fantasma. Pica antes de probarla y después de olvidarla.
 ```
 
-- [ ] `c2_re_exencion.mp3`
+- [x] `c2_re_exencion.mp3`
 
 ```text
 [dry] Hay que firmar una exención. Si se muere, no es culpa de la casa.
 ```
 
-- [ ] `c2_re_probar.mp3`
+- [x] `c2_re_probar.mp3`
 
 ```text
 [dry] Eso dicen todos. ¿Lo puede probar?
 ```
 
-- [ ] `c2_re_flaco.mp3`
+- [x] `c2_re_flaco.mp3`
 
 ```text
 [dry] ¿La cara? Podría ser flaco, nada más.

@@ -72,8 +72,10 @@ function moverNpc(k, dt) {
   const q = npc[k]; if (!q.sala) return; const p = q.pj.obj.position, r = q.ruta; let clip = q.clip;
   if (r) { const [x, z] = r.pasos[0], dx = x - p.x, dz = z - p.z, f = Math.hypot(dx, dz); if (f < .05) { r.pasos.shift(); if (!r.pasos.length) { q.ruta = null; if (r.rumbo !== undefined) q.meta = r.rumbo; r.listo(); } } else { const d = girar(q, Math.atan2(dx, dz), dt, 9), v = Math.min(f, q.pj.vel[r.corre ? 'run' : 'walk'] * (r.corre ? .8 : .8) * Math.max(.1, Math.cos(d)) * dt); p.x += dx / f * v; p.z += dz / f * v; } clip = r.corre ? 'run' : 'walk'; q.meta = undefined; }
   else if (q.meta !== undefined && Math.abs(girar(q, q.meta, dt, 6)) < .01) q.meta = undefined;
-  if (!r && hablante() === k && q.clip !== 'toser') clip = q.habla; q.pj.animar(q.gesto ?? clip); q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt);
+  if (!r && hablante() === k && q.clip !== 'toser') clip = q.habla; q.pj.animar(q.gesto ?? clip); q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); if (k === 'tacio' && clip.startsWith('sentado') && !q.gesto) sentadoTacio(q, clip !== 'sentado');
 }
+/** Don Tacio sentado: las manos en las rodillas y un vaivén de respiración. Cuando habla, la derecha queda libre para gesticular. */
+const rodilla = new THREE.Vector3(), cadera = new THREE.Vector3(); function sentadoTacio(q, habla) { const o = q.pj.obj, t = performance.now() / 1000, r = o.rotation.y, f = [Math.sin(r), Math.cos(r)]; acomodar(q.pj, { inclina: -.32 + .02 * Math.sin(t * 1.7), manos: ['L', 'R'].map((s, i) => { if (habla && i) return null; o.getObjectByName('thigh' + s).getWorldPosition(cadera); o.getObjectByName('shin' + s).getWorldPosition(rodilla); return cadera.lerp(rodilla, .7).clone().add(new THREE.Vector3(0, .07 + .008 * Math.sin(t * 1.7 + i), 0)); }) }); }
 async function gestoNpc(k, clip, seg) { npc[k].gesto = clip; await espera(seg ?? npc[k].pj.duracion(clip)); npc[k].gesto = null; }
 
 // ---- dónde está cada uno según el estado (al cargar y al terminar cada escena) ----
@@ -182,7 +184,7 @@ function pedalear() {
   if (estado.limusinaArriba) return mirar('c2_gl_triciclo');
   return enEscena(async () => {
     postura = montado; plano('pedal'); esc.pedalear(1); sonar('empujar'); await espera(1.2); if (!estado.correaPuesta) { await espera(.8); esc.pedalear(0); bajarse(); plano(null); return decir('c2_gl_pedalear_solo'); }
-    const g = decir('c2_gl_pedalear'); esc.pedalear(1.8); await espera(1.4); plano('elevador'); sonar('elevador'); await esc.subir(3.2); sonar('clank'); esc.pedalear(0); await g; await esc.abrirMotor(); estado.limusinaArriba = true; bajarse(); plano(null); await decir('c2_gl_arriba');
+    const g = decir('c2_gl_pedalear'); esc.pedalear(1.8); await espera(1.4); plano('elevador'); sonar('elevador'); esc.titilar(3); await esc.subir(3.2); sonar('clank'); esc.pedalear(0); await g; await esc.abrirMotor(); estado.limusinaArriba = true; bajarse(); plano(null); await decir('c2_gl_arriba');
     // arriba salta el fusible y Domino muda la reunión
     await telon(true); poner(quienes.evaristo, 'oficinas', -.9, .75, 1.5); parar('domino', 'oficinas', 2.35, -.9, 0); estado.limusinaArriba = false; esc.aplicar({ ...estado, limusinaArriba: false }); plano('cafetera', true); await telon(false); await espera(.5); sonar('apagon'); esc.E.testigo.visible = false; await esc.apagon(); await espera(.4); sonar('puerta'); plano('pasillo', true); await andar('domino', [[2.1, .3]], { rumbo: -.6 }); await decir('c2_do_apagon'); await andar('domino', [[4.3, .2], [4.35, -.9]], { corre: true }); sonar('puerta');
     estado.limusinaArriba = true; activo = 'evaristo'; colocar(); plano(null); await decir('c2_ma_apagon');

@@ -63,7 +63,7 @@ function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[
 addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || saliendo) return; elegir();
   if (b.id === 'idioma') { elegirIdioma(tr('en', 'es')); return location.reload(); } if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos(); if (b.id === 'depurar') return depurar();
-  if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
+  if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) { if (b.closest('#capitulos') && !empezarDeCero(b.dataset.ir)) return; location.href = b.dataset.ir; }
 });
 const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = tr(`· M: música ${si ? 'sí' : 'no'}`, `· M: music ${si ? 'on' : 'off'}`); }, .85, 'musica_menu');
 
@@ -73,6 +73,13 @@ function depurar() {
   const c = prompt(tr('Contraseña:', 'Password:')); if (c === null) return;
   if (c.trim() !== 'grimfa') return alert(tr('Contraseña incorrecta.', 'Wrong password.'));
   activarCompleto(true); alert(tr('Juego completo habilitado: del capítulo 1 se pasa al 2, y así hasta el final.', 'Full game enabled: chapter 1 leads to chapter 2, and so on to the end.')); location.reload();
+}
+
+/** Elegir un capítulo lo empieza desde el principio. Si tenía una partida guardada, primero avisa que se borra. */
+function empezarDeCero(url) {
+  const clave = url.match(/capitulo(\d)/)?.[0]; let hay = false; try { hay = !!JSON.parse(localStorage.getItem(clave))?.estado?.empezado; } catch { /* partida rota */ }
+  if (hay && !confirm(tr('Este capítulo tiene una partida guardada. Si lo empiezas de nuevo, se borra. ¿Seguir?', 'This chapter has a saved game. Starting over will delete it. Continue?'))) return false;
+  localStorage.removeItem(clave); return true;
 }
 
 // ---- créditos: suben como en el cine, con la misma música del menú ----

@@ -56,11 +56,11 @@ export async function crearEscenario(scene, renderer) {
   const punto = sombra => { const l = new THREE.PointLight('#fff', 0, 5, 1.7); if (sombra) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.normalBias = .04; } scene.add(l); return l; };
   const la = [punto(true), punto(true)], lb = Array.from({ length: 5 }, () => punto()), ls = new THREE.SpotLight('#fff', 0, 12, .42, .35, 1.5); ls.castShadow = true; ls.shadow.mapSize.set(1024, 1024); ls.shadow.normalBias = .03;
   { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#fff'; for (let y = 34; y < 222; y += 19) x.fillRect(44, y, 168, 11); ls.map = new THREE.CanvasTexture(c); } scene.add(ls, ls.target);
-  let sala = null, corteLuz = 1;
+  let sala = null, corteLuz = 1, titila = 1;
   /** Muestra un ambiente y le lleva las luces. */
   function ver(s) { if (s === sala) return; sala = s; for (const k in g) g[k].visible = k === s; iluminar(); }
   function iluminar() {
-    const L = LUCES[sala], [ox, oy] = SALAS[sala].o, f = sala === 'oficinas' ? corteLuz : 1, pon = (l, [c, i, d, x, y, z]) => { l.color.set(c); l.intensity = l.userData.i = i * f; l.distance = d; l.position.set(ox + x, oy + y, z); };
+    const L = LUCES[sala], [ox, oy] = SALAS[sala].o, f = sala === 'oficinas' ? corteLuz : sala === 'garaje' ? titila : 1, pon = (l, [c, i, d, x, y, z]) => { l.color.set(c); l.intensity = l.userData.i = i * f; l.distance = d; l.position.set(ox + x, oy + y, z); };
     L.a.forEach((v, i) => pon(la[i], v)); L.b.forEach((v, i) => pon(lb[i], v)); const [c, i, d, x, y, z, tx, ty, tz] = L.s; ls.color.set(f < .5 ? '#86a6e6' : c); ls.intensity = i * (f < 1 ? .5 : 1); cielo.color.set(f < .5 ? '#6f86b8' : '#c9a878'); cielo.intensity = .6 * (.45 + .55 * f); scene.environmentIntensity = .17 * (.5 + .5 * f); G.luz.emissiveIntensity = f < .5 ? .05 : 2.4; ls.distance = d; ls.position.set(ox + x, oy + y, z); ls.target.position.set(ox + tx, oy + ty, tz); ls.target.updateMatrixWorld();
   }
   // ---- herramientas ----
@@ -210,6 +210,8 @@ export async function crearEscenario(scene, renderer) {
   return {
     g, E, ver, animar, espera, soplar, enMano, suave, get sala() { return sala; },
     /** Corta o devuelve la luz de las oficinas. */
+    /** Las luces del garaje parpadean: el elevador le roba corriente a todo el edificio. */
+    async titilar(seg) { const fin = performance.now() + seg * 1000; while (performance.now() < fin) { titila = Math.random() < .35 ? .25 + Math.random() * .3 : .85 + Math.random() * .15; if (sala === 'garaje') iluminar(); await espera(.06 + Math.random() * .14); } titila = 1; if (sala === 'garaje') iluminar(); },
     async apagon() { for (const v of [.2, 1, .1, .7, .16]) { corteLuz = v; if (sala === 'oficinas') iluminar(); await espera(.13); } },
     /** Deja todo como corresponde a un estado del capítulo: se usa al cargar una partida y al saltar escenas. */
     aplicar(e) {
