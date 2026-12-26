@@ -5,7 +5,7 @@ Cuatro videos cortos que unen los capítulos. Cada uno arranca donde termina el 
 | Video | Archivo | Duración | Qué cuenta |
 |---|---|---|---|
 | Intro | `intro.mp4` | — | `[x]` Ya está: el auto salpica a Manny |
-| 1 → 2 | `cap1_cap2.mp4` | 45 s | `[~]` Un año de fila |
+| 1 → 2 | `cap1_cap2.mp4` | 48 s | `[~]` Un año de fila |
 | 2 → 3 | `cap2_cap3.mp4` | 50 s | `[~]` Un folleto cambia de manos |
 | 3 → 4 | `cap3_cap4.mp4` | 55 s | `[~]` La caja llega. Pasa otro año |
 | Final | `final.mp4` | 40 s | `[~]` Opcional. La mañana siguiente |
@@ -49,15 +49,15 @@ Conviene sacar capturas del juego para los lugares: así el video y el capítulo
 
 ## Video 1 → 2: Un año de fila
 
-**45 segundos · 7 planos.** El capítulo 1 termina con Manny leyendo su expediente: la primera hoja es una deuda. El 2 empieza con «Un año de fila para conseguir este escritorio».
+**48 segundos · 7 planos.** El capítulo 1 termina con Manny leyendo su expediente: la primera hoja es una deuda. El 2 empieza con «Un año de fila para conseguir este escritorio».
 
 **La idea:** Manny hace fila arriba mientras Glottis asciende abajo. Los une el papel que no se rompe.
 
 | # | Seg. | Qué se ve | Cámara | Voz y sonido |
 |---|---|---|---|---|
-| 1 | 6 | Las manos de Manny sostienen el expediente. Cae una hoja, y otra, y otra. Todas son la deuda | Fija, desde arriba | Papel. **Manny:** «Pensé que lo peor de morirse era la parte de morirse.» |
+| 1 | 8 | Las manos de Manny sostienen el expediente. Cae una hoja, y otra, y otra. Todas son la deuda | Fija, desde arriba | Papel. **Manny:** «Pensé que lo peor de morirse era la parte de morirse.» |
 | 2 | 7 | Manny levanta la vista. Delante, una fila de esqueletos que se pierde en el fondo de un salón enorme | Se aleja despacio | Murmullo, un reloj. Entra la música |
-| 3 | 7 | **La misma toma, un año en siete segundos.** La luz de la ventana va y viene. La fila avanza de a un paso. Manny cambia de postura; un vecino junta telarañas | Fija | El reloj se acelera. Sello, sello, sello |
+| 3 | 8 | **La misma toma, un año en ocho segundos.** La luz de la ventana va y viene. La fila avanza de a un paso. Manny cambia de postura; un vecino junta telarañas | Fija | El reloj se acelera. Sello, sello, sello |
 | 4 | 7 | **Sótano.** Glottis lustra la caldera con cariño. En el caño, el formulario de Manny sigue tapando la fuga, impecable | Avanza hacia el papel | Vapor. **Glottis:** «Un año, y ni una arruga. Ojalá yo.» |
 | 5 | 6 | Le entregan una gorra diminuta de chofer. Se la pone. Sale a ver su vehículo | Lo sigue de atrás | Pasos pesados. **Glottis (aparte):** «¿Con ruedas? ¿Mío?» |
 | 6 | 5 | El vehículo: un triciclo oxidado. Se le cae un tornillo. Glottis lo abraza | Baja hasta el tornillo | Tin... tin... **Glottis:** «Tiene tres. ¡Una más que una moto!» |
@@ -201,6 +201,8 @@ En el plano 9 están los dos, pero solo como luces. Es lo más cerca que llegan 
 | Capítulo 2 | `/video.html?v=cap2_cap3` | Conectado, botón «Seguir» |
 | Capítulo 3 | `/video.html?v=cap3_cap4` | Conectado, botón «Seguir» |
 | Capítulo 4 | `/video.html?v=final` | Conectado, enlace «Ver la mañana siguiente». Al terminar abre los créditos |
+
+Desde el menú, los capítulos 2 a 4 también empiezan con el video que va antes (`ANTES` en `juego/src/menu.js`).
 
 - `juego/src/videos.js`: duración de cada plano, subtítulos y a dónde sigue. Es lo único que hay que tocar si cambian los tiempos.
 - `juego/src/video.js`: el reproductor.

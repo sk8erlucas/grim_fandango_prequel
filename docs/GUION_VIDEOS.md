@@ -5,7 +5,7 @@ Todo lo que hay que generar para los cinco videos del juego, partido en **38 cli
 | Video | Archivo | Clips | Dura |
 |---|---|---|---|
 | [Intro: Vuelva seco](#intro) | `intro.mp4` | 6 | 48 s |
-| [Capítulo 1 → 2: Un año de fila](#cap1_cap2) | `cap1_cap2.mp4` | 9 | 45 s |
+| [Capítulo 1 → 2: Un año de fila](#cap1_cap2) | `cap1_cap2.mp4` | 9 | 48 s |
 | [Capítulo 2 → 3: Un folleto cambia de manos](#cap2_cap3) | `cap2_cap3.mp4` | 8 | 50 s |
 | [Capítulo 3 → 4: La caja llega](#cap3_cap4) | `cap3_cap4.mp4` | 9 | 55 s |
 | [Final: La mañana siguiente](#final) | `final.mp4` | 6 | 40 s |
@@ -112,6 +112,9 @@ Si vas a usar el tema que ya elegiste, los tres momentos que hay que respetar so
 
 **Archivo:** `intro_1.mp4` · **Generar:** 8 s · **En el video:** 0:00 a 0:08
 
+- [ ] Clip: `recursos/videos/intro_1.mp4`
+- [ ] Voz: `vi_pa_felicitaciones.mp3`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/intro_1_inicial.webp) | ![Final](guion_videos/intro_1_final.webp) |
@@ -161,6 +164,11 @@ The hooded figure leans slowly towards the camera while talking with calm author
 ### Intro · Clip 2: ¿Qué deuda?
 
 **Archivo:** `intro_2.mp4` · **Generar:** 8 s · **En el video:** 0:08 a 0:16
+
+- [ ] Clip: `recursos/videos/intro_2.mp4`
+- [ ] Voz: `vi_ma_cuanto.mp3`
+- [ ] Voz: `vi_pa_depende.mp3`
+- [ ] Voz: `vi_ma_deuda.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -224,6 +232,9 @@ The seated skeleton asks a question with small tired hand gestures, then opens b
 
 **Archivo:** `intro_3.mp4` · **Generar:** 8 s · **En el video:** 0:16 a 0:24
 
+- [ ] Clip: `recursos/videos/intro_3.mp4`
+- [ ] Voz: `vi_pa_formulario.mp3`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/intro_3_inicial.webp) | ![Final](guion_videos/intro_3_final.webp) |
@@ -273,6 +284,9 @@ The hooded figure counts slowly on its bony fingers, one, two, three, then takes
 ### Intro · Clip 4: ¿Qué podría salir mal?
 
 **Archivo:** `intro_4.mp4` · **Generar:** 8 s · **En el video:** 0:24 a 0:32
+
+- [ ] Clip: `recursos/videos/intro_4.mp4`
+- [ ] Voz: `vi_ma_seco.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -324,6 +338,9 @@ The seated skeleton reads the paper, brings one hand to his chin, thinks, and sl
 
 **Archivo:** `intro_5.mp4` · **Generar:** 8 s · **En el video:** 0:32 a 0:40
 
+- [ ] Clip: `recursos/videos/intro_5.mp4`
+- [ ] Voz: `vi_ma_impecable.mp3`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/intro_5_inicial.webp) | ![Final](guion_videos/intro_5_final.webp) |
@@ -374,6 +391,9 @@ The skeleton walks out of the shadow to the curb, carefully shakes one drop of w
 ### Intro · Clip 6: El charco
 
 **Archivo:** `intro_6.mp4` · **Generar:** 8 s · **En el video:** 0:40 a 0:48
+
+- [ ] Clip: `recursos/videos/intro_6.mp4`
+- [ ] Voz: `vi_ma_todo.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -429,33 +449,36 @@ A black 1930s car speeds from the background to the foreground, hits the puddle 
 
 ## Capítulo 1 → 2: Un año de fila
 
-**`cap1_cap2.mp4` · 45 segundos · 9 clips**
+**`cap1_cap2.mp4` · 48 segundos · 9 clips**
 
 Manny hace fila un año arriba; abajo Glottis asciende. Los une el papel que no se rompe.
 
 **Música.** Un solo tema para todo el video: `juego/arte/videos/musica/cap1_cap2.mp3`.
 
 ```text
-Playful ticking office waltz, 100 bpm, A minor, silence for the first 6 seconds, then pizzicato strings, typewriter percussion and clarinet, speeding up from 0:13 to 0:20, warm nylon guitar from 0:20, small pause at 0:33, full ensemble from 0:35, ends abruptly on a single desk bell at 0:44, 45 seconds, instrumental
+Playful ticking office waltz, 100 bpm, A minor, silence for the first 8 seconds, then pizzicato strings, typewriter percussion and clarinet, speeding up from 0:15 to 0:23, warm nylon guitar from 0:23, small pause at 0:36, full ensemble from 0:38, ends abruptly on a single desk bell at 0:47, 48 seconds, instrumental
 ```
 
 **Montaje**
 
 | Clip | Entra en | Dura | Qué se ve | Entra con | Sale con |
 |---|---|---|---|---|---|
-| 1 | 0:00 | 6 s | La deuda no se termina | Abre de negro | Corte |
-| 2 | 0:06 | 7 s | La fila | Corte | Corte |
-| 3 | 0:13 | 7 s | Un año en siete segundos | Corte | Corte |
-| 4 | 0:20 | 7 s | Ni una arruga | Corte | Corte |
-| 5A | 0:27 | 3 s | La gorra | Corte | Corte |
-| 5B | 0:30 | 3 s | Sale a ver su vehículo | Corte | Corte |
-| 6A | 0:33 | 2 s | El tornillo | Corte | Corte |
-| 6B | 0:35 | 3 s | Tiene tres | Corte | Corte |
-| 7 | 0:38 | 7 s | El escritorio | Corte | Corte a negro con la campanita |
+| 1 | 0:00 | 8 s | La deuda no se termina | Abre de negro | Corte |
+| 2 | 0:08 | 7 s | La fila | Corte | Corte |
+| 3 | 0:15 | 8 s | Un año en siete segundos | Corte | Corte |
+| 4 | 0:23 | 7 s | Ni una arruga | Corte | Corte |
+| 5A | 0:30 | 3 s | La gorra | Corte | Corte |
+| 5B | 0:33 | 3 s | Sale a ver su vehículo | Corte | Corte |
+| 6A | 0:36 | 2 s | El tornillo | Corte | Corte |
+| 6B | 0:38 | 3 s | Tiene tres | Corte | Corte |
+| 7 | 0:41 | 7 s | El escritorio | Corte | Corte a negro con la campanita |
 
 ### Capítulo 1 → 2 · Clip 1: La deuda no se termina
 
-**Archivo:** `cap1_cap2_1.mp4` · **Generar:** 6 s · **En el video:** 0:00 a 0:06
+**Archivo:** `cap1_cap2_1.mp4` · **Generar:** 8 s · **En el video:** 0:00 a 0:08
+
+- [x] Clip: `recursos/videos/cap1_cap2_1.mp4`
+- [ ] Voz: `v12_ma_morirse.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -505,7 +528,9 @@ Paper sheets slide out of the folder one by one, float down swaying and land on 
 
 ### Capítulo 1 → 2 · Clip 2: La fila
 
-**Archivo:** `cap1_cap2_2.mp4` · **Generar:** 7 s · **En el video:** 0:06 a 0:13
+**Archivo:** `cap1_cap2_2.mp4` · **Generar:** 7 s · **En el video:** 0:08 a 0:15
+
+- [x] Clip: `recursos/videos/cap1_cap2_2.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -546,7 +571,9 @@ He slowly raises his head from the papers and sees the queue. The camera pulls b
 
 ### Capítulo 1 → 2 · Clip 3: Un año en siete segundos
 
-**Archivo:** `cap1_cap2_3.mp4` · **Generar:** 7 s · **En el video:** 0:13 a 0:20
+**Archivo:** `cap1_cap2_3.mp4` · **Generar:** 8 s · **En el video:** 0:15 a 0:23
+
+- [x] Clip: `recursos/videos/cap1_cap2_3.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -589,7 +616,10 @@ Time-lapse of a whole year: daylight and moonlight sweep across the hall again a
 
 ### Capítulo 1 → 2 · Clip 4: Ni una arruga
 
-**Archivo:** `cap1_cap2_4.mp4` · **Generar:** 7 s · **En el video:** 0:20 a 0:27
+**Archivo:** `cap1_cap2_4.mp4` · **Generar:** 7 s · **En el video:** 0:23 a 0:30
+
+- [ ] Clip: `recursos/videos/cap1_cap2_4.mp4`
+- [ ] Voz: `v12_gl_arruga.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -640,7 +670,9 @@ The demon polishes the boiler in small circles, swaying happily. The camera move
 
 ### Capítulo 1 → 2 · Clip 5A: La gorra
 
-**Archivo:** `cap1_cap2_5a.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:27 a 0:30
+**Archivo:** `cap1_cap2_5a.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:30 a 0:33
+
+- [ ] Clip: `recursos/videos/cap1_cap2_5a.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -683,7 +715,10 @@ He lifts the tiny cap with great care, places it on his head and holds his breat
 
 ### Capítulo 1 → 2 · Clip 5B: Sale a ver su vehículo
 
-**Archivo:** `cap1_cap2_5b.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:30 a 0:33
+**Archivo:** `cap1_cap2_5b.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:33 a 0:36
+
+- [ ] Clip: `recursos/videos/cap1_cap2_5b.mp4`
+- [ ] Voz: `v12_gl_ruedas.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -732,7 +767,9 @@ He walks away from the camera towards the light with heavy, excited steps, the c
 
 ### Capítulo 1 → 2 · Clip 6A: El tornillo
 
-**Archivo:** `cap1_cap2_6a.mp4` · **Generar:** 4 s · **Usar:** 2 s · **En el video:** 0:33 a 0:35
+**Archivo:** `cap1_cap2_6a.mp4` · **Generar:** 4 s · **Usar:** 2 s · **En el video:** 0:36 a 0:38
+
+- [ ] Clip: `recursos/videos/cap1_cap2_6a.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -774,7 +811,10 @@ A small brass screw falls from the tricycle, bounces twice on the floor and roll
 
 ### Capítulo 1 → 2 · Clip 6B: Tiene tres
 
-**Archivo:** `cap1_cap2_6b.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:35 a 0:38
+**Archivo:** `cap1_cap2_6b.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:38 a 0:41
+
+- [ ] Clip: `recursos/videos/cap1_cap2_6b.mp4`
+- [ ] Voz: `v12_gl_tres.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -823,7 +863,9 @@ He bends down and hugs the tricycle, rocking it gently from side to side. The tr
 
 ### Capítulo 1 → 2 · Clip 7: El escritorio
 
-**Archivo:** `cap1_cap2_7.mp4` · **Generar:** 7 s · **En el video:** 0:38 a 0:45
+**Archivo:** `cap1_cap2_7.mp4` · **Generar:** 7 s · **En el video:** 0:41 a 0:48
+
+- [ ] Clip: `recursos/videos/cap1_cap2_7.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -896,6 +938,8 @@ Slow menacing noir, 60 bpm, A minor, silence for the first 6 seconds, low bass c
 
 **Archivo:** `cap2_cap3_1.mp4` · **Generar:** 6 s · **En el video:** 0:00 a 0:06
 
+- [ ] Clip: `recursos/videos/cap2_cap3_1.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap2_cap3_1_inicial.webp) | ![Final](guion_videos/cap2_cap3_1_final.webp) |
@@ -940,6 +984,8 @@ The bony hand folds the brochure in half, then again, pressing each fold slowly 
 
 **Archivo:** `cap2_cap3_2.mp4` · **Generar:** 6 s · **En el video:** 0:06 a 0:12
 
+- [ ] Clip: `recursos/videos/cap2_cap3_2.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap2_cap3_2_inicial.webp) | ![Final](guion_videos/cap2_cap3_2_final.webp) |
@@ -981,6 +1027,10 @@ He walks at a steady pace without looking around while the rain starts to fall. 
 ### Capítulo 2 → 3 · Clip 3: Tres dedos
 
 **Archivo:** `cap2_cap3_3.mp4` · **Generar:** 6 s · **En el video:** 0:12 a 0:18
+
+- [ ] Clip: `recursos/videos/cap2_cap3_3.mp4`
+- [ ] Voz: `v23_le_vendio.mp3`
+- [ ] Voz: `v23_ca_pared.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1037,6 +1087,9 @@ The window lowers a few centimeters and cigar smoke comes out. A bony hand passe
 
 **Archivo:** `cap2_cap3_4.mp4` · **Generar:** 6 s · **En el video:** 0:18 a 0:24
 
+- [ ] Clip: `recursos/videos/cap2_cap3_4.mp4`
+- [ ] Voz: `v23_le_suerte.mp3`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap2_cap3_4_inicial.webp) | ![Final](guion_videos/cap2_cap3_4_final.webp) |
@@ -1085,6 +1138,8 @@ The gloved hand smooths the brochure twice. The camera drifts from the glove to 
 
 **Archivo:** `cap2_cap3_5.mp4` · **Generar:** 6 s · **En el video:** 0:24 a 0:30
 
+- [ ] Clip: `recursos/videos/cap2_cap3_5.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap2_cap3_5_inicial.webp) | ![Final](guion_videos/cap2_cap3_5_final.webp) |
@@ -1128,6 +1183,9 @@ The wind-up beetle walks slower and slower and stops. A thin green stem grows fr
 ### Capítulo 2 → 3 · Clip 6: Le falta un auto alrededor
 
 **Archivo:** `cap2_cap3_6.mp4` · **Generar:** 7 s · **En el video:** 0:30 a 0:37
+
+- [ ] Clip: `recursos/videos/cap2_cap3_6.mp4`
+- [ ] Voz: `v23_gl_auto.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1179,6 +1237,8 @@ He walks along the wall drawing a car that never ends, humming. The camera pulls
 
 **Archivo:** `cap2_cap3_7.mp4` · **Generar:** 6 s · **En el video:** 0:37 a 0:43
 
+- [ ] Clip: `recursos/videos/cap2_cap3_7.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap2_cap3_7_inicial.webp) | ![Final](guion_videos/cap2_cap3_7_final.webp) |
@@ -1220,6 +1280,8 @@ He walks uphill splashing in the puddles on purpose, swinging the cane, mouth op
 ### Capítulo 2 → 3 · Clip 8: Dos faros
 
 **Archivo:** `cap2_cap3_8.mp4` · **Generar:** 7 s · **En el video:** 0:43 a 0:50
+
+- [ ] Clip: `recursos/videos/cap2_cap3_8.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1296,6 +1358,8 @@ Dark sea atmosphere with solo low cello, 60 bpm, A minor, distant ship bell, one
 
 **Archivo:** `cap3_cap4_1.mp4` · **Generar:** 6 s · **En el video:** 0:00 a 0:06
 
+- [ ] Clip: `recursos/videos/cap3_cap4_1.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap3_cap4_1_inicial.webp) | ![Final](guion_videos/cap3_cap4_1_final.webp) |
@@ -1336,6 +1400,8 @@ The little ship moves slowly to the right, its smokestack puffing. The camera de
 ### Capítulo 3 → 4 · Clip 2: La ranura
 
 **Archivo:** `cap3_cap4_2.mp4` · **Generar:** 6 s · **En el video:** 0:06 a 0:12
+
+- [ ] Clip: `recursos/videos/cap3_cap4_2.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1378,6 +1444,9 @@ A green stem grows out of the slit, climbs along the red wood and opens a white 
 ### Capítulo 3 → 4 · Clip 3: El invernadero
 
 **Archivo:** `cap3_cap4_3.mp4` · **Generar:** 6 s · **En el video:** 0:12 a 0:18
+
+- [ ] Clip: `recursos/videos/cap3_cap4_3.mp4`
+- [ ] Voz: `v34_le_jardin.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1427,6 +1496,8 @@ The small ship slowly enters from the left towards the island. The green light i
 
 **Archivo:** `cap3_cap4_4.mp4` · **Generar:** 7 s · **En el video:** 0:18 a 0:25
 
+- [ ] Clip: `recursos/videos/cap3_cap4_4.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap3_cap4_4_inicial.webp) | ![Final](guion_videos/cap3_cap4_4_final.webp) |
@@ -1467,6 +1538,9 @@ A small fish made of bones swims through the windshield of the sunken car. One h
 ### Capítulo 3 → 4 · Clip 5: Mecánico oficial
 
 **Archivo:** `cap3_cap4_5.mp4` · **Generar:** 6 s · **En el video:** 0:25 a 0:31
+
+- [ ] Clip: `recursos/videos/cap3_cap4_5.mp4`
+- [ ] Voz: `v34_gl_tarjeta.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1515,6 +1589,9 @@ He presses the drawing to the wall with his palm, steps back, turns to the camer
 ### Capítulo 3 → 4 · Clip 6: Mi primer ascenso
 
 **Archivo:** `cap3_cap4_6.mp4` · **Generar:** 6 s · **En el video:** 0:31 a 0:37
+
+- [ ] Clip: `recursos/videos/cap3_cap4_6.mp4`
+- [ ] Voz: `v34_ma_ascenso.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1566,6 +1643,8 @@ The hand hangs the frame: crooked. It straightens it: now crooked to the other s
 
 **Archivo:** `cap3_cap4_7.mp4` · **Generar:** 6 s · **En el video:** 0:37 a 0:43
 
+- [ ] Clip: `recursos/videos/cap3_cap4_7.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap3_cap4_7_inicial.webp) | ![Final](guion_videos/cap3_cap4_7_final.webp) |
@@ -1609,6 +1688,8 @@ Elegant skeletons in fur coats walk in through the left door, laughing. One poor
 
 **Archivo:** `cap3_cap4_8.mp4` · **Generar:** 6 s · **En el video:** 0:43 a 0:49
 
+- [ ] Clip: `recursos/videos/cap3_cap4_8.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/cap3_cap4_8_inicial.webp) | ![Final](guion_videos/cap3_cap4_8_final.webp) |
@@ -1650,6 +1731,8 @@ Candles light up in the windows one by one, then by tens, spreading like a wave 
 ### Capítulo 3 → 4 · Clip 9: Las dos luces
 
 **Archivo:** `cap3_cap4_9.mp4` · **Generar:** 6 s · **En el video:** 0:49 a 0:55
+
+- [ ] Clip: `recursos/videos/cap3_cap4_9.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1721,6 +1804,8 @@ Hopeful quiet morning jazz, 80 bpm, A minor turning into A major, distant whistl
 
 **Archivo:** `final_1.mp4` · **Generar:** 6 s · **En el video:** 0:00 a 0:06
 
+- [ ] Clip: `recursos/videos/final_1.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/final_1_inicial.webp) | ![Final](guion_videos/final_1_final.webp) |
@@ -1762,6 +1847,8 @@ The candles go out one by one leaving thin threads of smoke. Marigold petals blo
 
 **Archivo:** `final_2.mp4` · **Generar:** 6 s · **En el video:** 0:06 a 0:12
 
+- [ ] Clip: `recursos/videos/final_2.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/final_2_inicial.webp) | ![Final](guion_videos/final_2_final.webp) |
@@ -1802,6 +1889,9 @@ The shoes walk across the polished floor with a calm rhythm, a bony hand picks u
 ### Final · Clip 3: ¡Estaba escuchando!
 
 **Archivo:** `final_3.mp4` · **Generar:** 7 s · **En el video:** 0:12 a 0:19
+
+- [ ] Clip: `recursos/videos/final_3.mp4`
+- [ ] Voz: `vf_gl_escuchando.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1851,6 +1941,8 @@ He snores, chest rising and falling. The wrench slips and he wakes up with a jum
 
 **Archivo:** `final_4.mp4` · **Generar:** 7 s · **En el video:** 0:19 a 0:26
 
+- [ ] Clip: `recursos/videos/final_4.mp4`
+
 | Cuadro inicial | Cuadro final |
 |---|---|
 | ![Inicial](guion_videos/final_4_inicial.webp) | ![Final](guion_videos/final_4_final.webp) |
@@ -1892,6 +1984,9 @@ One shoe taps the floor impatiently in a four-beat rhythm. The camera tilts up a
 ### Final · Clip 5: Esa la conozco
 
 **Archivo:** `final_5.mp4` · **Generar:** 7 s · **En el video:** 0:26 a 0:33
+
+- [ ] Clip: `recursos/videos/final_5.mp4`
+- [ ] Voz: `vf_ma_conozco.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1941,6 +2036,8 @@ The elevator goes down, floors sliding up behind the gate. The hand enters from 
 ### Final · Clip 6: Un segundo antes
 
 **Archivo:** `final_6.mp4` · **Generar:** 7 s · **En el video:** 0:33 a 0:40
+
+- [ ] Clip: `recursos/videos/final_6.mp4`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1992,7 +2089,7 @@ The elevator door begins to open and a thin blade of warm light grows across the
 
 | Qué | Dónde | Nombre |
 |---|---|---|
-| Clip | `juego/arte/videos/clips/` | El que dice cada clip: `cap1_cap2_4.mp4`, `cap1_cap2_5a.mp4` |
+| Clip | `recursos/videos/` (o `juego/arte/videos/clips/`) | El que dice cada clip: `cap1_cap2_4.mp4`, `cap1_cap2_5a.mp4` |
 | Voz | `juego/arte/videos/voces/` | El id de la línea: `v12_gl_arruga.mp3` |
 | Música | `juego/arte/videos/musica/` | El del video: `cap1_cap2.mp3` |
 
@@ -2004,6 +2101,8 @@ Lo recorta a su duración, lo lleva a 1280 × 720 y 24 cuadros, baja la música 
 La **intro** no pasa por el script: se edita entera y reemplaza a `intro.mp4`.
 
 ## Lista
+
+Los clips se dejan en `recursos/videos/` (en la raíz del repo) con el nombre de la lista. Marcado: lo que ya está. Las voces de los videos, con su actuación, están en [VOCES_VIDEOS.md](VOCES_VIDEOS.md).
 
 **Intro: Vuelva seco**
 
@@ -2018,9 +2117,9 @@ La **intro** no pasa por el script: se edita entera y reemplaza a `intro.mp4`.
 **Capítulo 1 → 2: Un año de fila**
 
 - [ ] Música: `musica/cap1_cap2.mp3`
-- [ ] `cap1_cap2_1.mp4`: La deuda no se termina · voces: `v12_ma_morirse`
-- [ ] `cap1_cap2_2.mp4`: La fila
-- [ ] `cap1_cap2_3.mp4`: Un año en siete segundos
+- [x] `cap1_cap2_1.mp4`: La deuda no se termina · voces: `v12_ma_morirse`
+- [x] `cap1_cap2_2.mp4`: La fila
+- [x] `cap1_cap2_3.mp4`: Un año en siete segundos
 - [ ] `cap1_cap2_4.mp4`: Ni una arruga · voces: `v12_gl_arruga`
 - [ ] `cap1_cap2_5a.mp4`: La gorra
 - [ ] `cap1_cap2_5b.mp4`: Sale a ver su vehículo · voces: `v12_gl_ruedas`

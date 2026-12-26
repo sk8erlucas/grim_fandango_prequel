@@ -2,7 +2,7 @@
 
     python sonido.py [cap1_cap2 cap2_cap3 cap3_cap4 final]
 
-- Cada plano sale de clips/<video>_<plano>.mp4 (o _5a y _5b si está partido); si no hay, de tomas/, lo que dejó filmar.mjs; y si no, del video que ya está en el juego.
+- Cada plano sale de recursos/videos/<video>_<plano>.mp4 (en la raíz del repo) o de clips/<video>_<plano>.mp4 (o _5a y _5b si está partido); si no hay, de tomas/, lo que dejó filmar.mjs; y si no, del video que ya está en el juego.
   El guion para generar los clips está en docs/GUION_VIDEOS.md.
 - La música es provisoria y se sintetiza acá. Si existe musica/<video>.mp3, se usa esa.
 - Las voces son voces/<id>.mp3 (ids en src/videos.js). Las que faltan quedan en silencio, con su subtítulo.
@@ -11,7 +11,7 @@ import json, shutil, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 
-AQUI = Path(__file__).resolve().parent; JUEGO = AQUI.parents[1]; SALIDA = JUEGO / 'public/video'; SONIDOS = JUEGO / 'public/sonidos'; MEZCLA = AQUI / 'mezcla'
+AQUI = Path(__file__).resolve().parent; JUEGO = AQUI.parents[1]; SALIDA = JUEGO / 'public/video'; SONIDOS = JUEGO / 'public/sonidos'; MEZCLA = AQUI / 'mezcla'; RECURSOS = AQUI.parents[2] / 'recursos/videos'  # donde el usuario deja los clips generados
 SR = 44100; AZAR = np.random.default_rng(7); LA3 = 220.0
 NOTA = {n: i for i, n in enumerate(['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#'])}
 def f(n): k = NOTA[n[:-1]]; o = int(n[-1]); return LA3 * 2 ** ((k + 12 * (o - 3 - (k >= 3))) / 12)
@@ -79,9 +79,36 @@ MELODIA = ['A3', 'E4', 'D4', 'B3']
 def melodia(inst, a, paso, v, pan=0, dur=None, oct=0): return [(inst, m[0] + str(int(m[1]) + oct), a + i * paso, v, pan, (dur or paso * 1.1) * (1.8 if i == 3 else 1)) for i, m in enumerate(MELODIA)]
 def caminata(a, b, paso, v=.5, base=('A1', 'C2', 'E2', 'D2', 'B1', 'D2', 'E2', 'G#1')): return [(bajo, base[i % len(base)], a + i * paso, v, -.1, paso * 1.05) for i in range(int((b - a) / paso))]
 def escobillas(a, b, paso, v=.10): return [(lambda n, d: escobilla(), 'A3', a + i * paso, v * (1 if i % 2 else .55), .25, .3) for i in range(int((b - a) / paso))]
+NOMBRES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
+def nn(m): return NOMBRES[m % 12] + str(m // 12 - 1)  # número MIDI a nombre (60 = C4)
+def pizz(n, d): return cuerda(n, min(d, .4), .3, .982) * 1.2
+def clarinete(n, d):  # armónicos impares, poco vibrato
+    t = T(d); fase = 2 * np.pi * f(n) * np.cumsum(1 + .004 * np.sin(2 * np.pi * 5 * t) * np.minimum(1, t / .4)) / SR
+    return orilla(filtro(sum(np.sin(fase * k) / k ** 1.1 * (1 if k % 2 else .12) for k in range(1, 12)) + .03 * ruido(d, 1200, 5000), 120, 2600), .04, .12) * .32
+def maquina(n, d): return tic(2600) * .6 + golpe(260, .05) * .35  # tecla de máquina de escribir
+# Vals de oficina en La menor, 3/4: bajo en el 1, pizzicato en el 2 y el 3, la melodía arriba. Cada compás: (bajo, acorde, melodía en [(nota, tiempos)]).
+VALS = [(45, [57, 60, 64], [(76, 2), (72, 1)]), (38, [57, 62, 65], [(74, 1), (77, 1), (69, 1)]), (40, [56, 59, 62], [(68, 2), (71, 1)]), (45, [57, 60, 64], [(69, 3)]),
+        (41, [57, 60, 65], [(72, 1), (69, 1), (77, 1)]), (38, [57, 62, 65], [(76, 1), (74, 1), (77, 1)]), (40, [56, 59, 62, 64], [(76, 1), (74, 1), (71, 1)]), (45, [57, 60, 64], [(69, 3)])]
+def compas(a, b, k, s=0, mel=((clarinete, 0, .34, -.25),), acomp=pizz, v=1, maq=.0, esc=.0):  # b: segundos por tiempo; s: semitonos; mel: (instrumento, octava, volumen, pan)
+    bj, ac, ml = VALS[k % 8]; e = [(bajo, nn(bj + s), a, .5 * v, -.1, b * 1.6)] + [(acomp, nn(m + s), a + b * j + .012 * i, .16 * v, .3 - .2 * i, b * .9) for j in (1, 2) for i, m in enumerate(ac)]
+    for inst, o, vol, pan in mel:
+        x = a
+        for m, q in ml: e.append((inst, nn(m + s + 12 * o), x, vol * v, pan, b * q * .96)); x += b * q
+    e += [(maquina, 'A3', a + b * j, maq * (1.3 if j == 0 else 1), .35, .1) for j in range(3) if maq] + [(lambda n, d: escobilla(), 'A3', a + b * j, esc * (1 if j else .6), .25, .3) for j in range(3) if esc]
+    return e
+def vals():  # cap1_cap2, con planos de 8, 7, 8, 7, 6 (3 + 3), 5 (2 + 3) y 7 segundos
+    e, b = [], .6  # 100 por minuto
+    for i in range(4): e += compas(8 + i * 3 * b, b, i, mel=((clarinete, 0, .3, -.25),) if i else (), maq=.10)  # la fila: entra el vals
+    r = .2 ** (1 / 11); q = 8 / 3 * (1 - r) / (1 - r ** 12); x = 15.0  # un año: doce compases cada vez más cortos, medio tono más arriba cada mes
+    for i in range(12): e += compas(x, q * r ** i, i, i - 12, mel=((lambda n, d: lamina(n, d, True), 0, .3, .2),), v=.8 + i * .02, maq=.12); x += 3 * q * r ** i
+    for i in range(7): e += compas(23 + i * 3 * b, b, i, -12 if i < 4 else -12, mel=((lambda n, d: cuerda(n, d * 1.4, .45, .997), 1, .42, .15),), acomp=lambda n, d: cuerda(n, d, .3, .99) * .9, esc=.09)  # abajo: guitarra tibia
+    e += [(pizz, 'E3', 37.3, .2, .2, .3), (pizz, 'G#3', 37.6, .2, .2, .3)]  # la pausa del tornillo y la anacrusa
+    b = .55; t = [(clarinete, 0, .3, -.25), (lambda n, d: cuerda(n, d * 1.4, .45, .997), -1, .3, .2), (lambda n, d: lamina(n, d), 0, .12, .35)]
+    for i, k in enumerate([0, 1, 4, 5, 6]): e += compas(38 + i * 3 * b, b, k, mel=t, maq=.10, esc=.08)  # todos juntos
+    bj, ac, _ = VALS[7]; x = 38 + 15 * b; return e + [(bajo, nn(bj), x, .55, -.1, .35)] + [(pizz, nn(m), x, .2, .2, .3) for m in ac] + [(clarinete, nn(69), x, .3, -.25, .3)]  # golpe final; después, la campanita
 MUSICA = {
     # la fila: vals de oficina, cada vez más apurado, que corta con la campanita
-    'cap1_cap2': lambda: caminata(6, 20, .75) + caminata(20, 38, .6) + caminata(38, 43.6, .5) + escobillas(6.375, 20, .75) + escobillas(20.3, 43.6, .6) + melodia(lamina, 7, 1.5, .28, .2) + melodia(soplo, 13, 1.5, .30, -.3) + [(lamina, n, 14 + i * .75, .14, .3, 1.5) for i, n in enumerate(['C4', 'E4', 'A4', 'E4', 'D4', 'F4', 'B4', 'G#4'])] + melodia(cuerda, 21, 1.2, .4, .2, 1.6) + melodia(lamina, 27, 1.2, .26, .2) + melodia(soplo, 33, .6, .3, -.2) + melodia(cuerda, 38.2, 1, .42, .1, 1.5) + melodia(lamina, 40.2, .9, .22, .2),
+    'cap1_cap2': vals,
     # la lista: contrabajo solo, trompeta lejana; el respiro de Glottis en guitarra; una nota larga al final
     'cap2_cap3': lambda: [(arco, n, a, .20, -.2, d) for n, a, d in [('A2', 5, 7), ('E2', 11, 7), ('F2', 17, 7), ('E2', 23, 7), ('A1', 43, 7)]] + caminata(6, 23, 1.0, .5) + escobillas(6.5, 23, 1.0, .08) + melodia(soplo, 8, 1.8, .22, .4) + [(lamina, n, a, .16, .3, 3) for n, a in [('D#4', 18), ('A4', 19.5), ('G#4', 21), ('D4', 24.5), ('G#4', 27.4)]] + melodia(cuerda, 30.6, .8, .42, -.2, 1.2) + melodia(cuerda, 34.4, .8, .36, -.2, 1.2) + caminata(36.5, 43, .55, .5) + escobillas(36.8, 43, .55, .09) + melodia(cuerda, 37, .55, .42, .2, 1) + melodia(lamina, 40, .55, .22, .2) + [(soplo, 'E4', 45.4, .36, 0, 4.3), (bajo, 'A1', 43.2, .5, 0, 1.6), (bajo, 'A1', 45.4, .5, 0, 1.6), (bajo, 'G#1', 47.6, .5, 0, 1.6)],
     # la caja: cello y mar; desde el fondo del mar, guitarra y marimba, cada vez más cálido
@@ -93,7 +120,7 @@ cada = lambda fn, p, a, b, paso, v, pan=0: [(p, a + i * paso, fn, v, pan) for i 
 pasoM, pasoG, sello, timbre = grabado('paso_manny_baldosa'), grabado('paso_glottis_cemento'), grabado('sello_golpe'), grabado('timbre')
 # ---- efectos: (plano, segundo, sonido, volumen, paneo) ----
 EFECTOS = {
-    'cap1_cap2': [(1, .3 + i * .5, papel, .22, .2 * (-1) ** i) for i in range(11)] + [(2, 0, lambda: murmullo(7), .10, 0), (3, 0, lambda: murmullo(7), .07, 0)] + cada(tic, 2, .5, 7, 1, .25) + [(3, 7 * (1 - (1 - i / 34) ** 1.0) ** .62, tic, .28, .1) for i in range(34)] + [(3, a, sello, .5, -.2) for a in (1, 2, 2.8, 3.5, 4.1, 4.6, 5.0, 5.4, 5.7, 6.0, 6.3, 6.6)] + [(4, 0, grabado('fuego'), .35, -.3), (4, .3, lambda: vapor(2.2), .18, .4), (4, 4.4, lambda: vapor(1.6), .14, .3)] + cada(lambda: tiza(.3) * .5, 4, .2, 6.5, .6, .20, -.3) + [(5, 1.72, lambda: golpe(140, .15), .4, 0), (5, 1.8, lambda: tic(2600), .25, 0)] + cada(pasoG, 5, 3.1, 6, .55, .7) + [(6, .92, lambda: tic(4200), .6, .1), (6, 1.42, lambda: tic(4600), .4, .1), (6, 1.72, lambda: tic(4900), .25, .1), (6, 2.7, lambda: crujido(.8), .25, 0), (7, .2, lambda: crujido(.5), .3, 0), (7, 5.92, campana, .85, 0)],
+    'cap1_cap2': [(1, .3 + i * .5, papel, .22, .2 * (-1) ** i) for i in range(15)] + [(2, 0, lambda: murmullo(7), .10, 0), (3, 0, lambda: murmullo(8), .07, 0)] + cada(tic, 2, .5, 7, 1, .25) + [(3, 8 * (1 - (1 - i / 34) ** 1.0) ** .62, tic, .28, .1) for i in range(34)] + [(3, 8 * (1 - .2 ** (i / 11)) / (1 - .2 ** (12 / 11)) - .02, sello, .5, -.2) for i in range(1, 13)] + [(4, 0, grabado('fuego'), .35, -.3), (4, .3, lambda: vapor(2.2), .18, .4), (4, 4.4, lambda: vapor(1.6), .14, .3)] + cada(lambda: tiza(.3) * .5, 4, .2, 6.5, .6, .20, -.3) + [(5, 1.72, lambda: golpe(140, .15), .4, 0), (5, 1.8, lambda: tic(2600), .25, 0)] + cada(pasoG, 5, 3.1, 6, .55, .7) + [(6, .92, lambda: tic(4200), .6, .1), (6, 1.42, lambda: tic(4600), .4, .1), (6, 1.72, lambda: tic(4900), .25, .1), (6, 2.7, lambda: crujido(.8), .25, 0), (7, .2, lambda: crujido(.5), .3, 0), (7, 5.92, campana, .85, 0)],
     'cap2_cap3': [(1, 0, lambda: zumbido(6), .07, .3), (1, 1.1, lambda: papel(.8), .5, 0), (1, 2.4, lambda: papel(.5), .45, 0), (1, 3.7, lambda: papel(1), .35, .2)] + [(p, 0, lambda: lluvia(6), v, 0) for p, v in ((2, .32), (3, .22), (7, .32))] + [(8, 0, lambda: lluvia(7), .26, 0), (4, 0, lambda: filtro(lluvia(6), 0, 700), .3, 0)] + cada(pasoM, 2, .3, 5.6, .62, .45) + [(2, 0, lambda: motor(6), .16, -.5), (3, 0, lambda: motor(6), .22, 0), (4, 0, lambda: motor(6, 34), .13, 0), (3, .2, lambda: orilla(filtro(motor(1.1, 90), 200, 900), .05, .1), .25, 0), (4, .5, lambda: papel(1), .3, 0), (4, 2.0, lambda: papel(.8), .25, 0)] + [(5, .2 + sum(.075 * 1.045 ** j for j in range(i)), lambda: tic(3000), .35, 0) for i in range(28)] + [(5, 5.0, lambda: crujido(.35), .2, 0)] + cada(tiza, 6, .3, 5.6, .42, .28, -.1) + [(6, .6 + i * .55, lambda n=MELODIA[i % 4]: tarareo(n, .5), .5, -.1) for i in range(6)] + cada(pasoG, 7, .2, 5.8, .6, .7) + [(7, .4 + i * .6, lambda n=MELODIA[i % 4]: tarareo(n, .55), .5, 0) for i in range(8)] + cada(pasoM, 8, .3, 4.1, .72, .4, .2) + [(8, 2.55, lambda: motor(4.3), .30, -.4), (8, 2.6, lambda: golpe(120, .12), .3, -.4)],
     'cap3_cap4': [(1, 0, lambda: mar(6), .35, 0), (2, 0, lambda: mar(6), .28, 0), (3, 0, lambda: mar(6), .3, 0), (1, .8, lambda: campana(620, 4), .35, .2), (1, 3.4, lambda: campana(620, 4), .22, .2), (2, .5, lambda: crujido(1.3), .4, -.2), (2, 2.6, lambda: crujido(1.0), .4, 0), (2, 4.6, lambda: golpe(90), .5, -.4), (3, .5, trueno, .55, .3), (4, 0, lambda: burbujas(7), .4, 0), (4, 2.6, lambda: zumbido(1.0), .2, .2), (5, .1, lambda: papel(.7), .35, 0), (5, 0, grabado('amb_taller'), .22, 0), (6, .25, lambda: golpe(420, .1), .5, 0), (6, .6, lambda: golpe(420, .1), .55, 0), (6, 1.2, lambda: crujido(.4), .2, 0), (6, 2.1, lambda: crujido(.4), .2, 0), (6, 3.6, lambda: crujido(.3), .25, 0), (7, 0, lambda: fiesta(6), .22, -.6), (8, 0, lambda: viento(6), .16, 0), (9, 0, lambda: viento(6), .14, 0)] + cada(pasoM, 7, .3, 5.4, .8, .3, .5) + [(9, .5 + i * .45, lambda: tic(900), .14, 0) for i in range(9)],
     'final': [(1, 0, lambda: pajaros(6), .28, 0), (1, 0, lambda: viento(6), .10, 0), (3, .2, ronquido, .6, 0), (3, 2.2, ronquido, .55, 0), (3, 4.2, lambda: golpe(160, .2), .5, 0), (3, 4.25, lambda: campana(1500, 1), .25, .2), (3, 0, grabado('amb_taller'), .22, 0), (4, 0, lambda: motor(7, 46), .10, 0), (5, 0, lambda: motor(7, 46), .12, 0), (5, 2.6, lambda: crujido(.5), .3, 0), (6, 0, grabado('amb_taller'), .22, 0), (6, 1.6, lambda: crujido(1.2), .25, .2), (6, 6.0, campana, .6, .1)] + cada(pasoM, 2, .25, 5.9, .58, .7) + [(4, .4 + r * 2.4 + j, lambda: golpe(300, .08), .35, 0) for r in range(3) for j in (0, .45, .9, 1.35)] + [(4, 5.8, lambda: tic(1500), .3, .2)],
@@ -127,7 +154,7 @@ def mezclar(nombre, v):
 def filtrar(entrada, d, salida, desde=0):  # recorta y lleva cualquier clip a 1280 × 720 y 24 cuadros; si es corto, repite el último cuadro
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(desde), '-i', str(entrada), '-t', str(d), '-an', '-vf', f'fps=24,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,tpad=stop_mode=clone:stop_duration={d}', '-frames:v', str(round(d * 24)), '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', str(salida)], check=True); return salida
 def toma(n, i, v):
-    seg, cortes = v['planos'][i], v.get('cortes', {}).get(str(i + 1)); clips = AQUI / 'clips'; entero, tomas = clips / f'{n}_{i + 1}.mp4', AQUI / 'tomas' / f'{n}_{i + 1}.mp4'
+    seg, cortes = v['planos'][i], v.get('cortes', {}).get(str(i + 1)); clips = next((c for c in (RECURSOS, AQUI / 'clips') if list(c.glob(f'{n}_{i + 1}*.mp4'))), AQUI / 'clips'); entero, tomas = clips / f'{n}_{i + 1}.mp4', AQUI / 'tomas' / f'{n}_{i + 1}.mp4'
     if entero.exists(): return [filtrar(entero, seg, MEZCLA / f'{n}_{i + 1}.mp4')], 'tuyo'
     previo = (tomas, 0) if tomas.exists() else (MEZCLA / f'{n}_antes.mp4', sum(v['planos'][:i]))
     partes = [clips / f'{n}_{i + 1}{q}.mp4' for q in 'ab'] if cortes else []

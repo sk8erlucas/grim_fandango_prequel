@@ -7,3 +7,5 @@ dist/
 /Meshy_AI_*/
 # el zip de itch.io pesa más de 100 MB (límite de GitHub): se rearma desde juego/dist
 itchio/*.zip
+# lo intermedio que arma sonido.py
+juego/arte/videos/mezcla/

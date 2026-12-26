@@ -40,6 +40,7 @@ const CAPITULOS = [
   { nombre: tr('El primer encargo de LeMans', 'LeMans’s First Job'), url: completo() && 'capitulo3.html' },
   { nombre: tr('El día antes', 'The Day Before'), url: completo() && 'capitulo4.html' },
 ];
+const ANTES = { 'capitulo2.html': 'video.html?v=cap1_cap2', 'capitulo3.html': 'video.html?v=cap2_cap3', 'capitulo4.html': 'video.html?v=cap3_cap4' }; // desde el menú, cada capítulo empieza con su video (se puede saltar)
 
 // ---- opciones ----
 const secciones = [...document.querySelectorAll('section')];
@@ -63,7 +64,7 @@ function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[
 addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || saliendo) return; elegir();
   if (b.id === 'idioma') { elegirIdioma(tr('en', 'es')); return location.reload(); } if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos(); if (b.id === 'depurar') return depurar();
-  if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) { if (b.closest('#capitulos') && !empezarDeCero(b.dataset.ir)) return; location.href = b.dataset.ir; }
+  if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) { if (b.closest('#capitulos') && !empezarDeCero(b.dataset.ir)) return; location.href = b.closest('#capitulos') && ANTES[b.dataset.ir] || b.dataset.ir; }
 });
 const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = tr(`· M: música ${si ? 'sí' : 'no'}`, `· M: music ${si ? 'on' : 'off'}`); }, .85, 'musica_menu');
 
