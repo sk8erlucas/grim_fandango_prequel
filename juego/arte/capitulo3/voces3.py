@@ -13,10 +13,10 @@ VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', '`QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'lemans': ('La voz del auto', 'a elegir', 'Amable. Demasiado. Nunca levanta la voz: no le hace falta.', 'soft, polite'),
-    'florian': ('Florián', 'a elegir', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
+    'florian': ('Florián', '`2lj4aExF052KSi14NJCI` (tipo caricatura)', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
     'tuerca': ('Doña Tuerca', 'a elegir', 'Vieja comerciante de chatarra. Pone precio hasta a las pausas.', 'gruff'),
     'taxista': ('El taxista', 'a elegir', 'Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.', 'nervous'),
-    'olmedo': ('Juez Olmedo', 'a elegir', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
+    'olmedo': ('Juez Olmedo', '`9TcPbUAhHnAV8mzFDAWU` (el Faraón, resuena)', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
 }
 def lista():
     paso = {}; actual = ''

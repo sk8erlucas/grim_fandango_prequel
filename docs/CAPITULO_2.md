@@ -322,4 +322,4 @@ En desarrollo, `window.__cap2` permite manejar el capítulo desde la consola: `e
 
 El cruce se dispara con `faroPuesto && copiaEscondida`. La partida se guarda sola después de cada acción.
 
-**Música:** `public/audio/capitulo2.mp3` es una copia de `arte/musica/softsuicide-dark-bar-7386.mp3`. Falta sumarla a los créditos del menú.
+**Música:** `public/audio/capitulo2.mp3` es una copia de `arte/musica/softsuicide-dark-bar-7386.mp3`. Falta sumarla a los créditos del menú. En la cafetería suena otra, `public/audio/bar.mp3`: «City Lights Saxophone Groove», de StockTune (el original está en `arte/musica/original/`). En las oficinas y el despacho de Domino, donde empieza el capítulo, suena `public/audio/noir.mp3`: «Tears In Minor Keys», de StockTune, un piano noir. La de «Dark Bar» queda para el garaje de Glottis. Al pasar de un lugar a otro, una música se funde con la siguiente.

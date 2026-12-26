@@ -4,7 +4,7 @@ import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, papel, PIZARRA } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, camaraEn, choca } from './escenario.js';
-import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
+import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
@@ -23,7 +23,7 @@ const NUEVO = () => ({ empezado: false, tieneMercaderia: false, fichaLeida: fals
   notaLeida: false, pizarraVista: false, retratoCorrido: false, combinacion: [0, 0, 0], cajaAbierta: false, tieneCarbon: false, folletoEnMesa: false, carbonEnMesa: false, listaEnMesa: false, listaCopiada: false, copiaEscondida: false, tacioSaludo: false, cafeVisto: false, limusinaPedida: false, tieneBombilla: false, faroPuesto: false, terminado: false });
 const estado = NUEVO();
 const CLAVE = 'capitulo2', FICHAS = { domino: 'Domino', tacio: 'Don Tacio', remedios: 'Remedios', cuna: 'Cuña', callado: 'El Callado' };
-const [pjM, pjG, ...pjs] = await Promise.all([EVARISTO, TIZON, ...Object.entries(FICHAS).map(([archivo, nombre]) => ({ nombre, archivo }))].map(f => cargarPersonaje(f, scene)));
+const [pjM, pjG, ...pjs] = await Promise.all([EVARISTO, TIZON, ...Object.entries(FICHAS).map(([archivo, nombre]) => ({ nombre, archivo, malla: MALLAS[archivo] }))].map(f => cargarPersonaje(f, scene)));
 const quienes = { evaristo: { pj: pjM, sala: 'oficinas', inv: [], rumbo: .6, aviso: false }, tizon: { pj: pjG, sala: 'garaje', inv: [], rumbo: 0, aviso: false } };
 const npc = Object.fromEntries(Object.keys(FICHAS).map((k, i) => [k, { pj: pjs[i], sala: null, rumbo: 0, clip: 'idle', habla: 'hablar', ruta: null }]));
 let activo = 'evaristo', escena = false, pausa = true, detalle = null, toma = null, viajando = false, cortina = false;
@@ -309,7 +309,7 @@ const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(
 function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
 
 // ---- controles ----
-const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica;
+const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica, saxo, piano;
 addEventListener('keydown', e => {
   if (pausa) { if (e.code === 'Escape' && !e.repeat && estado.empezado && !estado.terminado) $('seguir').click(); return; }
   if (cerrarLectura) { if (['Escape', 'Space', 'Enter'].includes(e.code) && !e.repeat) { e.preventDefault(); cerrarLectura(); } return; }
@@ -317,7 +317,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Escape') { if (enMano) { enMano = null; return hud(); } if (detalle && !escena) return cerrarDetalle(); return abrirPanel(); }
   if (!$('opciones').hidden) { const b = [...$('opciones').querySelectorAll('button')], p = { ArrowDown: 1, KeyS: 1, ArrowUp: -1, KeyW: -1 }[e.code]; if (p) { e.preventDefault(); const i = b.indexOf(document.activeElement); b[i < 0 ? 0 : (i + p + b.length) % b.length].focus(); } else if (!e.repeat) b[+e.key - 1]?.click(); return; }
   if (DIR[e.code] || e.code === 'Tab' || e.code === 'Space') e.preventDefault(); teclas.add(e.code); if (e.repeat) return;
-  if (e.code === 'Space') saltar(); if (e.code === 'KeyM') musica?.alternar(); if (e.code === 'KeyI' && libre()) abrirInventario(); if (e.code === 'Tab' && libre() && libreParaCambiar()) cambiar().then(pedidoDelJefe).then(guardar);
+  if (e.code === 'Space') saltar(); if (e.code === 'KeyM') { musica?.alternar(); saxo?.alternar(); piano?.alternar(); } if (e.code === 'KeyI' && libre()) abrirInventario(); if (e.code === 'Tab' && libre() && libreParaCambiar()) cambiar().then(pedidoDelJefe).then(guardar);
 });
 addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', () => teclas.clear());
 
@@ -338,9 +338,11 @@ poner(quienes.evaristo, 'oficinas', -5.6, .6, .5); poner(quienes.tizon, 'garaje'
 // se preparan los materiales de cada ambiente antes de empezar, para que no se trabe al cambiar
 for (const s in SALAS) { esc.ver(s); const c = SALAS[s].camaras[0]; cortarA(s, c.pos, c.mira); renderer.render(scene, camera); } cam = null; encuadrar(); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
 const sombras = repartirSombras(scene), fluidez = cuidarFluidez(renderer);
-let atenuada = false, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
+let atenuada = false, sonando = null, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); const toca = PISTA[vista()] ?? sonando ?? musica; if (!!hablante() !== atenuada || toca !== sonando) { atenuada = !!hablante(); sonando = toca; for (const m of PISTAS) m?.atenuar(m === toca ? (atenuada ? .5 : 1) : 0); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
 /** Escena de apertura. */
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => { plano('entrada'); await espera(.4); await decir('c2_ma_inicio'); sonar('altavoz'); await decir('c2_co_venta', 'c2_ma_que_vendo', 'c2_co_cajon'); plano(null); }); };
-musica = crearMusica('audio/capitulo2.mp3', () => {}, .5);
+musica = crearMusica('audio/capitulo2.mp3', () => {}, .5); saxo = crearMusica('audio/bar.mp3', () => {}, .45); piano = crearMusica('audio/noir.mp3', () => {}, .5);
+/** Cada lugar con su música: piano noir en las oficinas y el despacho, saxo en la cafetería y la de siempre en el garaje. Se funden al cambiar. */
+const PISTAS = [musica, saxo, piano], PISTA = { oficinas: piano, despacho: piano, cafe: saxo, garaje: musica }; for (const m of PISTAS) m.atenuar(0);
 { const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + ': empezar', comenzar], [texto('menu'), alMenu]); }
 if (import.meta.env.DEV) window.__cap2 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, choca, plano, colocar, cargar, NUEVO, usar, preguntar, disponible, saltar, cerrarDetalle, cambiar, poner, error: null, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta, get activo() { return activo; }, set activo(v) { activo = v; cam = null; }, get escena() { return escena; }, get detalle() { return detalle?.nombre ?? null; }, get toma() { return toma?.nombre ?? null; }, get viajando() { return viajando; }, get pausa() { return pausa; } };

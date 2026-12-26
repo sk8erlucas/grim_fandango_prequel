@@ -4,7 +4,7 @@ import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, papel } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, EJES, RUEDAS, RADIO, camaraEn, choca, suelo } from './escenario.js';
-import { EVARISTO, TIZON, cargarPersonaje } from '../personajes.js';
+import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
@@ -24,7 +24,7 @@ const NUEVO = () => ({ empezado: false, libroLeido: false, depositoAbierto: fals
   frenoPedido: false, baulAceitado: false, baulAbierto: false, tieneFreno: false, frenoPuesto: false, taxiSeFue: false, baneraLlena: false, calzasSueltas: false, autoListo: false, terminado: false });
 const estado = NUEVO();
 const CLAVE = 'capitulo3', FICHAS = { florian: 'Florián', tuerca: 'Doña Tuerca', taxista: 'Taxista', olmedo: 'Juez Olmedo', marinero: 'Marinero' };
-const [pjM, pjG, ...pjs] = await Promise.all([EVARISTO, TIZON, ...Object.entries(FICHAS).map(([archivo, nombre]) => ({ nombre, archivo }))].map(f => cargarPersonaje(f, scene)));
+const [pjM, pjG, ...pjs] = await Promise.all([EVARISTO, TIZON, ...Object.entries(FICHAS).map(([archivo, nombre]) => ({ nombre, archivo, malla: MALLAS[archivo] }))].map(f => cargarPersonaje(f, scene)));
 const BOLSILLOS = { evaristo: ['ramo', 'corbata'], tizon: ['carburador', 'baston', 'aceitera', 'tuerca_suerte'] };
 const quienes = { evaristo: { pj: pjM, sala: 'calle', inv: [], rumbo: Math.PI, aviso: false }, tizon: { pj: pjG, sala: 'chatarra', inv: [...BOLSILLOS.tizon], rumbo: 0, aviso: false } };
 const npc = Object.fromEntries(Object.keys(FICHAS).map((k, i) => [k, { pj: pjs[i], sala: null, rumbo: 0, clip: 'idle', habla: 'hablar', ruta: null }]));

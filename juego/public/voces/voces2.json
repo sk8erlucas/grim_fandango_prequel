@@ -1,5 +1,19 @@
 {
 "es": {
+"c2_do_adios": "Me voy a planchar. Suerte con tu primera venta, campeón. Va a ser de colección.",
+"c2_do_apagon": "¿Sin café? ¿Con mis invitados en camino? Paso la reunión a la cafetería.",
+"c2_do_bano": "Que nadie toque nada. ¡Que nadie me mire!",
+"c2_do_bolsillo": "A ver ese bolsillo... Tu credencial. Categoría C. Qué ternura. Date vuelta, que sigo.",
+"c2_do_brindis": "Por los clientes de primera, señores. Y por quien sabe... por quien... ¡AGH!",
+"c2_do_cafe": "¡Don Tacio! Venga, le invito un café. Gratis.",
+"c2_do_campeon": "No es personal, campeón. Bueno, para ti sí.",
+"c2_do_escritorio": "¿Miras mi puerta? Mírame a mí, que es gratis. ¿Qué tienes detrás?",
+"c2_do_que_llevas": "¿Qué llevas ahí, campeón?",
+"c2_do_seda": "¡Es seda!",
+"c2_do_solo": "Yo lo tomo solo. Como trabajo, como gano.",
+"c2_do_sombrero": "¿Debajo del bastón? Hasta para esconder te falta presupuesto.",
+"c2_do_tos": "¡Agua! ¡Aire! ¡ESPEJO!",
+"c2_do_zapatos": "¿Esos zapatos son mercadería? No pienso tocar eso.",
 "c2_gl_arriba": "¡Voló! Y se fue un poquito la luz. Debe de ser la emoción.",
 "c2_gl_ascenso": "¡Chofer de Carga! ¡Y me dieron un triciclo! Es casi un auto. Le faltan una rueda, el motor, el techo y el auto.",
 "c2_gl_banco": "Una lata con embudo y un trapo con historia. Los dos conmigo.",
@@ -125,6 +139,18 @@
 "c2_ma_sospecha": "Ninguna tiene boleto emitido. O Domino vende peor de lo que dice, o vende otra cosa.",
 "c2_ma_taza_no": "No sé cuál es la suya. Si pruebo al azar, alguien va a pasarla mal. O peor: no va a ser él.",
 "c2_ma_tazas": "Tres tazas iguales, listas para la mesa del fondo. Una es la de Domino.",
-"c2_ma_zapatos": "Son un modelo muy usado. Digo, muy popular."
+"c2_ma_zapatos": "Son un modelo muy usado. Digo, muy popular.",
+"c2_ta_barato": "Barato es gratis, pero con vergüenza.",
+"c2_ta_busca": "Algo que dure para siempre. Una sola compra, y nunca más.",
+"c2_ta_cuanto": "¿Cuánto dura?",
+"c2_ta_decepcion": "Exacto. No quiero otra decepción.",
+"c2_ta_elegante": "La elegancia se plancha. La plancha gasta.",
+"c2_ta_gasta": "¿Y eso? ¿Eso se gasta?",
+"c2_ta_gratis": "¿Gratis de verdad, o gratis con conversación?",
+"c2_ta_hola": "Depende. ¿Mirar es gratis?",
+"c2_ta_llevo": "Lo llevo. ¿Hace descuento por pago en silencio?",
+"c2_ta_madera": "Ese bastón es de madera. La madera se pudre.",
+"c2_ta_pared": "Se rompió la pared. El bastón, ni se enteró.",
+"c2_ta_pie": "¿Cuatro años a pie? Mejor. Caminando no se paga estacionamiento."
 }
 }

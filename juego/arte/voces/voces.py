@@ -5,7 +5,7 @@ Uso: python voces.py [línea regrabada...]   (necesita ffmpeg)"""
 import json, re, shutil, subprocess, sys
 from pathlib import Path
 aqui = Path(__file__).parent; raiz = aqui.parents[2]; destino = raiz/'juego/public/voces'; VOLUMEN = -15  # LUFS
-lineas = dict(re.findall(r"^  (\w+): \{ quien: '\w+', es: '(.*)' \},$", (raiz/'juego/src/capitulo1/textos.js').read_text('utf8'), re.M))
+lineas = dict(re.findall(r"^  (\w+): \{ quien: '\w+', es: '(.*?)'(?:, en: '.*')? \},$", (raiz/'juego/src/capitulo1/textos.js').read_text('utf8'), re.M))
 viejo = json.loads((destino/'voces.json').read_text('utf8')) if (destino/'voces.json').exists() else {}; viejo = {k: v for k, v in viejo.get('es', {}).items()} if isinstance(viejo.get('es'), dict) else {}
 nuevas = {f.stem for f in (raiz/'voices').glob('*.mp3')} | set(sys.argv[1:]); indice = {'es': {}}
 for f in (raiz/'voices').glob('*.mp3'): shutil.move(f, aqui/'es'/f.name)

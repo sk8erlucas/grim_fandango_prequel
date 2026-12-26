@@ -815,19 +815,19 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ## Domino Hurley (14 líneas)
 
-Voz: a elegir
+Voz: `syjZiIvIUSwKREBfMpKZ`
 
 Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.
 
 ### 1. una venta para siempre
 
-- [ ] `c2_do_cafe.mp3`
+- [x] `c2_do_cafe.mp3`
 
 ```text
 [smug] ¡Don Tacio! Venga, le invito un café. Gratis.
 ```
 
-- [ ] `c2_do_campeon.mp3`
+- [x] `c2_do_campeon.mp3`
 
 ```text
 [smug] No es personal, campeón. Bueno, para ti sí.
@@ -835,7 +835,7 @@ Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.
 
 ### 2. ascenso a triciclo
 
-- [ ] `c2_do_apagon.mp3`
+- [x] `c2_do_apagon.mp3`
 
 ```text
 [smug] ¿Sin café? ¿Con mis invitados en camino? Paso la reunión a la cafetería.
@@ -843,19 +843,19 @@ Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.
 
 ### 4. la taza correcta
 
-- [ ] `c2_do_solo.mp3`
+- [x] `c2_do_solo.mp3`
 
 ```text
 [smug] Yo lo tomo solo. Como trabajo, como gano.
 ```
 
-- [ ] `c2_do_brindis.mp3`
+- [x] `c2_do_brindis.mp3`
 
 ```text
 [smug] Por los clientes de primera, señores. Y por quien sabe... por quien... ¡AGH!
 ```
 
-- [ ] `c2_do_tos.mp3`
+- [x] `c2_do_tos.mp3`
 
 ```text
 [smug] ¡Agua! ¡Aire! ¡ESPEJO!
@@ -863,13 +863,13 @@ Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.
 
 ### 7. el orden del ritmo
 
-- [ ] `c2_do_seda.mp3`
+- [x] `c2_do_seda.mp3`
 
 ```text
 [smug] ¡Es seda!
 ```
 
-- [ ] `c2_do_bano.mp3`
+- [x] `c2_do_bano.mp3`
 
 ```text
 [smug] Que nadie toque nada. ¡Que nadie me mire!
@@ -877,37 +877,37 @@ Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.
 
 ### 11. mercadería sin riesgo
 
-- [ ] `c2_do_que_llevas.mp3`
+- [x] `c2_do_que_llevas.mp3`
 
 ```text
 [smug] ¿Qué llevas ahí, campeón?
 ```
 
-- [ ] `c2_do_bolsillo.mp3`
+- [x] `c2_do_bolsillo.mp3`
 
 ```text
 [smug] A ver ese bolsillo... Tu credencial. Categoría C. Qué ternura. Date vuelta, que sigo.
 ```
 
-- [ ] `c2_do_escritorio.mp3`
+- [x] `c2_do_escritorio.mp3`
 
 ```text
 [smug] ¿Miras mi puerta? Mírame a mí, que es gratis. ¿Qué tienes detrás?
 ```
 
-- [ ] `c2_do_sombrero.mp3`
+- [x] `c2_do_sombrero.mp3`
 
 ```text
 [smug] ¿Debajo del bastón? Hasta para esconder te falta presupuesto.
 ```
 
-- [ ] `c2_do_zapatos.mp3`
+- [x] `c2_do_zapatos.mp3`
 
 ```text
 [smug] ¿Esos zapatos son mercadería? No pienso tocar eso.
 ```
 
-- [ ] `c2_do_adios.mp3`
+- [x] `c2_do_adios.mp3`
 
 ```text
 [smug] Me voy a planchar. Suerte con tu primera venta, campeón. Va a ser de colección.
@@ -921,49 +921,49 @@ Viejo, tacaño y desconfiado. Cada palabra le cuesta plata.
 
 ### 1. una venta para siempre
 
-- [ ] `c2_ta_hola.mp3`
+- [x] `c2_ta_hola.mp3`
 
 ```text
 [suspicious] Depende. ¿Mirar es gratis?
 ```
 
-- [ ] `c2_ta_elegante.mp3`
+- [x] `c2_ta_elegante.mp3`
 
 ```text
 [suspicious] La elegancia se plancha. La plancha gasta.
 ```
 
-- [ ] `c2_ta_barato.mp3`
+- [x] `c2_ta_barato.mp3`
 
 ```text
 [suspicious] Barato es gratis, pero con vergüenza.
 ```
 
-- [ ] `c2_ta_pie.mp3`
+- [x] `c2_ta_pie.mp3`
 
 ```text
 [suspicious] ¿Cuatro años a pie? Mejor. Caminando no se paga estacionamiento.
 ```
 
-- [ ] `c2_ta_busca.mp3`
+- [x] `c2_ta_busca.mp3`
 
 ```text
 [suspicious] Algo que dure para siempre. Una sola compra, y nunca más.
 ```
 
-- [ ] `c2_ta_madera.mp3`
+- [x] `c2_ta_madera.mp3`
 
 ```text
 [suspicious] Ese bastón es de madera. La madera se pudre.
 ```
 
-- [ ] `c2_ta_decepcion.mp3`
+- [x] `c2_ta_decepcion.mp3`
 
 ```text
 [suspicious] Exacto. No quiero otra decepción.
 ```
 
-- [ ] `c2_ta_gratis.mp3`
+- [x] `c2_ta_gratis.mp3`
 
 ```text
 [suspicious] ¿Gratis de verdad, o gratis con conversación?
@@ -971,25 +971,25 @@ Viejo, tacaño y desconfiado. Cada palabra le cuesta plata.
 
 ### 12. el cruce
 
-- [ ] `c2_ta_gasta.mp3`
+- [x] `c2_ta_gasta.mp3`
 
 ```text
 [suspicious] ¿Y eso? ¿Eso se gasta?
 ```
 
-- [ ] `c2_ta_cuanto.mp3`
+- [x] `c2_ta_cuanto.mp3`
 
 ```text
 [suspicious] ¿Cuánto dura?
 ```
 
-- [ ] `c2_ta_pared.mp3`
+- [x] `c2_ta_pared.mp3`
 
 ```text
 [suspicious] Se rompió la pared. El bastón, ni se enteró.
 ```
 
-- [ ] `c2_ta_llevo.mp3`
+- [x] `c2_ta_llevo.mp3`
 
 ```text
 [suspicious] Lo llevo. ¿Hace descuento por pago en silencio?

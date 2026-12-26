@@ -12,7 +12,7 @@ indice_viejo = json.loads((destino/'voces2.json').read_text('utf8')).get('es', {
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', '`QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
-    'domino': ('Domino Hurley', 'a elegir', 'Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.', 'smug'),
+    'domino': ('Domino Hurley', '`syjZiIvIUSwKREBfMpKZ`', 'Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.', 'smug'),
     'tacio': ('Don Tacio Ahorra', 'a elegir', 'Viejo, tacaño y desconfiado. Cada palabra le cuesta plata.', 'suspicious'),
     'remedios': ('Remedios', 'a elegir', 'Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.', 'dry'),
     'cuna': ('Cuña', 'a elegir', 'Matón locuaz, de voz grave. Amenaza como quien da el pronóstico.', 'low voice'),

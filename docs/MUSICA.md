@@ -36,6 +36,8 @@ Si el generador acepta un audio de referencia, conviene grabarla con cualquier t
 
 - [x] `menu.mp3` y `capitulo1.mp3`: ya están.
 - [x] `capitulo2.mp3`: «Dark Bar», de softsuicide, en Pixabay. **Falta sumarla a los créditos del menú.**
+- [x] `bar.mp3`: «City Lights Saxophone Groove», de StockTune. Suena en la cafetería del capítulo 2. **Falta sumarla a los créditos del menú.**
+- [x] `noir.mp3`: «Tears In Minor Keys», de StockTune. Suena en las oficinas y el despacho del capítulo 2. `capitulo2.mp3` queda para el garaje. **Falta sumarla a los créditos del menú.**
 
 - [ ] `capitulo3.mp3` ♪: lluvia, faroles y un encargo raro. 2 a 3 minutos. Más oscuro que el 2, sin melodía que distraiga de los puzles.
 
@@ -122,4 +124,6 @@ Completar al conseguir cada una, para pasarla al menú.
 | Archivo | Título | Autor | Enlace y licencia |
 |---|---|---|---|
 | `capitulo2.mp3` | Dark Bar | softsuicide | Pixabay |
+| `bar.mp3` | City Lights Saxophone Groove | StockTune | StockTune |
+| `noir.mp3` | Tears In Minor Keys | StockTune | StockTune |
 | | | | |

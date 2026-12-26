@@ -31,6 +31,11 @@ export const TIZON = { nombre: 'Glottis', archivo: 'tizon', esqueleto: 'evaristo
 export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', esqueleto: 'evaristo', zancada: { walk: 1.4, run: 1.2 }, malla: { carpeta: 'personajes/ventanillero/malla', altura: 1.95, giro: 0, liviano: true, boca: { linea: .812, menton: .775, ancho: .1, fondo: 1, abre: .3 } } };
 // La secretaria lechuza del pasillo, de pie detrás de su escritorio. Vino en pose A; tiene pico, así que por ahora no mueve la boca.
 export const SECRETARIA = { nombre: 'Secretaria', archivo: 'secretaria', esqueleto: 'evaristo', zancada: { walk: 1.3, run: 1.2 }, malla: { carpeta: 'personajes/secretaria/malla', altura: 1.7, giro: 0, liviano: true } };
+// Secundarios con malla de Meshy: el .glb propio sigue dando esqueleto y clips (sentado, toser...), y la malla les da el aspecto. Los usan los capítulos 2 a 4.
+export const MALLAS = {
+  domino: { carpeta: 'personajes/domino/malla', altura: 1.9, giro: 0, liviano: true },
+  tacio: { carpeta: 'personajes/tacio/malla', altura: 1.75, giro: 0, liviano: true },
+};
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO, SECRETARIA,
   { nombre: 'Nilda Farol', archivo: 'nilda', farol: [0, 2.05, .25] },

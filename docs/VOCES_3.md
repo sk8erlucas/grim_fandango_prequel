@@ -1059,7 +1059,7 @@ Amable. Demasiado. Nunca levanta la voz: no le hace falta.
 
 ## Florián (14 líneas)
 
-Voz: a elegir
+Voz: `2lj4aExF052KSi14NJCI` (tipo caricatura)
 
 Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.
 
@@ -1287,7 +1287,7 @@ Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.
 
 ## Juez Olmedo (9 líneas)
 
-Voz: a elegir
+Voz: `9TcPbUAhHnAV8mzFDAWU` (el Faraón, resuena)
 
 Voz de tribunal, bolsillos de feria.
 
