@@ -122,7 +122,7 @@ Al final de cada prompt va el estilo común y esto:
 
 - [x] **`domino`**: el vendedor estrella. También está en el capítulo 4. Alto 1,98 m. Ya está: `personajes/domino/malla`, rebajado a 24.000 triángulos y a 1,9 m (`MALLAS` en `personajes.js`).
   > tall elegant 1940s salesman, narrow skull, three-wave lacquered pompadour, thin painted moustache, one gold tooth, mustard yellow double-breasted suit with burgundy lapels, teal silk ascot, flower on lapel, two-tone shoes
-- [ ] **`remedios`**: la dueña de la cafetería. Alto 1,67 m.
+- [x] **`remedios`**: la dueña de la cafetería. Alto 1,67 m. Ya está: `personajes/remedios/malla`, rebajado a 24.000 triángulos, con la boca ajustada para que se mueva al hablar.
   > sturdy cheerful café owner woman, dark hair bun with two pencils stuck in it, painted flower petals around the eye sockets, hoop earrings, raspberry red knee-length dress with short sleeves, cream apron, orange waistband, ankle socks and shoes
 - [x] **`tacio`**: el cliente que ahorra. Alto 1,42 m. Ya está: `personajes/tacio/malla`, rebajado a 24.000 triángulos y a 1,75 m, porque el modelo salió derecho y no encorvado.
   > very short stooped old man, wide flat skull, green beret, round glasses mended with tape, patched brown coat to mid-thigh, frayed green scarf, small coin purse with padlock on the belt

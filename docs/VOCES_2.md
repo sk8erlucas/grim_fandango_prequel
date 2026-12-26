@@ -1009,7 +1009,7 @@ Viejo, tacaño y desconfiado. Cada palabra le cuesta plata.
 
 ## Remedios (13 líneas)
 
-Voz: a elegir
+Voz: `2fzSNSOmb5nntInhUtfm`
 
 Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.
 
@@ -1039,31 +1039,31 @@ Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.
 [dry] ¿La cara? Podría ser flaco, nada más.
 ```
 
-- [ ] `c2_re_folleto.mp3`
+- [x] `c2_re_folleto.mp3`
 
 ```text
 [dry] Esto prueba que está desesperado. Déjelo, que me nivela una mesa.
 ```
 
-- [ ] `c2_re_credencial.mp3`
+- [x] `c2_re_credencial.mp3`
 
 ```text
 [dry] A ver... «Difunto, categoría C». Categoría C. Lo siento mucho. Firme acá.
 ```
 
-- [ ] `c2_re_ya.mp3`
+- [x] `c2_re_ya.mp3`
 
 ```text
 [dry] Ya le di la pimienta. Con cuidado, que la última mesa todavía la buscan.
 ```
 
-- [ ] `c2_re_ocupada.mp3`
+- [x] `c2_re_ocupada.mp3`
 
 ```text
 [dry] Tengo tres cafés en la barra y dos manos. Saque la cuenta.
 ```
 
-- [ ] `c2_re_despues.mp3`
+- [x] `c2_re_despues.mp3`
 
 ```text
 [dry] Hoy se me movió el piso. Y no fue por amor.
@@ -1071,19 +1071,19 @@ Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.
 
 ### 4. la taza correcta
 
-- [ ] `c2_re_mesa.mp3`
+- [x] `c2_re_mesa.mp3`
 
 ```text
 [dry] ¡Va el pedido del fondo!
 ```
 
-- [ ] `c2_re_otra.mp3`
+- [x] `c2_re_otra.mp3`
 
 ```text
 [dry] Otra ronda, entonces. Y me queda pimienta, si insiste.
 ```
 
-- [ ] `c2_re_cano.mp3`
+- [x] `c2_re_cano.mp3`
 
 ```text
 [dry] Esto me va a comer el caño.
@@ -1091,7 +1091,7 @@ Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.
 
 ### 7. el orden del ritmo
 
-- [ ] `c2_re_era.mp3`
+- [x] `c2_re_era.mp3`
 
 ```text
 [dry] Era.

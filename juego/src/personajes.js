@@ -34,6 +34,7 @@ export const SECRETARIA = { nombre: 'Secretaria', archivo: 'secretaria', esquele
 // Secundarios con malla de Meshy: el .glb propio sigue dando esqueleto y clips (sentado, toser...), y la malla les da el aspecto. Los usan los capítulos 2 a 4.
 export const MALLAS = {
   domino: { carpeta: 'personajes/domino/malla', altura: 1.9, giro: 0, liviano: true, boca: { linea: .889, menton: .879, ancho: .06, fondo: 1, abre: .3, tapas: true } },
+  remedios: { carpeta: 'personajes/remedios/malla', altura: 1.67, giro: 0, liviano: true, boca: { linea: .825, menton: .806, ancho: .04, fondo: 1, abre: .3, tapas: true } },
   tacio: { carpeta: 'personajes/tacio/malla', altura: 1.75, giro: 0, liviano: true, boca: { linea: .826, menton: .806, ancho: .07, fondo: 1, abre: .3, tapas: true } },
 };
 export const PERSONAJES = [
