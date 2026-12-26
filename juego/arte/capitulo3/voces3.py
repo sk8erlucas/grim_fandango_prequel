@@ -16,7 +16,7 @@ VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'florian': ('Florián', '`2lj4aExF052KSi14NJCI` (tipo caricatura)', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
     'tuerca': ('Doña Tuerca', 'a elegir', 'Vieja comerciante de chatarra. Pone precio hasta a las pausas.', 'gruff'),
     'taxista': ('El taxista', 'a elegir', 'Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.', 'nervous'),
-    'olmedo': ('Juez Olmedo', '`9TcPbUAhHnAV8mzFDAWU` (el Faraón, resuena)', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
+    'olmedo': ('Juez Olmedo', 'a elegir', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
 }
 def lista():
     paso = {}; actual = ''

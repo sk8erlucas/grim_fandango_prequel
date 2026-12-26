@@ -217,6 +217,8 @@ export const LINEAS = {
   c3_pi_freno: G('El taxi del callejón tiene baúl. Y el cielo, de a ratos, hace mucho ruido.'),
   c3_pi_calzas: G('Mucha agua junta por la canaleta. ¡La bañera! ¡El caño! ¡La grúa!'),
   // varios
+  c3_ma_lejos: M('Desde acá no llego. Habrá que buscar otro camino.'),
+  c3_gl_lejos: G('No llego. Algo me tapa el paso.'),
   c3_ma_no: M('No. Y eso que esta noche digo que sí a cualquier cosa.'),
   c3_gl_no: G('Lo pensé con las dos manos, y no.'),
   c3_ma_arriba: M('Calle arriba está el callejón de los chatarros. Mi encargo va para abajo.'),

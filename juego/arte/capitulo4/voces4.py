@@ -15,7 +15,7 @@ VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'eva': ('Eva', 'a elegir', 'Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.', 'dry, unimpressed'),
     'alma': ('Alma Buendía', 'a elegir', 'Maestra rural. Corrige con dulzura, pero corrige.', 'warm'),
     'domino': ('Domino Hurley', '(la misma del capítulo 2)', 'Vendedor estrella. Sonríe hasta con la voz.', 'smug'),
-    'copal': ('Don Copal', '(la misma del capítulo 2, si ya se eligió)', 'Siempre detrás de una puerta o de un intercomunicador: conviene que suene a parlante viejo.', 'shouting, irritated'),
+    'copal': ('Don Copal', '`9TcPbUAhHnAV8mzFDAWU` (la misma del capítulo 2)', 'Siempre detrás de una puerta o de un intercomunicador: conviene que suene a parlante viejo.', 'shouting, irritated'),
     'maquina': ('La lustradora', 'a elegir', 'Grabación de feria, alegre y sin piedad.', 'cheerful announcer'),
 }
 def lista():

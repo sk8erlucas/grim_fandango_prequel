@@ -322,4 +322,10 @@ En desarrollo, `window.__cap2` permite manejar el capítulo desde la consola: `e
 
 El cruce se dispara con `faroPuesto && copiaEscondida`. La partida se guarda sola después de cada acción.
 
-**Música:** `public/audio/capitulo2.mp3` es una copia de `arte/musica/softsuicide-dark-bar-7386.mp3`. Falta sumarla a los créditos del menú. En la cafetería suena otra, `public/audio/bar.mp3`: «City Lights Saxophone Groove», de StockTune (el original está en `arte/musica/original/`). En las oficinas y el despacho de Domino, donde empieza el capítulo, suena `public/audio/noir.mp3`: «Tears In Minor Keys», de StockTune, un piano noir. La de «Dark Bar» queda para el garaje de Glottis. Al pasar de un lugar a otro, una música se funde con la siguiente.
+**Controles:** como en el capítulo 1, un clic en algo lleva al personaje hasta ahí y lo usa. Si algo lo frena antes de llegar, lo dice (`c2_ma_lejos`, `c2_gl_lejos`). Lo mismo en los capítulos 3 y 4.
+
+**Despacho de Domino:** los tres retratos son imágenes (`public/cuadros/domino0-2.webp`, originales en `arte/imagenes/cuadros/`). La vidriera de la cafetería tiene la calle quieta y una lámina de lluvia adelante, que es la única que se desliza.
+
+**Guardado:** cada capítulo del 2 al 4 guarda su partida. Al terminar uno se anota cuál sigue (`progreso`), y el menú muestra «Continuar» si hay algo guardado, solo con el juego completo habilitado. El capítulo 1 todavía no guarda a mitad de camino.
+
+**Música:** `public/audio/capitulo2.mp3` es una copia de `arte/musica/softsuicide-dark-bar-7386.mp3`. En la cafetería suena otra, `public/audio/bar.mp3`: «City Lights Saxophone Groove», de StockTune (el original está en `arte/musica/original/`). En las oficinas y el despacho de Domino, donde empieza el capítulo, suena `public/audio/noir.mp3`: «Tears In Minor Keys», de StockTune, un piano noir. La de «Dark Bar» queda para el garaje de Glottis. Al pasar de un lugar a otro, una música se funde con la siguiente.

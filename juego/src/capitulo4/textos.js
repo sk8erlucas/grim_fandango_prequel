@@ -226,6 +226,8 @@ export const LINEAS = {
   c4_gl_tipo: G('Me gusta ese tipo... No sé quién es, pero tiene estilo.'),
   c4_gl_nah: G('Nah.'),
   // negativas y pistas
+  c4_ma_lejos: M('Desde acá no llego.'),
+  c4_gl_lejos: G('No llego. Y eso que estiro todo.'),
   c4_ma_no: M('No creo que eso ayude.'),
   c4_gl_no: G('Mmm, no. Eso no quiere ir ahí.'),
   c4_pi_alma: M('Tres papeles en el escritorio. Uno de ellos miente, y no es la señora.'),

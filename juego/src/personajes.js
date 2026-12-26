@@ -33,8 +33,8 @@ export const VENTANILLERO = { nombre: 'Ventanillero', archivo: 'ventanillero', e
 export const SECRETARIA = { nombre: 'Secretaria', archivo: 'secretaria', esqueleto: 'evaristo', zancada: { walk: 1.3, run: 1.2 }, malla: { carpeta: 'personajes/secretaria/malla', altura: 1.7, giro: 0, liviano: true } };
 // Secundarios con malla de Meshy: el .glb propio sigue dando esqueleto y clips (sentado, toser...), y la malla les da el aspecto. Los usan los capítulos 2 a 4.
 export const MALLAS = {
-  domino: { carpeta: 'personajes/domino/malla', altura: 1.9, giro: 0, liviano: true },
-  tacio: { carpeta: 'personajes/tacio/malla', altura: 1.75, giro: 0, liviano: true },
+  domino: { carpeta: 'personajes/domino/malla', altura: 1.9, giro: 0, liviano: true, boca: { linea: .889, menton: .879, ancho: .06, fondo: 1, abre: .3, tapas: true } },
+  tacio: { carpeta: 'personajes/tacio/malla', altura: 1.75, giro: 0, liviano: true, boca: { linea: .826, menton: .806, ancho: .07, fondo: 1, abre: .3, tapas: true } },
 };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO, SECRETARIA,

@@ -9,7 +9,7 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 `[x]` ya está en el juego · `[ ]` falta generarla
 
-## Manny (98 líneas)
+## Manny (99 líneas)
 
 Voz: `NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)
 
@@ -559,6 +559,12 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Negativas y pistas
 
+- [ ] `c4_ma_lejos.mp3`
+
+```text
+[deadpan] Desde acá no llego.
+```
+
 - [ ] `c4_ma_no.mp3`
 
 ```text
@@ -625,7 +631,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [deadpan] La guadaña está en el armario del garaje. Eva tiene la llave, y al fondo del pasillo hay un ascensor.
 ```
 
-## Glottis (77 líneas)
+## Glottis (78 líneas)
 
 Voz: `QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)
 
@@ -1079,6 +1085,12 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Negativas y pistas
 
+- [ ] `c4_gl_lejos.mp3`
+
+```text
+[excited] No llego. Y eso que estiro todo.
+```
+
 - [ ] `c4_gl_no.mp3`
 
 ```text
@@ -1391,7 +1403,7 @@ Vendedor estrella. Sonríe hasta con la voz.
 
 ## Don Copal (4 líneas)
 
-Voz: (la misma del capítulo 2, si ya se eligió)
+Voz: `9TcPbUAhHnAV8mzFDAWU` (la misma del capítulo 2)
 
 Siempre detrás de una puerta o de un intercomunicador: conviene que suene a parlante viejo.
 

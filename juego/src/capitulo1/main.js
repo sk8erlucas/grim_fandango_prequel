@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { cursor } from './iconos.js';
 import { cargarPapeles, imagen } from './papeles.js';
 import { crearMusica } from '../musica.js';
-import { completo } from '../completo.js';
+import { completo, marcarProgreso } from '../completo.js';
 import { tr } from '../idioma.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
 import { GOTERA } from './texturas.js';
@@ -308,7 +308,7 @@ function finDeCapitulo() {
   $('ptexto').replaceChildren(...texto('fin_texto').map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
   $('seguir').textContent = texto('seguir'); $('salir').textContent = texto('menu');
   $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); };
-  if (completo()) { $('seguir').textContent = tr('Seguir al capítulo 2', 'On to chapter 2'); $('seguir').onclick = () => { location.href = 'video.html?v=cap1_cap2'; }; } // modo debug: el juego sigue
+  if (completo()) { $('seguir').textContent = tr('Seguir al capítulo 2', 'On to chapter 2'); $('seguir').onclick = () => { location.href = 'video.html?v=cap1_cap2'; }; marcarProgreso(2); } // modo debug: el juego sigue
   $('panel').hidden = false; $('seguir').focus();
 }
 let tostadas = 0;

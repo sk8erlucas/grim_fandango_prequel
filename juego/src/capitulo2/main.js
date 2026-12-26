@@ -1,3 +1,4 @@
+import { marcarProgreso } from '../completo.js';
 import * as THREE from 'three';
 import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
@@ -279,15 +280,17 @@ const guardada = () => { try { const p = JSON.parse(localStorage.getItem(CLAVE))
 // ---- mouse ----
 const ALCANCE = 2, rayo = new THREE.Raycaster(), raton = { x: 0, y: 0, dentro: false };
 const zonas = PUNTOS.map(q => { const [w, h, d, x, y, z] = q.zona, o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d)); o.position.set(x, y, z); o.visible = false; o.userData.punto = q; esc.g[q.sala].add(o); return o; });
+/** Camina hasta lo que se tocó desde donde esté (como en el capítulo 1). Si algo lo frena antes de llegar, lo dice. */
+const alcanzable = q => { const p = yo().pj.obj.position; return q.quieto || Math.hypot(q.x - p.x, q.z - p.z) < (q.alcance ?? ALCANCE) + .3; };
 let apuntado = null, alcanza = false, enMano = null, ultimoCursor = ''; const libre = () => !pausa && !escena && !viajando && $('mochila').hidden && $('opciones').hidden && $('lectura').hidden;
 const disponible = q => q.sala === vista() && (q.detalle ?? null) === (detalle?.nombre ?? null) && (!q.si || q.si());
 function apuntar() {
   apuntado = null; if (raton.dentro && libre()) { rayo.setFromCamera(new THREE.Vector2(raton.x / innerWidth * 2 - 1, 1 - raton.y / innerHeight * 2), camera); apuntado = rayo.intersectObjects(zonas.filter(o => disponible(o.userData.punto))).map(i => i.object.userData.punto)[0] ?? null; }
-  const p = yo().pj.obj.position; alcanza = !!apuntado && (!!detalle || Math.hypot(apuntado.x - p.x, apuntado.z - p.z) < (apuntado.alcance ?? ALCANCE)); const c = cursor(enMano ?? (apuntado ? apuntado.cursor ?? 'usar' : 'flecha'), !!apuntado && !alcanza, imagen); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
-  const e = $('etiqueta'); e.hidden = !apuntado; if (!apuntado) return; const n = texto(apuntado.id); e.textContent = !alcanza ? `${n} (${texto('lejos')})` : enMano ? `${texto('usar')} ${texto(enMano)} → ${n}` : n; e.style.left = Math.min(raton.x + 26, innerWidth - e.offsetWidth - 12) + 'px'; e.style.top = Math.min(raton.y + 22, innerHeight - e.offsetHeight - 12) + 'px';
+  const p = yo().pj.obj.position; alcanza = !!apuntado; const c = cursor(enMano ?? (apuntado ? apuntado.cursor ?? 'usar' : 'flecha'), false, imagen); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
+  const e = $('etiqueta'); e.hidden = !apuntado; if (!apuntado) return; const n = texto(apuntado.id); e.textContent = enMano ? `${texto('usar')} ${texto(enMano)} → ${n}` : n; e.style.left = Math.min(raton.x + 26, innerWidth - e.offsetWidth - 12) + 'px'; e.style.top = Math.min(raton.y + 22, innerHeight - e.offsetHeight - 12) + 'px';
 }
 /** Usa un punto, con lo que haya en la mano. */
-async function usar(q) { const llevaba = enMano, f = llevaba ? q.con?.[llevaba] : () => q.usar(); enMano = null; if (!f) { hud(); return mirar(activo === 'evaristo' ? 'c2_ma_no' : 'c2_gl_no'); } callar(); if (!detalle) await enEscena(() => acercarse(q)); await f(); if (!escena) guardar(); }
+async function usar(q) { const llevaba = enMano, f = llevaba ? q.con?.[llevaba] : () => q.usar(); enMano = null; if (!f) { hud(); return mirar(activo === 'evaristo' ? 'c2_ma_no' : 'c2_gl_no'); } callar(); if (!detalle) { await enEscena(() => acercarse(q)); if (!alcanzable(q)) return mirar(activo === 'evaristo' ? 'c2_ma_lejos' : 'c2_gl_lejos'); } await f(); if (!escena) guardar(); }
 const seguir = e => { raton.x = e.clientX; raton.y = e.clientY; raton.dentro = true; };
 renderer.domElement.addEventListener('pointermove', seguir); renderer.domElement.addEventListener('pointerleave', () => { raton.dentro = false; });
 renderer.domElement.addEventListener('click', e => { seguir(e); apuntar(); if (apuntado && alcanza) usar(apuntado); });
@@ -306,7 +309,7 @@ function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo'
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap2_cap3.mp4). */
-function terminar() { panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
+function terminar() { marcarProgreso(3); panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica, saxo, piano;

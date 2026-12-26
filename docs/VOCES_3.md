@@ -9,7 +9,7 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 `[x]` ya está en el juego · `[ ]` falta generarla
 
-## Manny (90 líneas)
+## Manny (91 líneas)
 
 Voz: `NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)
 
@@ -557,6 +557,12 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Varios
 
+- [ ] `c3_ma_lejos.mp3`
+
+```text
+[deadpan] Desde acá no llego. Habrá que buscar otro camino.
+```
+
 - [ ] `c3_ma_no.mp3`
 
 ```text
@@ -575,7 +581,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [deadpan] El muelle está ahí abajo. Pero sin la caja, solo sería un paseo.
 ```
 
-## Glottis (68 líneas)
+## Glottis (69 líneas)
 
 Voz: `QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)
 
@@ -999,6 +1005,12 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Varios
 
+- [ ] `c3_gl_lejos.mp3`
+
+```text
+[excited] No llego. Algo me tapa el paso.
+```
+
 - [ ] `c3_gl_no.mp3`
 
 ```text
@@ -1287,7 +1299,7 @@ Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.
 
 ## Juez Olmedo (9 líneas)
 
-Voz: `9TcPbUAhHnAV8mzFDAWU` (el Faraón, resuena)
+Voz: a elegir
 
 Voz de tribunal, bolsillos de feria.
 

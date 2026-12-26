@@ -183,6 +183,8 @@ export const LINEAS = {
   c2_cu_quien: C('... Hablaste.'),
   c2_ka_calavera: K('Calavera.'),
   // varios
+  c2_ma_lejos: M('Desde acá no llego. Y eso que tengo piernas de vendedor.'),
+  c2_gl_lejos: G('No llego. Y eso que tengo brazos largos.'),
   c2_ma_no: M('No. Y eso que vendo zapatos usados.'),
   c2_gl_no: G('Lo pensé con toda la cabeza, y no.'),
   c2_ma_mesa_no: M('Desde la barra los escucho mejor de lo que creen.'),

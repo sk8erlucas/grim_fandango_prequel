@@ -9,7 +9,7 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 `[x]` ya está en el juego · `[ ]` falta generarla
 
-## Manny (68 líneas)
+## Manny (69 líneas)
 
 Voz: `NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)
 
@@ -385,6 +385,12 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Varios
 
+- [ ] `c2_ma_lejos.mp3`
+
+```text
+[deadpan] Desde acá no llego. Y eso que tengo piernas de vendedor.
+```
+
 - [x] `c2_ma_no.mp3`
 
 ```text
@@ -445,7 +451,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [deadpan] Primero la lista. No entré hasta acá por los retratos.
 ```
 
-## Glottis (58 líneas)
+## Glottis (59 líneas)
 
 Voz: `QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)
 
@@ -794,6 +800,12 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 ```
 
 ### Varios
+
+- [ ] `c2_gl_lejos.mp3`
+
+```text
+[excited] No llego. Y eso que tengo brazos largos.
+```
 
 - [x] `c2_gl_no.mp3`
 
@@ -1163,19 +1175,19 @@ Casi un susurro. Habla dos veces en todo el capítulo, y pesa.
 
 ## Don Copal, el jefe (altavoz) (5 líneas)
 
-Voz: a elegir
+Voz: `9TcPbUAhHnAV8mzFDAWU` (el Faraón)
 
 Solo se lo oye por el altavoz. Apurado, seco, siempre molesto.
 
 ### Apertura
 
-- [ ] `c2_co_venta.mp3`
+- [x] `c2_co_venta.mp3`
 
 ```text
 [annoyed] ¡Calavera! Una venta antes del amanecer, o vuelve a Almas sin Categoría.
 ```
 
-- [ ] `c2_co_cajon.mp3`
+- [x] `c2_co_cajon.mp3`
 
 ```text
 [annoyed] Lo que haya en el cajón. Y apúrese, que la luz se paga.
@@ -1183,13 +1195,13 @@ Solo se lo oye por el altavoz. Apurado, seco, siempre molesto.
 
 ### 10. un faro, por favor
 
-- [ ] `c2_co_limusina.mp3`
+- [x] `c2_co_limusina.mp3`
 
 ```text
 [annoyed] ¡Garaje! Mi limusina en la puerta, en diez minutos.
 ```
 
-- [ ] `c2_co_toco.mp3`
+- [x] `c2_co_toco.mp3`
 
 ```text
 [annoyed] ¿Quién tocó mi auto? ... Que lo siga tocando.
@@ -1197,7 +1209,7 @@ Solo se lo oye por el altavoz. Apurado, seco, siempre molesto.
 
 ### 12. el cruce
 
-- [ ] `c2_co_campana.mp3`
+- [x] `c2_co_campana.mp3`
 
 ```text
 [annoyed] ¡Calavera! Una venta. Se queda. No se acostumbre.

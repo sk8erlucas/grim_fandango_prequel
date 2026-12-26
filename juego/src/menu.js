@@ -1,6 +1,6 @@
 import { crearMusica } from './musica.js';
 import { idioma, elegirIdioma, tr } from './idioma.js';
-import { completo, activarCompleto } from './completo.js';
+import { completo, activarCompleto, continuar } from './completo.js';
 
 // ---- idioma: el HTML está escrito en español; en inglés se cambia cada texto por su traducción ----
 // Las voces del juego siguen en español: en inglés se juega con subtítulos.
@@ -16,7 +16,7 @@ const INGLES = {
   'Personajes y escenario en 3D': '3D characters and set', 'modelos y texturas generados con IA y adaptados para el juego': 'AI-generated models and textures, adapted for the game',
   'Voces': 'Voices', 'generadas con IA': 'AI-generated, in Spanish', 'Imágenes': 'Images', 'Generadas con IA': 'AI-generated',
   'título, papeles, inventario, retratos, afiches y pantalla de carga': 'title, papers, inventory, portraits, posters and loading screen',
-  'Música': 'Music', 'de lnplusmusic, en': 'by lnplusmusic, on', 'de aurec, en': 'by aurec, on', 'de softsuicide, en': 'by softsuicide, on',
+  'Música': 'Music', 'de lnplusmusic, en': 'by lnplusmusic, on', 'de aurec, en': 'by aurec, on', 'de softsuicide, en': 'by softsuicide, on', 'de StockTune, en': 'by StockTune, on',
   'Sonidos': 'Sounds', 'ambientes, pasos, fuego y aire; papel, reloj, trapo, sello y tostada de freesound_community, Universfield, AudioPapkin y squareal':
     'ambience, footsteps, fire and air; paper, clock, rag, stamp and toast by freesound_community, Universfield, AudioPapkin and squareal',
   'Tipografía': 'Typeface', 'licencia SIL Open Font': 'SIL Open Font License', 'Hecho con': 'Made with', 'Código': 'Code',
@@ -30,7 +30,8 @@ if (idioma === 'en') {
   for (let n; (n = recorrido.nextNode());) { const t = n.nodeValue.trim(), en = INGLES[t]; if (en) n.nodeValue = n.nodeValue.replace(t, en); } // conserva los espacios de los bordes
   document.getElementById('creditos').setAttribute('aria-label', 'Credits');
 }
-document.querySelector('#idioma b').textContent = tr('Idioma: español', 'Language: English');
+{ const url = continuar(); if (url) { const b = document.createElement('button'), t = document.createElement('b'); t.textContent = tr('Continuar', 'Continue'); b.append(t); b.dataset.ir = url; document.getElementById('jugar').before(b); } } // hay una partida guardada
+document.querySelector('#idioma b').textContent = tr('Idioma: Español', 'Language: English');
 
 // Los capítulos sin `url` todavía no se pueden jugar.
 const CAPITULOS = [
