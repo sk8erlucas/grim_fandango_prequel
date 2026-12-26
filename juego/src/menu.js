@@ -1,5 +1,6 @@
 import { crearMusica } from './musica.js';
 import { idioma, elegirIdioma, tr } from './idioma.js';
+import { completo, activarCompleto } from './completo.js';
 
 // ---- idioma: el HTML está escrito en español; en inglés se cambia cada texto por su traducción ----
 // Las voces del juego siguen en español: en inglés se juega con subtítulos.
@@ -34,9 +35,9 @@ document.querySelector('#idioma b').textContent = tr('Idioma: español', 'Langua
 // Los capítulos sin `url` todavía no se pueden jugar.
 const CAPITULOS = [
   { nombre: tr('El sótano y la ventanilla', 'The Basement and the Window'), url: 'capitulo1.html' },
-  { nombre: tr('El nacimiento del negocio', 'The Birth of the Business') },
-  { nombre: tr('El primer encargo de LeMans', 'LeMans’s First Job') },
-  { nombre: tr('El día antes', 'The Day Before') },
+  { nombre: tr('El nacimiento del negocio', 'The Birth of the Business'), url: completo() && 'capitulo2.html' },
+  { nombre: tr('El primer encargo de LeMans', 'LeMans’s First Job'), url: completo() && 'capitulo3.html' },
+  { nombre: tr('El día antes', 'The Day Before'), url: completo() && 'capitulo4.html' },
 ];
 
 // ---- opciones ----
@@ -46,7 +47,7 @@ function boton(destino, titulo, { nota, ir, ver, clase = '' }) {
   if (nota) { const n = document.createElement('small'); n.textContent = nota; b.append(n); }
   if (ir) b.dataset.ir = ir; if (ver) b.dataset.ver = ver; b.disabled = !ir && !ver; document.getElementById(destino).append(b);
 }
-CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? tr('Primer tramo jugable', 'First playable part') : tr('Próximamente', 'Coming soon'), ir: c.url }));
+CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? (i ? tr('Modo debug', 'Debug mode') : tr('Primer tramo jugable', 'First playable part')) : tr('Próximamente', 'Coming soon'), ir: c.url }));
 for (const s of secciones.slice(1)) boton(s.id, tr('Volver', 'Back'), { ver: 'inicio', clase: 'volver' });
 
 // ---- sonidos del menú ----
@@ -60,10 +61,18 @@ const visible = () => secciones.find(s => !s.hidden), botones = () => [...visibl
 function ver(id) { for (const s of secciones) s.hidden = s.id !== id; botones()[0].focus(); }
 addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || saliendo) return; elegir();
-  if (b.id === 'idioma') { elegirIdioma(tr('en', 'es')); return location.reload(); } if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos();
+  if (b.id === 'idioma') { elegirIdioma(tr('en', 'es')); return location.reload(); } if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos(); if (b.id === 'depurar') return depurar();
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) location.href = b.dataset.ir;
 });
 const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = tr(`· M: música ${si ? 'sí' : 'no'}`, `· M: music ${si ? 'on' : 'off'}`); }, .85, 'musica_menu');
+
+/** Pide la contraseña y habilita el juego completo. Si ya estaba habilitado, ofrece desactivarlo. */
+function depurar() {
+  if (completo()) { if (confirm(tr('El juego completo está habilitado. ¿Desactivarlo?', 'The full game is enabled. Disable it?'))) { activarCompleto(false); location.reload(); } return; }
+  const c = prompt(tr('Contraseña:', 'Password:')); if (c === null) return;
+  if (c.trim() !== 'grimfa') return alert(tr('Contraseña incorrecta.', 'Wrong password.'));
+  activarCompleto(true); alert(tr('Juego completo habilitado: del capítulo 1 se pasa al 2, y así hasta el final.', 'Full game enabled: chapter 1 leads to chapter 2, and so on to the end.')); location.reload();
+}
 
 // ---- créditos: suben como en el cine, con la misma música del menú ----
 const cine = document.getElementById('creditos'), rollo = document.getElementById('rollo'), VELOCIDAD = 62; let pasada = null; // píxeles por segundo

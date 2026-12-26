@@ -200,6 +200,10 @@ La lamparita de "algo pasó del otro lado" queda para cuando exista el cambio li
 
 El cruce final se dispara con `firmado && selloColgado`.
 
+## Modo debug: el juego completo
+
+En los créditos del menú hay un botón **Modo debug** que pide una contraseña (`grimfa`, a la vista en el repo). Con ella, el menú habilita los capítulos 2 a 4, y al terminar el capítulo 1 el panel ofrece «Seguir al capítulo 2», que lleva al video `cap1_cap2`. Desde ahí cada capítulo sigue con el siguiente hasta el final. Sin la contraseña, el capítulo 1 termina en su panel, como siempre. Queda guardado en `localStorage` (`juego_completo`), y el mismo botón lo desactiva. El código está en `src/completo.js`.
+
 ## Idiomas
 
 **Ahora:** se juega en español o en inglés; se elige en el menú, en "Idioma", y queda guardado en el navegador. La primera vez se usa el idioma del navegador. En inglés cambian la interfaz, los subtítulos, los carteles del escenario y los papeles dibujados; las voces siguen en español (ver [VOCES.md](VOCES.md)).
