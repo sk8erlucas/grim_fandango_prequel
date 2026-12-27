@@ -9,6 +9,7 @@
   - `menu/`: original del título.
   - `imagenes/`: originales de los papeles, los forros del inventario y los afiches.
   - `objetos/`: script que optimiza los objetos descargados de Meshy.
+  - `descargados/`: los objetos de Sketchfab y Poly Haven (`original/`) y `modelos.py`, que los adapta (ver `docs/ASSETS_DESCARGADOS.md`).
   - `personajes/`: `mallas.py`, que optimiza la malla de un personaje descargada de Meshy (`modelo.glb` y texturas `.jpg`).
   - `videos/`: los videos entre capítulos. `filmar.mjs` filma los provisorios y `sonido.py` arma cada video con los clips, las voces y la música que haya (ver `docs/GUION_VIDEOS.md`).
 - `public/`: lo que carga el juego.
@@ -16,7 +17,8 @@
   - `personajes/evaristo/malla/`: modelo y texturas de Manny (`modelo.glb` y texturas `.jpg`): son los de `arte/evaristo/meshy_original/` sin perder triángulos, con `color_gris.png` como color.
   - `personajes/tizon/malla/`, `personajes/ventanillero/malla/` y `personajes/secretaria/malla/`: versión optimizada (`modelo.glb` y texturas `.jpg`, ver `arte/personajes/mallas.py`). Glottis, el ventanillero y la secretaria usan el esqueleto y las animaciones de Manny (ver `TIZON` en `src/personajes.js`).
   - `objetos/<nombre>/`: objetos del escenario, optimizados: `modelo.glb` y las cuatro texturas en `.jpg`. Se cargan con `cargarObjeto` (`src/objetos.js`).
-  - `audio/`: `menu.mp3`, `musica.mp3` (aldea) y `capitulo1.mp3`.
+  - `descargados/`: objetos de otros autores, un `.glb` cada uno. Se cargan con `src/descargados.js`.
+  - `audio/`: la música del menú, de cada capítulo y de sus momentos (ver `docs/MUSICA.md`).
   - `retratos/`: caras que acompañan los subtítulos (`<personaje>.webp`).
   - `inventario/`: papeles (`formulario`, `duplicado`) y fondos del inventario (`bolsillo_<personaje>`).
   - `afiches/`: afiches del pasillo.
@@ -33,6 +35,7 @@ Para regenerar, desde la carpeta de cada script:
     ffmpeg -y -i color_gris.png -q:v 2 -pix_fmt yuvj444p ../../public/personajes/evaristo/malla/color.jpg
     python voces.py
     python musica.py ../../public/audio/musica.mp3
+    python temas.py
     python intro.py intro.wav   # y después, desde juego/:
     ffmpeg -i public/video/intro.mp4 -i arte/musica/intro.wav -filter_complex "[1:a]volume=-11dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=.95:level=0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -movflags +faststart public/video/intro_musica.mp4
     blender -b --factory-startup -P objetos.py -- ../../.. ../../public/objetos

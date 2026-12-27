@@ -10,7 +10,7 @@ export function crearSonidos() {
     await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
     for (const n of ['amb_pasillo', 'amb_taller']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
     { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); lluvia = ctx.createGain(); s.buffer = blanco(3); s.loop = true; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .4; lluvia.gain.value = 0; s.connect(f).connect(lluvia).connect(salida); s.start(); }
-    listo = true;
+    listo = true; for (const n of ['persecucion', 'sproutella']) fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { buf[n] = b; }).catch(e => console.warn('Sin sonido', n, e)); // los temas cortos no hacen esperar al resto
   }
   for (const e of ['pointerup', 'keydown']) addEventListener(e, iniciar, { once: true });
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
@@ -37,6 +37,8 @@ export function crearSonidos() {
   return {
     actualizar(sala) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, sala === 'deposito' ? .5 : 0); a(bucles.amb_taller, sala === 'chatarra' ? .3 : 0); a(lluvia, { calle: .16, chatarra: .15, muelle: .14, deposito: .03 }[sala] ?? 0); if (motor) a(motor.g, sala === 'chatarra' || sala === 'calle' ? motor.v : motor.v * .35); },
     sonar(n, v = 1) { if (!listo) return; if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); } else HECHOS[n]?.(); },
+    /** Tema corto. Devuelve cómo cortarlo de golpe. */
+    tema(n, v = 1) { if (!listo || !buf[n]) return () => {}; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); return (seg = .05) => { g.gain.setTargetAtTime(0, ctx.currentTime, seg / 3); s.stop(ctx.currentTime + seg * 2); }; },
     /** Nota de un cilindro del motor. */ cilindro(i) { if (listo) { nota(NOTAS[i], 0, .8, .2); HECHOS.chispa(); } },
     /** Motor en marcha: `v` de 0 a 1. */
     motor(v) { if (!listo) return; if (!v) { if (motor) { motor.g.gain.setTargetAtTime(0, ctx.currentTime, .3); motor.o.forEach(o => o.stop(ctx.currentTime + 1.5)); motor = null; } return; } if (motor) { motor.v = v * .16; return; } const g = ctx.createGain(), lfo = ctx.createOscillator(), p = ctx.createGain(), f = ctx.createBiquadFilter(); f.frequency.value = 420; g.gain.value = 0; p.gain.value = .7; lfo.type = 'square'; lfo.frequency.value = 17; const am = ctx.createGain(); am.gain.value = .8; lfo.connect(am.gain); const o = [55, 55.7, 110].map(q => { const x = ctx.createOscillator(); x.type = 'sawtooth'; x.frequency.value = q; x.connect(f); x.start(); return x; }); f.connect(am).connect(g).connect(salida); lfo.start(); motor = { g, o: [...o, lfo], v: v * .16 }; },

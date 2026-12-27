@@ -14,7 +14,7 @@ export const SALAS = {
   despacho: { o: [24, 14, 0], x: [-3.1, 3.1], z: [-1, 1.35], cajas: [[-1.3, .5, -1.1, -.25], [-2.9, -2.3, -1.6, -.9], [2.2, 3.4, .3, 1.5]], camaras: [cam(-9, .7, [1.9, 1.9, 3.6], [-.9, 1.15, -1]), cam(.7, 9, [-.7, 1.75, 3], [1.75, 1.25, -1.2])] },
   cafe: { o: [0, 7, 0], x: [-6.4, 6.4], z: [-.9, 1.6], cajas: [[-3.75, .75, -1.6, .02], [1.65, 2.4, -1.6, -.75], [3.2, 6.0, -1.6, .35]],
     camaras: [cam(-9, -3.2, [-3.2, 1.75, 4.1], [-4.7, 1.2, -.6]), cam(-3.2, 1.3, [.6, 1.9, 3.7], [-1.35, 1.12, -.7]), cam(1.3, 9, [1.9, 1.85, 3.7], [4.3, 1.0, -.6])] },
-  callejon: { o: [24, 7, 0], x: [-4, 4.2], z: [-1, 1.6], cajas: [[1.6, 3.2, -1.6, -.6], [-2.5, -1.2, -1.6, -.6]], camaras: [cam(-9, 9, [1.75, 1.65, 4.7], [-.35, 1.4, -.8])] },
+  callejon: { o: [24, 7, 0], x: [-4, 4.2], z: [-1, 1.6], cajas: [[.5, 1.75, -1.6, -.75], [-2.5, -1.2, -1.6, -.6]], camaras: [cam(-9, 9, [1.75, 1.65, 4.7], [-.35, 1.4, -.8])] },
   garaje: { o: [0, 0, 0], x: [-7.7, 7.7], z: [-2.5, 1.5], cajas: [[-2.6, 3.9, -3.4, -.62], [4.0, 4.7, -3, -2], [-8, -4.1, -3.4, -2.45]],
     camaras: [cam(-9, -2.9, [-2.9, 2.1, 4.2], [-5.0, 1.35, -1.6]), cam(-2.9, 3.4, [-1.2, 1.75, 5.0], [1.05, 1.5, -1.4]), cam(3.4, 9, [2.7, 2.1, 4.4], [5.6, 1.15, -1.5])] },
 };
@@ -155,7 +155,7 @@ export async function crearEscenario(scene, renderer) {
 
   // ======== callejón y muelle de carga ========
   { const p = g.callejon, F = -1.6, W = 9.4, H = 4.6; const la_ = piedra(W, H); fondo(p, W, H, la_, F, [[2.35 - .55, 2.35 + .55, 2.35]]); const lt = piedra(6.6, H); lamina(p, 6.6, H, ciudad(6.6, H, { luna: .35, q: 130 }), -W / 2, H / 2, F + 3.3, 'izq'); guirnalda(p, -4.6, .2, 3.62, .5, 10, .3); guirnalda(p, .2, 4.6, 3.62, .5, 9, .3); lamina(p, 6.6, H, lt, W / 2, H / 2, F + 3.3, 'der'); box(p, W + .6, .3, 6.6, G.corte, 0, -.16, F + 3.3); lamina(p, W, 6.6, adoquin(W, 6.6), 0, 0, F + 3.3, 'piso');
-    const ob = objeto('callejon', p, 0, 0, 0); pieza(ob, 'alcantarilla').position.z += .35; pieza(ob, 'tachos').position.set(1.55, 0, -.6 + -.0); pieza(ob, 'cajones').position.set(-.3, 0, -.55);
+    const ob = objeto('callejon', p, 0, 0, 0); pieza(ob, 'alcantarilla').position.z += .35; pieza(ob, 'tachos').position.set(-1.4, 0, -.6); pieza(ob, 'cajones').position.set(-.3, 0, -.55);
     box(p, 1.1, 2.35, .06, G.negro, 2.35, 1.17, F - .9); for (const s of [-1, 1]) { box(p, .1, 2.45, .16, G.hierro, 2.35 + s * .6, 1.22, F + .05); box(p, .04, 2.35, .9, G.corte, 2.35 + s * .57, 1.17, F - .45); } box(p, 1.3, .12, .2, G.hierro, 2.35, 2.42, F + .06); rotulo(p, 1.3, .3, 'MUELLE DE CARGA', 2.35, 2.72, F + .03, { fondo: '#5c1d14', k: .5, sub: 'toque bocina o tenga paciencia' });
     E.puertaTrasera = puerta(p, -3.3, F, null); E.neon2 = neon(p, 'La Última Gota', -.5, 3.0, F + .06, 1.9); for (const [x, r] of [[-1.9, .07], [1.05, .09]]) { cano(p, r, H, G.cobre, x, H / 2, F + .12); for (const y of [.6, 2.1, 3.6]) cano(p, r * 1.3, .07, G.bronce, x, y, F + .12); }
     pon(new THREE.CylinderGeometry(.05, .19, .14, 24), G.hierro, 2.95, 2.9, F + .3, p).castShadow = false; pon(new THREE.SphereGeometry(.07, 16, 12), G.luz, 2.95, 2.82, F + .3, p).castShadow = false;

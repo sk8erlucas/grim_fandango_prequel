@@ -373,3 +373,8 @@ La convergencia se dispara con `zapatosListos && carpetaEnRepisa && turnoRecuper
 - **Pistas:** están los comentarios a los 3 minutos. Falta la lamparita de los 5.
 
 **Música:** suena la pista del capítulo 2, y se calla en el silencio del garaje y en el final. La fiesta de Domino y la melodía completa están sintetizadas en `sonidos.js`. Lo que falta conseguir está en [MUSICA.md](MUSICA.md).
+
+## Cambios de música y escenario
+
+- Tiene música propia (`capitulo4.mp3`). La fiesta de Domino (`gramofono_domino.mp3`) y la radio de Glottis (`radio_garaje.mp3`) suenan apagadas desde las otras salas y se callan al resolver sus puzles. `tema_final.mp3` empieza con la última frase y sigue en el video final y en los créditos.
+- Son modelos descargados el gramófono, la corneta y la bocina (también sus íconos), el compresor con su manómetro, la radio, los trapos, el canasto y el perchero (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).

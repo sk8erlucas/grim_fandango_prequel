@@ -331,3 +331,7 @@ El cruce se dispara con `faroPuesto && copiaEscondida`. La partida se guarda sol
 **Guardado:** cada capítulo del 2 al 4 guarda su partida. Al terminar uno se anota cuál sigue (`progreso`), y el menú muestra «Continuar» si hay algo guardado, solo con el juego completo habilitado. Elegir un capítulo en «Elegir capítulo» lo empieza de cero: si tenía partida guardada, primero pide confirmación para borrarla. El capítulo 1 todavía no guarda a mitad de camino.
 
 **Música:** `public/audio/capitulo2.mp3` es una copia de `arte/musica/softsuicide-dark-bar-7386.mp3`. En la cafetería suena otra, `public/audio/bar.mp3`: «City Lights Saxophone Groove», de StockTune (el original está en `arte/musica/original/`). En las oficinas y el despacho de Domino, donde empieza el capítulo, suena `public/audio/noir.mp3`: «Tears In Minor Keys», de StockTune, un piano noir. La de «Dark Bar» queda para el garaje de Glottis. Al pasar de un lugar a otro, una música se funde con la siguiente.
+
+## Cambios de escenario
+
+- Son modelos descargados la cafetera del bar, la gramola, el sillón, los percheros, la máquina de escribir y los tachos y cajones del callejón (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).

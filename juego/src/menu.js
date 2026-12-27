@@ -14,9 +14,10 @@ const INGLES = {
   'Y nos regaló algo que nos encanta. Como Manny y Glottis todavía no se conocen, podemos jugar con los dos: trabajan en el mismo edificio, siempre a pocos metros, y nunca llegan a cruzarse.':
     'And it gave us something we love. Since Manny and Glottis haven’t met yet, we can play with both of them: they work in the same building, always a few meters apart, and never quite cross paths.',
   'Personajes y escenario en 3D': '3D characters and set', 'modelos y texturas generados con IA y adaptados para el juego': 'AI-generated models and textures, adapted for the game',
+  'Objetos de otros autores': 'Objects by other authors', 'de Sketchfab, modificados para el juego, con licencia': 'from Sketchfab, modified for the game, licensed under',
   'Voces': 'Voices', 'generadas con IA': 'AI-generated, in Spanish', 'Imágenes': 'Images', 'Generadas con IA': 'AI-generated',
   'título, papeles, inventario, retratos, afiches y pantalla de carga': 'title, papers, inventory, portraits, posters and loading screen',
-  'Música': 'Music', 'de lnplusmusic, en': 'by lnplusmusic, on', 'de aurec, en': 'by aurec, on', 'de softsuicide, en': 'by softsuicide, on', 'de StockTune, en': 'by StockTune, on',
+  'Música': 'Music', 'de lnplusmusic, en': 'by lnplusmusic, on', 'de aurec, en': 'by aurec, on', 'de softsuicide, en': 'by softsuicide, on', 'de StockTune, en': 'by StockTune, on', 'de freesound_community, en': 'by freesound_community, on',
   'Sonidos': 'Sounds', 'ambientes, pasos, fuego y aire; papel, reloj, trapo, sello y tostada de freesound_community, Universfield, AudioPapkin y squareal':
     'ambience, footsteps, fire and air; paper, clock, rag, stamp and toast by freesound_community, Universfield, AudioPapkin and squareal',
   'Tipografía': 'Typeface', 'licencia SIL Open Font': 'SIL Open Font License', 'Hecho con': 'Made with', 'Código': 'Code',
@@ -66,6 +67,7 @@ addEventListener('click', e => {
   if (b.id === 'idioma') { elegirIdioma(tr('en', 'es')); return location.reload(); } if (b.id === 'vercreditos') return abrirCreditos(); if (b.id === 'cerrar') return cerrarCreditos(); if (b.id === 'depurar') return depurar();
   if (b.dataset.ver) ver(b.dataset.ver); else if (b.id === 'jugar') jugar(b.dataset.ir); else if (b.dataset.ir) { if (b.closest('#capitulos') && !empezarDeCero(b.dataset.ir)) return; location.href = b.closest('#capitulos') && ANTES[b.dataset.ir] || b.dataset.ir; }
 });
+const vieneDelFinal = new URLSearchParams(location.search).has('creditos'); // los créditos del final siguen con el tema que empezó en el video
 const musica = crearMusica('audio/menu.mp3', si => { document.getElementById('musica').textContent = tr(`· M: música ${si ? 'sí' : 'no'}`, `· M: music ${si ? 'on' : 'off'}`); }, .85, 'musica_menu');
 
 /** Pide la contraseña y habilita el juego completo. Si ya estaba habilitado, ofrece desactivarlo. */
@@ -83,6 +85,8 @@ function empezarDeCero(url) {
   localStorage.removeItem(clave); return true;
 }
 
+if (vieneDelFinal) musica.cambiar('audio/tema_final.mp3', { inicio: 40, vuelve: false });
+
 // ---- créditos: suben como en el cine, con la misma música del menú ----
 const cine = document.getElementById('creditos'), rollo = document.getElementById('rollo'), VELOCIDAD = 62; let pasada = null; // píxeles por segundo
 function abrirCreditos() {
@@ -92,7 +96,7 @@ function abrirCreditos() {
   pasada.onfinish = cerrarCreditos;
 }
 function cerrarCreditos() {
-  if (cine.hidden || cine.dataset.sale) return; cine.dataset.sale = 'si'; pasada?.pause();
+  if (cine.hidden || cine.dataset.sale) return; cine.dataset.sale = 'si'; pasada?.pause(); musica.cambiar('audio/menu.mp3');
   cine.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500 }).onfinish = () => { delete cine.dataset.sale; cine.hidden = true; if (pasada) { pasada.onfinish = null; pasada.cancel(); pasada = null; } document.getElementById('vercreditos').focus(); };
 }
 // se detienen con el mouse sobre un enlace, para poder hacer clic
@@ -124,7 +128,7 @@ addEventListener('keydown', e => {
   e.preventDefault(); const b = botones(), i = b.indexOf(document.activeElement); b[(i + paso + b.length) % b.length].focus();
 });
 botones()[0].focus();
-if (new URLSearchParams(location.search).has('creditos')) { history.replaceState(null, '', location.pathname); abrirCreditos(); } // al terminar el video final
+if (vieneDelFinal) { history.replaceState(null, '', location.pathname); abrirCreditos(); } // al terminar el video final
 
 // ---- adorno: calavera con huesos ----
 /** Calavera centrada en (0, 0), de unos 40 de ancho. `h` es el color de los huecos. */

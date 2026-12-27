@@ -228,3 +228,5 @@ No conviene pedirle a Meshy la limusina, el taxi, el auto de Glottis, la grúa, 
 - [x] Vapor y humo
 - [x] Escalera de emergencia, puerta batiente con el ojo de buey roto y gancho
 - [ ] Cuerda de la fila y trapos
+
+Los objetos que no son de Meshy, sino de Sketchfab y Poly Haven, están en [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md).

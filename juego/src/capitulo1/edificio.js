@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { cargarObjeto } from '../objetos.js';
+import { cargarDescargado } from '../descargados.js';
 import { crearCalor } from './calor.js';
 import { crearFuego, crearGoteo } from './fuego.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -64,6 +65,7 @@ export async function crearEdificio(scene, renderer) {
   scene.background = new THREE.Color('#050403'); scene.add(new THREE.HemisphereLight('#c9a878', '#2a1c14', .55));
   const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .16; pmrem.dispose(); // reflejos suaves en metales y piso
 
+  const [escritorio, maquina, balde, sala, carro, herramientas] = await Promise.all(['escritorio_antiguo', 'maquina_escribir', 'balde', 'banco_pintado', 'carro_correo', 'caja_herramientas'].map(cargarDescargado)), dejar = (o, x, y, z, giro = 0) => { o.position.set(x, y, z); o.rotation.y = giro; scene.add(o); return o; };
   const [caldera, archivador, banco, rejilla, lampara, tostadora, colgante, tolva, aceitera, selloMeshy] = await Promise.all([cargarObjeto('caldera', { alto: 3.5 }), cargarObjeto('archivador', { alto: 1.7 }),
     cargarObjeto('banco_trabajo', { ancho: 2.5 }), cargarObjeto('rejilla', { ancho: .94 }), cargarObjeto('lampara_pared', { alto: .5 }), cargarObjeto('tostadora', { alto: .55 }), cargarObjeto('lampara_techo', { alto: .85 }), cargarObjeto('tolva', { alto: .95 }), cargarObjeto('aceitera', { alto: .3 }), cargarObjeto('sello', { alto: .17 })]);
 
@@ -150,11 +152,10 @@ export async function crearEdificio(scene, renderer) {
     for (const [l, a] of [[.09, .04], [.14, .52]]) box(.012, l, .006, G.negro, x - Math.sin(a) * l / 2, y + Math.cos(a) * l / 2, -1.514).rotation.z = a; }
 
   // ======== paso 6: la secretaria entre humo y la puerta de la escalera ========
-  // El escritorio es provisorio hasta tener `escritorio` de Meshy. La secretaria es un personaje (ver main.js), de pie detrás, mirando al pasillo (+x).
-  { const x = -6.2, z = .42, caoba = madera('#4a2a18', 1.3, .8);
-    box(.66, .05, 1.3, G.mesa, x + .1, 5.78, z); box(.04, .74, 1.24, caoba, x + .42, 5.39, z); for (const s of [-1, 1]) box(.6, .74, .04, caoba, x + .1, 5.39, z + s * .62); // tapa, frente y costados
-    lamina(.72, .13, cartel(.72, .13, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('SECRETARÍA', 'SECRETARY'), w / 2, h * .55, h * .6, { max: w * .9 })), x + .445, 5.6, z, 'izq');
-    for (let i = 0; i < 9; i++) box(.24, .025, .32, G.papel, x + .15, 5.82 + i * .026, z - .38).rotation.y = (i * 1.3) % .6 - .3; // pila por firmar
+  // La secretaria es un personaje (ver main.js), de pie detrás, mirando al pasillo (+x).
+  { const x = -6.2, z = .42; dejar(escritorio, x + .1, 5, z, Math.PI / 2); dejar(maquina, x + .05, 5.805, z - .52, -Math.PI / 2 - .12); // los cajones miran al pasillo; las teclas, a ella
+    lamina(.72, .13, cartel(.72, .13, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('SECRETARÍA', 'SECRETARY'), w / 2, h * .55, h * .6, { max: w * .9 })), x + .475, 5.655, z, 'izq');
+    for (let i = 0; i < 9; i++) box(.24, .025, .32, G.papel, x + .15, 5.82 + i * .026, z - .16).rotation.y = (i * 1.3) % .6 - .3; // pila por firmar
     pon(new THREE.CylinderGeometry(.035, .04, .06, 14), G.negro, x + .2, 5.835, z + .4); } // tintero
   // pluma de escribir, aparte para que la secretaria la tome (main.js): la punta en el origen y el cañón hacia +y
   const PLUMA = { largo: .26, tintero: new THREE.Vector3(-6, 5.845, .82) }, pluma = new THREE.Group(), EJE_Y = new THREE.Vector3(0, 1, 0); scene.add(pluma);
@@ -281,8 +282,12 @@ export async function crearEdificio(scene, renderer) {
   const encender = (o, k) => o.traverse(n => { if (n.isMesh) n.material.emissiveIntensity = k; });
   brasa(selloValvula); let rojoValvula = 0, valvulaFirme = false, rojoPuerta = 0, llamarada = 0; const fogonazo = foco('#ff7a2a', 0, 3, VALV.x + .4, VALV.y + .1, VALV.z + .3);
   // balde con agua de la gotera, al lado del banco
-  { const x = 6.9, z = -3.3; pon(new THREE.CylinderGeometry(.18, .14, .34, 22, 1, true), mat('#5d6462', { metalness: .7, roughness: .5, side: THREE.DoubleSide }), x, .17, z); pon(new THREE.CircleGeometry(.14, 22), G.hierro, x, .002, z).rotation.x = -Math.PI / 2;
-    sinSombra(pon(new THREE.CircleGeometry(.168, 22), mat('#20323c', { roughness: .05, metalness: .3 }), x, .29, z)).rotation.x = -Math.PI / 2; pon(new THREE.TorusGeometry(.18, .008, 6, 20, Math.PI), G.hierro, x, .34, z).rotation.y = .4; }
+  { const x = 6.9, z = -3.3; dejar(balde, x, 0, z, .4);
+    sinSombra(pon(new THREE.CircleGeometry(.168, 22), mat('#20323c', { roughness: .05, metalness: .3 }), x, .29, z)).rotation.x = -Math.PI / 2; }
+  dejar(herramientas, 3.55, 0, -3.3, .35); // al otro lado del banco
+  // la espera de la ventanilla y el carro del correo, contra la pared del pasillo
+  dejar(sala, .7, 5, -1.28); dejar(carro, -1.78, 5, -1.22, .06); for (let i = 0; i < 11; i++) box(.3, .022, .22, G.papel, -1.95 + (i > 6) * .36, 5.66 + (i > 6 ? i - 7 : i) * .023, -1.22).rotation.y = (i * 1.7) % .5 - .25; // la correspondencia
+  SALAS.pasillo.cajas.push([.11, 1.29, -1.6, -1.02], [-2.36, -1.2, -1.6, -.9]);
   // marco del lado del taller
   { const x = (VANO.x0 + VANO.x1) / 2; for (const s of [-1, 1]) box(.1, VANO.alto + .1, .14, G.marco, x + s * (VANO.x1 - VANO.x0 + .1) / 2, (VANO.alto + .1) / 2, -3.86); box(VANO.x1 - VANO.x0 + .3, .12, .14, G.marco, x, VANO.alto + .06, -3.86); }
   // la hoja gira sobre la bisagra izquierda; abre hacia la escalera (ángulo positivo) y también hacia el taller, porque es batiente

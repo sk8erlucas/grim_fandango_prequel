@@ -222,3 +222,8 @@ En los créditos del menú hay un botón **Modo debug** que pide una contraseña
 3. Pasos 1 a 8 completos, todavía con cajas.
 4. Reemplazo por los modelos de Meshy.
 5. Sonido, vapor, luces y pulido.
+
+## Cambios de escenario
+
+- El escritorio de la secretaria, su máquina de escribir y el balde ahora son modelos descargados. Se sumaron de adorno un banco de espera junto a la ventanilla, el carro del correo junto al archivador y una caja de herramientas en el taller. No son parte de ningún puzle.
+- Al hacer clic en algo lejano, los personajes rodean los muebles. Antes se trababan, por ejemplo, entre el archivador y la puerta de recepción.

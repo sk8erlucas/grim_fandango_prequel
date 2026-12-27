@@ -1,15 +1,18 @@
 // Sonidos del capítulo 4. Usa los grabados que ya tiene el juego (public/sonidos) y sintetiza el resto. `sonar(nombre)` toca cualquiera de los dos.
 const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
+/** Los temas que salen de un aparato: suenan en bucle con el volumen de `oye`. Fuera del pasillo, la fiesta de Domino llega apagada por la pared. */
+const APARATOS = { fiesta: ['gramofono_domino', .95], radio: ['radio_garaje', .75] };
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 /** La melodía de Glottis: la nota de cada cilindro. En orden 1-3-4-2 forma el motivo del capítulo. */
 export const NOTAS = [220, 246.9, 329.6, 293.7];
 export function crearSonidos() {
-  let ctx, salida, listo = false, paso = 0, motor = null; const reloj = {}; const buf = {}, bucles = {};
+  let ctx, salida, listo = false, paso = 0, motor = null; const reloj = {}; const buf = {}, bucles = {}, aparatos = {};
   async function iniciar() {
     if (ctx) return ctx.resume(); ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = .55; salida.connect(ctx.destination);
     await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
     for (const n of ['amb_pasillo', 'amb_taller']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
     listo = true;
+    for (const [q, [n]] of Object.entries(APARATOS)) fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; s.loop = true; f.frequency.value = 9000; g.gain.value = 0; s.connect(f).connect(g).connect(salida); s.start(); aparatos[q] = { g, f }; }).catch(e => console.warn('Sin sonido', n, e));
   }
   for (const e of ['pointerup', 'keydown']) addEventListener(e, iniciar, { once: true });
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
@@ -44,14 +47,13 @@ export function crearSonidos() {
     melodia() { const N = [[220, 0], [329.6, .5], [293.7, 1], [246.9, 1.5], [220, 2.2], [329.6, 2.7], [392, 3.2], [370, 3.7], [329.6, 4.4], [293.7, 4.9], [246.9, 5.4], [293.7, 5.9]]; for (const [f, d] of N) { nota(f, d, .85, .12); if (d % 1 < .1 || d > 4) nota(f / 2, d, 1.1, .06); } [[659.3, 6.9, .42], [587.3, 7.35, .42], [493.9, 7.8, .5], [440, 8.4, 1.5]].forEach(([f, d, s]) => { tono('sine', f * 1.98, f * 2, s, .09, d); tono('sine', f * 2.01, f * 2.0, s, .03, d + .03); ruido(s * .8, .012, 6000, d, 'highpass'); }); },
   });
   // Lo que suena todo el tiempo mientras algo no se apague: cada cuánto y cómo. `actualizar` recibe con qué fuerza se oye cada uno.
-  const VALS = [[261.6, 392, 466.2], [349.2, 440, 523.3], [392, 466.2, 587.3], [349.2, 440, 523.3]], RUIDOS = {
-    fiesta: [.42, (v, n) => { const a = VALS[(n >> 2) % 4]; if (n % 4 === 0) nota(a[0] / 2, 0, .5, .16 * v); else if (n % 4 !== 2) for (const f of a) tono('triangle', f, f, .16, .05 * v); if ([0, 1, 3, 6, 7, 10, 12, 13].includes(n % 16)) { const f = a[(n * 7) % 3] * 2; tono('sawtooth', f, f * 1.01, .3, .045 * v, .02); } }],
-    compresor: [.36, v => { tono('triangle', 78, 52, .16, .34 * v); ruido(.06, .3 * v, 700); }], radio: [.3, (v, n) => { const f = [523, 587, 659, 587, 440, 494, 523, 392][n % 8]; tono('square', f, f, .2, .035 * v); ruido(.28, .05 * v, 3000, 0, 'bandpass'); }], gota: [1.5, v => { tono('sine', 1500, 900, .12, .2 * v, .8); metal(1900, .05 * v, .8); }],
+  const RUIDOS = {
+    compresor: [.36, v => { tono('triangle', 78, 52, .16, .34 * v); ruido(.06, .3 * v, 700); }], gota: [1.5, v => { tono('sine', 1500, 900, .12, .2 * v, .8); metal(1900, .05 * v, .8); }],
     ronquido: [2.8, v => { tono('sawtooth', 62, 92, 1.1, .11 * v); ruido(1.1, .16 * v, 500); ruido(.9, .07 * v, 2400, 1.4, 'highpass'); }], tac: [.9, v => { metal(520, .12 * v); metal(520, .12 * v, .25); }], chillido: [.34, v => { tono('sawtooth', 1750, 2050, .32, .045 * v); }], silbido: [1.1, v => { tono('sine', 300, 330, 1.05, .15 * v); ruido(1, .07 * v, 900); }], ronroneo: [.5, v => { tono('triangle', 110, 112, .5, .09 * v); }], soplido: [1.6, v => { ruido(1.3, .14 * v, 1200); }],
   };
   return {
     /** `oye`: { ruido: volumen } de lo que se escucha en este momento. */
-    actualizar(sala, oye = {}) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, ['oficina', 'recepcion', 'pasillo'].includes(sala) ? .28 : 0); a(bucles.amb_taller, sala === 'garaje' ? .22 : 0); if (motor) a(motor.g, sala === 'garaje' ? motor.v : 0); for (const n in RUIDOS) { const [cada, f] = RUIDOS[n], r = reloj[n] ??= { t: 0, n: 0 }; if (!oye[n]) { r.t = 0; continue; } if (t >= r.t) { f(oye[n], r.n++); r.t = Math.max(t, r.t || t) + cada; } } },
+    actualizar(sala, oye = {}) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, ['oficina', 'recepcion', 'pasillo'].includes(sala) ? .28 : 0); a(bucles.amb_taller, sala === 'garaje' ? .22 : 0); if (motor) a(motor.g, sala === 'garaje' ? motor.v : 0); for (const q in aparatos) { a(aparatos[q].g, (oye[q] ?? 0) * APARATOS[q][1]); aparatos[q].f.frequency.setTargetAtTime(q === 'radio' || sala === 'pasillo' ? 9000 : 700, t, .2); } for (const n in RUIDOS) { const [cada, f] = RUIDOS[n], r = reloj[n] ??= { t: 0, n: 0 }; if (!oye[n]) { r.t = 0; continue; } if (t >= r.t) { f(oye[n], r.n++); r.t = Math.max(t, r.t || t) + cada; } } },
     sonar(n, v = 1) { if (!listo) return; if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); } else HECHOS[n]?.(); },
     /** Motor en marcha: `v` de 0 a 1. */
     motor(v) { if (!listo) return; if (!v) { if (motor) { motor.g.gain.setTargetAtTime(0, ctx.currentTime, .3); motor.o.forEach(o => o.stop(ctx.currentTime + 1.5)); motor = null; } return; } if (motor) { motor.v = v * .16; return; } const g = ctx.createGain(), lfo = ctx.createOscillator(), p = ctx.createGain(), f = ctx.createBiquadFilter(); f.frequency.value = 420; g.gain.value = 0; p.gain.value = .7; lfo.type = 'square'; lfo.frequency.value = 17; const am = ctx.createGain(); am.gain.value = .8; lfo.connect(am.gain); const o = [55, 55.7, 110].map(q => { const x = ctx.createOscillator(); x.type = 'sawtooth'; x.frequency.value = q; x.connect(f); x.start(); return x; }); f.connect(am).connect(g).connect(salida); lfo.start(); motor = { g, o: [...o, lfo], v: v * .16 }; },

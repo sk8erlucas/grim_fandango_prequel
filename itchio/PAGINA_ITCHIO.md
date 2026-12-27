@@ -2,7 +2,7 @@
 
 ## Archivo a subir
 
-`itchio/juego_html5.zip` (123 MB, 735 archivos). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
+`itchio/juego_html5.zip` (157 MB, 766 archivos). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
 
 ## Configuración del proyecto (Edit game)
 
@@ -68,10 +68,12 @@
 > Este es un proyecto de fans, hecho por gusto. No se vende, no tiene publicidad y no acepta donaciones. No es un producto oficial ni está afiliado, patrocinado o aprobado por Lucasfilm, Disney, Double Fine ni ningún otro titular de derechos. *Grim Fandango*, sus personajes y sus marcas pertenecen a sus respectivos dueños. El juego no incluye archivos del juego original: modelos, voces, textos y música son propios o de bancos libres.
 >
 > ### Créditos
-> - Modelos 3D y texturas: generados con Meshy y adaptados para el juego.
+> - Personajes y escenario en 3D: generados con Meshy y adaptados para el juego.
+> - Objetos de Sketchfab, modificados, con licencia [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/): "Antique Wooden Desk" (Lorenzo Drago); "Typewriter" (Tetiana_Andronova); "Rusty Metal Bucket" (MaX3Dd); "Mail Cart" (MrTheFly); "Willoughsby Espresso Machine" (Kuba Wójcik); "Jukebox" (ARIA); "Old Armchair" (MaX3Dd); "Coat Rack" (Whostea); "Telephone Booth" (Marie Koller); "Low Poly Clawfoot Bathtub" (Vault Models); "USSR Old Refrigerator" (Chernorot Bogdan); "Junk And Scraps Package" (EldersCrawler); "Gramophone" (iamgleb); "Cathedral Radio" (mikelkel2); "Pressure Gauge" (takeboncog); "CC0 - Pile of Clothes 2" (plaggy); "Wooden Crate" (Daniyal Malik). Los enlaces a cada uno están en los créditos del juego.
+> - Objetos de Poly Haven (CC0): Metal Toolbox, Metal Trash Can, Old Military Compressor y Painted Wooden Bench.
 > - Título, papeles, inventario y afiches: imágenes generadas con IA.
 > - Voces: generadas con ElevenLabs.
-> - Música del menú: "Jazz", de lnplusmusic (Pixabay). Música del Capítulo 1: "Cool Jazz", de aurec (Pixabay).
+> - Música del menú: "Jazz", de lnplusmusic (Pixabay). Música del Capítulo 1: "Cool Jazz", de aurec (Pixabay). Capítulo 2: "Dark Bar", de softsuicide (Pixabay); "Tears In Minor Keys" y "City Lights Saxophone Groove", de StockTune. Video del capítulo 1 al 2: "Short Pizzicato Song", de freesound_community (Pixabay).
 > - Sonidos: Pixabay.
 > - Tipografía: Limelight (SIL Open Font License).
 > - Hecho con Three.js y Vite.

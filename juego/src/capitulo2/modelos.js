@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { chapa, madera } from '../capitulo1/texturas.js';
+import { conFoto, ruta } from '../descargados.js';
 // Objetos hechos en Blender (arte/capitulo2/modelos.py). Los materiales vienen con nombre: madera y chapa se cambian por las texturas pintadas del juego;
 // el resto usa el color del modelo. Todos los objetos comparten los mismos materiales.
 const NOMBRES = ['limusina', 'elevador', 'rodillos', 'triciclo', 'ventilador_pared', 'estante', 'montacargas', 'balde_goteo', 'portones', 'escritorio', 'cosas_escritorio', 'silla_sola', 'mampara', 'cafetera_oficina', 'caja_fuerte', 'papelera', 'perchero', 'sillon',
@@ -9,6 +10,7 @@ const repetir = m => { for (const k of ['map', 'roughnessMap', 'bumpMap']) { con
 const PINTADOS = { madera: () => madera('#6b4326', 1, 1), madera_oscura: () => madera('#3a2114', 1, 1), madera_clara: () => madera('#a9773f', 1, 1), madera_roja: () => madera('#6f2c1a', 1, 1), chapa_verde: () => chapa('#2f5547', 1, 1), chapa_roja: () => chapa('#8a2f20', 1, 1), chapa_gris: () => chapa('#59615f', 1, 1), oxido: () => chapa('#7a4424', 1, 1), oxido_claro: () => chapa('#a3622f', 1, 1) };
 const listos = {}, originales = {};
 function material(m) {
+  if (conFoto(m)) { if (m.name === 'foto_espresso') { m.envMapIntensity = 4; m.metalness = .6; m.color.setScalar(2.2); } /* cromada: sola se ve negra */ return listos[m.name] ??= m; }
   if (!listos[m.name]) {
     const q = listos[m.name] = PINTADOS[m.name] ? repetir(PINTADOS[m.name]()) : m; q.name = m.name; q.side = THREE.FrontSide;
     if (['tela_sucia', 'papel', 'cuero_verde'].includes(m.name)) q.side = THREE.DoubleSide;
@@ -18,7 +20,7 @@ function material(m) {
 }
 export async function cargarModelos() {
   const l = new GLTFLoader();
-  await Promise.all(NOMBRES.map(async n => { const g = (await l.loadAsync(`objetos2/${n}.glb`)).scene; g.traverse(o => { if (o.isMesh) { o.material = material(o.material); o.castShadow = o.receiveShadow = true; } }); originales[n] = g; }));
+  await Promise.all(NOMBRES.map(async n => { const g = (await l.loadAsync(ruta('objetos2', n))).scene; g.traverse(o => { if (o.isMesh) { o.material = material(o.material); o.castShadow = o.receiveShadow = true; } }); originales[n] = g; }));
 }
 export const materiales = listos;
 /** Copia de un objeto. Las piezas con nombre se piden con `pieza(obj, nombre)`. */

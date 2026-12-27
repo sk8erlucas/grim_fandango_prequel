@@ -9,7 +9,7 @@ addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 if (!datos) location.replace('index.html'); else {
   document.title = `${datos.titulo} - Grim Fandango - La precuela`; ver.textContent = datos.titulo; video.src = `video/${id}.mp4`;
   const lineas = guion(id); let puesta = null;
-  const subtitular = () => { const t = video.currentTime, l = lineas.find(q => t >= q.ini && t < q.fin) ?? null; if (l !== puesta) { puesta = l; sub.hidden = !l; if (l) { const b = document.createElement('b'); b.textContent = NOMBRES[l.quien] + ': '; sub.replaceChildren(b, l.texto); } } if (!fin) requestAnimationFrame(subtitular); }; subtitular();
+  const subtitular = () => { const t = video.currentTime, l = lineas.find(q => t >= q.ini && t < q.fin) ?? null; if (l !== puesta) { puesta = l; sub.hidden = !l; if (l) { sub.dataset.quien = l.quien; const b = document.createElement('b'); b.textContent = NOMBRES[l.quien] + ': '; sub.replaceChildren(b, l.texto); } } if (!fin) requestAnimationFrame(subtitular); }; subtitular();
   video.onended = video.onerror = seguir; $('saltar').onclick = seguir;
   // algunos navegadores no dejan arrancar con sonido sin un clic en la página: en ese caso se pide
   const arrancar = () => video.play().then(() => { ver.hidden = true; }).catch(e => { if (e.name === 'NotAllowedError') { ver.hidden = false; ver.focus(); } });

@@ -2,14 +2,9 @@
 
 `[x]` ya está en el juego · `[ ]` falta conseguirla
 
-Ahora hay un solo tema por capítulo, en bucle. El capítulo 3 usa prestado el del 2.
+Solo falta `video_3_4`: ese video sigue con la música sintetizada.
 
-## Prioridad
-
-1. `capitulo3`: hoy suena la música de otro capítulo.
-2. `capitulo4`: lo mismo.
-3. `tema_final`: es la única que cierra la historia. Las demás pueden esperar.
-4. Los cuatro videos.
+Los originales van en `juego/arte/musica/original/`. `juego/arte/musica/temas.py` corta cada tema, empalma los bucles y empareja el volumen (`python temas.py [nombre]`). Los de los videos quedan en `juego/arte/videos/musica/` y se mezclan con `sonido.py`.
 
 ## La melodía de Glottis
 
@@ -39,7 +34,7 @@ Si el generador acepta un audio de referencia, conviene grabarla con cualquier t
 - [x] `bar.mp3`: «City Lights Saxophone Groove», de StockTune. Suena en la cafetería del capítulo 2.
 - [x] `noir.mp3`: «Tears In Minor Keys», de StockTune. Suena en las oficinas y el despacho del capítulo 2. `capitulo2.mp3` queda para el garaje.
 
-- [ ] `capitulo3.mp3` ♪: lluvia, faroles y un encargo raro. 2 a 3 minutos. Más oscuro que el 2, sin melodía que distraiga de los puzles.
+- [x] `capitulo3.mp3` ♪: lluvia, faroles y un encargo raro. 2 a 3 minutos. Más oscuro que el 2, sin melodía que distraiga de los puzles.
 
 ```text
 Slow dark noir jazz, 70 bpm, A minor, muted trumpet far away, upright bass walking slowly, brushed snare like rain on cobblestones, sparse vibraphone, a hint of bandoneon, tense and mysterious, lots of empty space, instrumental, seamless loop
@@ -47,7 +42,7 @@ Slow dark noir jazz, 70 bpm, A minor, muted trumpet far away, upright bass walki
 
   Buscar: *noir jazz, rainy, detective, dark lounge*
 
-- [ ] `capitulo4.mp3` ♪: madrugada en un edificio vacío. 2 a 3 minutos. Es el capítulo del silencio: tiene que poder bajarse casi a cero sin que se note.
+- [x] `capitulo4.mp3` ♪: madrugada en un edificio vacío. 2 a 3 minutos. Es el capítulo del silencio: tiene que poder bajarse casi a cero sin que se note.
 
 ```text
 Very quiet melancholic solo piano with soft nylon guitar, 60 bpm, A minor, nostalgic night in an empty art deco office building, Day of the Dead eve, warm and lonely, a few distant marimba notes, minimal, instrumental, seamless loop
@@ -57,7 +52,7 @@ Very quiet melancholic solo piano with soft nylon guitar, 60 bpm, A minor, nosta
 
 ## Dentro de los capítulos
 
-- [ ] `gramofono_domino.mp3`: capítulo 4. La fiesta de Domino, que suena desde su oficina. 1 minuto, en bucle. Tiene que ser pegadiza y un poco insoportable.
+- [x] `gramofono_domino.mp3`: capítulo 4. La fiesta de Domino, que suena desde su oficina. 1 minuto, en bucle. Tiene que ser pegadiza y un poco insoportable.
 
 ```text
 1930s big band swing, overly cheerful, brassy, bragging, fast foxtrot, old gramophone record sound with crackle and narrow frequency range, instrumental, seamless loop
@@ -65,7 +60,7 @@ Very quiet melancholic solo piano with soft nylon guitar, 60 bpm, A minor, nosta
 
   Buscar: *1930s swing, gramophone, charleston, vintage party*
 
-- [ ] `radio_garaje.mp3`: capítulo 4. La radio de Glottis. 1 minuto, en bucle.
+- [x] `radio_garaje.mp3`: capítulo 4. La radio de Glottis. 1 minuto, en bucle.
 
 ```text
 Cheerful Mexican bolero ranchero played through a tiny old tube radio, trumpets, guitar and guitarron, light static, warm, instrumental, seamless loop
@@ -73,19 +68,19 @@ Cheerful Mexican bolero ranchero played through a tiny old tube radio, trumpets,
 
   Buscar: *bolero, ranchera instrumental, mariachi, old radio*
 
-- [ ] `persecucion.mp3` ♪: capítulo 3. Los diez segundos cuesta abajo. 15 segundos, sin bucle, y termina de golpe.
+- [x] `persecucion.mp3` ♪: capítulo 3. Los diez segundos cuesta abajo. 15 segundos, sin bucle, y termina de golpe.
 
 ```text
 Frantic big band chase, 200 bpm, screaming trumpets, rolling drums, slapping upright bass, comedic and dangerous, 15 seconds, ends abruptly with a cymbal choke, instrumental
 ```
 
-- [ ] `sproutella.mp3`: cuando aparece algo florecido. 8 segundos, sin bucle.
+- [x] `sproutella.mp3`: cuando aparece algo florecido. 8 segundos, sin bucle.
 
 ```text
 Eerie beautiful music box with reversed strings and a low cello drone, something lovely that is wrong, 8 seconds, fades into silence, instrumental
 ```
 
-- [ ] `tema_final.mp3` ♪: capítulo 4, última escena y créditos. 2 a 3 minutos, sin bucle. Empieza con la melodía casi tarareada y crece hasta la banda completa.
+- [x] `tema_final.mp3` ♪: capítulo 4, última escena y créditos. 2 a 3 minutos, sin bucle. Empieza con la melodía casi tarareada y crece hasta la banda completa.
 
 ```text
 Emotional finale, begins with a lone whistle and a soft hummed melody in A minor, nylon guitar joins, then trumpets, marimba and full Mexican jazz orchestra, bittersweet turning hopeful, two friends about to meet, warm ending, instrumental
@@ -97,13 +92,13 @@ Emotional finale, begins with a lone whistle and a soft hummed melody in A minor
 
 Cada una dura lo mismo que su video. Por ahora suena una versión provisoria, sintetizada por `juego/arte/videos/sonido.py`. En [GUION_VIDEOS.md](GUION_VIDEOS.md) están los prompts con los momentos exactos de cada video, incluida la intro, y dónde dejar los archivos.
 
-- [ ] `video_1_2.mp3`: 45 s. La fila eterna.
+- [x] `video_1_2.mp3`: 45 s. La fila eterna.
 
 ```text
 Playful ticking office waltz, pizzicato strings, typewriter percussion and clarinet, the same phrase repeating and speeding up as months go by, stops on a single desk bell, 45 seconds, instrumental
 ```
 
-- [ ] `video_2_3.mp3`: 50 s. La lista llega a su dueño.
+- [x] `video_2_3.mp3`: 50 s. La lista llega a su dueño.
 
 ```text
 Slow menacing noir, low bass clarinet, upright bass, single piano notes, distant thunder, elegant and threatening, builds to one held muted trumpet note, 50 seconds, instrumental
@@ -115,7 +110,7 @@ Slow menacing noir, low bass clarinet, upright bass, single piano notes, distant
 Dark sea atmosphere with low cello and slow ship bell, then turning into a tender nylon guitar and marimba melody with candlelight warmth, 55 seconds, instrumental
 ```
 
-- [ ] `video_final.mp3`: usa los primeros 40 segundos de `tema_final`. No hace falta otra.
+- [x] `video_final.mp3`: usa los primeros 40 segundos de `tema_final`. No hace falta otra.
 
 ## Créditos
 
@@ -126,4 +121,5 @@ Completar al conseguir cada una, para pasarla al menú.
 | `capitulo2.mp3` | Dark Bar | softsuicide | Pixabay |
 | `bar.mp3` | City Lights Saxophone Groove | StockTune | StockTune |
 | `noir.mp3` | Tears In Minor Keys | StockTune | StockTune |
-| | | | |
+| `video_1_2` | Short Pizzicato Song | freesound_community | Pixabay |
+| `capitulo3`, `capitulo4`, `gramofono_domino`, `radio_garaje`, `persecucion`, `sproutella`, `tema_final`, `video_2_3` | **falta anotar** | **falta anotar** | **falta anotar** |

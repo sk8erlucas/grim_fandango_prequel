@@ -69,12 +69,28 @@ function avisar(quien) { if (quien === activo) return; quienes[quien].aviso = tr
 // ---- gestos: acercarse, mirar hacia el objeto y hacer el movimiento ----
 let gesto = null, camino = null;
 const girar = (q, a, dt, r = 11) => { const d = Math.atan2(Math.sin(a - q.rumbo), Math.cos(a - q.rumbo)); q.rumbo += d * (1 - Math.exp(-r * dt)); return d; };
+/** Cuando ningún camino simple sirve (entre el archivador y el escritorio de la secretaria, por ejemplo): busca en una grilla de 15 cm y deja solo las esquinas necesarias. */
+function rodear(sala, de, a) {
+  // 6 cm más de aire que al caminar, para no rozar las esquinas; en las puntas, que pueden estar pegadas a un mueble, el justo
+  const cabe = (x, z) => !choca(sala, { x, z }, Math.min(Math.hypot(x - de[0], z - de[1]), Math.hypot(x - a[0], z - a[1])) < .3 ? .28 : .34);
+  const libre = (p, q) => { const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / .05) || 1; for (let i = 1; i <= n; i++) if (!cabe(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n)) return false; return true; };
+  const G = .15, clave = (i, j) => i + ',' + j, punto = (i, j) => [de[0] + i * G, de[1] + j * G], antes = new Map([[clave(0, 0), null]]), cola = [[0, 0]];
+  for (let n = 0; n < cola.length && n < 6000; n++) {
+    const [i, j] = cola[n], aca = punto(i, j);
+    if (Math.hypot(aca[0] - a[0], aca[1] - a[1]) < G * 1.5 && libre(aca, a)) {
+      const todo = [a]; for (let c = [i, j]; c; c = antes.get(clave(...c))) todo.unshift(punto(...c));
+      const pasos = []; for (let k = 0; k < todo.length - 1;) { let m = todo.length - 1; while (m > k + 1 && !libre(todo[k], todo[m])) m--; pasos.push(todo[m]); k = m; } return pasos;
+    }
+    for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = clave(i + u, j + v), [x, z] = punto(i + u, j + v); if (!antes.has(c) && cabe(x, z)) { antes.set(c, [i, j]); cola.push([i + u, j + v]); } }
+  }
+  return null;
+}
 /** Camino hasta (x, z) sin atravesar muebles: directo si se puede y si no, en ángulo recto o pasando por el frente de la sala. */
 function ruta(q, x, z) {
   const p = q.pj.obj.position, frente = SALAS[q.sala].z[1] - .35;
   const libre = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .06) || 1; for (let i = 1; i <= n; i++) if (choca(q.sala, { x: a[0] + (b[0] - a[0]) * i / n, z: a[1] + (b[1] - a[1]) * i / n })) return false; return true; };
   const opciones = [[], [[p.x, z]], [[x, p.z]], [[p.x, frente], [x, frente]]].map(o => [...o, [x, z]]);
-  return opciones.find(o => o.every((b, i) => libre(i ? o[i - 1] : [p.x, p.z], b))) ?? [[x, z]];
+  return opciones.find(o => o.every((b, i) => libre(i ? o[i - 1] : [p.x, p.z], b))) ?? rodear(q.sala, [p.x, p.z], [x, z]) ?? [[x, z]];
 }
 /** Camina hasta el punto, esquivando muebles, y se da vuelta hacia el centro de su zona. Con `frente` se para justo ahí; si no, a `hasta` metros. Lo que solo se mira (sin `frente`) se comenta desde donde está: solo gira. */
 function acercarse(p) {
@@ -592,4 +608,4 @@ await finDelVideo; musica = crearMusica('audio/capitulo1.mp3', () => {}, .75);
 let atenuada = false; const sonidos = crearSonidos();
 renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 pausa = false; reloj.update(); decir('ev_inicio'); // el video ya contó todo: se empieza jugando
-if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; }, cruce, firmarDuplicado, finDeCapitulo, pista, adelantarPista() { sinAvanzar = PISTA; } };
+if (import.meta.env.DEV) window.__cap1 = { estado, musica, scene, camera, renderer, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; }, cruce, firmarDuplicado, finDeCapitulo, pista, adelantarPista() { sinAvanzar = PISTA; } };
