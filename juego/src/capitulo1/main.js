@@ -489,7 +489,7 @@ function abrirPanel() {
   $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); };
   $('panel').hidden = false; $('seguir').focus();
 }
-$('salir').onclick = () => { location.href = '/'; };
+$('salir').onclick = () => { location.href = 'index.html'; };
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };

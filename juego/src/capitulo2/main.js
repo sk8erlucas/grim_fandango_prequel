@@ -6,7 +6,7 @@ import { cargarPapeles, imagen, papel, PIZARRA } from './papeles.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
-import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
+import { apertura, callar, decir, hablante, pausarEn, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
 // Capítulo 2. Mismas reglas que el capítulo 1, y tres cosas nuevas: los secundarios se mueven (NPC), hay primeros planos donde se trabaja con las manos (`detalle`)
@@ -72,10 +72,35 @@ function moverNpc(k, dt) {
   const q = npc[k]; if (!q.sala) return; const p = q.pj.obj.position, r = q.ruta; let clip = q.clip;
   if (r) { const [x, z] = r.pasos[0], dx = x - p.x, dz = z - p.z, f = Math.hypot(dx, dz); if (f < .05) { r.pasos.shift(); if (!r.pasos.length) { q.ruta = null; if (r.rumbo !== undefined) q.meta = r.rumbo; r.listo(); } } else { const d = girar(q, Math.atan2(dx, dz), dt, 9), v = Math.min(f, q.pj.vel[r.corre ? 'run' : 'walk'] * (r.corre ? .8 : .8) * Math.max(.1, Math.cos(d)) * dt); p.x += dx / f * v; p.z += dz / f * v; } clip = r.corre ? 'run' : 'walk'; q.meta = undefined; }
   else if (q.meta !== undefined && Math.abs(girar(q, q.meta, dt, 6)) < .01) q.meta = undefined;
-  if (!r && hablante() === k && q.clip !== 'toser') clip = q.habla; q.pj.animar(q.gesto ?? clip); q.pj.obj.rotation.y = q.rumbo; q.pj.actualizar(dt); if (k === 'tacio' && clip.startsWith('sentado') && !q.gesto) sentadoTacio(q, clip !== 'sentado');
+  if (!r && hablante() === k && q.clip !== 'toser') clip = q.habla; q.pj.animar(q.gesto ?? clip); q.pj.obj.rotation.y = q.rumbo; q.bebe?.soltar(); q.pj.actualizar(dt); q.bebe?.seguir(dt); if (k === 'tacio' && clip.startsWith('sentado') && !q.gesto) sentadoTacio(q, clip !== 'sentado');
 }
 /** Don Tacio sentado: las manos en las rodillas y un vaivén de respiración. Cuando habla, la derecha queda libre para gesticular. */
-const rodilla = new THREE.Vector3(), cadera = new THREE.Vector3(); function sentadoTacio(q, habla) { const o = q.pj.obj, t = performance.now() / 1000, r = o.rotation.y, f = [Math.sin(r), Math.cos(r)]; acomodar(q.pj, { inclina: -.32 + .02 * Math.sin(t * 1.7), manos: ['L', 'R'].map((s, i) => { if (habla && i) return null; o.getObjectByName('thigh' + s).getWorldPosition(cadera); o.getObjectByName('shin' + s).getWorldPosition(rodilla); return cadera.lerp(rodilla, .7).clone().add(new THREE.Vector3(0, .07 + .008 * Math.sin(t * 1.7 + i), 0)); }) }); }
+const rodilla = new THREE.Vector3(), cadera = new THREE.Vector3(); function sentadoTacio(q, habla) { const o = q.pj.obj, t = performance.now() / 1000, columna = o.getObjectByName('spine'); q.columna ??= columna.quaternion.clone(); columna.quaternion.copy(q.columna); acomodar(q.pj, { inclina: -.32 + .02 * Math.sin(t * 1.7), manos: ['L', 'R'].map((s, i) => { if (habla && i) return null; o.getObjectByName('thigh' + s).getWorldPosition(cadera); o.getObjectByName('shin' + s).getWorldPosition(rodilla); return cadera.lerp(rodilla, .7).clone().add(new THREE.Vector3(0, .07 + .008 * Math.sin(t * 1.7 + i), 0)); }) }); }
+const BOCA = new THREE.Vector3(0, -.045, .15), HUESOS = ['spine', 'head', 'upperarmR', 'forearmR', 'handR'];
+/** Separa el platito de la taza (vienen en una sola malla): lo deja en la mesa y devuelve cómo volver a unirlos. */
+function dejarPlato(taza) {
+  const plato = taza.clone(), mallas = []; taza.parent.add(plato); taza.traverse(m => { if (m.isMesh) mallas.push(m); }); const copias = []; plato.traverse(m => { if (m.isMesh) copias.push(m); }); taza.updateWorldMatrix(true, true); const v = new THREE.Vector3(), enteras = mallas.map(m => m.geometry);
+  mallas.forEach((m, j) => { const g = m.geometry, p = g.attributes.position, n = g.index ? g.index.count : p.count, partes = [[], []]; for (let a = 0; a < n; a += 3) { const t = [0, 1, 2].map(b => g.index ? g.index.getX(a + b) : a + b), esPlato = t.every(b => taza.worldToLocal(m.localToWorld(v.fromBufferAttribute(p, b))).y < .0148); partes[+esPlato].push(...t); } [m, copias[j]].forEach((o, b) => { o.geometry = g.clone(); o.geometry.setIndex(partes[b]); }); });
+  return () => { mallas.forEach((m, j) => { m.geometry.dispose(); copias[j].geometry.dispose(); m.geometry = enteras[j]; }); plato.removeFromParent(); };
+}
+/**
+ * Un secundario sentado toma de su taza: la agarra, la deja en alto para brindar y, cuando se llama a `beber()`, se la lleva a la boca y la apoya. La taza hace el recorrido y la mano la sigue.
+ * `alto` se cumple cuando la taza está en alto; `fin`, cuando vuelve a la mesa.
+ */
+function tomarTaza(k, i) {
+  const q = npc[k], o = q.pj.obj, taza = esc.E.tazasMesa[i], mesa = taza.position.clone(), giro = taza.rotation.y, h = HUESOS.map(n => o.getObjectByName(n)), limpio = h.map(b => b.quaternion.clone()), boca = new THREE.Vector3(), alto = new THREE.Vector3(), muneca = new THREE.Vector3(), centro = new THREE.Vector3(), unir = dejarPlato(taza);
+  const tramo = (t, a, b) => esc.suave(Math.min(1, Math.max(0, (t - a) / (b - a)))); let t = 0, bebe = null, arriba, fin; const r = { alto: new Promise(l => { arriba = l; }), fin: new Promise(l => { fin = l; }), beber() { bebe ??= t; } };
+  q.bebe = {
+    soltar() { h.forEach((b, j) => b.quaternion.copy(limpio[j])); }, // la animación no reescribe los huesos que no se mueven: se le devuelven como los dejó
+    seguir(dt) {
+      t += dt; h.forEach((b, j) => limpio[j].copy(b.quaternion)); const s = bebe === null ? -1 : t - bebe, sube = tramo(t, .5, 1.1), lleva = tramo(s, 0, .55) - tramo(s, 1.65, 2.1), baja = tramo(s, 1.8, 2.4), vuelca = tramo(s, .4, .95) - tramo(s, 1.45, 1.8), peso = tramo(t, 0, .5) - tramo(s, 2.45, 2.9);
+      acomodar(q.pj, { inclina: .03 + .3 * (1 - sube * (1 - baja)) }); h[1].rotateX(-.22 * vuelca); h[1].updateWorldMatrix(false, true);
+      const c = Math.cos(q.rumbo), n = Math.sin(q.rumbo); h[1].getWorldPosition(boca).add(centro.set(BOCA.z * n, BOCA.y, BOCA.z * c)); esc.g[q.sala].worldToLocal(boca); alto.copy(mesa).add(centro.set(-.22 * n, .3, -.22 * c)); taza.position.copy(mesa).lerp(alto, sube * (1 - baja)).lerp(boca, lleva); taza.rotation.set(-.75 * vuelca, giro, 0);
+      taza.updateWorldMatrix(true, false); taza.getWorldPosition(centro).y += .04; muneca.set(-.1 * c - .05 * n, -.01, .1 * n - .05 * c).add(centro); acomodar(q.pj, { manos: [null, muneca], dedos: [null, centro] }); h.forEach((b, j) => b.quaternion.copy(limpio[j].clone().slerp(b.quaternion, peso)));
+      if (sube === 1) arriba(); if (baja === 1) fin(); if (s > 2.9) { this.soltar(); unir(); taza.position.copy(mesa); taza.rotation.set(0, giro, 0); q.bebe = null; }
+    },
+  }; return r;
+}
 async function gestoNpc(k, clip, seg) { npc[k].gesto = clip; await espera(seg ?? npc[k].pj.duracion(clip)); npc[k].gesto = null; }
 
 // ---- dónde está cada uno según el estado (al cargar y al terminar cada escena) ----
@@ -206,7 +231,9 @@ function condimentar(i) {
   return enEscena(async () => {
     sonar('taza'); esc.soplar('cafe', -2.62 + i * .32, 1.2, -.22, { n: 6, color: '#c9ffe8', tam: .08, fuerza: .3 }); await espera(1); await decir('c2_re_mesa'); await telon(true); detalle = null; esc.servir(); plano('mesa', true); await telon(false); await espera(.6);
     if (i !== 2) { await decir('c2_cu_falta', 'c2_ka_nada', 'c2_re_otra'); await telon(true); esc.recoger(); plano(null); await telon(false); return decir('c2_ma_error'); }
-    quitar('pimienta'); await decir('c2_do_brindis'); npc.domino.clip = 'toser'; plano('domino', true); sonar('tos'); await espera(1.4); await decir('c2_do_tos'); npc.domino.clip = 'idle'; npc.domino.pj.obj.position.set(5.1, 0, .55); plano('corre', true); await andar('domino', [[6.0, .7], [6.12, -.9]], { corre: true }); sonar('portazo');
+    quitar('pimienta'); // brinda con la taza en alto, bebe en la pausa después de "señores" y la pimienta lo agarra a mitad de la frase
+    const taza = tomarTaza('domino', 2); let trago; const beber = () => trago ??= (async () => { await taza.alto; plano('domino', true); taza.beber(); await espera(.8); sonar('sorbo'); await taza.fin; sonar('taza'); await espera(.3); })();
+    pausarEn('c2_do_brindis', 2.4, beber); await decir('c2_do_brindis'); await beber(); npc.domino.clip = 'toser'; sonar('tos'); await espera(1.4); await decir('c2_do_tos'); npc.domino.clip = 'idle'; npc.domino.pj.obj.position.set(5.1, 0, .55); plano('corre', true); await andar('domino', [[6.0, .7], [6.12, -.9]], { corre: true }); sonar('portazo');
     parar('domino', 'callejon', -3.2, -.7, 1); plano('callejon', true); await andar('domino', [[-1.2, .7], [-.35, .62]], { corre: true, rumbo: 1.3 }); npc.domino.clip = 'toser'; sonar('tos'); await espera(1.3); plano('alcantarilla', true); sonar('alcantarilla'); await esc.caerEnAlcantarilla(); await espera(.4);
     plano('fregadero', true); npc.remedios.clip = 'idle'; await andar('remedios', [[.05, -1.0]], { rumbo: 0 }); sonar('desague'); await gestoNpc('remedios', 'alcanzar'); await decir('c2_re_cano'); estado.tazaCorrecta = true; plano(null); await cambiar(); colocar();
     const p = yo(); poner(p, 'garaje', -4.75, .35, .2); cam = null; plano('caida'); await espera(.5); const ay = esc.caerLlave(); await espera(.5); sonar('caida'); hacer('susto'); await ay; await decir('c2_gl_llave'); plano(null); await hacer('agacharse', { papel: 'llave_maestra', mitad: 'segunda' }); dar('llave_maestra'); await decir('c2_gl_llave2');
@@ -308,7 +335,7 @@ function hud() {
 }
 const parrafos = l => $('ptexto').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
 function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo').textContent = titulo; parrafos(textos); for (const [id, [t, f]] of [['seguir', a], ['salir', b]]) { $(id).textContent = t; $(id).onclick = f; } $('panel').hidden = false; $('seguir').focus(); }
-const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
+const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = 'index.html'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap2_cap3.mp4). */
 function terminar() { marcarProgreso(3); panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }

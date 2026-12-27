@@ -3,10 +3,10 @@ import { NOMBRES, VIDEOS, guion } from './videos.js';
 // Mientras tanto, baja lo que ese capítulo va a necesitar. Para cambiar un video alcanza con reemplazar public/video/<id>.mp4.
 const id = new URLSearchParams(location.search).get('v'), datos = VIDEOS[id], $ = i => document.getElementById(i), video = document.querySelector('video'), sub = $('sub'), ver = $('ver');
 let fin = false;
-function seguir() { if (fin) return; fin = true; document.body.classList.add('sale'); setTimeout(() => { video.pause(); location.replace(datos?.siguiente ?? '/'); }, 500); }
+function seguir() { if (fin) return; fin = true; document.body.classList.add('sale'); setTimeout(() => { video.pause(); location.replace(datos?.siguiente ?? 'index.html'); }, 500); }
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
-if (!datos) location.replace('/'); else {
+if (!datos) location.replace('index.html'); else {
   document.title = `${datos.titulo} - Grim Fandango - La precuela`; ver.textContent = datos.titulo; video.src = `video/${id}.mp4`;
   const lineas = guion(id); let puesta = null;
   const subtitular = () => { const t = video.currentTime, l = lineas.find(q => t >= q.ini && t < q.fin) ?? null; if (l !== puesta) { puesta = l; sub.hidden = !l; if (l) { const b = document.createElement('b'); b.textContent = NOMBRES[l.quien] + ': '; sub.replaceChildren(b, l.texto); } } if (!fin) requestAnimationFrame(subtitular); }; subtitular();

@@ -51,7 +51,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyC') cambiarCamara();
   if (e.code === 'KeyP') cambiarPersonaje();
   if (e.code === 'KeyM') musica.alternar();
-  if (e.code === 'Escape') location.href = '/';
+  if (e.code === 'Escape') location.href = 'index.html';
 });
 addEventListener('keyup', e => teclas.delete(e.code)); addEventListener('blur', () => teclas.clear());
 document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { forzada = b.dataset.a; b.blur(); });

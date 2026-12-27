@@ -363,7 +363,7 @@ function hud() {
 }
 const parrafos = l => $('ptexto').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
 function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo').textContent = titulo; parrafos(textos); for (const [id, [t, f]] of [['seguir', a], ['salir', b]]) { $(id).textContent = t; $(id).onclick = f; } $('panel').hidden = false; $('seguir').focus(); }
-const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
+const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = 'index.html'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap3_cap4.mp4). */
 function terminar() { marcarProgreso(4); panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap3_cap4'; }], [texto('menu'), alMenu]); }

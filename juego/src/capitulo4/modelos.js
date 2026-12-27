@@ -20,7 +20,7 @@ function material(m) {
 }
 export async function cargarModelos() {
   const l = new GLTFLoader();
-  await Promise.all(Object.entries(CARPETAS).flatMap(([carpeta, ns]) => ns.map(async n => { const { scene: g } = await l.loadAsync(`/${carpeta}/${n}.glb`); g.traverse(o => { if (o.isMesh) { o.material = material(o.material); o.castShadow = o.receiveShadow = true; } }); originales[n] = g; })));
+  await Promise.all(Object.entries(CARPETAS).flatMap(([carpeta, ns]) => ns.map(async n => { const { scene: g } = await l.loadAsync(`${carpeta}/${n}.glb`); g.traverse(o => { if (o.isMesh) { o.material = material(o.material); o.castShadow = o.receiveShadow = true; } }); originales[n] = g; })));
 }
 /** Copia de un objeto. Las piezas con nombre se piden con `pieza(obj, nombre)`. */
 export function objeto(n, padre, x = 0, y = 0, z = 0, giro = 0, k = 1) { const o = originales[n].clone(); o.position.set(x, y, z); o.rotation.y = giro; o.scale.setScalar(k); padre?.add(o); return o; }

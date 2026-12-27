@@ -385,7 +385,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Varios
 
-- [ ] `c2_ma_lejos.mp3`
+- [x] `c2_ma_lejos.mp3`
 
 ```text
 [deadpan] Desde acá no llego. Y eso que tengo piernas de vendedor.
@@ -801,7 +801,7 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Varios
 
-- [ ] `c2_gl_lejos.mp3`
+- [x] `c2_gl_lejos.mp3`
 
 ```text
 [excited] No llego. Y eso que tengo brazos largos.
@@ -1099,25 +1099,25 @@ Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.
 
 ## Cuña (6 líneas)
 
-Voz: a elegir
+Voz: wfTWLJ20rcMqvU8gIiAB
 
 Matón locuaz, de voz grave. Amenaza como quien da el pronóstico.
 
 ### 4. la taza correcta
 
-- [ ] `c2_cu_leche.mp3`
+- [x] `c2_cu_leche.mp3`
 
 ```text
 [low voice] El señor LeMans toma la leche como los negocios: ajena. Yo aprendí de él.
 ```
 
-- [ ] `c2_cu_doble.mp3`
+- [x] `c2_cu_doble.mp3`
 
 ```text
 [low voice] Mi socio no opina. Mi socio lo toma doble.
 ```
 
-- [ ] `c2_cu_falta.mp3`
+- [x] `c2_cu_falta.mp3`
 
 ```text
 [low voice] Le falta algo.
@@ -1125,7 +1125,7 @@ Matón locuaz, de voz grave. Amenaza como quien da el pronóstico.
 
 ### 7. el orden del ritmo
 
-- [ ] `c2_cu_piso.mp3`
+- [x] `c2_cu_piso.mp3`
 
 ```text
 [low voice] ¿Eso fue el piso?
@@ -1133,13 +1133,13 @@ Matón locuaz, de voz grave. Amenaza como quien da el pronóstico.
 
 ### 12. el cruce
 
-- [ ] `c2_cu_nos_sirve.mp3`
+- [x] `c2_cu_nos_sirve.mp3`
 
 ```text
 [low voice] Domino nos sirve. Habla mucho, pero firma rápido.
 ```
 
-- [ ] `c2_cu_quien.mp3`
+- [x] `c2_cu_quien.mp3`
 
 ```text
 [low voice] ... Hablaste.
@@ -1147,13 +1147,13 @@ Matón locuaz, de voz grave. Amenaza como quien da el pronóstico.
 
 ## El Callado (3 líneas)
 
-Voz: a elegir
+Voz: oqO5cdAzjE5Ik5xWIZRL
 
 Casi un susurro. Habla dos veces en todo el capítulo, y pesa.
 
 ### 4. la taza correcta
 
-- [ ] `c2_ka_nada.mp3`
+- [x] `c2_ka_nada.mp3`
 
 ```text
 [whispers] (Asiente. No pestañea. Nunca pestañea.)
@@ -1161,13 +1161,13 @@ Casi un susurro. Habla dos veces en todo el capítulo, y pesa.
 
 ### 12. el cruce
 
-- [ ] `c2_ka_otro.mp3`
+- [x] `c2_ka_otro.mp3`
 
 ```text
 [whispers] ¿Y el otro? El del folleto.
 ```
 
-- [ ] `c2_ka_calavera.mp3`
+- [x] `c2_ka_calavera.mp3`
 
 ```text
 [whispers] Calavera.

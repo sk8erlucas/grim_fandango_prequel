@@ -166,9 +166,9 @@ The hooded figure leans slowly towards the camera while talking with calm author
 **Archivo:** `intro_2.mp4` · **Generar:** 8 s · **En el video:** 0:08 a 0:16
 
 - [ ] Clip: `recursos/videos/intro_2.mp4`
-- [ ] Voz: `vi_ma_cuanto.mp3`
+- [x] Voz: `vi_ma_cuanto.mp3`
 - [ ] Voz: `vi_pa_depende.mp3`
-- [ ] Voz: `vi_ma_deuda.mp3`
+- [x] Voz: `vi_ma_deuda.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -286,7 +286,7 @@ The hooded figure counts slowly on its bony fingers, one, two, three, then takes
 **Archivo:** `intro_4.mp4` · **Generar:** 8 s · **En el video:** 0:24 a 0:32
 
 - [ ] Clip: `recursos/videos/intro_4.mp4`
-- [ ] Voz: `vi_ma_seco.mp3`
+- [x] Voz: `vi_ma_seco.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -339,7 +339,7 @@ The seated skeleton reads the paper, brings one hand to his chin, thinks, and sl
 **Archivo:** `intro_5.mp4` · **Generar:** 8 s · **En el video:** 0:32 a 0:40
 
 - [ ] Clip: `recursos/videos/intro_5.mp4`
-- [ ] Voz: `vi_ma_impecable.mp3`
+- [x] Voz: `vi_ma_impecable.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -393,7 +393,7 @@ The skeleton walks out of the shadow to the curb, carefully shakes one drop of w
 **Archivo:** `intro_6.mp4` · **Generar:** 8 s · **En el video:** 0:40 a 0:48
 
 - [ ] Clip: `recursos/videos/intro_6.mp4`
-- [ ] Voz: `vi_ma_todo.mp3`
+- [x] Voz: `vi_ma_todo.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -478,7 +478,7 @@ Playful ticking office waltz, 100 bpm, A minor, silence for the first 8 seconds,
 **Archivo:** `cap1_cap2_1.mp4` · **Generar:** 8 s · **En el video:** 0:00 a 0:08
 
 - [x] Clip: `recursos/videos/cap1_cap2_1.mp4`
-- [ ] Voz: `v12_ma_morirse.mp3`
+- [x] Voz: `v12_ma_morirse.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -619,7 +619,7 @@ Time-lapse of a whole year: daylight and moonlight sweep across the hall again a
 **Archivo:** `cap1_cap2_4.mp4` · **Generar:** 7 s · **En el video:** 0:23 a 0:30
 
 - [ ] Clip: `recursos/videos/cap1_cap2_4.mp4`
-- [ ] Voz: `v12_gl_arruga.mp3`
+- [x] Voz: `v12_gl_arruga.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -718,7 +718,7 @@ He lifts the tiny cap with great care, places it on his head and holds his breat
 **Archivo:** `cap1_cap2_5b.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:33 a 0:36
 
 - [ ] Clip: `recursos/videos/cap1_cap2_5b.mp4`
-- [ ] Voz: `v12_gl_ruedas.mp3`
+- [x] Voz: `v12_gl_ruedas.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -814,7 +814,7 @@ A small brass screw falls from the tricycle, bounces twice on the floor and roll
 **Archivo:** `cap1_cap2_6b.mp4` · **Generar:** 4 s · **Usar:** 3 s · **En el video:** 0:38 a 0:41
 
 - [ ] Clip: `recursos/videos/cap1_cap2_6b.mp4`
-- [ ] Voz: `v12_gl_tres.mp3`
+- [x] Voz: `v12_gl_tres.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1030,7 +1030,7 @@ He walks at a steady pace without looking around while the rain starts to fall. 
 
 - [ ] Clip: `recursos/videos/cap2_cap3_3.mp4`
 - [ ] Voz: `v23_le_vendio.mp3`
-- [ ] Voz: `v23_ca_pared.mp3`
+- [x] Voz: `v23_ca_pared.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1185,7 +1185,7 @@ The wind-up beetle walks slower and slower and stops. A thin green stem grows fr
 **Archivo:** `cap2_cap3_6.mp4` · **Generar:** 7 s · **En el video:** 0:30 a 0:37
 
 - [ ] Clip: `recursos/videos/cap2_cap3_6.mp4`
-- [ ] Voz: `v23_gl_auto.mp3`
+- [x] Voz: `v23_gl_auto.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1540,7 +1540,7 @@ A small fish made of bones swims through the windshield of the sunken car. One h
 **Archivo:** `cap3_cap4_5.mp4` · **Generar:** 6 s · **En el video:** 0:25 a 0:31
 
 - [ ] Clip: `recursos/videos/cap3_cap4_5.mp4`
-- [ ] Voz: `v34_gl_tarjeta.mp3`
+- [x] Voz: `v34_gl_tarjeta.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1591,7 +1591,7 @@ He presses the drawing to the wall with his palm, steps back, turns to the camer
 **Archivo:** `cap3_cap4_6.mp4` · **Generar:** 6 s · **En el video:** 0:31 a 0:37
 
 - [ ] Clip: `recursos/videos/cap3_cap4_6.mp4`
-- [ ] Voz: `v34_ma_ascenso.mp3`
+- [x] Voz: `v34_ma_ascenso.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1891,7 +1891,7 @@ The shoes walk across the polished floor with a calm rhythm, a bony hand picks u
 **Archivo:** `final_3.mp4` · **Generar:** 7 s · **En el video:** 0:12 a 0:19
 
 - [ ] Clip: `recursos/videos/final_3.mp4`
-- [ ] Voz: `vf_gl_escuchando.mp3`
+- [x] Voz: `vf_gl_escuchando.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1986,7 +1986,7 @@ One shoe taps the floor impatiently in a four-beat rhythm. The camera tilts up a
 **Archivo:** `final_5.mp4` · **Generar:** 7 s · **En el video:** 0:26 a 0:33
 
 - [ ] Clip: `recursos/videos/final_5.mp4`
-- [ ] Voz: `vf_ma_conozco.mp3`
+- [x] Voz: `vf_ma_conozco.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|

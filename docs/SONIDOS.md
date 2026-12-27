@@ -2,6 +2,8 @@
 
 `[x]` ya está en el juego · `[ ]` falta conseguirlo
 
+Los del capítulo 2 y los de los videos están en [SONIDOS_2.md](SONIDOS_2.md).
+
 ## Cómo conseguirlos
 
 Cada bloque es un prompt para **ElevenLabs › Sound Effects**: se copia entero y se genera. Si alguno sale mejor de una biblioteca, como [Pixabay](https://pixabay.com/sound-effects/) o [Freesound](https://freesound.org/), también sirve: anotar de dónde salió para los créditos.

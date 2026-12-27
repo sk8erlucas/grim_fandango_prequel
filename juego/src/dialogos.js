@@ -10,7 +10,7 @@ export function crearDialogos({ LINEAS, UI, voces, retratos }) {
   const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
   const caja = document.getElementById('sub'), RETRATOS = new Set(retratos); // public/retratos/<quien>.webp
-  let turno = 0, cortar = null, habla = null;
+  let turno = 0, cortar = null, habla = null, pausa = null;
   /** Quién está hablando ahora, o null. */
   const hablante = () => habla;
   const lectura = t => 1200 + t.length * 55; // ms en pantalla cuando no hay voz
@@ -32,16 +32,20 @@ export function crearDialogos({ LINEAS, UI, voces, retratos }) {
     return Math.min(1, Math.max(0, (Math.sqrt(s / muestras.length) - .015) * 10) * (.25 + silaba));
   }
 
+  /** La próxima vez que se diga `id`, la voz se detiene en el segundo `seg`, espera a que termine `f` y sigue. Si se salta la línea antes, `f` no se llama. */
+  const pausarEn = (id, seg, f) => { pausa = { id, seg, f }; };
+
   function esperar(id, t) {
     return new Promise(listo => {
-      let audio, reloj;
+      let audio, reloj; const pa = pausa?.id === id ? pausa : null; if (pa) pausa = null;
       const fin = () => { clearTimeout(reloj); audio?.pause(); conVoz = false; cortar = null; listo(); };
-      const porTiempo = () => { clearTimeout(reloj); conVoz = false; reloj = setTimeout(fin, lectura(t)); };
+      const porTiempo = () => { clearTimeout(reloj); conVoz = false; reloj = pa ? setTimeout(async () => { await pa.f(); if (cortar === fin) reloj = setTimeout(fin, lectura(t) / 2); }, pa.seg * 1000) : setTimeout(fin, lectura(t)); };
       cortar = fin;
       if (!VOCES[opciones.idiomaVoz].has(id)) return porTiempo();
       audio = new Audio(URL_VOZ[opciones.idiomaVoz]?.(id) ?? `voces/${opciones.idiomaVoz}/${id}.mp3`);
       conVoz = analizar(audio) && ctx.state === 'running';
       audio.onended = fin; audio.onerror = porTiempo; audio.play().catch(porTiempo);
+      if (pa) { const mirar = async () => { if (cortar !== fin || !conVoz && reloj) return; if (audio.currentTime < pa.seg) return void setTimeout(mirar, 25); audio.pause(); await pa.f(); if (cortar === fin) audio.play(); }; mirar(); }
     });
   }
   /** Dice una o más líneas seguidas. Si empieza otra conversación, esta se abandona. */
@@ -59,5 +63,5 @@ export function crearDialogos({ LINEAS, UI, voces, retratos }) {
   }
   const saltar = () => cortar?.();
   function callar() { turno++; cortar?.(); habla = null; caja.hidden = true; }
-  return { apertura, callar, decir, hablante, opciones, saltar, texto };
+  return { apertura, callar, decir, hablante, opciones, pausarEn, saltar, texto };
 }

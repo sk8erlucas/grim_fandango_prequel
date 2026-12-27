@@ -380,7 +380,7 @@ function hud() {
 }
 const parrafos = l => $('ptexto').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
 function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo').textContent = titulo; parrafos(textos); for (const [id, [t, f]] of [['seguir', a], ['salir', b]]) { $(id).textContent = t; $(id).onclick = f; } $('panel').hidden = false; $('seguir').focus(); }
-const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = '/'; };
+const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = 'index.html'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 function terminar() { marcarProgreso(0); panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_otra'), () => location.reload()], [texto('menu'), alMenu]); const p = document.createElement('p'), a = document.createElement('a'); a.href = 'https://www.gog.com/en/game/grim_fandango_remastered'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = texto('fin_tienda'); p.append(a); const q = document.createElement('p'), v = document.createElement('a'); v.href = 'video.html?v=final'; v.textContent = texto('fin_video'); q.append(v); $('ptexto').append(p, q); }
 

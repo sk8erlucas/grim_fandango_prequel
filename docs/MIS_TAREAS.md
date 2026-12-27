@@ -1,1 +1,1 @@
-Probar el juego y anotar tareas
+Testear todo el juego

@@ -29,7 +29,7 @@ Video: `intro.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md). La
 [grave, ceremonious] Felicitaciones, señor Calavera. [pause] Se murió. [dry] Esa era la parte fácil.
 ```
 
-- [ ] `vi_ma_cuanto.mp3` · **Manny** · clip `intro_2`, segundo 1,2: «¿Cuánto papeleo?»
+- [x] `vi_ma_cuanto.mp3` · **Manny** · clip `intro_2`, segundo 1,2: «¿Cuánto papeleo?»
 
 ```text
 [tired, polite] ¿Cuánto papeleo?
@@ -41,7 +41,7 @@ Video: `intro.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md). La
 [flat] Depende de su deuda.
 ```
 
-- [ ] `vi_ma_deuda.mp3` · **Manny** · clip `intro_2`, segundo 5,2: «¿Qué deuda? Si acabo de llegar.»
+- [x] `vi_ma_deuda.mp3` · **Manny** · clip `intro_2`, segundo 5,2: «¿Qué deuda? Si acabo de llegar.»
 
 ```text
 [deadpan] ¿Qué deuda? [pause] Si acabo de llegar.
@@ -53,19 +53,19 @@ Video: `intro.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md). La
 [bureaucratic, slow] Todos llegan debiendo algo. [pause] Entregue este formulario: firmado, sellado... [leaning in] y, sobre todo, seco.
 ```
 
-- [ ] `vi_ma_seco.mp3` · **Manny** · clip `intro_4`, segundo 3,4: «Seco. ¿Qué podría salir mal?»
+- [x] `vi_ma_seco.mp3` · **Manny** · clip `intro_4`, segundo 3,4: «Seco. ¿Qué podría salir mal?»
 
 ```text
 [thoughtful] Seco. [long pause, deadpan] ¿Qué podría salir mal?
 ```
 
-- [ ] `vi_ma_impecable.mp3` · **Manny** · clip `intro_5`, segundo 4,2: «Impecable.»
+- [x] `vi_ma_impecable.mp3` · **Manny** · clip `intro_5`, segundo 4,2: «Impecable.»
 
 ```text
 [satisfied, quiet] Impecable.
 ```
 
-- [ ] `vi_ma_todo.mp3` · **Manny** · clip `intro_6`, segundo 5,6: «Todo. Podía salir mal todo.»
+- [x] `vi_ma_todo.mp3` · **Manny** · clip `intro_6`, segundo 5,6: «Todo. Podía salir mal todo.»
 
 ```text
 [flat, dripping] Todo. [pause] Podía salir mal todo.
@@ -75,25 +75,25 @@ Video: `intro.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md). La
 
 Video: `cap1_cap2.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md).
 
-- [ ] `v12_ma_morirse.mp3` · **Manny** · clip `cap1_cap2_1`, segundo 2,2: «Pensé que lo peor de morirse era la parte de morirse.»
+- [x] `v12_ma_morirse.mp3` · **Manny** · clip `cap1_cap2_1`, segundo 2,2: «Pensé que lo peor de morirse era la parte de morirse.»
 
 ```text
 [tired sigh] Pensé que lo peor de morirse... [deadpan] era la parte de morirse.
 ```
 
-- [ ] `v12_gl_arruga.mp3` · **Glottis** · clip `cap1_cap2_4`, segundo 3,4: «Un año, y ni una arruga. Ojalá yo.»
+- [x] `v12_gl_arruga.mp3` · **Glottis** · clip `cap1_cap2_4`, segundo 3,4: «Un año, y ni una arruga. Ojalá yo.»
 
 ```text
 [tender, admiring] Un año... y ni una arruga. [wistful] Ojalá yo.
 ```
 
-- [ ] `v12_gl_ruedas.mp3` · **Glottis** · clip `cap1_cap2_5b`, segundo 0,2: «¿Con ruedas? ¿Mío?»
+- [x] `v12_gl_ruedas.mp3` · **Glottis** · clip `cap1_cap2_5b`, segundo 0,2: «¿Con ruedas? ¿Mío?»
 
 ```text
 [hopeful whisper] ¿Con ruedas? [voice breaking with joy] ¿Mío?
 ```
 
-- [ ] `v12_gl_tres.mp3` · **Glottis** · clip `cap1_cap2_6b`, segundo 0,2: «Tiene tres. ¡Una más que una moto!»
+- [x] `v12_gl_tres.mp3` · **Glottis** · clip `cap1_cap2_6b`, segundo 0,2: «Tiene tres. ¡Una más que una moto!»
 
 ```text
 [counting, amazed] Tiene tres. [bursting with joy] ¡Una más que una moto!
@@ -109,7 +109,7 @@ Video: `cap2_cap3.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [deep, warm, unhurried] ¿Y vendió el bastón?
 ```
 
-- [ ] `v23_ca_pared.mp3` · **El Callado** · clip `cap2_cap3_3`, segundo 3,5: «Rompió una pared.»
+- [x] `v23_ca_pared.mp3` · **El Callado** · clip `cap2_cap3_3`, segundo 3,5: «Rompió una pared.»
 
 ```text
 [almost a whisper] Rompió una pared.
@@ -121,7 +121,7 @@ Video: `cap2_cap3.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [amused, kind] Un hombre con suerte. [pause, colder] Hay que darle trabajo... antes de que se dé cuenta.
 ```
 
-- [ ] `v23_gl_auto.mp3` · **Glottis** · clip `cap2_cap3_6`, segundo 4,3: «Le falta un auto alrededor.»
+- [x] `v23_gl_auto.mp3` · **Glottis** · clip `cap2_cap3_6`, segundo 4,3: «Le falta un auto alrededor.»
 
 ```text
 [thinking hard] Mmm... [very serious] Le falta un auto alrededor.
@@ -137,13 +137,13 @@ Video: `cap3_cap4.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [warm, satisfied] Todo negocio... necesita un jardín.
 ```
 
-- [ ] `v34_gl_tarjeta.mp3` · **Glottis** · clip `cap3_cap4_5`, segundo 0,7: «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.»
+- [x] `v34_gl_tarjeta.mp3` · **Glottis** · clip `cap3_cap4_5`, segundo 0,7: «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.»
 
 ```text
 [solemn] Mecánico oficial. [proud] Tengo tarjeta. [confidential] La tarjeta es más chica que mi dedo.
 ```
 
-- [ ] `v34_ma_ascenso.mp3` · **Manny** · clip `cap3_cap4_6`, segundo 3,4: «Mi primer ascenso.»
+- [x] `v34_ma_ascenso.mp3` · **Manny** · clip `cap3_cap4_6`, segundo 3,4: «Mi primer ascenso.»
 
 ```text
 [proud, then resigned] Mi primer ascenso.
@@ -153,13 +153,13 @@ Video: `cap3_cap4.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 
 Video: `final.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md).
 
-- [ ] `vf_gl_escuchando.mp3` · **Glottis** · clip `final_3`, segundo 4,3: «¡Estaba escuchando!»
+- [x] `vf_gl_escuchando.mp3` · **Glottis** · clip `final_3`, segundo 4,3: «¡Estaba escuchando!»
 
 ```text
 [startled, waking up] ¡Estaba escuchando!
 ```
 
-- [ ] `vf_ma_conozco.mp3` · **Manny** · clip `final_5`, segundo 3,6: «Qué raro. Esa la conozco.»
+- [x] `vf_ma_conozco.mp3` · **Manny** · clip `final_5`, segundo 3,6: «Qué raro. Esa la conozco.»
 
 ```text
 [curious, soft] Qué raro. [pause] Esa... la conozco.

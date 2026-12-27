@@ -11,10 +11,10 @@ function alcanzar(a, b, c, meta, hacia, firme) {
   girarHueso(a, q.setFromUnitVectors(u.copy(B).sub(A).normalize(), v.copy(J).sub(A).normalize())); b.getWorldPosition(B); c.getWorldPosition(C); T.copy(A).addScaledVector(eje, d); girarHueso(b, q.setFromUnitVectors(u.copy(C).sub(B).normalize(), v.copy(T).sub(B).normalize()));
   if (firme) { c.parent.getWorldQuaternion(p); c.quaternion.copy(p.invert().multiply(fin)); c.updateWorldMatrix(false, true); }
 }
-/** Aplica una postura: `cadera` (posición), `inclina` (radianes hacia adelante), `pies` y `manos` ([izquierda, derecha]). Lo que no se da queda como en la animación. */
-export function acomodar(pj, { cadera, inclina = 0, pies, manos }) {
+/** Aplica una postura: `cadera` (posición), `inclina` (radianes hacia adelante), `pies` y `manos` ([izquierda, derecha]), y `dedos`: hacia dónde apunta cada mano. Lo que no se da queda como en la animación. */
+export function acomodar(pj, { cadera, inclina = 0, pies, manos, dedos }) {
   const h = n => pj.obj.getObjectByName(n), o = pj.obj; o.updateWorldMatrix(true, true); const r = o.rotation.y, frente = new THREE.Vector3(Math.sin(r), 0, Math.cos(r)), izq = new THREE.Vector3(Math.cos(r), 0, -Math.sin(r));
   if (cadera) { h('hips').getWorldPosition(A); o.position.add(T.copy(cadera).sub(A)); o.updateWorldMatrix(true, true); }
   if (inclina) girarHueso(h('spine'), q.setFromAxisAngle(izq, inclina));
-  ['L', 'R'].forEach((s, i) => { const f = i ? -1 : 1; if (pies?.[i]) alcanzar(h('thigh' + s), h('shin' + s), h('foot' + s), pies[i], u.clone().copy(frente).addScaledVector(izq, f * .55).setY(.3), true); if (manos?.[i]) alcanzar(h('upperarm' + s), h('forearm' + s), h('hand' + s), manos[i], v.clone().copy(izq).multiplyScalar(f * .8).setY(-1), false); });
+  ['L', 'R'].forEach((s, i) => { const f = i ? -1 : 1; if (pies?.[i]) alcanzar(h('thigh' + s), h('shin' + s), h('foot' + s), pies[i], u.clone().copy(frente).addScaledVector(izq, f * .55).setY(.3), true); if (manos?.[i]) alcanzar(h('upperarm' + s), h('forearm' + s), h('hand' + s), manos[i], v.clone().copy(izq).multiplyScalar(f * .8).setY(-1), false); if (dedos?.[i]) { const m = h('hand' + s); m.getWorldPosition(A); girarHueso(m, q.setFromUnitVectors(m.localToWorld(u.set(0, .1, 0)).sub(A).normalize(), v.copy(dedos[i]).sub(A).normalize())); } });
 }
