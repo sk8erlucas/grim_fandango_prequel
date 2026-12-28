@@ -4,6 +4,24 @@ const capa = document.getElementById('intro'), video = capa.querySelector('video
 // lo que viene escrito en capitulo1.html está en español: acá se traduce antes de que se vea
 saltar.textContent = tr('Saltar (Espacio)', 'Skip (Space)'); ver.textContent = tr('Ver la introducción', 'Watch the intro');
 document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, document.title.replace('Capítulo', 'Chapter'));
+// Los subtítulos: [segundo en que entra, en que sale, quién, texto]. Los tiempos salen de las voces, que se ponen con arte/musica/intro_voces.py: si se cambian, hay que corregirlos. Cada línea cae en un solo plano.
+const PARCA = tr('La Parca', 'The Reaper'), LINEAS = [
+  [1.5, 7.9, PARCA, tr('Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.', 'You led a life full of sin, and you shall pay for everything you did.')],
+  [9.1, 14.9, 'Manny', tr('¿Pagar? Oiga, espere, ¿y de cuánto dinero estamos hablando?', 'Pay? Hey, wait, how much money are we talking about?')],
+  [16.6, 19.8, PARCA, tr('No, no, dinero no, solo trabajo, lo normal,', 'No, no, not money, just work, the usual:')],
+  [19.8, 23.6, PARCA, tr('de lunes a viernes, de 9 a 5, dos sábados al mes.', 'Monday to Friday, 9 to 5, two Saturdays a month.')],
+  [24.7, 26.7, 'Manny', tr('¿Sábados y domingos?', 'Saturdays and Sundays?')],
+  [26.9, 30.8, 'Manny', tr('Pensé que el infierno al menos tenía mejores prestaciones.', 'I thought hell would at least have better benefits.')],
+  [32.6, 37, 'Manny', tr('Bueno, ¿y qué pasó con el que en paz descanse?', 'So, what happened to "rest in peace"?')],
+  [37.2, 40.6, 'Manny', tr('¿O es que en este lugar tampoco se puede descansar?', "Or can't you get any rest in this place either?")],
+  [43.8, 46.3, 'Manny', tr('¡Oye! ¡Cuidado!', 'Hey! Watch it!')],
+], sub = capa.querySelector('p');
+let puesta = null;
+function subtitular() {
+  const t = video.currentTime, l = LINEAS.find(([ini, fin]) => t >= ini && t < fin) ?? null;
+  if (l !== puesta) { puesta = l; sub.hidden = !l; if (l) { const b = document.createElement('b'); b.textContent = l[2] + ': '; sub.replaceChildren(b, l[3]); } }
+  if (!capa.hidden) requestAnimationFrame(subtitular);
+}
 let terminar, arrancar;
 /** Se cumple cuando el video termina, se salta o no se puede reproducir. */
 export const fin = new Promise(listo => { terminar = listo; });
@@ -20,7 +38,7 @@ function tecla(e) { if (!e.repeat && ['Space', 'Enter', 'Escape'].includes(e.cod
 if (new URLSearchParams(location.search).has('intro')) {
   video.src = 'video/intro_musica.mp4'; // copia con la música de arte/musica/intro.py; intro.mp4 queda sin tocar
   video.onended = cerrar; video.onerror = () => { if (video.getAttribute('src')) cerrar(); };
-  saltar.onclick = cerrar; addEventListener('keydown', tecla);
+  saltar.onclick = cerrar; addEventListener('keydown', tecla); subtitular();
   let cuadros = 0; const contar = () => ++cuadros < 4 ? video.requestVideoFrameCallback(contar) : arrancar();
   if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(contar); else video.onplaying = () => setTimeout(arrancar, 200);
   // algunos navegadores no dejan arrancar con sonido sin un clic en la página: en ese caso se pide

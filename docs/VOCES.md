@@ -12,7 +12,7 @@ Los números van escritos en letras para que los pronuncie bien. En pantalla, el
 
 ## Manny (24 líneas)
 
-Voz: `NDcVpQJv7Naa7ZKrqtEk`
+Voz: la nueva: anotar acá su id
 
 Seco, cansado y educado. Hace los chistes sin reírse.
 
@@ -802,37 +802,37 @@ Las dice el personaje activo a los tres minutos sin avanzar, o cuando algo lo fr
 [thoughtful] Lo perdido se archiva por excusa. ¿Y cuál es la mía?
 ```
 
-- [x] `ev_pista_sello.mp3`
+- [ ] `ev_pista_sello.mp3`
 
 ```text
 [to himself] Ya tengo el duplicado. A ver si en la ventanilla me lo sellan.
 ```
 
-- [x] `ev_pista_reglamento.mp3`
+- [ ] `ev_pista_reglamento.mp3`
 
 ```text
 [dry] Ese hombre solo respeta las reglas. Alguna tiene que estar colgada en una pared.
 ```
 
-- [x] `ev_pista_articulo.mp3`
+- [ ] `ev_pista_articulo.mp3`
 
 ```text
 [thoughtful] Un sello sin usar en cuarenta años... El reglamento algo dice de eso.
 ```
 
-- [x] `ev_pista_secretaria.mp3`
+- [ ] `ev_pista_secretaria.mp3`
 
 ```text
 [curious] Ahora que se fue el humo, hay alguien en el escritorio del fondo.
 ```
 
-- [x] `ev_pista_firma.mp3`
+- [ ] `ev_pista_firma.mp3`
 
 ```text
 [dry] Ella firma lo rosa sin leer. Y yo tengo algo rosa.
 ```
 
-- [x] `ev_pista_escalera.mp3`
+- [ ] `ev_pista_escalera.mp3`
 
 ```text
 [to himself] Mantenimiento, por la escalera de emergencia. Eso dijo la secretaria.

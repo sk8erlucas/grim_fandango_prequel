@@ -11,7 +11,7 @@ indice_viejo = json.loads((destino/'voces2.json').read_text('utf8')).get('es', {
 REGRABAR = aqui/'voces/regrabar.json'; pendientes = set(json.loads(REGRABAR.read_text('utf8')))  # suenan en el juego con una voz anterior del personaje: la lista las pide de nuevo hasta que llegan
 
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
-    'evaristo': ('Manny', '`NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
+    'evaristo': ('Manny', 'la nueva, la misma del capítulo 1', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', 'la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'domino': ('Domino Hurley', '`syjZiIvIUSwKREBfMpKZ`', 'Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.', 'smug'),
     'tacio': ('Don Tacio Ahorra', 'a elegir', 'Viejo, tacaño y desconfiado. Cada palabra le cuesta plata.', 'suspicious'),

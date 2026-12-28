@@ -11,19 +11,19 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 ## Manny (69 líneas)
 
-Voz: `NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)
+Voz: la nueva, la misma del capítulo 1
 
 Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Apertura
 
-- [x] `c2_ma_inicio.mp3`
+- [ ] `c2_ma_inicio.mp3`
 
 ```text
 [deadpan] Un año de fila para conseguir este escritorio. La fila tenía mejor vista.
 ```
 
-- [x] `c2_ma_que_vendo.mp3`
+- [ ] `c2_ma_que_vendo.mp3`
 
 ```text
 [deadpan] ¿Y qué puedo vender?
@@ -31,55 +31,55 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 1. una venta para siempre
 
-- [x] `c2_ma_cajon.mp3`
+- [ ] `c2_ma_cajon.mp3`
 
 ```text
 [deadpan] Un bastón, unos zapatos gastados y folletos. Con esto, la eternidad se va a hacer larga.
 ```
 
-- [x] `c2_ma_cajon_vacio.mp3`
+- [ ] `c2_ma_cajon_vacio.mp3`
 
 ```text
 [deadpan] Ya saqué todo. El cajón quedó más liviano que mis comisiones.
 ```
 
-- [x] `c2_ma_ficha.mp3`
+- [ ] `c2_ma_ficha.mp3`
 
 ```text
 [deadpan] «Tacio Ahorra. Murió en la escalera, a oscuras, para no encender la luz». Un hombre de principios. Y de finales.
 ```
 
-- [x] `c2_ma_sin_mercaderia.mp3`
+- [ ] `c2_ma_sin_mercaderia.mp3`
 
 ```text
 [deadpan] Antes de atenderlo tendría que ver qué tengo para vender.
 ```
 
-- [x] `c2_ma_hola_tacio.mp3`
+- [ ] `c2_ma_hola_tacio.mp3`
 
 ```text
 [deadpan] Buenas noches. ¿Un bastón para el viaje?
 ```
 
-- [x] `c2_ma_que_busca.mp3`
+- [ ] `c2_ma_que_busca.mp3`
 
 ```text
 [deadpan] Olvide el folleto. ¿Usted qué busca, don Tacio?
 ```
 
-- [x] `c2_ma_pudrio.mp3`
+- [ ] `c2_ma_pudrio.mp3`
 
 ```text
 [deadpan] Usted también se pudrió, y mírese.
 ```
 
-- [x] `c2_ma_no_escucho.mp3`
+- [ ] `c2_ma_no_escucho.mp3`
 
 ```text
 [deadpan] No lo estoy leyendo bien. Quizás su ficha lo lea mejor que yo.
 ```
 
-- [x] `c2_ma_lista.mp3`
+- [ ] `c2_ma_lista.mp3`
 
 ```text
 [deadpan] Domino no vende: elige. Dicen que guarda una lista de clientes de primera en su oficina. Me gustaría leerla.
@@ -87,7 +87,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 2. ascenso a triciclo
 
-- [x] `c2_ma_apagon.mp3`
+- [ ] `c2_ma_apagon.mp3`
 
 ```text
 [deadpan] Se cortó la luz y Domino salió corriendo. Hasta hoy pensaba que brillaba solo.
@@ -95,43 +95,43 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 3. la exención
 
-- [x] `c2_ma_puerta_domino.mp3`
+- [ ] `c2_ma_puerta_domino.mp3`
 
 ```text
 [deadpan] La oficina de Domino. Con él cerca, no llego ni a la alfombra.
 ```
 
-- [x] `c2_ma_cafe.mp3`
+- [ ] `c2_ma_cafe.mp3`
 
 ```text
 [deadpan] La Última Gota. Domino está al fondo, con dos señores que no parecen turistas.
 ```
 
-- [x] `c2_ma_plan.mp3`
+- [ ] `c2_ma_plan.mp3`
 
 ```text
 [deadpan] Si Domino tuviera que salir corriendo... Necesito algo que pique. Que pique en el alma.
 ```
 
-- [x] `c2_ma_hola_remedios.mp3`
+- [ ] `c2_ma_hola_remedios.mp3`
 
 ```text
 [deadpan] Buenas noches. ¿Qué tiene fuerte?
 ```
 
-- [x] `c2_ma_quiero.mp3`
+- [ ] `c2_ma_quiero.mp3`
 
 ```text
 [deadpan] Póngame un poco.
 ```
 
-- [x] `c2_ma_muerto.mp3`
+- [ ] `c2_ma_muerto.mp3`
 
 ```text
 [deadpan] Ya estoy muerto.
 ```
 
-- [x] `c2_ma_firma.mp3`
+- [ ] `c2_ma_firma.mp3`
 
 ```text
 [deadpan] Listo. Le dejo también un folleto, por si algún cliente quiere irse lejos.
@@ -139,31 +139,31 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 4. la taza correcta
 
-- [x] `c2_ma_tazas.mp3`
+- [ ] `c2_ma_tazas.mp3`
 
 ```text
 [deadpan] Tres tazas iguales, listas para la mesa del fondo. Una es la de Domino.
 ```
 
-- [x] `c2_ma_comanda.mp3`
+- [ ] `c2_ma_comanda.mp3`
 
 ```text
 [deadpan] «Uno con leche, uno doble, uno solo». En ese orden están en la barra.
 ```
 
-- [x] `c2_ma_escuchar.mp3`
+- [ ] `c2_ma_escuchar.mp3`
 
 ```text
 [deadpan] Hablan bajo. Yo oigo bajo.
 ```
 
-- [x] `c2_ma_taza_no.mp3`
+- [ ] `c2_ma_taza_no.mp3`
 
 ```text
 [deadpan] No sé cuál es la suya. Si pruebo al azar, alguien va a pasarla mal. O peor: no va a ser él.
 ```
 
-- [x] `c2_ma_error.mp3`
+- [ ] `c2_ma_error.mp3`
 
 ```text
 [deadpan] Ni una lágrima. Hay que ser muy muerto para eso. Me equivoqué de taza.
@@ -171,7 +171,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 7. el orden del ritmo
 
-- [x] `c2_ma_libre.mp3`
+- [ ] `c2_ma_libre.mp3`
 
 ```text
 [deadpan] Un trueno desde abajo y tres cafés sobre un traje. Este edificio, a veces, me quiere. Y la oficina de Domino quedó sola.
@@ -179,61 +179,61 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 8. tres retratos
 
-- [x] `c2_ma_despacho.mp3`
+- [ ] `c2_ma_despacho.mp3`
 
 ```text
 [deadpan] Alfombra, sillón y tres retratos de la misma persona. Hay altares más modestos.
 ```
 
-- [x] `c2_ma_retrato1.mp3`
+- [ ] `c2_ma_retrato1.mp3`
 
 ```text
 [deadpan] Domino joven, sonriendo.
 ```
 
-- [x] `c2_ma_retrato2.mp3`
+- [ ] `c2_ma_retrato2.mp3`
 
 ```text
 [deadpan] Domino maduro, sonriendo más.
 ```
 
-- [x] `c2_ma_retrato3.mp3`
+- [ ] `c2_ma_retrato3.mp3`
 
 ```text
 [deadpan] Este está torcido. Domino no deja torcido ni un pelo.
 ```
 
-- [x] `c2_ma_nota.mp3`
+- [ ] `c2_ma_nota.mp3`
 
 ```text
 [deadpan] «Combinación: mis tres mejores días. Como si pudiera olvidarlos». Los recuerda la pizarra del pasillo.
 ```
 
-- [x] `c2_ma_pizarra.mp3`
+- [ ] `c2_ma_pizarra.mp3`
 
 ```text
 [deadpan] Las ventas de Domino, día por día. Las mías no están: arruinaban el dibujo.
 ```
 
-- [x] `c2_ma_caja.mp3`
+- [ ] `c2_ma_caja.mp3`
 
 ```text
 [deadpan] Una caja fuerte de tres números. Al fin, una cuenta que me interesa.
 ```
 
-- [x] `c2_ma_caja_mal.mp3`
+- [ ] `c2_ma_caja_mal.mp3`
 
 ```text
 [deadpan] Nada. ¿Qué tres días elegiría un hombre como él?
 ```
 
-- [x] `c2_ma_caja_orden.mp3`
+- [ ] `c2_ma_caja_orden.mp3`
 
 ```text
 [deadpan] Los números están, pero no abre. Domino es vanidoso, pero ordenado: la semana va de lunes a viernes.
 ```
 
-- [x] `c2_ma_caja_abre.mp3`
+- [ ] `c2_ma_caja_abre.mp3`
 
 ```text
 [deadpan] Martes, jueves y viernes. La vanidad es la peor cerradura.
@@ -241,61 +241,61 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 9. copia fiel
 
-- [x] `c2_ma_lista_ver.mp3`
+- [ ] `c2_ma_lista_ver.mp3`
 
 ```text
 [deadpan] La lista. Si me la llevo, lo va a notar. Tengo que copiarla.
 ```
 
-- [x] `c2_ma_papelera.mp3`
+- [ ] `c2_ma_papelera.mp3`
 
 ```text
 [deadpan] Papel carbón, casi sin uso. Domino no repite nada que no sea su nombre.
 ```
 
-- [x] `c2_ma_papelera_vacia.mp3`
+- [ ] `c2_ma_papelera_vacia.mp3`
 
 ```text
 [deadpan] Borradores de discursos. Todos empiezan con «Yo».
 ```
 
-- [x] `c2_ma_falta_papel.mp3`
+- [ ] `c2_ma_falta_papel.mp3`
 
 ```text
 [deadpan] Con carbón solo voy a ensuciar la alfombra. Falta un papel donde copiar.
 ```
 
-- [x] `c2_ma_falta_carbon.mp3`
+- [ ] `c2_ma_falta_carbon.mp3`
 
 ```text
 [deadpan] Tengo el papel. Falta algo que pase la tinta de uno a otro.
 ```
 
-- [x] `c2_ma_falta_peso.mp3`
+- [ ] `c2_ma_falta_peso.mp3`
 
 ```text
 [deadpan] Lista, carbón y folleto. Ahora algo redondo, para apretar parejo.
 ```
 
-- [x] `c2_ma_copia.mp3`
+- [ ] `c2_ma_copia.mp3`
 
 ```text
 [deadpan] Primera vez que este bastón le sirve a alguien.
 ```
 
-- [x] `c2_ma_iniciales.mp3`
+- [ ] `c2_ma_iniciales.mp3`
 
 ```text
 [deadpan] Almas ejemplares, todas con derecho a primera clase. Y al lado de varias, dos letras a mano: «H. L.».
 ```
 
-- [x] `c2_ma_sospecha.mp3`
+- [ ] `c2_ma_sospecha.mp3`
 
 ```text
 [deadpan] Ninguna tiene boleto emitido. O Domino vende peor de lo que dice, o vende otra cosa.
 ```
 
-- [x] `c2_ma_lista_lista.mp3`
+- [ ] `c2_ma_lista_lista.mp3`
 
 ```text
 [deadpan] Ya tengo la copia. La lista queda como estaba: esperando.
@@ -303,31 +303,31 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 11. mercadería sin riesgo
 
-- [x] `c2_ma_esconder.mp3`
+- [ ] `c2_ma_esconder.mp3`
 
 ```text
 [deadpan] (Tengo un segundo para esconder la copia.)
 ```
 
-- [x] `c2_ma_zapatos.mp3`
+- [ ] `c2_ma_zapatos.mp3`
 
 ```text
 [deadpan] Son un modelo muy usado. Digo, muy popular.
 ```
 
-- [x] `c2_ma_bajar.mp3`
+- [ ] `c2_ma_bajar.mp3`
 
 ```text
 [deadpan] Don Tacio espera abajo, en el muelle de carga, y el ascensor sigue sin luz. Queda el montacargas.
 ```
 
-- [x] `c2_ma_montacargas_antes.mp3`
+- [ ] `c2_ma_montacargas_antes.mp3`
 
 ```text
 [deadpan] El montacargas. Todavía no tengo nada que bajar, salvo el ánimo.
 ```
 
-- [x] `c2_ma_montacargas_espera.mp3`
+- [ ] `c2_ma_montacargas_espera.mp3`
 
 ```text
 [deadpan] Está abajo, y alguien lo está cargando. Se oye hasta acá.
@@ -335,49 +335,49 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 12. el cruce
 
-- [x] `c2_ma_oscuro.mp3`
+- [ ] `c2_ma_oscuro.mp3`
 
 ```text
 [deadpan] Sin luz. Perfecto. Así no me veo entrar.
 ```
 
-- [x] `c2_ma_noches.mp3`
+- [ ] `c2_ma_noches.mp3`
 
 ```text
 [deadpan] ... Buenas noches.
 ```
 
-- [x] `c2_ma_resfriado.mp3`
+- [ ] `c2_ma_resfriado.mp3`
 
 ```text
 [deadpan] Qué resfriado. Eso se cura con té.
 ```
 
-- [x] `c2_ma_permiso.mp3`
+- [ ] `c2_ma_permiso.mp3`
 
 ```text
 [deadpan] Permiso, creo que esto es mío.
 ```
 
-- [x] `c2_ma_salida.mp3`
+- [ ] `c2_ma_salida.mp3`
 
 ```text
 [deadpan] Gente callada. Así da gusto.
 ```
 
-- [x] `c2_ma_acero.mp3`
+- [ ] `c2_ma_acero.mp3`
 
 ```text
 [deadpan] Es... un bastón de acero. Edición limitada.
 ```
 
-- [x] `c2_ma_nosotros.mp3`
+- [ ] `c2_ma_nosotros.mp3`
 
 ```text
 [deadpan] Más que nosotros.
 ```
 
-- [x] `c2_ma_primera.mp3`
+- [ ] `c2_ma_primera.mp3`
 
 ```text
 [deadpan] Mi primera venta. Alguien tendría que tocar una campana.
@@ -385,67 +385,67 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Varios
 
-- [x] `c2_ma_lejos.mp3`
+- [ ] `c2_ma_lejos.mp3`
 
 ```text
 [deadpan] Desde acá no llego. Y eso que tengo piernas de vendedor.
 ```
 
-- [x] `c2_ma_no.mp3`
+- [ ] `c2_ma_no.mp3`
 
 ```text
 [deadpan] No. Y eso que vendo zapatos usados.
 ```
 
-- [x] `c2_ma_mesa_no.mp3`
+- [ ] `c2_ma_mesa_no.mp3`
 
 ```text
 [deadpan] Desde la barra los escucho mejor de lo que creen.
 ```
 
-- [x] `c2_ma_mesa_despues.mp3`
+- [ ] `c2_ma_mesa_despues.mp3`
 
 ```text
 [deadpan] Los dos del fondo no se movieron. Uno habla y el otro toma nota sin papel.
 ```
 
-- [x] `c2_ma_cafetera.mp3`
+- [ ] `c2_ma_cafetera.mp3`
 
 ```text
 [deadpan] La máquina de café. Al lado de mi escritorio, para que nadie se pierda el ruido.
 ```
 
-- [x] `c2_ma_cafetera_muerta.mp3`
+- [ ] `c2_ma_cafetera_muerta.mp3`
 
 ```text
 [deadpan] Sin luz no hay café. Con luz, tampoco era café.
 ```
 
-- [x] `c2_ma_campana.mp3`
+- [ ] `c2_ma_campana.mp3`
 
 ```text
 [deadpan] La campana de las ventas. La mía tiene telarañas de fábrica.
 ```
 
-- [x] `c2_ma_credencial.mp3`
+- [ ] `c2_ma_credencial.mp3`
 
 ```text
 [deadpan] Mi credencial. «Agente de viajes. Difunto, categoría C». La foto me favorece: salí borroso.
 ```
 
-- [x] `c2_ma_gramola.mp3`
+- [ ] `c2_ma_gramola.mp3`
 
 ```text
 [deadpan] Un disco de jazz tan gastado que ya improvisa solo.
 ```
 
-- [x] `c2_ma_callejon.mp3`
+- [ ] `c2_ma_callejon.mp3`
 
 ```text
 [deadpan] El callejón. Huele a lluvia y a secretos mal guardados.
 ```
 
-- [x] `c2_ma_salir_despacho.mp3`
+- [ ] `c2_ma_salir_despacho.mp3`
 
 ```text
 [deadpan] Primero la lista. No entré hasta acá por los retratos.

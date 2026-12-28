@@ -39,7 +39,7 @@ Manny necesita que su formulario esté **seco, firmado y sellado**. Glottis nece
 
 ### 1. "Vuelva seco" (Manny)
 
-Al llegar al edificio, un auto pasa a toda velocidad, pisa un charco y empapa a Manny y a su formulario (se ve en el video de introducción). El burócrata rechaza el formulario.
+Al llegar al edificio, un auto pasa a toda velocidad, pisa un charco y empapa a Manny y a su formulario (se ve en el video de introducción, con subtítulos en `intro.js`). El burócrata rechaza el formulario.
 
 > **Burócrata:** Está mojado.
 > **Manny:** Un auto me salpicó al llegar. Venía a toda velocidad.

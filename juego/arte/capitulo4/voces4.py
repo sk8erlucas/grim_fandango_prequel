@@ -10,7 +10,7 @@ lineas = json.loads(subprocess.run(['node', '--input-type=module', '-e', f"const
 indice_viejo = json.loads((destino/'voces4.json').read_text('utf8')).get('es', {}) if (destino/'voces4.json').exists() else {}
 
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
-    'evaristo': ('Manny', '`NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
+    'evaristo': ('Manny', 'la nueva, la misma del capítulo 1', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', 'la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'eva': ('Eva', 'a elegir', 'Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.', 'dry, unimpressed'),
     'alma': ('Alma Buendía', 'a elegir', 'Maestra rural. Corrige con dulzura, pero corrige.', 'warm'),

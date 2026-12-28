@@ -60,8 +60,8 @@ Subirlas siempre. El generador no los conoce: por eso los prompts los describen 
 
 | Personaje | Referencia | Voz en ElevenLabs |
 |---|---|---|
-| Manny | `juego/public/retratos/evaristo.webp` | `NDcVpQJv7Naa7ZKrqtEk` |
-| Glottis | `juego/public/retratos/tizon.webp` | `QQmx4Nv0jTzoEFw0Y993` |
+| Manny | `juego/public/retratos/evaristo.webp` | la nueva (ver [VOCES.md](VOCES.md)) |
+| Glottis | `juego/public/retratos/tizon.webp` | la nueva (muestra en `recursos/voces_muestra/glottis.mp3`) |
 | La Parca | Un cuadro de la intro actual (abajo) | a elegir: grave, ceremoniosa, sin apuro |
 | El Callado | `juego/public/retratos/callado.webp` | la que elijas para el capítulo 2: casi un susurro |
 | LeMans | No se le ve la cara: solo un guante blanco, humo y un cigarro | a elegir: profunda, cálida, demasiado amable (la misma para el resto del juego) |
@@ -85,7 +85,7 @@ Subirlas siempre. El generador no los conoce: por eso los prompts los describen 
 
 Manny llega, recibe un formulario seco y lo pierde en la vereda. Termina donde empieza el capítulo 1: «Un auto me salpicó en la puerta».
 
-> **Sobre el diálogo.** La intro que ya está en el juego tiene voces, pero no tengo forma de escucharlas. Los planos de abajo son los de tu video, con sus mismos cortes; **el texto es una propuesta nueva**, escrita para que termine donde empieza el capítulo 1. Si prefieres el diálogo que ya tienes, quédate con él y usa solo los prompts.
+> **Sobre el diálogo.** Es el de la intro que ya está en el juego: una línea por clip. Las de La Parca quedan; las de Manny son nuevas (ver [VOCES_VIDEOS.md](VOCES_VIDEOS.md)).
 >
 > Las imágenes son cuadros de la intro actual.
 
@@ -102,9 +102,9 @@ Si vas a usar el tema que ya elegiste, los tres momentos que hay que respetar so
 | Clip | Entra en | Dura | Qué se ve | Entra con | Sale con |
 |---|---|---|---|---|---|
 | 1 | 0:00 | 8 s | La Parca da la bienvenida | Abre desde el menú | Corte |
-| 2 | 0:08 | 8 s | ¿Qué deuda? | Corte | Corte |
-| 3 | 0:16 | 8 s | Firmado, sellado y seco | Corte | Corte |
-| 4 | 0:24 | 8 s | ¿Qué podría salir mal? | Corte | Fundido a negro |
+| 2 | 0:08 | 8 s | ¿Cuánto dinero? | Corte | Corte |
+| 3 | 0:16 | 8 s | De lunes a viernes | Corte | Corte |
+| 4 | 0:24 | 8 s | Mejores prestaciones | Corte | Fundido a negro |
 | 5 | 0:32 | 8 s | La calle | Abre de negro | Continúa sin corte en el clip 6 |
 | 6 | 0:40 | 8 s | El charco | Continúa del clip 5 | Corte a negro y empieza el capítulo 1 |
 
@@ -113,7 +113,7 @@ Si vas a usar el tema que ya elegiste, los tres momentos que hay que respetar so
 **Archivo:** `intro_1.mp4` · **Generar:** 8 s · **En el video:** 0:00 a 0:08
 
 - [ ] Clip: `recursos/videos/intro_1.mp4`
-- [ ] Voz: `vi_pa_felicitaciones.mp3`
+- [x] Voz: `vi_pa_pecados.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -143,11 +143,11 @@ The hooded figure leans slowly towards the camera while talking with calm author
 
 **Voces**
 
-- `vi_pa_felicitaciones.mp3` · **La Parca**, en el segundo 0,8: «Felicitaciones, señor Calavera. Se murió. Esa era la parte fácil.»  
+- `vi_pa_pecados.mp3` · **La Parca**, en el segundo 1,6: «Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.»  
   Boca: se ve de frente: hay que sincronizarla.
 
   ```text
-  [grave, ceremonious] Felicitaciones, señor Calavera. [pause] Se murió. [dry] Esa era la parte fácil.
+  [grave, ceremonious] Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.
   ```
 
 **Música:** entra un contrabajo solo, muy bajo. Dos notas y silencio.
@@ -161,14 +161,12 @@ The hooded figure leans slowly towards the camera while talking with calm author
 
 **Ojo:** Si cambias este primer cuadro, hay que cambiar también `juego/public/menu/fondo.jpg`: al tocar Jugar, el menú se funde sobre esa imagen.
 
-### Intro · Clip 2: ¿Qué deuda?
+### Intro · Clip 2: ¿Cuánto dinero?
 
 **Archivo:** `intro_2.mp4` · **Generar:** 8 s · **En el video:** 0:08 a 0:16
 
 - [ ] Clip: `recursos/videos/intro_2.mp4`
-- [x] Voz: `vi_ma_cuanto.mp3`
-- [ ] Voz: `vi_pa_depende.mp3`
-- [x] Voz: `vi_ma_deuda.mp3`
+- [x] Voz: `vi_ma_pagar.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -198,28 +196,14 @@ The seated skeleton asks a question with small tired hand gestures, then opens b
 
 **Voces**
 
-- `vi_ma_cuanto.mp3` · **Manny**, en el segundo 1,2: «¿Cuánto papeleo?»  
+- `vi_ma_pagar.mp3` · **Manny**, en el segundo 1,2: «¿Pagar? Oiga, espere, ¿y de cuánto dinero estamos hablando?»  
   Boca: se ve chica: alcanza con que se mueva.
 
   ```text
-  [tired, polite] ¿Cuánto papeleo?
+  [surprised] ¿Pagar? [polite] Oiga, espere... [pause, worried] ¿y de cuánto dinero estamos hablando?
   ```
 
-- `vi_pa_depende.mp3` · **La Parca**, en el segundo 3: «Depende de su deuda.»  
-  Boca: casi de perfil.
-
-  ```text
-  [flat] Depende de su deuda.
-  ```
-
-- `vi_ma_deuda.mp3` · **Manny**, en el segundo 5,2: «¿Qué deuda? Si acabo de llegar.»  
-  Boca: se ve chica.
-
-  ```text
-  [deadpan] ¿Qué deuda? [pause] Si acabo de llegar.
-  ```
-
-**Música:** sigue el contrabajo. Una escobilla entra con «deuda».
+**Música:** sigue el contrabajo. Una escobilla entra con «¿Pagar?».
 
 **Sonidos**
 
@@ -228,12 +212,12 @@ The seated skeleton asks a question with small tired hand gestures, then opens b
 | todo | old office room tone, slow ceiling fan |
 | 5 s | wooden chair creaking |
 
-### Intro · Clip 3: Firmado, sellado y seco
+### Intro · Clip 3: De lunes a viernes
 
 **Archivo:** `intro_3.mp4` · **Generar:** 8 s · **En el video:** 0:16 a 0:24
 
 - [ ] Clip: `recursos/videos/intro_3.mp4`
-- [ ] Voz: `vi_pa_formulario.mp3`
+- [x] Voz: `vi_pa_trabajo.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -263,11 +247,11 @@ The hooded figure counts slowly on its bony fingers, one, two, three, then takes
 
 **Voces**
 
-- `vi_pa_formulario.mp3` · **La Parca**, en el segundo 0,6: «Todos llegan debiendo algo. Entregue este formulario: firmado, sellado y, sobre todo, seco.»  
-  Boca: de frente: sincronizar. Los tres dedos caen en «firmado», «sellado», «seco».
+- `vi_pa_trabajo.mp3` · **La Parca**, en el segundo 0,7: «No, no, dinero no, solo trabajo, lo normal, de lunes a viernes, de 9 a 5, dos sábados al mes.»  
+  Boca: de frente: sincronizar.
 
   ```text
-  [bureaucratic, slow] Todos llegan debiendo algo. [pause] Entregue este formulario: firmado, sellado... [leaning in] y, sobre todo, seco.
+  [bureaucratic, casual] No, no, dinero no, solo trabajo, lo normal, de lunes a viernes, de nueve a cinco, dos sábados al mes.
   ```
 
 **Música:** el contrabajo empieza a caminar.
@@ -281,12 +265,12 @@ The hooded figure counts slowly on its bony fingers, one, two, three, then takes
 
 **Ojo:** Que el formulario no tenga letras legibles: crema, con una calavera chica arriba, como `juego/public/inventario/formulario_mojado.webp` pero seco.
 
-### Intro · Clip 4: ¿Qué podría salir mal?
+### Intro · Clip 4: Mejores prestaciones
 
 **Archivo:** `intro_4.mp4` · **Generar:** 8 s · **En el video:** 0:24 a 0:32
 
 - [ ] Clip: `recursos/videos/intro_4.mp4`
-- [x] Voz: `vi_ma_seco.mp3`
+- [x] Voz: `vi_ma_sabados.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -316,11 +300,11 @@ The seated skeleton reads the paper, brings one hand to his chin, thinks, and sl
 
 **Voces**
 
-- `vi_ma_seco.mp3` · **Manny**, en el segundo 3,4: «Seco. ¿Qué podría salir mal?»  
+- `vi_ma_sabados.mp3` · **Manny**, en el segundo 0,9: «¿Sábados y domingos? Pensé que el infierno al menos tenía mejores prestaciones.»  
   Boca: de tres cuartos: sincronizar.
 
   ```text
-  [thoughtful] Seco. [long pause, deadpan] ¿Qué podría salir mal?
+  [incredulous] ¿Sábados y domingos? [pause, deadpan] Pensé que el infierno al menos tenía mejores prestaciones.
   ```
 
 **Música:** la música se calla antes de la línea. Una sola nota de vibráfono después.
@@ -339,7 +323,7 @@ The seated skeleton reads the paper, brings one hand to his chin, thinks, and sl
 **Archivo:** `intro_5.mp4` · **Generar:** 8 s · **En el video:** 0:32 a 0:40
 
 - [ ] Clip: `recursos/videos/intro_5.mp4`
-- [x] Voz: `vi_ma_impecable.mp3`
+- [x] Voz: `vi_ma_descanse.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -369,11 +353,11 @@ The skeleton walks out of the shadow to the curb, carefully shakes one drop of w
 
 **Voces**
 
-- `vi_ma_impecable.mp3` · **Manny**, en el segundo 4,2: «Impecable.»  
+- `vi_ma_descanse.mp3` · **Manny**, en el segundo 1,4: «Bueno, ¿y qué pasó con el que en paz descanse? ¿O es que en este lugar tampoco se puede descansar?»  
   Boca: se ve lejos.
 
   ```text
-  [satisfied, quiet] Impecable.
+  [sighs] Bueno... [deadpan] ¿y qué pasó con el que en paz descanse? [pause, tired] ¿O es que en este lugar tampoco se puede descansar?
   ```
 
 **Música:** entra la trompeta con sordina, tranquila, casi alegre.
@@ -393,7 +377,7 @@ The skeleton walks out of the shadow to the curb, carefully shakes one drop of w
 **Archivo:** `intro_6.mp4` · **Generar:** 8 s · **En el video:** 0:40 a 0:48
 
 - [ ] Clip: `recursos/videos/intro_6.mp4`
-- [x] Voz: `vi_ma_todo.mp3`
+- [x] Voz: `vi_ma_cuidado.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -423,11 +407,11 @@ A black 1930s car speeds from the background to the foreground, hits the puddle 
 
 **Voces**
 
-- `vi_ma_todo.mp3` · **Manny**, en el segundo 5,6: «Todo. Podía salir mal todo.»  
+- `vi_ma_cuidado.mp3` · **Manny**, en el segundo 3,9: «¡Oye! ¡Cuidado!»  
   Boca: se ve lejos.
 
   ```text
-  [flat, dripping] Todo. [pause] Podía salir mal todo.
+  [shouting, angry] ¡Oye! ¡Cuidado!
   ```
 
 **Música:** la trompeta se corta en seco con el agua. Después, solo una nota de contrabajo.
@@ -508,7 +492,7 @@ Paper sheets slide out of the folder one by one, float down swaying and land on 
 
 **Voces**
 
-- `v12_ma_morirse.mp3` · **Manny**, en el segundo 2,2: «Pensé que lo peor de morirse era la parte de morirse.»  
+- `v12_ma_morirse.mp3` · **Manny**, en el segundo 1,6: «Pensé que lo peor de morirse era la parte de morirse.»  
   Boca: no se ve.
 
   ```text
@@ -2107,12 +2091,12 @@ Los clips se dejan en `recursos/videos/` (en la raíz del repo), sueltos o en un
 **Intro: Vuelva seco**
 
 - [ ] Música: `musica/intro.mp3`
-- [ ] `intro_1.mp4`: La Parca da la bienvenida · voces: `vi_pa_felicitaciones`
-- [ ] `intro_2.mp4`: ¿Qué deuda? · voces: `vi_ma_cuanto`, `vi_pa_depende`, `vi_ma_deuda`
-- [ ] `intro_3.mp4`: Firmado, sellado y seco · voces: `vi_pa_formulario`
-- [ ] `intro_4.mp4`: ¿Qué podría salir mal? · voces: `vi_ma_seco`
-- [ ] `intro_5.mp4`: La calle · voces: `vi_ma_impecable`
-- [ ] `intro_6.mp4`: El charco · voces: `vi_ma_todo`
+- [ ] `intro_1.mp4`: La Parca da la bienvenida · voces: `vi_pa_pecados`
+- [ ] `intro_2.mp4`: ¿Cuánto dinero? · voces: `vi_ma_pagar`
+- [ ] `intro_3.mp4`: De lunes a viernes · voces: `vi_pa_trabajo`
+- [ ] `intro_4.mp4`: Mejores prestaciones · voces: `vi_ma_sabados`
+- [ ] `intro_5.mp4`: La calle · voces: `vi_ma_descanse`
+- [ ] `intro_6.mp4`: El charco · voces: `vi_ma_cuidado`
 
 **Capítulo 1 → 2: Un año de fila**
 

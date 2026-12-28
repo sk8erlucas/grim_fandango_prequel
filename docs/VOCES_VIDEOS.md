@@ -1,6 +1,6 @@
 # Voces de los videos para ElevenLabs
 
-Las 21 líneas de los cinco videos. Cada bloque es una línea: se copia entero, se genera y se descarga con el nombre que figura arriba.
+Las 19 líneas de los cinco videos. Cada bloque es una línea: se copia entero, se genera y se descarga con el nombre que figura arriba.
 
 1. Modelo: **Eleven v3**, español neutro, una línea por audio, en MP3. Lo que está entre corchetes es la actuación y no se lee.
 2. Manny y Glottis usan **las mismas voces que en el juego**, para que suenen igual en los videos y en los capítulos.
@@ -13,69 +13,57 @@ Las 21 líneas de los cinco videos. Cada bloque es una línea: se copia entero, 
 
 | Personaje | Voz en ElevenLabs | Líneas |
 |---|---|---|
-| Manny | `NDcVpQJv7Naa7ZKrqtEk` (la misma del juego) | 8 |
+| Manny | la nueva, la misma del juego | 7 |
 | Glottis | la nueva, la misma del juego (muestra en `recursos/voces_muestra/glottis.mp3`) | 6 |
-| La Parca | a elegir: grave, ceremoniosa, sin apuro | 3 |
+| La Parca | la que ya tiene en la intro | 2 |
 | El Callado | la del capítulo 2: casi un susurro | 1 |
 | LeMans | a elegir: profunda, cálida, demasiado amable | 3 |
 
-## Intro: Vuelva seco
+## Intro
 
-Video: `intro.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md). La intro no pasa por `sonido.py`: estas voces se ponen al editarla.
+Video: `intro.mp4`. Es el diálogo que ya se oye en el video. Las dos líneas de La Parca quedan como están; las cuatro de Manny son nuevas y tapan a las del video. La intro no pasa por `sonido.py`: las pone `python intro_voces.py`, desde `juego/arte/musica/`. Los segundos son los del video entero, y el máximo es lo que hay hasta la línea o el corte siguiente. Los subtítulos están en `juego/src/capitulo1/intro.js`.
 
-- [ ] `vi_pa_felicitaciones.mp3` · **La Parca** · clip `intro_1`, segundo 0,8: «Felicitaciones, señor Calavera. Se murió. Esa era la parte fácil.»
+- [x] `vi_pa_pecados.mp3` · **La Parca** · plano 1, segundo 1,6 (ya está en el video): «Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.»
 
 ```text
-[grave, ceremonious] Felicitaciones, señor Calavera. [pause] Se murió. [dry] Esa era la parte fácil.
+[grave, ceremonious] Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.
 ```
 
-- [x] `vi_ma_cuanto.mp3` · **Manny** · clip `intro_2`, segundo 1,2: «¿Cuánto papeleo?»
+- [x] `vi_ma_pagar.mp3` · **Manny** · plano 2, segundo 9,2, máximo 5,5 s: «¿Pagar? Oiga, espere, ¿y de cuánto dinero estamos hablando?»
 
 ```text
-[tired, polite] ¿Cuánto papeleo?
+[surprised] ¿Pagar? [polite] Oiga, espere... [pause, worried] ¿y de cuánto dinero estamos hablando?
 ```
 
-- [ ] `vi_pa_depende.mp3` · **La Parca** · clip `intro_2`, segundo 3: «Depende de su deuda.»
+- [x] `vi_pa_trabajo.mp3` · **La Parca** · plano 3, segundo 16,7 (ya está en el video): «No, no, dinero no, solo trabajo, lo normal, de lunes a viernes, de 9 a 5, dos sábados al mes.»
 
 ```text
-[flat] Depende de su deuda.
+[bureaucratic, casual] No, no, dinero no, solo trabajo, lo normal, de lunes a viernes, de nueve a cinco, dos sábados al mes.
 ```
 
-- [x] `vi_ma_deuda.mp3` · **Manny** · clip `intro_2`, segundo 5,2: «¿Qué deuda? Si acabo de llegar.»
+- [x] `vi_ma_sabados.mp3` · **Manny** · plano 4, segundo 24,9, máximo 5,8 s: «¿Sábados y domingos? Pensé que el infierno al menos tenía mejores prestaciones.»
 
 ```text
-[deadpan] ¿Qué deuda? [pause] Si acabo de llegar.
+[incredulous] ¿Sábados y domingos? [pause, deadpan] Pensé que el infierno al menos tenía mejores prestaciones.
 ```
 
-- [ ] `vi_pa_formulario.mp3` · **La Parca** · clip `intro_3`, segundo 0,6: «Todos llegan debiendo algo. Entregue este formulario: firmado, sellado y, sobre todo, seco.»
+- [x] `vi_ma_descanse.mp3` · **Manny** · plano 5, segundo 33,4, máximo 7 s: «Bueno, ¿y qué pasó con el que en paz descanse? ¿O es que en este lugar tampoco se puede descansar?»
 
 ```text
-[bureaucratic, slow] Todos llegan debiendo algo. [pause] Entregue este formulario: firmado, sellado... [leaning in] y, sobre todo, seco.
+[sighs] Bueno... [deadpan] ¿y qué pasó con el que en paz descanse? [pause, tired] ¿O es que en este lugar tampoco se puede descansar?
 ```
 
-- [x] `vi_ma_seco.mp3` · **Manny** · clip `intro_4`, segundo 3,4: «Seco. ¿Qué podría salir mal?»
+- [x] `vi_ma_cuidado.mp3` · **Manny** · plano 6, segundo 43,9, máximo 2,5 s: «¡Oye! ¡Cuidado!»
 
 ```text
-[thoughtful] Seco. [long pause, deadpan] ¿Qué podría salir mal?
-```
-
-- [x] `vi_ma_impecable.mp3` · **Manny** · clip `intro_5`, segundo 4,2: «Impecable.»
-
-```text
-[satisfied, quiet] Impecable.
-```
-
-- [x] `vi_ma_todo.mp3` · **Manny** · clip `intro_6`, segundo 5,6: «Todo. Podía salir mal todo.»
-
-```text
-[flat, dripping] Todo. [pause] Podía salir mal todo.
+[shouting, angry] ¡Oye! ¡Cuidado!
 ```
 
 ## Capítulo 1 → 2: Un año de fila
 
 Video: `cap1_cap2.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md).
 
-- [x] `v12_ma_morirse.mp3` · **Manny** · clip `cap1_cap2_1`, segundo 2,2: «Pensé que lo peor de morirse era la parte de morirse.»
+- [x] `v12_ma_morirse.mp3` · **Manny** · clip `cap1_cap2_1`, segundo 1,6: «Pensé que lo peor de morirse era la parte de morirse.»
 
 ```text
 [tired sigh] Pensé que lo peor de morirse... [deadpan] era la parte de morirse.

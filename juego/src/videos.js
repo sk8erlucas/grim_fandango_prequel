@@ -3,7 +3,7 @@
 // `cortes`: planos que por dentro tienen un corte, con los segundos de cada parte (a y b). Los libretos están en docs/VIDEOS.md y el guion para generar cada clip, en docs/GUION_VIDEOS.md.
 export const VIDEOS = {
   cap1_cap2: { titulo: 'Un año de fila', siguiente: 'capitulo2.html', planos: [8, 7, 8, 7, 6, 5, 7], cortes: { 5: [3, 3], 6: [2, 3] }, lineas: [
-    [1, 2.2, 5, 'evaristo', 'v12_ma_morirse', 'Pensé que lo peor de morirse era la parte de morirse.'],
+    [1, 1.6, 6.2, 'evaristo', 'v12_ma_morirse', 'Pensé que lo peor de morirse era la parte de morirse.'],
     [4, 2.5, 4.5, 'tizon', 'v12_gl_arruga', 'Un año, y ni una arruga. Ojalá yo.'],
     [5, 3.2, 2.4, 'tizon', 'v12_gl_ruedas', '¿Con ruedas? ¿Mío?'],
     [6, 1.6, 3.4, 'tizon', 'v12_gl_tres', 'Tiene tres. ¡Una más que una moto!'],

@@ -11,7 +11,7 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 ## Manny (91 líneas)
 
-Voz: `NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)
+Voz: la nueva, la misma del capítulo 1
 
 Seco, cansado y educado. Hace los chistes sin reírse.
 
