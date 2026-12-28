@@ -8,10 +8,11 @@ aqui = Path(__file__).resolve().parent; raiz = aqui.parents[2]; destino = raiz/'
 textos = raiz/'juego/src/capitulo2/textos.js'; fuente = textos.read_text('utf8')
 lineas = json.loads(subprocess.run(['node', '--input-type=module', '-e', f"const {{ LINEAS }} = await import({json.dumps(textos.as_uri())}); process.stdout.write(JSON.stringify(LINEAS))"], capture_output=True, check=True).stdout.decode('utf8'))
 indice_viejo = json.loads((destino/'voces2.json').read_text('utf8')).get('es', {}) if (destino/'voces2.json').exists() else {}
+REGRABAR = aqui/'voces/regrabar.json'; pendientes = set(json.loads(REGRABAR.read_text('utf8')))  # suenan en el juego con una voz anterior del personaje: la lista las pide de nuevo hasta que llegan
 
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
-    'tizon': ('Glottis', '`QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
+    'tizon': ('Glottis', 'la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'domino': ('Domino Hurley', '`syjZiIvIUSwKREBfMpKZ`', 'Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.', 'smug'),
     'tacio': ('Don Tacio Ahorra', 'a elegir', 'Viejo, tacaño y desconfiado. Cada palabra le cuesta plata.', 'suspicious'),
     'remedios': ('Remedios', '`2fzSNSOmb5nntInhUtfm`', 'Cantinera con sello de goma. Amable, pero el reglamento es el reglamento.', 'dry'),
@@ -24,7 +25,7 @@ def lista():
     for r in fuente.splitlines():
         if m := re.match(r'  // (.+)', r): actual = m[1]
         elif m := re.match(r'  (c2_\w+):', r): paso[m[1]] = actual
-    al_dia = {i for i, t in indice_viejo.items() if i in lineas and lineas[i]['es'] == t}
+    al_dia = {i for i, t in indice_viejo.items() if i in lineas and lineas[i]['es'] == t and i not in pendientes}
     s = ['# Voces del Capítulo 2 para ElevenLabs', '', 'Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera por separado y se descarga con el nombre que figura arriba.', '',
          '1. Modelo: **Eleven v3**, idioma español. Lo que está entre corchetes es la actuación. Es una sugerencia por personaje: se puede cambiar en cada línea.', '2. **Español neutro**, sin voseo. Una línea por audio, en MP3.',
          '3. Dejar los MP3 en una carpeta `voices2` en la raíz del proyecto y correr `python voces2.py` desde `juego/arte/capitulo2/`.', '4. Esta lista se rehace con `python voces2.py --lista`. No conviene editarla a mano.', '', '`[x]` ya está en el juego · `[ ]` falta generarla', '']
@@ -38,6 +39,7 @@ if '--lista' in sys.argv: lista(); sys.exit()
 
 (aqui/'voces/es').mkdir(parents=True, exist_ok=True)
 nuevas = {f.stem for f in (raiz/'voices2').glob('*.mp3')} | set(sys.argv[1:]); indice = {}
+pendientes -= nuevas; REGRABAR.write_text(json.dumps(sorted(pendientes), indent=0)+'\n', 'utf8')
 for f in (raiz/'voices2').glob('*.mp3'): shutil.move(f, aqui/'voces/es'/f.name)
 nuevas |= {f.stem for f in (aqui/'voces/es').glob('*.mp3') if f.stem not in indice_viejo}; (destino/'es').mkdir(parents=True, exist_ok=True)
 for f in sorted((aqui/'voces/es').glob('*.mp3')):

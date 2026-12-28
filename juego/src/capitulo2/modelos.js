@@ -14,7 +14,7 @@ function material(m) {
   if (!listos[m.name]) {
     const q = listos[m.name] = PINTADOS[m.name] ? repetir(PINTADOS[m.name]()) : m; q.name = m.name; q.side = THREE.FrontSide;
     if (['tela_sucia', 'papel', 'cuero_verde'].includes(m.name)) q.side = THREE.DoubleSide;
-    if (m.name === 'laca') Object.assign(q, { envMapIntensity: 3.2 }); if (['marmol_negro', 'jade'].includes(m.name)) q.envMapIntensity = 1.6; if (['cromo', 'bronce', 'acero', 'cobre'].includes(m.name)) q.envMapIntensity = 2.4;
+    if (m.name === 'marmol') q.roughness = .55; /* pulido, la lámpara dejaba un destello al lado de las tazas */ if (m.name === 'laca') Object.assign(q, { envMapIntensity: 3.2 }); if (['marmol_negro', 'jade'].includes(m.name)) q.envMapIntensity = 1.6; if (['cromo', 'bronce', 'acero', 'cobre'].includes(m.name)) q.envMapIntensity = 2.4;
   }
   return listos[m.name];
 }

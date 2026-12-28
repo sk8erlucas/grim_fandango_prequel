@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, marcarPedido, papel } from './papeles.js';
+import { precargarBolsillos } from '../precarga.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, AUTO, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
@@ -14,7 +15,7 @@ import { objeto } from './modelos.js';
 // Manny y Glottis están en el mismo lugar: de Manny solo se ve la sombra (`fantasma`). Se cambia de personaje con Tab desde el paso 4.
 // La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
-document.fonts.load('400 128px Limelight'); await Promise.all([cargarPapeles(), document.fonts.ready]);
+document.fonts.load('400 128px Limelight'); await Promise.all([precargarBolsillos(), cargarPapeles(), document.fonts.ready]);
 const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, .05, 80), esc = await crearEscenario(scene, renderer);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }; addEventListener('resize', resize); resize();

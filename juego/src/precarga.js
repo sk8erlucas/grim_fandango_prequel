@@ -6,3 +6,6 @@ export function precargarVoces(ids, carpeta, simultaneas = 4) {
   for (let i = 0; i < simultaneas; i++) bajar();
   return id => listas.get(id) ?? `${carpeta}/${id}.mp3`;
 }
+// Los fondos del inventario se bajan y se decodifican al empezar, y se guardan: si no, el navegador los pide recién al abrirlo y se ven a medias.
+const bolsillos = ['evaristo', 'tizon'].map(q => { const i = new Image(); i.src = `inventario/bolsillo_${q}.webp`; return i; });
+export const precargarBolsillos = () => Promise.all(bolsillos.map(i => i.decode().catch(() => {}))); // sin la imagen se juega igual

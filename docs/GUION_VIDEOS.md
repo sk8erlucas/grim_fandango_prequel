@@ -2102,7 +2102,7 @@ La **intro** no pasa por el script: se edita entera y reemplaza a `intro.mp4`.
 
 ## Lista
 
-Los clips se dejan en `recursos/videos/` (en la raíz del repo) con el nombre de la lista. Marcado: lo que ya está. Las voces de los videos, con su actuación, están en [VOCES_VIDEOS.md](VOCES_VIDEOS.md).
+Los clips se dejan en `recursos/videos/` (en la raíz del repo), sueltos o en una subcarpeta, con el nombre de la lista. Marcado: lo que ya está. Las voces de los videos, con su actuación, están en [VOCES_VIDEOS.md](VOCES_VIDEOS.md).
 
 **Intro: Vuelva seco**
 

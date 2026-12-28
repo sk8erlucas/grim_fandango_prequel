@@ -14,7 +14,7 @@ Las 21 líneas de los cinco videos. Cada bloque es una línea: se copia entero, 
 | Personaje | Voz en ElevenLabs | Líneas |
 |---|---|---|
 | Manny | `NDcVpQJv7Naa7ZKrqtEk` (la misma del juego) | 8 |
-| Glottis | `QQmx4Nv0jTzoEFw0Y993` (la misma del juego) | 6 |
+| Glottis | la nueva, la misma del juego (muestra en `recursos/voces_muestra/glottis.mp3`) | 6 |
 | La Parca | a elegir: grave, ceremoniosa, sin apuro | 3 |
 | El Callado | la del capítulo 2: casi un susurro | 1 |
 | LeMans | a elegir: profunda, cálida, demasiado amable | 3 |
@@ -81,19 +81,19 @@ Video: `cap1_cap2.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [tired sigh] Pensé que lo peor de morirse... [deadpan] era la parte de morirse.
 ```
 
-- [x] `v12_gl_arruga.mp3` · **Glottis** · clip `cap1_cap2_4`, segundo 3,4: «Un año, y ni una arruga. Ojalá yo.»
+- [ ] `v12_gl_arruga.mp3` · **Glottis** · clip `cap1_cap2_4`, segundo 3,4: «Un año, y ni una arruga. Ojalá yo.»
 
 ```text
 [tender, admiring] Un año... y ni una arruga. [wistful] Ojalá yo.
 ```
 
-- [x] `v12_gl_ruedas.mp3` · **Glottis** · clip `cap1_cap2_5b`, segundo 0,2: «¿Con ruedas? ¿Mío?»
+- [ ] `v12_gl_ruedas.mp3` · **Glottis** · clip `cap1_cap2_5b`, segundo 0,2: «¿Con ruedas? ¿Mío?»
 
 ```text
 [hopeful whisper] ¿Con ruedas? [voice breaking with joy] ¿Mío?
 ```
 
-- [x] `v12_gl_tres.mp3` · **Glottis** · clip `cap1_cap2_6b`, segundo 0,2: «Tiene tres. ¡Una más que una moto!»
+- [ ] `v12_gl_tres.mp3` · **Glottis** · clip `cap1_cap2_6b`, segundo 0,2: «Tiene tres. ¡Una más que una moto!»
 
 ```text
 [counting, amazed] Tiene tres. [bursting with joy] ¡Una más que una moto!
@@ -121,7 +121,7 @@ Video: `cap2_cap3.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [amused, kind] Un hombre con suerte. [pause, colder] Hay que darle trabajo... antes de que se dé cuenta.
 ```
 
-- [x] `v23_gl_auto.mp3` · **Glottis** · clip `cap2_cap3_6`, segundo 4,3: «Le falta un auto alrededor.»
+- [ ] `v23_gl_auto.mp3` · **Glottis** · clip `cap2_cap3_6`, segundo 4,3: «Le falta un auto alrededor.»
 
 ```text
 [thinking hard] Mmm... [very serious] Le falta un auto alrededor.
@@ -137,7 +137,7 @@ Video: `cap3_cap4.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [warm, satisfied] Todo negocio... necesita un jardín.
 ```
 
-- [x] `v34_gl_tarjeta.mp3` · **Glottis** · clip `cap3_cap4_5`, segundo 0,7: «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.»
+- [ ] `v34_gl_tarjeta.mp3` · **Glottis** · clip `cap3_cap4_5`, segundo 0,7: «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.»
 
 ```text
 [solemn] Mecánico oficial. [proud] Tengo tarjeta. [confidential] La tarjeta es más chica que mi dedo.
@@ -153,7 +153,7 @@ Video: `cap3_cap4.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 
 Video: `final.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md).
 
-- [x] `vf_gl_escuchando.mp3` · **Glottis** · clip `final_3`, segundo 4,3: «¡Estaba escuchando!»
+- [ ] `vf_gl_escuchando.mp3` · **Glottis** · clip `final_3`, segundo 4,3: «¡Estaba escuchando!»
 
 ```text
 [startled, waking up] ¡Estaba escuchando!

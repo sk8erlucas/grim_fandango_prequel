@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, papel, PIZARRA } from './papeles.js';
+import { precargarBolsillos } from '../precarga.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
@@ -12,7 +13,7 @@ import { acomodar } from '../postura.js';
 // Capítulo 2. Mismas reglas que el capítulo 1, y tres cosas nuevas: los secundarios se mueven (NPC), hay primeros planos donde se trabaja con las manos (`detalle`)
 // y, desde que ruge el motor, se cambia de personaje con Tab. La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
-document.fonts.load('400 128px Limelight'); await Promise.all([cargarPapeles(), document.fonts.ready]);
+document.fonts.load('400 128px Limelight'); await Promise.all([precargarBolsillos(), cargarPapeles(), document.fonts.ready]);
 const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, .05, 80), esc = await crearEscenario(scene, renderer);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }; addEventListener('resize', resize); resize();
@@ -233,7 +234,7 @@ function condimentar(i) {
     if (i !== 2) { await decir('c2_cu_falta', 'c2_ka_nada', 'c2_re_otra'); await telon(true); esc.recoger(); plano(null); await telon(false); return decir('c2_ma_error'); }
     quitar('pimienta'); // brinda con la taza en alto, bebe en la pausa después de "señores" y la pimienta lo agarra a mitad de la frase
     const taza = tomarTaza('domino', 2); let trago; const beber = () => trago ??= (async () => { await taza.alto; plano('domino', true); taza.beber(); await espera(.8); sonar('sorbo'); await taza.fin; sonar('taza'); await espera(.3); })();
-    pausarEn('c2_do_brindis', 2.4, beber); await decir('c2_do_brindis'); await beber(); npc.domino.clip = 'toser'; sonar('tos'); await espera(1.4); await decir('c2_do_tos'); npc.domino.clip = 'idle'; npc.domino.pj.obj.position.set(5.1, 0, .55); plano('corre', true); await andar('domino', [[6.0, .7], [6.12, -.9]], { corre: true }); sonar('portazo');
+    pausarEn('c2_do_brindis', 2.4, beber); await decir('c2_do_brindis'); await beber(); npc.domino.clip = 'toser'; sonar('tos'); await espera(1.4); Object.assign(npc.domino, { clip: 'idle', habla: 'hablar' }); npc.domino.pj.obj.position.set(5.1, 0, .55); plano('corre', true); const queja = decir('c2_do_tos'); /* ya de pie, repite el ¡AGH! del brindis y sale corriendo */ await espera(.45); await andar('domino', [[6.0, .7], [6.12, -.9]], { corre: true }); sonar('portazo'); await queja;
     parar('domino', 'callejon', -3.2, -.7, 1); plano('callejon', true); await andar('domino', [[-1.2, .7], [-.35, .62]], { corre: true, rumbo: 1.3 }); npc.domino.clip = 'toser'; sonar('tos'); await espera(1.3); plano('alcantarilla', true); sonar('alcantarilla'); await esc.caerEnAlcantarilla(); await espera(.4);
     plano('fregadero', true); npc.remedios.clip = 'idle'; await andar('remedios', [[.05, -1.0]], { rumbo: 0 }); sonar('desague'); await gestoNpc('remedios', 'alcanzar'); await decir('c2_re_cano'); estado.tazaCorrecta = true; plano(null); await cambiar(); colocar();
     const p = yo(); poner(p, 'garaje', -4.75, .35, .2); cam = null; plano('caida'); await espera(.5); const ay = esc.caerLlave(); await espera(.5); sonar('caida'); hacer('susto'); await ay; await decir('c2_gl_llave'); plano(null); await hacer('agacharse', { papel: 'llave_maestra', mitad: 'segunda' }); dar('llave_maestra'); await decir('c2_gl_llave2');

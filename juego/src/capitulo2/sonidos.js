@@ -1,5 +1,5 @@
 // Sonidos del capítulo 2. Usa los grabados que ya tiene el juego (public/sonidos) y sintetiza el resto. `sonar(nombre)` toca cualquiera de los dos.
-const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
+const ARCHIVOS = ['amb_pasillo', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 /** La melodía de Glottis: la nota de cada cilindro. En orden 1-3-4-2 forma el motivo del capítulo. */
 export const NOTAS = [220, 246.9, 329.6, 293.7];
@@ -8,7 +8,7 @@ export function crearSonidos() {
   async function iniciar() {
     if (ctx) return ctx.resume(); ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = .55; salida.connect(ctx.destination);
     await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
-    for (const n of ['amb_pasillo', 'amb_taller']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
+    for (const n of ['amb_pasillo']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
     { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); lluvia = ctx.createGain(); s.buffer = blanco(3); s.loop = true; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .4; lluvia.gain.value = 0; s.connect(f).connect(lluvia).connect(salida); s.start(); }
     listo = true;
   }
@@ -30,7 +30,7 @@ export function crearSonidos() {
     motivo() { [0, 2, 3, 1].forEach((c, i) => nota(NOTAS[c], i * .3, .5)); }, tarareo() { [0, 2, 3, 1, 0, 2, 3, 3].forEach((c, i) => { const f = NOTAS[c] / 2; tono('triangle', f, f * 1.01, .42, .26, i * .42); tono('sine', f * 2, f * 2, .4, .05, i * .42); }); }, trueno() { ruido(1.8, .6, 200); tono('sine', 55, 30, 1.5, .4); },
   };
   return {
-    actualizar(sala) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, ['oficinas', 'despacho'].includes(sala) ? .8 : sala === 'cafe' ? .4 : 0); a(bucles.amb_taller, sala === 'garaje' ? .75 : 0); a(lluvia, sala === 'callejon' ? .16 : sala === 'cafe' ? .035 : 0); if (motor) a(motor.g, sala === 'garaje' ? motor.v : motor.v * .35); },
+    actualizar(sala) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, ['oficinas', 'despacho'].includes(sala) ? .8 : sala === 'cafe' ? .4 : 0); /* el garaje no tiene ambiente propio: el del taller del capítulo 1 es la caldera */ a(lluvia, sala === 'callejon' ? .16 : sala === 'cafe' ? .035 : 0); if (motor) a(motor.g, sala === 'garaje' ? motor.v : motor.v * .35); },
     sonar(n, v = 1) { if (!listo) return; if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); } else HECHOS[n]?.(); },
     /** Nota de un cilindro del motor. */ cilindro(i) { if (listo) { nota(NOTAS[i], 0, .8, .2); HECHOS.chispa(); } },
     /** Motor en marcha: `v` de 0 a 1. */

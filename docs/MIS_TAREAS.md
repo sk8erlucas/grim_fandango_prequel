@@ -1,13 +1,21 @@
-Testear todo el juego
+En el cap 1 hay un escritorio que se agrego que esta haciendo clipping con la pared, se podria tirar un poquito para la izquierda y listo
 
-En el video los subtitulos tienen ese borde cuadrado feo lo mismo con los textos como saltar, eso en el cap 1 lo sacamos fijate de hacerlo igual
+El poster del tren el marco queda muy grande para la imagen
 
-Agregue la musica de Playful ticking office waltz, pizzicato strings, typewriter percussion and clarinet, the same phrase repeating and speeding up as months go by, stops on a single desk bell, 45 seconds, instrumental en la raiz con el nombre de freesound_community-short-pizzicato-song-27358 intenta utilizarla para el video, fijate que en una parte levanta ojo porque termina tipo en una campana nose si queda bien en loop, yo creo que con esto esta bien no hace falta efecto typewriter
+Cap 1 la puerta del taller de glottis se ve como parte del otro lado pero solo se ven ladrillos en realidad no debe verse nada del otro lado por los costados, el gancho como que esta dentro de la puerta, por lo menos asi se ve del lado de manny que no se ve el gancho sino solo el sello atravesando la puerta
 
-Te deje varias canciones mas para usar cada una con el nombre de archivo que pediste
+Que se cargue la imagen del inventario de fondo porque sino se carga cuando se abre y siempre esta cortada
 
-Tambien algunos assets 3d para usar bastantes algunos en carpetas otros no
+La escalera a mantenimiento se ve bastante simple, pongamos algunos detalles para que se vea mejor, con alguna textura puede bastar, la puerta lo mismo algunos detalles pueden sumar
 
-"Antique wooden desk" (https://sketchfab.com/3d-models/antique-wooden-desk-67cc4558a0e74bb6be61a1af1eb13b66) by Lorenzo Drago, licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modified.
-"Typewriter" (https://sketchfab.com/3d-models/typewriter-22536ec10cc2462db661e5279d83ab7e) by Tetiana_Andronova, licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modified.
-"Rusty Metal Bucket" (https://sketchfab.com/3d-models/rusty-metal-bucket-eaf96841066648b1aaa00d3d31b84630) by MaX3Dd, licensed under CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/). Modified.
+Capitulo 2 la foto del carnet de manny si bien esta borrosa podriamos poner que se parezca a el podriamos usar la de su retratro y ponerla un poco borrosa
+
+En el taller de glottis capitulo 2 creo que suena la caldera no deberia
+
+Otra cosa la limusina no tiene vidrio frontal
+
+Los items del bolsillo muchos falta mejorar, el baston, el trapo la cafetera, casi todos, ponlos en el markdown para conseguir
+
+En los cafes hay como un destello raro molesto, solo que salga un poquito de humo
+
+Domino tras tomar el cafe dice agua espejo o algo asi, no tiene mucho sentido, solo que se levante y quizas podria repetir el ahg que ya tenemos recortalo y listo

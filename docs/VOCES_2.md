@@ -453,85 +453,85 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ## Glottis (59 líneas)
 
-Voz: `QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)
+Voz: la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)
 
 Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 2. ascenso a triciclo
 
-- [x] `c2_gl_ascenso.mp3`
+- [ ] `c2_gl_ascenso.mp3`
 
 ```text
 [excited] ¡Chofer de Carga! ¡Y me dieron un triciclo! Es casi un auto. Le faltan una rueda, el motor, el techo y el auto.
 ```
 
-- [x] `c2_gl_limusina.mp3`
+- [ ] `c2_gl_limusina.mp3`
 
 ```text
 [excited] La limusina del jefe. ¡Qué motor debe de tener ahí adentro! Si la levanto, llego a tocarlo. Digo, a revisarlo.
 ```
 
-- [x] `c2_gl_boton.mp3`
+- [ ] `c2_gl_boton.mp3`
 
 ```text
 [excited] Sube dos centímetros y se cansa. Le falta fuerza. O desayuno.
 ```
 
-- [x] `c2_gl_cartel.mp3`
+- [ ] `c2_gl_cartel.mp3`
 
 ```text
 [excited] «Prohibido mover el elevador a pedal». Si está prohibido, es porque funciona.
 ```
 
-- [x] `c2_gl_correa.mp3`
+- [ ] `c2_gl_correa.mp3`
 
 ```text
 [excited] La correa del ventilador. Total, acá el aire no se mueve ni con permiso.
 ```
 
-- [x] `c2_gl_ventilador.mp3`
+- [ ] `c2_gl_ventilador.mp3`
 
 ```text
 [excited] Sin correa no gira. Descansa, ventilador.
 ```
 
-- [x] `c2_gl_empujar.mp3`
+- [ ] `c2_gl_empujar.mp3`
 
 ```text
 [excited] Arriba de los rodillos. ¡Ya no va a ningún lado, pero va rapidísimo!
 ```
 
-- [x] `c2_gl_pedalear_solo.mp3`
+- [ ] `c2_gl_pedalear_solo.mp3`
 
 ```text
 [excited] Pedaleo y pedaleo, y el elevador ni se entera. Hay que unirlos con algo.
 ```
 
-- [x] `c2_gl_tambor.mp3`
+- [ ] `c2_gl_tambor.mp3`
 
 ```text
 [excited] El tambor del elevador. Si algo lo hiciera girar con ganas, subiría lo que fuera.
 ```
 
-- [x] `c2_gl_tambor_antes.mp3`
+- [ ] `c2_gl_tambor_antes.mp3`
 
 ```text
 [excited] ¿Y el otro extremo de la correa? Primero necesito algo que gire.
 ```
 
-- [x] `c2_gl_unido.mp3`
+- [ ] `c2_gl_unido.mp3`
 
 ```text
 [excited] Triciclo, correa, tambor. ¡Es lo más lindo que hice desde que me hicieron!
 ```
 
-- [x] `c2_gl_pedalear.mp3`
+- [ ] `c2_gl_pedalear.mp3`
 
 ```text
 [excited] ¡Arriba, preciosa! ¡Uno, dos, uno, dos!
 ```
 
-- [x] `c2_gl_arriba.mp3`
+- [ ] `c2_gl_arriba.mp3`
 
 ```text
 [excited] ¡Voló! Y se fue un poquito la luz. Debe de ser la emoción.
@@ -539,55 +539,55 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 5. el carburador
 
-- [x] `c2_gl_llave.mp3`
+- [ ] `c2_gl_llave.mp3`
 
 ```text
 [excited] ¡Ay! ¡Gracias! Llueven herramientas. Qué barrio.
 ```
 
-- [x] `c2_gl_llave2.mp3`
+- [ ] `c2_gl_llave2.mp3`
 
 ```text
 [excited] Una llave de bronce, chatita en la punta. ¡El destornillador perfecto!
 ```
 
-- [x] `c2_gl_motor.mp3`
+- [ ] `c2_gl_motor.mp3`
 
 ```text
 [excited] Hola, motor. Soy Glottis. Vamos a ser muy amigos.
 ```
 
-- [x] `c2_gl_tornillo_mano.mp3`
+- [ ] `c2_gl_tornillo_mano.mp3`
 
 ```text
 [excited] Está más apretado que mi traje. Con la mano no sale.
 ```
 
-- [x] `c2_gl_tornillo1.mp3`
+- [ ] `c2_gl_tornillo1.mp3`
 
 ```text
 [excited] Salió uno. Ahora se siente solo: quiere que siga el de enfrente.
 ```
 
-- [x] `c2_gl_tornillo2.mp3`
+- [ ] `c2_gl_tornillo2.mp3`
 
 ```text
 [excited] ¡Eso! De a parejas, como en los bailes.
 ```
 
-- [x] `c2_gl_tornillo_mal.mp3`
+- [ ] `c2_gl_tornillo_mal.mp3`
 
 ```text
 [excited] ¡Se torció y se trabó! Hay que ajustarlos y empezar de nuevo. Al vecino no, al de enfrente.
 ```
 
-- [x] `c2_gl_carburador.mp3`
+- [ ] `c2_gl_carburador.mp3`
 
 ```text
 [excited] ¡Un carburador de verdad! Este me lo guardo para algo mío. Algún día.
 ```
 
-- [x] `c2_gl_hueco.mp3`
+- [ ] `c2_gl_hueco.mp3`
 
 ```text
 [excited] Quedó un agujero redondo, del tamaño de una buena idea.
@@ -595,79 +595,79 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 6. café de alto octanaje
 
-- [x] `c2_gl_estante.mp3`
+- [ ] `c2_gl_estante.mp3`
 
 ```text
 [excited] Latas, libros de motores y una cafetera que nadie quiso.
 ```
 
-- [x] `c2_gl_cafetera.mp3`
+- [ ] `c2_gl_cafetera.mp3`
 
 ```text
 [excited] Me la llevo. Tiene caldera, válvula y pico. ¡Es un motor con modales!
 ```
 
-- [x] `c2_gl_estante_vacio.mp3`
+- [ ] `c2_gl_estante_vacio.mp3`
 
 ```text
 [excited] Aceite viejo y agua. El aceite le da sueño al motor, y el agua lo ofende.
 ```
 
-- [x] `c2_gl_banco.mp3`
+- [ ] `c2_gl_banco.mp3`
 
 ```text
 [excited] Una lata con embudo y un trapo con historia. Los dos conmigo.
 ```
 
-- [x] `c2_gl_banco_vacio.mp3`
+- [ ] `c2_gl_banco_vacio.mp3`
 
 ```text
 [excited] Me llevé lo bueno. Quedan los martillos, pero a los motores no se les pega.
 ```
 
-- [x] `c2_gl_cano_antes.mp3`
+- [ ] `c2_gl_cano_antes.mp3`
 
 ```text
 [excited] El caño de la cafetería. Los domingos huele a medialuna.
 ```
 
-- [x] `c2_gl_cano.mp3`
+- [ ] `c2_gl_cano.mp3`
 
 ```text
 [excited] Gotea café con algo que me hace llorar un ojo. ¡Esto no se tira!
 ```
 
-- [x] `c2_gl_cano_mano.mp3`
+- [ ] `c2_gl_cano_mano.mp3`
 
 ```text
 [excited] Me quema los dedos y me da ideas. Necesito dónde juntarlo.
 ```
 
-- [x] `c2_gl_llena.mp3`
+- [ ] `c2_gl_llena.mp3`
 
 ```text
 [excited] Huele a desvelo y a venganza. ¡Perfecto!
 ```
 
-- [x] `c2_gl_cafetera_puesta.mp3`
+- [ ] `c2_gl_cafetera_puesta.mp3`
 
 ```text
 [excited] Entró justito. Que nadie pregunte por qué.
 ```
 
-- [x] `c2_gl_tanque.mp3`
+- [ ] `c2_gl_tanque.mp3`
 
 ```text
 [excited] El tanque. Vacío, y con cara de lunes.
 ```
 
-- [x] `c2_gl_cargado.mp3`
+- [ ] `c2_gl_cargado.mp3`
 
 ```text
 [excited] Tomó todo de un trago. ¡Abrió los faros!
 ```
 
-- [x] `c2_gl_tanque_lleno.mp3`
+- [ ] `c2_gl_tanque_lleno.mp3`
 
 ```text
 [excited] Está servido. Doble, sin azúcar.
@@ -675,31 +675,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 7. el orden del ritmo
 
-- [x] `c2_gl_placa_sucia.mp3`
+- [ ] `c2_gl_placa_sucia.mp3`
 
 ```text
 [excited] La placa tiene más grasa que letras.
 ```
 
-- [x] `c2_gl_placa.mp3`
+- [ ] `c2_gl_placa.mp3`
 
 ```text
 [excited] Uno, tres, cuatro, dos. ¡Es una canción! Siempre es una canción.
 ```
 
-- [x] `c2_gl_cables_antes.mp3`
+- [ ] `c2_gl_cables_antes.mp3`
 
 ```text
 [excited] Los cables están sueltos. Pero sin algo que quemar, la chispa se aburre.
 ```
 
-- [x] `c2_gl_cables_mal.mp3`
+- [ ] `c2_gl_cables_mal.mp3`
 
 ```text
 [excited] Tosió. Ese no era el orden. A ver, cómo iba la canción...
 ```
 
-- [x] `c2_gl_ruge.mp3`
+- [ ] `c2_gl_ruge.mp3`
 
 ```text
 [excited] ¡CANTA! ¡Canta como un trueno con hambre!
@@ -707,61 +707,61 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 10. un faro, por favor
 
-- [x] `c2_gl_faro.mp3`
+- [ ] `c2_gl_faro.mp3`
 
 ```text
 [excited] Le falta la bombilla de un faro. Así va a mirar con un solo ojo.
 ```
 
-- [x] `c2_gl_faro_sin.mp3`
+- [ ] `c2_gl_faro_sin.mp3`
 
 ```text
 [excited] ¿De dónde saco una bombilla? Tiene que ser de las que brillan en serio.
 ```
 
-- [x] `c2_gl_linterna.mp3`
+- [ ] `c2_gl_linterna.mp3`
 
 ```text
 [excited] Con esta linterna no se ve ni la linterna.
 ```
 
-- [x] `c2_gl_bombilla_quema.mp3`
+- [ ] `c2_gl_bombilla_quema.mp3`
 
 ```text
 [excited] ¡Ay! ¡Quema! Es de las buenas. Con la mano pelada, no.
 ```
 
-- [x] `c2_gl_bombilla.mp3`
+- [ ] `c2_gl_bombilla.mp3`
 
 ```text
 [excited] Con el trapo sale sin protestar. El montacargas queda a oscuras, pero total, sube y baja: no hay cómo perderse.
 ```
 
-- [x] `c2_gl_bombilla_no.mp3`
+- [ ] `c2_gl_bombilla_no.mp3`
 
 ```text
 [excited] Esa bombilla da una luz preciosa. Por ahora, que siga ahí.
 ```
 
-- [x] `c2_gl_faro_puesto.mp3`
+- [ ] `c2_gl_faro_puesto.mp3`
 
 ```text
 [excited] ¡Mira con los dos ojos! Anda, preciosa. Que te vean.
 ```
 
-- [x] `c2_gl_subir.mp3`
+- [ ] `c2_gl_subir.mp3`
 
 ```text
 [excited] Guardo el carburador y mis herramientas en el depósito. Arriba, por el montacargas.
 ```
 
-- [x] `c2_gl_montacargas.mp3`
+- [ ] `c2_gl_montacargas.mp3`
 
 ```text
 [excited] El montacargas. Sube, baja y no pregunta.
 ```
 
-- [x] `c2_gl_espera.mp3`
+- [ ] `c2_gl_espera.mp3`
 
 ```text
 [excited] Todavía tengo cosas que acomodar. Lo dejo cargado y espero un rato.
@@ -769,31 +769,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 12. el cruce
 
-- [x] `c2_gl_mm1.mp3`
+- [ ] `c2_gl_mm1.mp3`
 
 ```text
 [excited] Mmm-hmm.
 ```
 
-- [x] `c2_gl_mm2.mp3`
+- [ ] `c2_gl_mm2.mp3`
 
 ```text
 [excited] Mmm.
 ```
 
-- [x] `c2_gl_mm3.mp3`
+- [ ] `c2_gl_mm3.mp3`
 
 ```text
 [excited] Mmm-hm.
 ```
 
-- [x] `c2_gl_baston.mp3`
+- [ ] `c2_gl_baston.mp3`
 
 ```text
 [excited] ¿Y mi llave inglesa? Tengo un... palito con curva.
 ```
 
-- [x] `c2_gl_marchas.mp3`
+- [ ] `c2_gl_marchas.mp3`
 
 ```text
 [excited] Primera... segunda... ¡Tiene más marchas que mi jefe!
@@ -801,25 +801,25 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Varios
 
-- [x] `c2_gl_lejos.mp3`
+- [ ] `c2_gl_lejos.mp3`
 
 ```text
 [excited] No llego. Y eso que tengo brazos largos.
 ```
 
-- [x] `c2_gl_no.mp3`
+- [ ] `c2_gl_no.mp3`
 
 ```text
 [excited] Lo pensé con toda la cabeza, y no.
 ```
 
-- [x] `c2_gl_porton.mp3`
+- [ ] `c2_gl_porton.mp3`
 
 ```text
 [excited] El portón. Afuera hay calles enteras sin estrenar.
 ```
 
-- [x] `c2_gl_triciclo.mp3`
+- [ ] `c2_gl_triciclo.mp3`
 
 ```text
 [excited] Tres ruedas y mucha voluntad.
@@ -870,7 +870,7 @@ Vendedor estrella. Sonríe con la voz, incluso cuando se ahoga.
 - [x] `c2_do_tos.mp3`
 
 ```text
-[smug] ¡Agua! ¡Aire! ¡ESPEJO!
+[smug] ¡AGH!
 ```
 
 ### 7. el orden del ritmo

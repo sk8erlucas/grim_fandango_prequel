@@ -355,3 +355,4 @@ El cruce se dispara con `cajaAtada && calzasSueltas`.
 
 - Tiene música propia (`capitulo3.mp3`). `sproutella.mp3` suena cada vez que aparece algo florecido. En la cuesta abajo suena `persecucion.mp3`, que se corta con el choque; desde ahí hay silencio hasta el epílogo.
 - Son modelos descargados la cabina de teléfono, la bañera, la heladera y la chatarra (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
+- En la chatarrería no suena el ambiente del taller del capítulo 1, que es la caldera: quedan la lluvia y los motores.

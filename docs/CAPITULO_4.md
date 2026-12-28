@@ -378,3 +378,4 @@ La convergencia se dispara con `zapatosListos && carpetaEnRepisa && turnoRecuper
 
 - Tiene música propia (`capitulo4.mp3`). La fiesta de Domino (`gramofono_domino.mp3`) y la radio de Glottis (`radio_garaje.mp3`) suenan apagadas desde las otras salas y se callan al resolver sus puzles. `tema_final.mp3` empieza con la última frase y sigue en el video final y en los créditos.
 - Son modelos descargados el gramófono, la corneta y la bocina (también sus íconos), el compresor con su manómetro, la radio, los trapos, el canasto y el perchero (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
+- En el garaje no suena el ambiente del taller del capítulo 1, que es la caldera.

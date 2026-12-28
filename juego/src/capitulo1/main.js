@@ -10,9 +10,10 @@ import { GOTERA } from './texturas.js';
 import { EVARISTO, TIZON, VENTANILLERO, SECRETARIA, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
+import { precargarBolsillos } from '../precarga.js';
 
 const $ = id => document.getElementById(id);
-await enMarcha; await cargarPapeles();
+await enMarcha; await Promise.all([precargarBolsillos(), cargarPapeles()]);
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.prepend(renderer.domElement);

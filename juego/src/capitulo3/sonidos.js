@@ -1,5 +1,5 @@
 // Sonidos del capítulo 3. Usa los grabados que ya tiene el juego (public/sonidos) y sintetiza el resto. `sonar(nombre)` toca cualquiera de los dos.
-const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
+const ARCHIVOS = ['amb_pasillo', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 /** La melodía de Glottis: la nota de cada cilindro. En orden 1-3-4-2 forma el motivo del capítulo. */
 export const NOTAS = [220, 246.9, 329.6, 293.7];
@@ -8,7 +8,7 @@ export function crearSonidos() {
   async function iniciar() {
     if (ctx) return ctx.resume(); ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = .55; salida.connect(ctx.destination);
     await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
-    for (const n of ['amb_pasillo', 'amb_taller']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
+    for (const n of ['amb_pasillo']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
     { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); lluvia = ctx.createGain(); s.buffer = blanco(3); s.loop = true; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .4; lluvia.gain.value = 0; s.connect(f).connect(lluvia).connect(salida); s.start(); }
     listo = true; for (const n of ['persecucion', 'sproutella']) fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { buf[n] = b; }).catch(e => console.warn('Sin sonido', n, e)); // los temas cortos no hacen esperar al resto
   }
@@ -35,7 +35,7 @@ export function crearSonidos() {
     olas() { ruido(2.6, .3, 420); }, burbujas() { for (let i = 0; i < 16; i++) tono('sine', 160 + Math.random() * 220, 320, .14, .09, i * .16); }, chapuzon() { ruido(1.2, .9, 900); tono('sine', 90, 40, .8, .3); }, sirena() { tono('sawtooth', 98, 98, 2.4, .14); tono('sawtooth', 147, 147, 2.4, .08); }, campanada() { for (const [f, v] of [[196, .3], [392, .2], [493, .12], [784, .08]]) tono('sine', f, f * .995, 3.2, v); ruido(.05, .5, 2000); }, agua() { ruido(2.4, .7, 1400); for (let i = 0; i < 14; i++) tono('sine', 200 + Math.random() * 300, 120, .18, .08, i * .12); }, plink() { for (const [f, d] of [[988, 0], [1175, .2], [932, .4]]) nota(f, d, .9, .06); }, tension() { tono('triangle', 110, 104, 3, .16); tono('triangle', 116.5, 110, 3, .13); },
   };
   return {
-    actualizar(sala) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, sala === 'deposito' ? .5 : 0); a(bucles.amb_taller, sala === 'chatarra' ? .3 : 0); a(lluvia, { calle: .16, chatarra: .15, muelle: .14, deposito: .03 }[sala] ?? 0); if (motor) a(motor.g, sala === 'chatarra' || sala === 'calle' ? motor.v : motor.v * .35); },
+    actualizar(sala) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, sala === 'deposito' ? .5 : 0); a(lluvia, { calle: .16, chatarra: .15, muelle: .14, deposito: .03 }[sala] ?? 0); if (motor) a(motor.g, sala === 'chatarra' || sala === 'calle' ? motor.v : motor.v * .35); },
     sonar(n, v = 1) { if (!listo) return; if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); } else HECHOS[n]?.(); },
     /** Tema corto. Devuelve cómo cortarlo de golpe. */
     tema(n, v = 1) { if (!listo || !buf[n]) return () => {}; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); return (seg = .05) => { g.gain.setTargetAtTime(0, ctx.currentTime, seg / 3); s.stop(ctx.currentTime + seg * 2); }; },

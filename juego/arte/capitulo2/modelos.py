@@ -97,7 +97,16 @@ def limusina():
             for q in range(pasos): t = q/pasos; out.append([.5*(2*c[j]+(d[j]-a[j])*t+(2*a[j]-5*c[j]+4*d[j]-e[j])*t*t+(3*c[j]-a[j]-3*d[j]+e[j])*t**3) for j in range(5)])
         return out+[list(keys[-1])]
     loft([(-2.95,.40,.42,.62,.7),(-2.88,.62,.36,.90,.55),(-2.4,.76,.32,1.10,.45),(-1.6,.80,.30,1.14,.40),(.2,.80,.30,1.14,.40),(.62,.76,.30,1.14,.40),(.70,.70,.30,1.12,.40)], 'laca')
-    loft([(-2.62,.30,.90,1.06,.7),(-2.45,.56,.88,1.38,.6),(-2.05,.66,.86,1.68,.5),(-1.2,.69,.86,1.76,.46),(-.1,.69,.86,1.75,.46),(.30,.66,.86,1.66,.5),(.62,.60,.86,1.16,.6)], 'laca')   # cabina
+    cabina = [(-2.62,.30,.90,1.06,.7),(-2.45,.56,.88,1.38,.6),(-2.05,.66,.86,1.68,.5),(-1.2,.69,.86,1.76,.46),(-.1,.69,.86,1.75,.46),(.30,.66,.86,1.66,.5),(.62,.60,.86,1.16,.6)]; loft(cabina, 'laca')
+    # parabrisas partido en dos, apoyado sobre la caida de la cabina: q va del techo (0) al capo (1) y u de lado a lado (-1 a 1)
+    filas = interp(cabina, 5)[25:]
+    def sobre(q, u, alto):
+        k = min(int(q*5), 4); x, w, z0, z1, e = [a+(d-a)*(q*5-k) for a, d in zip(filas[k], filas[k+1])]; h = (z1-z0)/2; y = u*w; z = (z0+z1)/2+h*max(0,1-abs(u)**(2/e))**(e/2); return Vector((x+alto*.8, y, z+alto*.6))
+    for s in (-1, 1):
+        orilla = [(.20,.03),(.20,.40),(.24,.66),(.34,.76),(.60,.80),(.78,.78),(.80,.40),(.80,.03)]; lado = lambda q: next((a[1]+(c[1]-a[1])*(q-a[0])/(c[0]-a[0]) for a, c in zip(orilla[1:6], orilla[2:6]) if a[0] <= q <= c[0] and c[0] > a[0]), .78)
+        b.aros([[sobre(.20+.60*i/10, s*(.03+(lado(.20+.60*i/10)-.03)*j/8), .016) for j in range(9)]+[sobre(.20+.60*i/10, s*(.03+(lado(.20+.60*i/10)-.03)*j/8), -.03) for j in range(8,-1,-1)] for i in range(11)], 'vidrio')
+        b.tubo([sobre(.20+.60*i/10, s*.03, .018) for i in range(11)]+[sobre(.80, s*(.03+(lado(.80)-.03)*j/8), .018) for j in range(1,9)]+[sobre(.80-.60*i/10, s*lado(.80-.60*i/10), .018) for i in range(1,11)]+[sobre(.20, s*(.03+(lado(.20)-.03)*j/8), .018) for j in range(7,0,-1)], .013, 'cromo', 8, True)
+        b.tubo([sobre(.86, s*.30, .02), sobre(.62, s*.36, .034), sobre(.36, s*.42, .034)], .006, 'negro', 6)   # limpiaparabrisas
     b.caja((1.62,0,.40), (1.95,1.10,.20), 'negro', .03); b.caja((.72,0,.80), (.06,1.34,.62), 'hierro', .02); b.caja((1.62,.56,.80), (1.90,.05,.62), 'laca', .02)        # hueco del motor
     for s in (-1, 1):                                       # ventanillas, molduras, estribos y guardabarros
         for x0, x1, z1 in ((-2.05,-1.36,1.56),(-1.28,-.52,1.60),(-.44,.24,1.58)): b.caja(((x0+x1)/2, s*.672, (1.18+z1)/2), (x1-x0+.05,.035,z1-1.18+.05), 'cromo', .015); b.caja(((x0+x1)/2, s*.682, (1.18+z1)/2), (x1-x0,.035,z1-1.18), 'vidrio', .015)

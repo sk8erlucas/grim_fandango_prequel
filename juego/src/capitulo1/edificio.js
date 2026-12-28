@@ -139,8 +139,8 @@ export async function crearEdificio(scene, renderer) {
   { const tl = new THREE.TextureLoader();
     for (const [n, x, cara, z] of [['tren1', -6.88, 'izq', -.6], ['tren2', 6.88, 'der', -.6]]) { // corridos al fondo: adelante van el escritorio y la escalera
       const t = tl.load(`afiches/${n}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const s = cara === 'izq' ? 1 : -1;
-      for (const [w, h, dy, dz] of [[.07, 1.02, 0, .34], [.07, 1.02, 0, -.34], [.75, .07, .51, 0], [.75, .07, -.51, 0]]) box(.04, h, w, G.marco, x + s * .01, 6.55 + dy, z + dz);
-      lamina(.62, .88, mat('#fff', { map: t, roughness: .7 }), x + s * .03, 6.55, z, cara);
+      for (const [w, h, dy, dz] of [[.045, .95, 0, .3225], [.045, .95, 0, -.3225], [.6, .045, .4525, 0], [.6, .045, -.4525, 0]]) box(.05, h, w, G.marco, x + s * .015, 6.55 + dy, z + dz); // el marco pisa apenas el borde de la lámina
+      lamina(.62, .88, mat('#fff', { map: t, roughness: .7 }), x + s * .02, 6.55, z, cara);
     } }
 
   // retratos del personal
@@ -150,6 +150,17 @@ export async function crearEdificio(scene, renderer) {
   { const x = 2.35, y = 6.98; cano(.21, .06, G.bronce, x, y, -1.56, 'z'); sinSombra(pon(new THREE.CircleGeometry(.18, 32), mat('#e8dcb4'), x, y, -1.525));
     for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; box(.01, .03, .004, G.negro, x + Math.sin(a) * .15, y + Math.cos(a) * .15, -1.52).rotation.z = -a; }
     for (const [l, a] of [[.09, .04], [.14, .52]]) box(.012, l, .006, G.negro, x - Math.sin(a) * l / 2, y + Math.cos(a) * l / 2, -1.514).rotation.z = a; }
+
+  /** Herrajes de una puerta de chapa: marco remachado, travesaño, nervios, zócalo de metal y bisagras. Van sobre su cara, que mira a +z, con el origen abajo a la izquierda; `bisagra` es el x de las bisagras. */
+  function herrajes(w, h, m, padre, x, y, z, giro, { medio = 1, bisagra = 0 } = {}) {
+    const p = new THREE.Group(); p.position.set(x, y, z); p.rotation.y = giro; padre.add(p); const b = (...a) => sinSombra(box(...a, p)), R = [];
+    for (const q of [.035, w - .035]) { b(.07, h, .014, m, q, h / 2, .007); for (let k = .12; k < h - .05; k += .24) R.push([q, k]); }
+    for (const q of [.035, medio, h - .035]) { b(w - .14, .07, .014, m, w / 2, q, .007); for (let k = .14; k < w - .1; k += .14) R.push([k, q]); }
+    for (let k = 1; k < 4; k++) b(.03, medio - .4, .01, m, w * k / 4, (medio + .33) / 2, .005); b(w - .15, .24, .008, ZOCALO_METAL, w / 2, .2, .004); // nervios y zócalo contra las patadas
+    for (const q of [.3, h / 2 + .1, h - .28]) { sinSombra(pon(new THREE.CylinderGeometry(.018, .018, .13, 12), G.bronce, bisagra, q, .018, p)); b(.09, .1, .006, G.bronce, bisagra + (bisagra < w / 2 ? .045 : -.045), q, .016); }
+    const r = new THREE.InstancedMesh(new THREE.SphereGeometry(.011, 8, 6), G.bronce, R.length), T = new THREE.Matrix4(); R.forEach(([a, c], i) => r.setMatrixAt(i, T.makeTranslation(a, c, .013))); p.add(r); return p;
+  }
+  const CHAPA_VERDE = chapa('#4c6658', 1, 1), CHAPA_PARDA = chapa('#5e4a38', 1, 1), ZOCALO_METAL = mat('#8a7f6c', { roughness: .6, metalness: .25 });
 
   // ======== paso 6: la secretaria entre humo y la puerta de la escalera ========
   // La secretaria es un personaje (ver main.js), de pie detrás, mirando al pasillo (+x).
@@ -169,7 +180,9 @@ export async function crearEdificio(scene, renderer) {
   let despeje = 0; // de 0 (humo espeso) a 1 (no queda nada)
   // puerta de la escalera de emergencia, en la pared derecha
   { const x = 6.87, z = .5; for (const s of [-1, 1]) box(.14, 2.3, .12, G.marco, x, 6.15, z + s * .47); box(.18, .16, 1.1, G.marco, x, 7.35, z);
-    box(.05, 2.22, .84, chapa('#3d5248', .84, 2.22), x + .02, 6.11, z); box(.04, .05, .5, G.bronce, x - .03, 6.05, z); // chapa verde y barral antipánico
+    box(.05, 2.22, .84, chapa('#3d5248', .84, 2.22), x + .02, 6.11, z); herrajes(.84, 2.22, CHAPA_VERDE, scene, x - .005, 5, z - .42, -Math.PI / 2, { medio: 1.05, bisagra: .84 });
+    cano(.02, .6, G.bronce, x - .075, 6.05, z, 'z'); for (const s of [-1, 1]) box(.08, .07, .05, G.hierro, x - .045, 6.05, z + s * .29); // chapa verde y barral antipánico
+    lamina(.3, .09, cartel(.3, .09, { fondo: '#e2d3a5', tinta: '#8a2318' }, (g, w, h) => letra(g, tr('EMPUJE', 'PUSH'), w / 2, h * .55, h * .66, { max: w * .86 })), x - .012, 6.24, z, 'der');
     lamina(.6, .17, cartel(.6, .17, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => { letra(g, tr('ESCALERA', 'STAIRS'), w / 2, h * .36, h * .36); letra(g, tr('de emergencia', 'emergency exit'), w / 2, h * .76, h * .26, { peso: 'italic' }); }), x - .03, 6.82, z, 'der');
     foco('#8fe0a0', 1.2, 2.2, x - .4, 7.2, z); }
 
@@ -285,12 +298,15 @@ export async function crearEdificio(scene, renderer) {
   { const x = 6.9, z = -3.3; dejar(balde, x, 0, z, .4);
     sinSombra(pon(new THREE.CircleGeometry(.168, 22), mat('#20323c', { roughness: .05, metalness: .3 }), x, .29, z)).rotation.x = -Math.PI / 2; }
   dejar(herramientas, 3.55, 0, -3.3, .35); // al otro lado del banco
-  // la espera de la ventanilla y el carro del correo, contra la pared del pasillo
-  dejar(sala, .7, 5, -1.28); dejar(carro, -1.78, 5, -1.22, .06); for (let i = 0; i < 11; i++) box(.3, .022, .22, G.papel, -1.95 + (i > 6) * .36, 5.66 + (i > 6 ? i - 7 : i) * .023, -1.22).rotation.y = (i * 1.7) % .5 - .25; // la correspondencia
-  SALAS.pasillo.cajas.push([.11, 1.29, -1.6, -1.02], [-2.36, -1.2, -1.6, -.9]);
+  // la espera de la ventanilla (a la izquierda de la pilastra, sin tocarla) y el carro del correo, contra la pared del pasillo
+  dejar(sala, .45, 5, -1.28); dejar(carro, -1.78, 5, -1.22, .06); for (let i = 0; i < 11; i++) box(.3, .022, .22, G.papel, -1.95 + (i > 6) * .36, 5.66 + (i > 6 ? i - 7 : i) * .023, -1.22).rotation.y = (i * 1.7) % .5 - .25; // la correspondencia
+  SALAS.pasillo.cajas.push([-.14, 1.04, -1.6, -1.02], [-2.36, -1.2, -1.6, -.9]);
   // marco del lado del taller
   { const x = (VANO.x0 + VANO.x1) / 2; for (const s of [-1, 1]) box(.1, VANO.alto + .1, .14, G.marco, x + s * (VANO.x1 - VANO.x0 + .1) / 2, (VANO.alto + .1) / 2, -3.86); box(VANO.x1 - VANO.x0 + .3, .12, .14, G.marco, x, VANO.alto + .06, -3.86); }
-  // la hoja gira sobre la bisagra izquierda; abre hacia la escalera (ángulo positivo) y también hacia el taller, porque es batiente
+  // del lado de la escalera: topes detrás de la hoja, que cierran la luz de los costados y de arriba, y su propio marco
+  { const x = (VANO.x0 + VANO.x1) / 2, w = VANO.x1 - VANO.x0; for (const s of [-1, 1]) { box(.06, VANO.alto, .07, G.marco, x + s * (w / 2 - .03), VANO.alto / 2, -4.075); box(.1, VANO.alto + .1, .05, G.marco, x + s * (w + .1) / 2, (VANO.alto + .1) / 2, -4.13); }
+    box(w, .08, .07, G.marco, x, VANO.alto - .04, -4.075); box(w + .3, .12, .05, G.marco, x, VANO.alto + .06, -4.13); }
+  // la hoja, con la bisagra a la izquierda
   const puerta = new THREE.Group(), ancho = VANO.x1 - VANO.x0 - .04; puerta.position.set(VANO.x0 + .02, 0, -4.01); scene.add(puerta);
   const puertaArriba = new THREE.Group(); scene.add(puertaArriba); // la de arriba de la escalera, que da al pasillo: se arma con el hueco
   // la hoja tiene el ojo de buey roto: el hueco atraviesa la chapa y en el borde de abajo queda un gancho
@@ -302,25 +318,42 @@ export async function crearEdificio(scene, renderer) {
   { const vidrio = mat('#9fc3d6', { emissive: '#6f9fc4', emissiveIntensity: .35, roughness: .2, transparent: true, opacity: .7, side: THREE.DoubleSide }); // astillas que quedaron en el marco
     for (const [a, l] of [[.4, .06], [1.3, .09], [2.2, .05], [3.6, .07], [4.5, .045], [5.5, .08]]) { const t = new THREE.BufferGeometry().setFromPoints([[-.025, 0], [.025, 0], [(Math.random() - .5) * .03, -l]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
       t.computeVertexNormals(); const o = sinSombra(pon(t, vidrio, ancho / 2 + Math.cos(a) * OJO.r, OJO.y + Math.sin(a) * OJO.r, 0, puerta)); o.rotation.z = a - Math.PI / 2; } }
-  box(.12, .3, .01, G.bronce, ancho - .14, 1.05, .03, puerta); // placa de empujar
+  // por el hueco no se ve el otro lado: un disco oscuro para cada cara, detrás de las astillas
+  for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.CircleGeometry(OJO.r, 28), new THREE.MeshBasicMaterial({ color: '#06080b' })); o.position.set(ancho / 2, OJO.y, -s * .024); if (s < 0) o.rotation.y = Math.PI; puerta.add(o); }
+  herrajes(ancho, VANO.alto - .04, CHAPA_PARDA, puerta, 0, 0, .025, 0); herrajes(ancho, VANO.alto - .04, CHAPA_PARDA, puerta, ancho, 0, -.025, Math.PI, { bisagra: ancho }); // una cara para cada lado
+  box(.1, .3, .012, G.bronce, ancho - .13, 1.22, .031, puerta); sinSombra(box(.1, .3, .012, G.bronce, ancho - .13, 1.22, -.031, puerta)); // placas de empujar
+  lamina(.42, .1, cartel(.42, .1, { fondo: '#e2d3a5', tinta: '#8a2318' }, (g, w, h) => letra(g, tr('SOLO PERSONAL VIVO', 'LIVING STAFF ONLY'), w / 2, h * .55, h * .5, { max: w * .9 })), VANO.x0 + .02 + ancho / 2, 1.9, -4.041).rotation.y = Math.PI;
   { box(.022, .06, .022, G.bronce, ancho / 2, OJO.y - OJO.r + .025, 0, puerta); const g = pon(new THREE.TorusGeometry(.038, .011, 8, 16, Math.PI * 1.25), G.bronce, ancho / 2, OJO.y - OJO.r + .065, .022, puerta); g.rotation.set(0, Math.PI / 2, -Math.PI * .1); } // gancho en el borde del ojo de buey, a la vista desde el taller
+  // el gancho sigue del otro lado: baja del borde del ojo de buey, sale de la puerta y termina en una horquilla donde se apoya el cuello del sello
+  const GANCHO = { y: 1.3, z: -.126, r: .016 };
+  { const x = ancho / 2, y0 = OJO.y - OJO.r + .012, bajo = GANCHO.y - GANCHO.r; const P = [[0, y0, .01], [0, y0 + .012, -.03], [0, y0 - .02, -.05], [0, bajo + .05, -.05], [0, bajo, -.062], [0, bajo - .004, GANCHO.z]].map(p => new THREE.Vector3(x + p[0], p[1], p[2]));
+    sinSombra(pon(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, false, 'catmullrom', .3), 40, .009, 8), G.bronce, 0, 0, 0, puerta));
+    const u = sinSombra(pon(new THREE.TorusGeometry(GANCHO.r, .009, 8, 20, Math.PI), G.bronce, x, GANCHO.y, GANCHO.z, puerta)); u.rotation.z = Math.PI; for (const s of [-1, 1]) sinSombra(pon(new THREE.SphereGeometry(.013, 10, 8), G.bronce, x + s * GANCHO.r, GANCHO.y, GANCHO.z, puerta)); }
   const selloPuerta = brasa(bronce()); puerta.add(selloPuerta); selloPuerta.position.set(ancho / 2, 1.3, -.2); selloPuerta.rotation.x = Math.PI / 2; selloPuerta.visible = false; // con la cara hacia la escalera
   // hueco de la escalera: escalones que suben hacia +x pegados a la pared, y una lamparita
   { const z0 = -4.11, z1 = -6.9, xa = .9, xb = 6.65, cx = (xa + xb) / 2, cz = (z0 + z1) / 2, revoque = mat('#3a3a34', { roughness: .95 });
-    box(xb - xa, .3, z0 - z1, mat('#2e2a26'), cx, -.155, cz); box(xb - xa + .4, .2, z0 - z1 + .2, G.corte, cx, 4.75, cz);
+    box(xb - xa, .3, z0 - z1, mat('#2e2a26'), cx, -.155, cz); lamina(xb - xa, z0 - z1, pisoTaller(xb - xa, z0 - z1), cx, .001, cz, 'piso'); box(xb - xa + .4, .2, z0 - z1 + .2, G.corte, cx, 4.75, cz);
     box(xb - xa + .4, 4.7, .2, G.corte, cx, 2.35, z1 - .1); for (const x of [xa - .1, xb + .1]) box(.2, 4.7, z0 - z1, G.corte, x, 2.35, cz);
     lamina(xb - xa, 4.7, paredTaller(xb - xa, 4.7), cx, 2.35, z1 + .005); lamina(z0 - z1, 4.7, paredTaller(z0 - z1, 4.7), xa + .005, 2.35, cz, 'izq'); lamina(z0 - z1, 4.7, paredTaller(z0 - z1, 4.7), xb - .005, 2.35, cz, 'der');
     muroConVano(-4.115, xa, xb, Math.PI); lamina(xb - xa, z0 - z1, revoque, cx, 4.64, cz).rotation.set(Math.PI / 2, 0, 0);
-    const n = 13, sube = .18, pisada = .2, x0 = 3.95; for (let i = 0; i < n; i++) box(pisada, (i + 1) * sube, 1, mat('#4a4038', { roughness: .8 }), x0 + i * pisada + pisada / 2, (i + 1) * sube / 2, -4.7);
-    const largo = Math.hypot(n * pisada, n * sube), a = Math.atan2(n * sube, n * pisada), baranda = cano(.025, largo, G.hierro, x0 + n * pisada / 2, n * sube / 2 + .9, -5.22); baranda.rotation.z = -(Math.PI / 2 - a);
-    for (let i = 0; i < n; i += 4) cano(.015, .9, G.hierro, x0 + i * pisada + .1, (i + 1) * sube + .45, -5.22);
+    const n = 13, sube = .18, pisada = .2, x0 = 3.95, contra = chapa('#2f463b', 1, .18), huella = madera('#5a3a24', 1, .23), canto = mat('#b98a34', { roughness: .55, metalness: .4 }), zanca = madera('#33201a', 3.3, .3);
+    for (let i = 0; i < n; i++) { const x = x0 + i * pisada + pisada / 2, y = (i + 1) * sube; box(pisada, y - .03, 1, contra, x, (y - .03) / 2, -4.7); box(pisada + .03, .03, 1.09, huella, x - .015, y - .015, -4.665); sinSombra(box(.022, .034, 1.02, canto, x - pisada / 2 - .022, y - .016, -4.7)); } // contrahuella de chapa, huella de madera y canto de bronce gastado
+    const largo = Math.hypot(n * pisada, n * sube), a = Math.atan2(n * sube, n * pisada), xm = x0 + n * pisada / 2, ym = n * sube / 2;
+    const inclinar = (o, z) => { o.position.set(xm, o.position.y, z); o.rotation.z = a; return o; }; inclinar(box(largo + .1, .3, .05, zanca, xm, ym - .02, 0), -5.225); inclinar(box(largo + .1, .035, .07, G.marco, xm, ym + .17, 0), -5.225); // zanca, con su moldura
+    const pasamanos = cano(.032, largo + .2, G.marco, xm, ym + .95, -5.225); pasamanos.rotation.z = -(Math.PI / 2 - a); const guia = sinSombra(cano(.012, largo, G.hierro, xm, ym + .42, -5.225)); guia.rotation.z = pasamanos.rotation.z;
+    for (let i = 0; i < n; i++) sinSombra(cano(.011, .8, G.hierro, x0 + i * pisada + .1, (i + .5) * sube + .55, -5.225)); // un barrote por escalón
+    box(.1, 1.12, .1, G.marco, x0 - .08, .56, -5.225); box(.14, .05, .14, G.marco, x0 - .08, 1.13, -5.225); pon(new THREE.SphereGeometry(.06, 18, 12), G.bronce, x0 - .08, 1.21, -5.225); // poste de arranque
+    // lo que cuelga de la pared: caños con abrazaderas, un cartel y un matafuegos
+    for (const [y, r, m] of [[3.32, .06, G.cobre], [3.5, .035, G.hierro]]) { sinSombra(cano(r, xb - xa, m, cx, y, -4.21, 'x')); for (let x = xa + .5; x < xb; x += 1.3) sinSombra(cano(r * 1.35, .07, G.bronce, x, y, -4.21, 'x')); }
+    lamina(.86, .46, cartel(.86, .46, { fondo: '#e2d3a5', tinta: '#8a2318' }, (g, w, h) => { letra(g, tr('EN CASO DE EMERGENCIA', 'IN CASE OF EMERGENCY'), w / 2, h * .32, h * .17, { max: w * .86 }); letra(g, tr('espere su turno', 'wait for your number'), w / 2, h * .66, h * .2, { peso: 'italic', max: w * .8 }); }), 4.45, 2.12, -4.125).rotation.y = Math.PI;
+    { const x = 2.2, z = -4.24, rojo = mat('#9b2418', { roughness: .4, metalness: .3 }); pon(new THREE.CylinderGeometry(.075, .08, .42, 20), rojo, x, .95, z); pon(new THREE.SphereGeometry(.075, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), rojo, x, 1.16, z); cano(.022, .07, G.bronce, x, 1.26, z); box(.11, .02, .03, G.hierro, x - .03, 1.3, z); box(.2, .03, .1, G.hierro, x, 1.05, -4.18); lamina(.09, .12, mat('#e2d3a5'), x, .97, z - .081).rotation.y = Math.PI; }
     // arriba, en la pared del fondo, la otra cara de la puerta verde de emergencia del pasillo: por ahí entra Manny. Abre hacia la escalera.
     const VA = { z: -4.72, ancho: .84, alto: 2.08, y: n * sube }; lamina(VA.ancho, VA.alto, G.negro, xb - .008, VA.y + VA.alto / 2, VA.z, 'der'); // lo oscuro del otro lado
     for (const s of [-1, 1]) box(.1, VA.alto + .08, .1, G.marco, xb - .05, VA.y + (VA.alto + .08) / 2, VA.z + s * (VA.ancho / 2 + .05)); box(.1, .1, VA.ancho + .2, G.marco, xb - .05, VA.y + VA.alto + .05, VA.z);
-    puertaArriba.position.set(xb - .035, VA.y, VA.z + VA.ancho / 2); box(.04, VA.alto - .02, VA.ancho - .02, chapa('#3d5248', VA.ancho, VA.alto), 0, VA.alto / 2, -VA.ancho / 2, puertaArriba);
+    puertaArriba.position.set(xb - .035, VA.y, VA.z + VA.ancho / 2); box(.04, VA.alto - .02, VA.ancho - .02, chapa('#3d5248', VA.ancho, VA.alto), 0, VA.alto / 2, -VA.ancho / 2, puertaArriba); herrajes(VA.ancho - .02, VA.alto - .02, CHAPA_VERDE, puertaArriba, -.02, .01, -VA.ancho + .01, -Math.PI / 2, { medio: 1.02, bisagra: VA.ancho - .02 });
     box(.03, .04, .16, G.bronce, -.035, 1.02, -VA.ancho + .12, puertaArriba); box(.03, .3, .03, G.bronce, -.035, 1.02, -VA.ancho + .2, puertaArriba); // manija y placa
     lamina(1.1, .2, cartel(1.1, .2, { fondo: '#1c3a26', tinta: '#e6e0b0' }, (g, w, h) => letra(g, tr('MANTENIMIENTO', 'MAINTENANCE'), w / 2, h * .55, h * .55, { max: w * .9 })), (VANO.x0 + VANO.x1) / 2, VANO.alto + .32, -4.125).rotation.y = Math.PI;
-    sinSombra(pon(new THREE.SphereGeometry(.07, 14, 10), G.luz, 2.2, 3.4, -5.6)); foco('#ffc27e', 7, 7, 2.2, 3.3, -5.6); foco('#8fe0a0', 2, 4, 5.5, 3.6, -6.2); }
+    { const o = colgante.clone(); o.position.set(2.2, 3.35, -5.6); scene.add(o); const y = 3.35 + colgante.userData.medidas.y; sinSombra(cano(.012, 4.64 - y, G.hierro, 2.2, (4.64 + y) / 2, -5.6)); } foco('#ffc27e', 12, 8, 2.2, 3.3, -5.6); foco('#8fe0a0', 2, 4, 5.5, 3.6, -6.2); }
 
   // conducto que baja de la rejilla
   box(.9, 1.5, .7, chapa('#59605e', .9, 1.5), DUCTO.x, 3.95, DUCTO.z); box(1, .07, .8, G.hierro, DUCTO.x, 3.22, DUCTO.z); box(.98, .05, .78, G.hierro, DUCTO.x, 3.95, DUCTO.z); box(.8, .01, .6, G.negro, DUCTO.x, 3.18, DUCTO.z);

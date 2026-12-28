@@ -583,7 +583,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ## Glottis (69 líneas)
 
-Voz: `QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)
+Voz: la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)
 
 Enorme, tierno y entusiasta. Todo motor le parece una persona.
 

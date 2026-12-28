@@ -20,8 +20,10 @@ button:hover:enabled,button:focus-visible{padding-left:66px;color:var(--ambar);o
 button:hover:enabled::before,button:focus-visible::before{opacity:1;transform:none}
 button:disabled{cursor:default;color:#b9ae97}button:disabled b{font-size:24px}
 .volver{margin-top:16px}.volver b{font-size:22px}.volver::before{top:9px}
+#capitulos button:has(img){display:flex;align-items:center;gap:18px}#capitulos img{flex:none;width:150px;height:auto;border-radius:4px;box-shadow:0 0 0 2px #7a5a24,0 6px 18px #000;transition:box-shadow .18s}#capitulos button:has(img)::before{top:calc(50% - 10px)}
+#capitulos button:hover:enabled img,#capitulos button:focus-visible img{box-shadow:0 0 0 2px var(--ambar),0 6px 18px #000}#capitulos button:disabled img{filter:grayscale(.8) brightness(.5)}
 footer{margin-top:34px;font-size:14px;color:#cfc3a8}
-@media(max-width:700px){main{padding:32px 28px}#escena img{width:100%}#escena::after{background:#0b0d10b8}}
+@media(max-width:700px){main{padding:32px 28px}#capitulos img{width:96px}#capitulos button b{white-space:normal;font-size:22px}#escena img{width:100%}#escena::after{background:#0b0d10b8}}
 #creditos{position:fixed;inset:0;z-index:5;background:#000;overflow:hidden;animation:ver .9s;text-align:center}@keyframes ver{from{opacity:0}}
 #pantalla{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 16%,#000 84%,#0000);mask-image:linear-gradient(#0000,#000 16%,#000 84%,#0000)}
 #rollo{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:76px;padding:0 24px;will-change:transform}

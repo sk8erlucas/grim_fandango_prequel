@@ -45,12 +45,13 @@ const ANTES = { 'capitulo2.html': 'video.html?v=cap1_cap2', 'capitulo3.html': 'v
 
 // ---- opciones ----
 const secciones = [...document.querySelectorAll('section')];
-function boton(destino, titulo, { nota, ir, ver, clase = '' }) {
+function boton(destino, titulo, { nota, ir, ver, foto, clase = '' }) {
   const b = document.createElement('button'), t = document.createElement('b'); t.textContent = titulo; b.append(t); b.className = clase;
   if (nota) { const n = document.createElement('small'); n.textContent = nota; b.append(n); }
+  if (foto) { const i = new Image(), d = document.createElement('span'); i.src = foto; i.alt = ''; i.width = 640; i.height = 360; d.append(...b.childNodes); b.append(i, d); } // captura del capítulo, a la izquierda del nombre
   if (ir) b.dataset.ir = ir; if (ver) b.dataset.ver = ver; b.disabled = !ir && !ver; document.getElementById(destino).append(b);
 }
-CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? (i ? tr('Modo debug', 'Debug mode') : tr('Primer tramo jugable', 'First playable part')) : tr('Próximamente', 'Coming soon'), ir: c.url }));
+CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? (i ? tr('Modo debug', 'Debug mode') : tr('Primer tramo jugable', 'First playable part')) : tr('Próximamente', 'Coming soon'), ir: c.url, foto: `menu/capitulo${i + 1}.webp` }));
 for (const s of secciones.slice(1)) boton(s.id, tr('Volver', 'Back'), { ver: 'inicio', clase: 'volver' });
 
 // ---- sonidos del menú ----

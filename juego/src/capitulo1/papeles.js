@@ -100,7 +100,7 @@ Object.assign(DIBUJOS, {
   trapo_humedo: g => trapo(g, true),
   /** El sello, encendido de calor, sobre el trapo mojado. */
   sello_rojo(g) {
-    trapo(g, true); const s = document.createElement('canvas'); s.width = W; s.height = H; const x = s.getContext('2d');
+    if (imagenes.trapo_humedo) g.drawImage(imagenes.trapo_humedo, 0, 0, W, H); else trapo(g, true); const s = document.createElement('canvas'); s.width = W; s.height = H; const x = s.getContext('2d');
     x.drawImage(papel('sello'), 0, 0); x.globalCompositeOperation = 'source-atop'; const r = x.createRadialGradient(300, 560, 40, 300, 480, 420); r.addColorStop(0, '#ffe08acc'); r.addColorStop(.45, '#ff5a14b0'); r.addColorStop(1, '#8a120090'); x.fillStyle = r; x.fillRect(0, 0, W, H);
     g.save(); g.shadowColor = '#ff6a1c'; g.shadowBlur = 60; g.drawImage(s, 60, -40, 480, 640); g.restore();
     g.strokeStyle = '#ffffff55'; g.lineWidth = 6; g.lineCap = 'round'; for (const [x0, y0] of [[210, 120], [300, 90], [390, 130]]) { g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(x0 - 30, y0 - 40, x0 + 30, y0 - 70, x0, y0 - 110); g.stroke(); } // vapor

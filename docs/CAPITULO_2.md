@@ -121,7 +121,7 @@ Remedios deja tres tazas iguales en la barra. Hay que saber cuál es la de Domin
 
 **Solución:** pimienta en el café **solo**. Si se equivoca de taza, el hombre se lo toma sin pestañear, dice "Le falta algo", y Remedios sirve otra ronda.
 
-Domino brinda con la taza en alto, bebe en la pausa del brindis y la pimienta lo agarra a mitad de la frase. Se atraganta y corre al callejón. Se dobla sobre la alcantarilla y se le cae la **llave maestra**. Remedios vacía la taza en el fregadero.
+Domino brinda con la taza en alto, bebe en la pausa del brindis y la pimienta lo agarra a mitad de la frase. Se atraganta, se levanta, repite el «¡AGH!» (la voz está recortada del brindis) y corre al callejón. Se dobla sobre la alcantarilla y se le cae la **llave maestra**. Remedios vacía la taza en el fregadero.
 
 > **Remedios:** Esto me va a comer el caño.
 
@@ -335,3 +335,7 @@ El cruce se dispara con `faroPuesto && copiaEscondida`. La partida se guarda sol
 ## Cambios de escenario
 
 - Son modelos descargados la cafetera del bar, la gramola, el sillón, los percheros, la máquina de escribir y los tachos y cajones del callejón (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
+- La limusina tiene parabrisas partido, con limpiaparabrisas (`limusina` en `modelos.py`).
+- Las tazas largan un hilo de humo (`humear` en `escenario.js`) y el mármol es menos espejado, para que no haga destellos.
+- En el garaje no hay sonido de ambiente: el del taller del capítulo 1 es la caldera.
+- La foto de la credencial es el retrato de Manny, desenfocado y en sepia (`fotoCarnet` en `papeles.js`).

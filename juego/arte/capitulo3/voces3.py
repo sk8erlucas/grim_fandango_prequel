@@ -11,7 +11,7 @@ indice_viejo = json.loads((destino/'voces3.json').read_text('utf8')).get('es', {
 
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`NDcVpQJv7Naa7ZKrqtEk` (la misma del capítulo 1)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
-    'tizon': ('Glottis', '`QQmx4Nv0jTzoEFw0Y993` (la misma del capítulo 1)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
+    'tizon': ('Glottis', 'la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'lemans': ('La voz del auto', 'a elegir', 'Amable. Demasiado. Nunca levanta la voz: no le hace falta.', 'soft, polite'),
     'florian': ('Florián', '`2lj4aExF052KSi14NJCI` (tipo caricatura)', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
     'tuerca': ('Doña Tuerca', 'a elegir', 'Vieja comerciante de chatarra. Pone precio hasta a las pausas.', 'gruff'),

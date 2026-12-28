@@ -128,7 +128,7 @@ La caldera ya se sostiene sola, pero el sello está al rojo y Glottis teme que s
 2. **Trapo seco en la válvula:** se prende fuego y se pierde. Se puede buscar otro y volver a probar todas las veces que se quiera. El juego no da pistas: hay que darse cuenta de mojarlo. Con la mano, Glottis se quema.
 3. **Trapo en el balde** con agua que gotea del techo: trapo húmedo.
 4. **Trapo húmedo en la válvula:** saca el sello.
-5. **Sello en la puerta batiente:** el ojo de buey está roto y en su borde quedó un gancho, a la vista desde el taller. Glottis cuelga el sello, que se resbala por el hueco y queda colgando del otro lado, con la cara hacia la escalera.
+5. **Sello en la puerta batiente:** el ojo de buey está roto y en su borde quedó un gancho, a la vista desde el taller. Glottis cuelga el sello, que se resbala por el hueco y queda colgando del otro lado, con la cara hacia la escalera. El gancho sigue de ese lado y termina en una horquilla que sostiene el sello. Por el ojo de buey no se ve el otro ambiente: está a oscuras, y la puerta tiene topes que cierran los costados.
 
 Cambio automático a Manny.
 
@@ -227,3 +227,4 @@ En los créditos del menú hay un botón **Modo debug** que pide una contraseña
 
 - El escritorio de la secretaria, su máquina de escribir y el balde ahora son modelos descargados. Se sumaron de adorno un banco de espera junto a la ventanilla, el carro del correo junto al archivador y una caja de herramientas en el taller. No son parte de ningún puzle.
 - Al hacer clic en algo lejano, los personajes rodean los muebles. Antes se trababan, por ejemplo, entre el archivador y la puerta de recepción.
+- La escalera de emergencia tiene huellas de madera con canto de bronce, baranda con barrotes, caños, un matafuegos y carteles. Las puertas de chapa (la de Mantenimiento y las dos caras de la verde) llevan marco remachado, nervios, zócalo y bisagras (`herrajes` en `edificio.js`).

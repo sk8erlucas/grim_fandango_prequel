@@ -75,7 +75,7 @@ export const LINEAS = {
   c2_re_otra: R('Otra ronda, entonces. Y me queda pimienta, si insiste.'),
   c2_ma_error: M('Ni una lágrima. Hay que ser muy muerto para eso. Me equivoqué de taza.'),
   c2_do_brindis: F('Por los clientes de primera, señores. Y por quien sabe... por quien... ¡AGH!'),
-  c2_do_tos: F('¡Agua! ¡Aire! ¡ESPEJO!'),
+  c2_do_tos: F('¡AGH!'),
   c2_re_cano: R('Esto me va a comer el caño.'),
   // 5. el carburador
   c2_gl_llave: G('¡Ay! ¡Gracias! Llueven herramientas. Qué barrio.'),

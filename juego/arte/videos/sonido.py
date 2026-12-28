@@ -2,7 +2,7 @@
 
     python sonido.py [cap1_cap2 cap2_cap3 cap3_cap4 final]
 
-- Cada plano sale de recursos/videos/<video>_<plano>.mp4 (en la raíz del repo) o de clips/<video>_<plano>.mp4 (o _5a y _5b si está partido); si no hay, de tomas/, lo que dejó filmar.mjs; y si no, del video que ya está en el juego.
+- Cada plano sale de recursos/videos/<video>_<plano>.mp4 (en la raíz del repo, suelto o en una subcarpeta) o de clips/<video>_<plano>.mp4 (o _5a y _5b si está partido); si no hay, de tomas/, lo que dejó filmar.mjs; y si no, del video que ya está en el juego.
   El guion para generar los clips está en docs/GUION_VIDEOS.md.
 - La música es provisoria y se sintetiza acá. Si existe musica/<video>.mp3, se usa esa.
 - Las voces son voces/<id>.mp3 (ids en src/videos.js). Las que faltan quedan en silencio, con su subtítulo.
@@ -157,7 +157,7 @@ def mezclar(nombre, v):
 def filtrar(entrada, d, salida, desde=0):  # recorta y lleva cualquier clip a 1280 × 720 y 24 cuadros; si es corto, repite el último cuadro
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(desde), '-i', str(entrada), '-t', str(d), '-an', '-vf', f'fps=24,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,tpad=stop_mode=clone:stop_duration={d}', '-frames:v', str(round(d * 24)), '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', str(salida)], check=True); return salida
 def toma(n, i, v):
-    seg, cortes = v['planos'][i], v.get('cortes', {}).get(str(i + 1)); clips = next((c for c in (RECURSOS, AQUI / 'clips') if list(c.glob(f'{n}_{i + 1}*.mp4'))), AQUI / 'clips'); entero, tomas = clips / f'{n}_{i + 1}.mp4', AQUI / 'tomas' / f'{n}_{i + 1}.mp4'
+    seg, cortes = v['planos'][i], v.get('cortes', {}).get(str(i + 1)); clips = next((c for c in (RECURSOS, *sorted(d for d in RECURSOS.glob('*') if d.is_dir()), AQUI / 'clips') if list(c.glob(f'{n}_{i + 1}*.mp4'))), AQUI / 'clips'); entero, tomas = clips / f'{n}_{i + 1}.mp4', AQUI / 'tomas' / f'{n}_{i + 1}.mp4'
     if entero.exists(): return [filtrar(entero, seg, MEZCLA / f'{n}_{i + 1}.mp4')], 'tuyo'
     previo = (tomas, 0) if tomas.exists() else (MEZCLA / f'{n}_antes.mp4', sum(v['planos'][:i]))
     partes = [clips / f'{n}_{i + 1}{q}.mp4' for q in 'ab'] if cortes else []

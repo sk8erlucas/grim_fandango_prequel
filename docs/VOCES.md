@@ -172,7 +172,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ## Glottis (14 líneas)
 
-Voz: `QQmx4Nv0jTzoEFw0Y993`
+Voz: la nueva: anotar acá su id (muestra en `recursos/voces_muestra/glottis.mp3`)
 
 Grandote, tierno y entusiasta. Le habla a la caldera como a una novia.
 
