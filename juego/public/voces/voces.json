@@ -42,6 +42,7 @@
 "ev_pista_sello": "Ya tengo el duplicado. A ver si en la ventanilla me lo sellan.",
 "ev_puerta": "Recepción. No vuelvo ahí hasta tener el papel seco.",
 "ev_puerta_antes": "Recepción. Esa fila ya la hice. Ahora me toca la ventanilla.",
+"ev_puerta_sello": "Recepción. No vuelvo ahí hasta que el papel tenga firma y sello.",
 "ev_queria": "Quería que lo usara.",
 "ev_reglamento": "Reglamento interno. Artículo 12: «Todo útil sin uso en cuarenta años es basura». No voy a tomármelo como algo personal.",
 "ev_rejilla1": "Aire caliente. Un minuto acá y queda como nuevo.",
@@ -137,5 +138,6 @@
 "ve_siguiente": "Casi todo. Siguiente.",
 "ve_siguiente_miedo": "S... siguiente.",
 "ve_ya_no": "Sin sello no hay trámite. Y el sello ya no está. Siguiente."
-}
+},
+"en": {}
 }

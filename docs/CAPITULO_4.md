@@ -2,7 +2,7 @@
 
 Guion y diseño jugable. Año -1, víspera del Día de los Muertos. Duración objetivo: 40 minutos, 11 puzles y la escena final. Contiene todas las soluciones.
 
-**Cómo se juega:** en `/capitulo4`. No hay enlace desde el menú: por ahora es solo para el equipo. En desarrollo, `/capitulo4?prueba` no guarda la partida.
+**Cómo se juega:** en `/capitulo4`. No hay enlace desde el menú: por ahora es solo para el equipo. En desarrollo, `/capitulo4?prueba` no guarda la partida. Está en español y en inglés.
 
 **Tono:** melancolía y preparación. Una noche larga en un edificio casi vacío. Es el capítulo más silencioso, y el silencio es también un puzle.
 

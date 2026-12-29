@@ -2,7 +2,7 @@
 
 ## Archivo a subir
 
-`itchio/juego_html5.zip` (158 MB, 771 archivos). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
+`itchio/juego_html5.zip` (178 MB, 512 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
 
 ## Configuración del proyecto (Edit game)
 
@@ -20,7 +20,7 @@
 | SharedArrayBuffer support | No hace falta |
 | Genre | Adventure |
 | Tags | `point-and-click`, `graphic-adventure`, `3d`, `puzzle`, `noir`, `day-of-the-dead`, `fan-game`, `spanish`, `threejs`, `browser` |
-| Languages | Spanish |
+| Languages | Spanish, English (textos; voces en español) |
 | Inputs | Keyboard, Mouse |
 | Community | Comments |
 | Visibility | Primero **Draft** para probarlo, después **Public** |
@@ -49,8 +49,9 @@
 >
 > ### Qué hay en esta versión
 > - El **Capítulo 1** completo: el sótano y la ventanilla.
+> - El **Capítulo 2** completo: el nacimiento del negocio.
 > - Video de introducción y videos entre capítulos.
-> - Primeros tramos de los capítulos 2 a 4, en desarrollo.
+> - Los capítulos 3 y 4 están en desarrollo.
 >
 > ### Controles
 > | Tecla | Acción |
@@ -72,7 +73,7 @@
 > - Objetos de Sketchfab, modificados, con licencia [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/): "Antique Wooden Desk" (Lorenzo Drago); "Typewriter" (Tetiana_Andronova); "Rusty Metal Bucket" (MaX3Dd); "Mail Cart" (MrTheFly); "Willoughsby Espresso Machine" (Kuba Wójcik); "Jukebox" (ARIA); "Old Armchair" (MaX3Dd); "Coat Rack" (Whostea); "Telephone Booth" (Marie Koller); "Low Poly Clawfoot Bathtub" (Vault Models); "USSR Old Refrigerator" (Chernorot Bogdan); "Junk And Scraps Package" (EldersCrawler); "Gramophone" (iamgleb); "Cathedral Radio" (mikelkel2); "Pressure Gauge" (takeboncog); "CC0 - Pile of Clothes 2" (plaggy); "Wooden Crate" (Daniyal Malik). Los enlaces a cada uno están en los créditos del juego.
 > - Objetos de Poly Haven (CC0): Metal Toolbox, Metal Trash Can, Old Military Compressor y Painted Wooden Bench.
 > - Título, papeles, inventario y afiches: imágenes generadas con IA.
-> - Voces: generadas con ElevenLabs.
+> - Voces: generadas con ElevenLabs y Fish Audio.
 > - Música del menú: "Jazz", de lnplusmusic (Pixabay). Música del Capítulo 1: "Cool Jazz", de aurec (Pixabay). Capítulo 2: "Dark Bar", de softsuicide (Pixabay); "Tears In Minor Keys" y "City Lights Saxophone Groove", de StockTune. Video del capítulo 1 al 2: "Short Pizzicato Song", de freesound_community (Pixabay).
 > - Sonidos: Pixabay.
 > - Tipografía: Limelight (SIL Open Font License).

@@ -11,31 +11,31 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 ## Manny (91 líneas)
 
-Voz: la nueva, la misma del capítulo 1
+Voz: `4d6c580e2b8a4a0b84e5bb5b5ef35e33` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)
 
 Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Apertura
 
-- [ ] `c3_ma_suerte.mp3`
+- [x] `c3_ma_suerte.mp3`
 
 ```text
 [deadpan] Fue un malentendido con mucha suerte.
 ```
 
-- [ ] `c3_ma_que_hay.mp3`
+- [x] `c3_ma_que_hay.mp3`
 
 ```text
 [deadpan] ¿Qué hay en la caja?
 ```
 
-- [ ] `c3_ma_de_verdad.mp3`
+- [x] `c3_ma_de_verdad.mp3`
 
 ```text
 [deadpan] ¿Y si pregunto qué hay de verdad?
 ```
 
-- [ ] `c3_ma_sin_salpicar.mp3`
+- [x] `c3_ma_sin_salpicar.mp3`
 
 ```text
 [deadpan] Se fue sin salpicar a nadie. Eso es lo que da miedo.
@@ -43,31 +43,31 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 1. dígalo con flores
 
-- [ ] `c3_ma_ramo.mp3`
+- [x] `c3_ma_ramo.mp3`
 
 ```text
 [deadpan] Tres flores, cada una con su cinta numerada. O es un código, o el florista cobra por turno.
 ```
 
-- [ ] `c3_ma_librito.mp3`
+- [x] `c3_ma_librito.mp3`
 
 ```text
 [deadpan] «El idioma de las flores». Resulta que un ramo dice cosas. Por fin algo que habla menos que Domino.
 ```
 
-- [ ] `c3_ma_carrito.mp3`
+- [x] `c3_ma_carrito.mp3`
 
 ```text
 [deadpan] El carrito de la florista. «Vuelvo cuando florezca». Con esta lluvia, no debe de faltar mucho.
 ```
 
-- [ ] `c3_ma_flores.mp3`
+- [x] `c3_ma_flores.mp3`
 
 ```text
 [deadpan] Traigo flores.
 ```
 
-- [ ] `c3_ma_no_hablo.mp3`
+- [x] `c3_ma_no_hablo.mp3`
 
 ```text
 [deadpan] No hablo flor. Tendría que haber un diccionario.
@@ -75,133 +75,133 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 2. no regar, no oler, no preguntar
 
-- [ ] `c3_ma_deposito.mp3`
+- [x] `c3_ma_deposito.mp3`
 
 ```text
 [deadpan] Miles de flores y ni una ventana. Alguien ama las plantas, pero no lo saben las plantas.
 ```
 
-- [ ] `c3_ma_manifiesto.mp3`
+- [x] `c3_ma_manifiesto.mp3`
 
 ```text
 [deadpan] «Cuarenta y un kilos. Fría. No poner junto a nada que haya vivido». La última parte excluye a toda la ciudad.
 ```
 
-- [ ] `c3_ma_repisa.mp3`
+- [x] `c3_ma_repisa.mp3`
 
 ```text
 [deadpan] Cuatro cajas iguales, demasiado alto para mí. Algo tendrá que bajarlas.
 ```
 
-- [ ] `c3_ma_cinta.mp3`
+- [x] `c3_ma_cinta.mp3`
 
 ```text
 [deadpan] Arrancó. Baja las cajas y, de paso, se lleva los pétalos calle arriba. Aquí hasta la basura asciende antes que yo.
 ```
 
-- [ ] `c3_ma_cinta_ya.mp3`
+- [x] `c3_ma_cinta_ya.mp3`
 
 ```text
 [deadpan] Ya anda. Mejor no discutir con una máquina que trabaja.
 ```
 
-- [ ] `c3_ma_petalos.mp3`
+- [x] `c3_ma_petalos.mp3`
 
 ```text
 [deadpan] Pétalos descartados. La cinta los saca por la pared, hacia la chatarrería.
 ```
 
-- [ ] `c3_ma_balanza.mp3`
+- [x] `c3_ma_balanza.mp3`
 
 ```text
 [deadpan] Una balanza de almacén. No opina, solo pesa. Ojalá trabajara en la agencia.
 ```
 
-- [ ] `c3_ma_41.mp3`
+- [x] `c3_ma_41.mp3`
 
 ```text
 [deadpan] Cuarenta y un kilos. Coincide con el papel.
 ```
 
-- [ ] `c3_ma_38.mp3`
+- [x] `c3_ma_38.mp3`
 
 ```text
 [deadpan] Treinta y ocho. Le faltan tres kilos, o le sobra honestidad.
 ```
 
-- [ ] `c3_ma_tibia.mp3`
+- [x] `c3_ma_tibia.mp3`
 
 ```text
 [deadpan] Tibia. Como un baño que alguien dejó a medias.
 ```
 
-- [ ] `c3_ma_fria.mp3`
+- [x] `c3_ma_fria.mp3`
 
 ```text
 [deadpan] Fría. Tan fría que casi me hace sentir abrigado.
 ```
 
-- [ ] `c3_ma_d_azul.mp3`
+- [x] `c3_ma_d_azul.mp3`
 
 ```text
 [deadpan] Huele a jabón. Jabón de lavanda, para manos que no dejan huella.
 ```
 
-- [ ] `c3_ma_d_verde.mp3`
+- [x] `c3_ma_d_verde.mp3`
 
 ```text
 [deadpan] Gotea agua. Debe de ser hielo, o una caja muy triste.
 ```
 
-- [ ] `c3_ma_d_gris.mp3`
+- [x] `c3_ma_d_gris.mp3`
 
 ```text
 [deadpan] Una telaraña con su araña, muy tranquila. Llevan años juntas y a ninguna le pasó nada.
 ```
 
-- [ ] `c3_ma_d_roja.mp3`
+- [x] `c3_ma_d_roja.mp3`
 
 ```text
 [deadpan] A la madera le salieron brotes. A una madera cortada. Eso no lo hace la primavera.
 ```
 
-- [ ] `c3_ma_no_azul.mp3`
+- [x] `c3_ma_no_azul.mp3`
 
 ```text
 [deadpan] No. El papel la pide fría, y esta está tibia.
 ```
 
-- [ ] `c3_ma_no_verde.mp3`
+- [x] `c3_ma_no_verde.mp3`
 
 ```text
 [deadpan] No. No pesa lo que dice el papel.
 ```
 
-- [ ] `c3_ma_no_gris.mp3`
+- [x] `c3_ma_no_gris.mp3`
 
 ```text
 [deadpan] Pesa bien y está fría. Pero si hiciera daño a lo que vivió, esa araña no estaría tejiendo.
 ```
 
-- [ ] `c3_ma_revisar.mp3`
+- [x] `c3_ma_revisar.mp3`
 
 ```text
 [deadpan] Antes de llevármela quiero pesarla, tocarla y mirarla bien. En ese orden, por si muerde.
 ```
 
-- [ ] `c3_ma_raton.mp3`
+- [x] `c3_ma_raton.mp3`
 
 ```text
 [deadpan] Un ratón de hueso, cubierto de flores diminutas. Qué bonito.
 ```
 
-- [ ] `c3_ma_no_bonito.mp3`
+- [x] `c3_ma_no_bonito.mp3`
 
 ```text
 [deadpan] ... No. No es bonito.
 ```
 
-- [ ] `c3_ma_roja.mp3`
+- [x] `c3_ma_roja.mp3`
 
 ```text
 [deadpan] Es la roja. Cuarenta y un kilos, fría, y no la quiero cerca de mis manos.
@@ -209,79 +209,79 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 6. luz verde
 
-- [ ] `c3_ma_caja.mp3`
+- [x] `c3_ma_caja.mp3`
 
 ```text
 [deadpan] Cuarenta y un kilos, cuesta abajo y con lluvia. Necesito un taxi.
 ```
 
-- [ ] `c3_ma_espera.mp3`
+- [x] `c3_ma_espera.mp3`
 
 ```text
 [deadpan] Me atendió una música. Mientras alguien no corte esa línea, voy a escuchar el vals entero.
 ```
 
-- [ ] `c3_ma_muerto.mp3`
+- [x] `c3_ma_muerto.mp3`
 
 ```text
 [deadpan] Muerto. El teléfono, digo. Alguien arrancó la línea calle arriba.
 ```
 
-- [ ] `c3_ma_cartel.mp3`
+- [x] `c3_ma_cartel.mp3`
 
 ```text
 [deadpan] «Taxis nocturnos. Solo paramos ante luz VERDE». Todos los faroles de esta calle son amarillos.
 ```
 
-- [ ] `c3_ma_farol_antes.mp3`
+- [x] `c3_ma_farol_antes.mp3`
 
 ```text
 [deadpan] Un farol a mano para llamar taxis. Primero pruebo por teléfono, como la gente con futuro.
 ```
 
-- [ ] `c3_ma_brazos.mp3`
+- [x] `c3_ma_brazos.mp3`
 
 ```text
 [deadpan] Agité los brazos. Aceleró. En su lugar, yo también.
 ```
 
-- [ ] `c3_ma_amarillo.mp3`
+- [x] `c3_ma_amarillo.mp3`
 
 ```text
 [deadpan] Me saludó con la bocina y siguió. Amable, pero no es lo que busco.
 ```
 
-- [ ] `c3_ma_naranja.mp3`
+- [x] `c3_ma_naranja.mp3`
 
 ```text
 [deadpan] Luz naranja. El taxista gritó: «¡Eso es para los tranvías!».
 ```
 
-- [ ] `c3_ma_rollo_azul.mp3`
+- [x] `c3_ma_rollo_azul.mp3`
 
 ```text
 [deadpan] Celofán azul de florista. Envuelve igual una rosa que una mala noticia.
 ```
 
-- [ ] `c3_ma_rollo_rojo.mp3`
+- [x] `c3_ma_rollo_rojo.mp3`
 
 ```text
 [deadpan] Celofán rojo. Para cuando el ramo no alcanza y hay que exagerar.
 ```
 
-- [ ] `c3_ma_verde.mp3`
+- [x] `c3_ma_verde.mp3`
 
 ```text
 [deadpan] Amarillo con azul. Verde. La única lección de pintura que me sirvió.
 ```
 
-- [ ] `c3_ma_un_ascenso.mp3`
+- [x] `c3_ma_un_ascenso.mp3`
 
 ```text
 [deadpan] Un ascenso.
 ```
 
-- [ ] `c3_ma_a_pie.mp3`
+- [x] `c3_ma_a_pie.mp3`
 
 ```text
 [deadpan] Me dejó a mitad de la calle, con la caja y sin paraguas. Ahora sí quiero saber qué llevo.
@@ -289,73 +289,73 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 7. mirar sin abrir
 
-- [ ] `c3_ma_sello.mp3`
+- [x] `c3_ma_sello.mp3`
 
 ```text
 [deadpan] Está sellada. Si rompo el sello no hay ascenso. Pero tiene ranuras, y las ranuras dejan pasar la luz.
 ```
 
-- [ ] `c3_ma_farola_no.mp3`
+- [x] `c3_ma_farola_no.mp3`
 
 ```text
 [deadpan] Un farol de los de siempre. Tiene una llavecita abajo, para el farolero.
 ```
 
-- [ ] `c3_ma_apagar.mp3`
+- [x] `c3_ma_apagar.mp3`
 
 ```text
 [deadpan] Uno menos. Perdón, farolero.
 ```
 
-- [ ] `c3_ma_apagar2.mp3`
+- [x] `c3_ma_apagar2.mp3`
 
 ```text
 [deadpan] Ahora sí, oscuro. En esta ciudad se ve más con menos luz.
 ```
 
-- [ ] `c3_ma_mucha_luz.mp3`
+- [x] `c3_ma_mucha_luz.mp3`
 
 ```text
 [deadpan] Con tanta luz en la esquina no hay sombra que valga. Primero, los dos faroles.
 ```
 
-- [ ] `c3_ma_farol_tomar.mp3`
+- [x] `c3_ma_farol_tomar.mp3`
 
 ```text
 [deadpan] Me llevo el farol. El celofán ya hizo su parte.
 ```
 
-- [ ] `c3_ma_tallos.mp3`
+- [x] `c3_ma_tallos.mp3`
 
 ```text
 [deadpan] En la pared se ven tallos. Muchos. Y un papel enrollado, demasiado chico para leerlo.
 ```
 
-- [ ] `c3_ma_crece.mp3`
+- [x] `c3_ma_crece.mp3`
 
 ```text
 [deadpan] Más cerca, más grande. Como los problemas.
 ```
 
-- [ ] `c3_ma_lista.mp3`
+- [x] `c3_ma_lista.mp3`
 
 ```text
 [deadpan] «Jueces. Aduana. Olmedo». Es una lista de regalos.
 ```
 
-- [ ] `c3_ma_presupuesto.mp3`
+- [x] `c3_ma_presupuesto.mp3`
 
 ```text
 [deadpan] Flores para un juez. Donde nací, eso era un gesto. Aquí parece un presupuesto.
 ```
 
-- [ ] `c3_ma_pared.mp3`
+- [x] `c3_ma_pared.mp3`
 
 ```text
 [deadpan] Una pared blanca. En esta calle, eso es casi una provocación.
 ```
 
-- [ ] `c3_ma_sombra_ya.mp3`
+- [x] `c3_ma_sombra_ya.mp3`
 
 ```text
 [deadpan] Ya leí lo que tenía que leer. Ojalá pudiera desleerlo.
@@ -363,31 +363,31 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 8. el juez del puerto
 
-- [ ] `c3_ma_barrera.mp3`
+- [x] `c3_ma_barrera.mp3`
 
 ```text
 [deadpan] Una barrera. La decide el del estrado.
 ```
 
-- [ ] `c3_ma_y_usted.mp3`
+- [x] `c3_ma_y_usted.mp3`
 
 ```text
 [deadpan] ¿Y usted?
 ```
 
-- [ ] `c3_ma_para_usted.mp3`
+- [x] `c3_ma_para_usted.mp3`
 
 ```text
 [deadpan] Son flores para usted, Olmedo.
 ```
 
-- [ ] `c3_ma_tramite.mp3`
+- [x] `c3_ma_tramite.mp3`
 
 ```text
 [deadpan] Hace dos años habría matado por un trámite así de rápido.
 ```
 
-- [ ] `c3_ma_flores_que.mp3`
+- [x] `c3_ma_flores_que.mp3`
 
 ```text
 [deadpan] Un ramo para un juez que no conozco. Antes me gustaría saber qué tiene que ver con mi caja.
@@ -395,85 +395,85 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 10. nudo de vendedor
 
-- [ ] `c3_ma_reloj.mp3`
+- [x] `c3_ma_reloj.mp3`
 
 ```text
 [deadpan] Menos cinco. Faltan doscientos metros, y todos hacia abajo.
 ```
 
-- [ ] `c3_ma_empujar.mp3`
+- [x] `c3_ma_empujar.mp3`
 
 ```text
 [deadpan] Empujé con toda el alma. No tengo mucho más que eso, y no alcanzó.
 ```
 
-- [ ] `c3_ma_tabla.mp3`
+- [x] `c3_ma_tabla.mp3`
 
 ```text
 [deadpan] Una tabla suelta del carrito. La florista no la va a extrañar hasta la primavera.
 ```
 
-- [ ] `c3_ma_tabla_antes.mp3`
+- [x] `c3_ma_tabla_antes.mp3`
 
 ```text
 [deadpan] Una tabla suelta. Buena madera. Todavía no sé para qué la querría.
 ```
 
-- [ ] `c3_ma_en_tabla.mp3`
+- [x] `c3_ma_en_tabla.mp3`
 
 ```text
 [deadpan] Arriba de la tabla. Se mueve un poco y se traba. Hace falta algo resbaloso.
 ```
 
-- [ ] `c3_ma_jabon_hace_falta.mp3`
+- [x] `c3_ma_jabon_hace_falta.mp3`
 
 ```text
 [deadpan] La caja azul del depósito olía a jabón. Florián no regala nada, pero le gusta la conversación.
 ```
 
-- [ ] `c3_ma_rima.mp3`
+- [x] `c3_ma_rima.mp3`
 
 ```text
 [deadpan] «... y yo cargo una caja más fría que la tierra».
 ```
 
-- [ ] `c3_ma_enjabonar.mp3`
+- [x] `c3_ma_enjabonar.mp3`
 
 ```text
 [deadpan] Una mano de jabón por debajo, y...
 ```
 
-- [ ] `c3_ma_resbala.mp3`
+- [x] `c3_ma_resbala.mp3`
 
 ```text
 [deadpan] ¡Eh! ¡Quieta! ... Ahora resbala demasiado. Tengo que sujetarla con algo que aguante.
 ```
 
-- [ ] `c3_ma_cinta_corta.mp3`
+- [x] `c3_ma_cinta_corta.mp3`
 
 ```text
 [deadpan] La cinta del ramo se cortó. Era fina, como la excusa.
 ```
 
-- [ ] `c3_ma_es_papel.mp3`
+- [x] `c3_ma_es_papel.mp3`
 
 ```text
 [deadpan] Es papel. Muy lindo. Papel.
 ```
 
-- [ ] `c3_ma_corbata.mp3`
+- [x] `c3_ma_corbata.mp3`
 
 ```text
 [deadpan] Es la única corbata que tengo. Es la única idea que tengo. Hacen juego.
 ```
 
-- [ ] `c3_ma_atada.mp3`
+- [x] `c3_ma_atada.mp3`
 
 ```text
 [deadpan] Un nudo de vendedor: se ajusta solo cuando uno quiere irse. Ahora hay que bajar despacio.
 ```
 
-- [ ] `c3_ma_espera_atada.mp3`
+- [x] `c3_ma_espera_atada.mp3`
 
 ```text
 [deadpan] Despacio, dije. No pienso dar un paso hasta que la calle se quede quieta. Vibra. ¿Por qué vibra?
@@ -481,37 +481,37 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### 12. el cruce
 
-- [ ] `c3_ma_nudo.mp3`
+- [x] `c3_ma_nudo.mp3`
 
 ```text
 [deadpan] Un último ajuste al nudo, y... ¿Eso es una canción?
 ```
 
-- [ ] `c3_ma_oiga.mp3`
+- [x] `c3_ma_oiga.mp3`
 
 ```text
 [deadpan] ¡Oiga! ¡Excelente servicio, pero la próxima vez avise antes de frenar!
 ```
 
-- [ ] `c3_ma_solo.mp3`
+- [x] `c3_ma_solo.mp3`
 
 ```text
 [deadpan] Las doce. La caja, entera. Mi corbata, a medias. Y nadie a quien darle propina.
 ```
 
-- [ ] `c3_ma_intereses.mp3`
+- [x] `c3_ma_intereses.mp3`
 
 ```text
 [deadpan] ¿Y los intereses?
 ```
 
-- [ ] `c3_ma_que_crece.mp3`
+- [x] `c3_ma_que_crece.mp3`
 
 ```text
 [deadpan] ¿Qué crece en esa caja?
 ```
 
-- [ ] `c3_ma_recibo.mp3`
+- [x] `c3_ma_recibo.mp3`
 
 ```text
 [deadpan] Un sobre, una oficina y un recibo con el nombre de un juez. El recibo me lo guardo. En el bolsillo de adentro.
@@ -519,37 +519,37 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Comentarios cuando pasa un rato sin avanzar
 
-- [ ] `c3_pi_puerta.mp3`
+- [x] `c3_pi_puerta.mp3`
 
 ```text
 [deadpan] El ramo dice algo, y en el carrito de la florista hay un librito.
 ```
 
-- [ ] `c3_pi_caja.mp3`
+- [x] `c3_pi_caja.mp3`
 
 ```text
 [deadpan] El manifiesto dice cómo es la caja. Las puedo bajar de a una y revisarlas en la balanza.
 ```
 
-- [ ] `c3_pi_taxi.mp3`
+- [x] `c3_pi_taxi.mp3`
 
 ```text
 [deadpan] Verde, pide el cartel. Mi farol es amarillo, y la florista vende papel de colores.
 ```
 
-- [ ] `c3_pi_sombra.mp3`
+- [x] `c3_pi_sombra.mp3`
 
 ```text
 [deadpan] Una caja con ranuras, un farol y una pared blanca. Me sobran dos luces en esta esquina.
 ```
 
-- [ ] `c3_pi_juez.mp3`
+- [x] `c3_pi_juez.mp3`
 
 ```text
 [deadpan] Olmedo estaba en la lista. Y yo tengo un ramo.
 ```
 
-- [ ] `c3_pi_bajar.mp3`
+- [x] `c3_pi_bajar.mp3`
 
 ```text
 [deadpan] Algo que la lleve, algo que resbale y algo que la sujete. Eso último lo tengo puesto.
@@ -557,25 +557,25 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ### Varios
 
-- [ ] `c3_ma_lejos.mp3`
+- [x] `c3_ma_lejos.mp3`
 
 ```text
 [deadpan] Desde acá no llego. Habrá que buscar otro camino.
 ```
 
-- [ ] `c3_ma_no.mp3`
+- [x] `c3_ma_no.mp3`
 
 ```text
 [deadpan] No. Y eso que esta noche digo que sí a cualquier cosa.
 ```
 
-- [ ] `c3_ma_arriba.mp3`
+- [x] `c3_ma_arriba.mp3`
 
 ```text
 [deadpan] Calle arriba está el callejón de los chatarros. Mi encargo va para abajo.
 ```
 
-- [ ] `c3_ma_no_sin_caja.mp3`
+- [x] `c3_ma_no_sin_caja.mp3`
 
 ```text
 [deadpan] El muelle está ahí abajo. Pero sin la caja, solo sería un paseo.
@@ -583,67 +583,67 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ## Glottis (69 líneas)
 
-Voz: la nueva, la misma del capítulo 1 (muestra en `recursos/voces_muestra/glottis.mp3`)
+Voz: `6b8f322b2db84aae9c9be74b089658ce` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)
 
 Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 3. se vende auto, falta auto
 
-- [ ] `c3_gl_llegada.mp3`
+- [x] `c3_gl_llegada.mp3`
 
 ```text
 [excited] ¡La chatarrería! Tengo un carburador, una palanca con curva y todas las ganas. ¡Hoy armo un auto mío!
 ```
 
-- [ ] `c3_gl_con_que.mp3`
+- [x] `c3_gl_con_que.mp3`
 
 ```text
 [excited] ¿Con qué?
 ```
 
-- [ ] `c3_gl_chasis_abajo.mp3`
+- [x] `c3_gl_chasis_abajo.mp3`
 
 ```text
 [excited] Abajo de todo hay un chasis. ¡Lo oigo respirar! Tengo que sacarlo y llevarlo a la plataforma.
 ```
 
-- [ ] `c3_gl_grua.mp3`
+- [x] `c3_gl_grua.mp3`
 
 ```text
 [excited] Una grúa con imán. ¡Es como tener un brazo que nunca dice que está cansado!
 ```
 
-- [ ] `c3_gl_pegadas.mp3`
+- [x] `c3_gl_pegadas.mp3`
 
 ```text
 [excited] No. La bañera arriba de la heladera se queda pegada para siempre. Se quieren demasiado.
 ```
 
-- [ ] `c3_gl_chasis_patio.mp3`
+- [x] `c3_gl_chasis_patio.mp3`
 
 ```text
 [excited] El chasis tiene que ir a la plataforma. En el patio no hay de dónde agarrarlo para trabajar.
 ```
 
-- [ ] `c3_gl_chasis_encima.mp3`
+- [x] `c3_gl_chasis_encima.mp3`
 
 ```text
 [excited] Encima de eso no. Es un auto, no un sombrero.
 ```
 
-- [ ] `c3_gl_nada.mp3`
+- [x] `c3_gl_nada.mp3`
 
 ```text
 [excited] Ahí no hay nada que levantar.
 ```
 
-- [ ] `c3_gl_carroza.mp3`
+- [x] `c3_gl_carroza.mp3`
 
 ```text
 [excited] ¡Una carroza! Llevó a tanta gente triste... Ahora le toca divertirse.
 ```
 
-- [ ] `c3_gl_grua_ya.mp3`
+- [x] `c3_gl_grua_ya.mp3`
 
 ```text
 [excited] La grúa ya hizo lo suyo. Que descanse el imán.
@@ -651,37 +651,37 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 4. cuatro ruedas que no se conocen
 
-- [ ] `c3_gl_ruedas.mp3`
+- [x] `c3_gl_ruedas.mp3`
 
 ```text
 [excited] Una de avión, una de carretilla, una de piano y una de cochecito. ¡No se conocen, pero se van a caer bien!
 ```
 
-- [ ] `c3_gl_ejes.mp3`
+- [x] `c3_gl_ejes.mp3`
 
 ```text
 [excited] Cuatro ejes y cuatro ruedas. A ver quién baila con quién.
 ```
 
-- [ ] `c3_gl_faltan.mp3`
+- [x] `c3_gl_faltan.mp3`
 
 ```text
 [excited] Todavía le faltan ruedas. Con menos de cuatro es un trineo.
 ```
 
-- [ ] `c3_gl_lado.mp3`
+- [x] `c3_gl_lado.mp3`
 
 ```text
 [excited] ¡Se va de costado! Dice que le pesa el hombro derecho. Que las grandes vayan de ese lado.
 ```
 
-- [ ] `c3_gl_trompa.mp3`
+- [x] `c3_gl_trompa.mp3`
 
 ```text
 [excited] Clava la trompa. Dice que adelante quiere ir ligero, para poder doblar.
 ```
 
-- [ ] `c3_gl_derecho.mp3`
+- [x] `c3_gl_derecho.mp3`
 
 ```text
 [excited] ¡Derechito! ¡Camina como un señor! Un señor con cuatro zapatos distintos.
@@ -689,115 +689,115 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 5. chispas verdes
 
-- [ ] `c3_gl_motor.mp3`
+- [x] `c3_gl_motor.mp3`
 
 ```text
 [excited] El motor de la carroza. Durmió años. Necesita un carburador, un cable largo y algo que lo entusiasme.
 ```
 
-- [ ] `c3_gl_carburador.mp3`
+- [x] `c3_gl_carburador.mp3`
 
 ```text
 [excited] ¡El carburador de la limusina! Ya estuvo en algo elegante. Va a enseñarle modales.
 ```
 
-- [ ] `c3_gl_poste.mp3`
+- [x] `c3_gl_poste.mp3`
 
 ```text
 [excited] Un cable largo que no lleva a ningún lado que yo conozca. ¡Me sirve!
 ```
 
-- [ ] `c3_gl_poste_antes.mp3`
+- [x] `c3_gl_poste_antes.mp3`
 
 ```text
 [excited] Un poste con muchos cables. Todos parecen muy ocupados.
 ```
 
-- [ ] `c3_gl_cable.mp3`
+- [x] `c3_gl_cable.mp3`
 
 ```text
 [excited] Chispa por aquí, chispa por allá. ¡Ahora hablan entre ellos!
 ```
 
-- [ ] `c3_gl_falta_cable.mp3`
+- [x] `c3_gl_falta_cable.mp3`
 
 ```text
 [excited] Todavía falta algo antes de darle de beber. Un motor sin cable no se entera.
 ```
 
-- [ ] `c3_gl_tanque.mp3`
+- [x] `c3_gl_tanque.mp3`
 
 ```text
 [excited] El tanque, vacío. Algo tiene que haber en este patio que haga ruido al quemarse.
 ```
 
-- [ ] `c3_gl_barril.mp3`
+- [x] `c3_gl_barril.mp3`
 
 ```text
 [excited] Agua de lluvia. Está fresca. La junto en la lata.
 ```
 
-- [ ] `c3_gl_barril_ya.mp3`
+- [x] `c3_gl_barril_ya.mp3`
 
 ```text
 [excited] Ya tengo una lata llena.
 ```
 
-- [ ] `c3_gl_agua.mp3`
+- [x] `c3_gl_agua.mp3`
 
 ```text
 [excited] Hizo gárgaras. Muy limpio, pero no arrancó.
 ```
 
-- [ ] `c3_gl_cafe.mp3`
+- [x] `c3_gl_cafe.mp3`
 
 ```text
 [excited] Lo tomó, bostezó y se durmió. Ya no lo despierta como antes.
 ```
 
-- [ ] `c3_gl_sin_petalos.mp3`
+- [x] `c3_gl_sin_petalos.mp3`
 
 ```text
 [excited] Esta cinta trae cosas de abajo, pero está quieta. Alguien tendría que encenderla del otro lado.
 ```
 
-- [ ] `c3_gl_petalos.mp3`
+- [x] `c3_gl_petalos.mp3`
 
 ```text
 [excited] ¡Pétalos! Suben solos, calentitos. Huelen a fiesta y a algo más.
 ```
 
-- [ ] `c3_gl_petalos_ya.mp3`
+- [x] `c3_gl_petalos_ya.mp3`
 
 ```text
 [excited] Ya tengo los que me entran en las manos. Y me entran muchos.
 ```
 
-- [ ] `c3_gl_ruge.mp3`
+- [x] `c3_gl_ruge.mp3`
 
 ```text
 [excited] ¡RUGE! ¡Ruge en verde!
 ```
 
-- [ ] `c3_gl_no_flores.mp3`
+- [x] `c3_gl_no_flores.mp3`
 
 ```text
 [excited] Los autos no dan flores. ¡... El mío sí!
 ```
 
-- [ ] `c3_gl_cepillo.mp3`
+- [x] `c3_gl_cepillo.mp3`
 
 ```text
 [excited] Al metal no le hizo nada. Pero ese cepillo de hueso... floreció entero.
 ```
 
-- [ ] `c3_gl_no_gusto.mp3`
+- [x] `c3_gl_no_gusto.mp3`
 
 ```text
 [excited] Limpio el tanque y me quedo solo con lo que ya está quemado. Suena bien, pero eso no me gustó.
 ```
 
-- [ ] `c3_gl_cepillo_ver.mp3`
+- [x] `c3_gl_cepillo_ver.mp3`
 
 ```text
 [excited] Un cepillo que era de hueso y ahora es un jardín. No lo voy a tocar.
@@ -805,67 +805,67 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 9. freno en préstamo
 
-- [ ] `c3_gl_frenar.mp3`
+- [x] `c3_gl_frenar.mp3`
 
 ```text
 [excited] ¡Está casi listo! Falta un detalle: no frena. Y dicen que abajo está el mar.
 ```
 
-- [ ] `c3_gl_taxi.mp3`
+- [x] `c3_gl_taxi.mp3`
 
 ```text
 [excited] Un taxi estacionado. Los taxis llevan de todo en el baúl. ¡Hasta frenos!
 ```
 
-- [ ] `c3_gl_baul.mp3`
+- [x] `c3_gl_baul.mp3`
 
 ```text
 [excited] Está atado con una cuerda, y las bisagras tienen cara de gritar.
 ```
 
-- [ ] `c3_gl_aceite.mp3`
+- [x] `c3_gl_aceite.mp3`
 
 ```text
 [excited] Una gota aquí, otra allá. Ya no gritan. Ahora ronronean.
 ```
 
-- [ ] `c3_gl_aceite_ya.mp3`
+- [x] `c3_gl_aceite_ya.mp3`
 
 ```text
 [excited] Más aceite no. Se van a resbalar de su lugar.
 ```
 
-- [ ] `c3_gl_chirrido.mp3`
+- [x] `c3_gl_chirrido.mp3`
 
 ```text
 [excited] ¡Shhh! Las bisagras chillan más que el trueno.
 ```
 
-- [ ] `c3_gl_trueno.mp3`
+- [x] `c3_gl_trueno.mp3`
 
 ```text
 [excited] Se oyó todo. Tendría que tirar justo cuando el cielo hace más ruido que yo.
 ```
 
-- [ ] `c3_gl_abierto.mp3`
+- [x] `c3_gl_abierto.mp3`
 
 ```text
 [excited] ¡Con el trueno no se oyó nada! Gracias, cielo.
 ```
 
-- [ ] `c3_gl_freno_ver.mp3`
+- [x] `c3_gl_freno_ver.mp3`
 
 ```text
 [excited] Un freno de repuesto, sin estrenar. Pero yo no robo. Yo cambio.
 ```
 
-- [ ] `c3_gl_cambio.mp3`
+- [x] `c3_gl_cambio.mp3`
 
 ```text
 [excited] Un freno por mi tuerca de la suerte. Salió ganando él: ahora tiene suerte. Yo solo tengo freno.
 ```
 
-- [ ] `c3_gl_freno_puesto.mp3`
+- [x] `c3_gl_freno_puesto.mp3`
 
 ```text
 [excited] Pedal, cable, disco. ¡Ahora sabe parar! Falta que quiera.
@@ -873,67 +873,67 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 11. suelten las calzas
 
-- [ ] `c3_gl_calzas.mp3`
+- [x] `c3_gl_calzas.mp3`
 
 ```text
 [excited] Dos calzas de madera sostienen el auto. Si me bajo a sacarlas, se va sin mí. Tienen que irse solas.
 ```
 
-- [ ] `c3_gl_canaleta.mp3`
+- [x] `c3_gl_canaleta.mp3`
 
 ```text
 [excited] La canaleta pasa justo por debajo de las calzas. Con un chorro bien grande, se las lleva el agua.
 ```
 
-- [ ] `c3_gl_canio.mp3`
+- [x] `c3_gl_canio.mp3`
 
 ```text
 [excited] El caño de lluvia. Cae mucha agua, pero de a poquito. Habría que juntarla en algo enorme.
 ```
 
-- [ ] `c3_gl_banera.mp3`
+- [x] `c3_gl_banera.mp3`
 
 ```text
 [excited] ¡La bañera debajo del caño! Se llena sola. Es la primera vez que un baño me da alegría.
 ```
 
-- [ ] `c3_gl_banera_patio.mp3`
+- [x] `c3_gl_banera_patio.mp3`
 
 ```text
 [excited] Una bañera con patas. Es casi un auto. Todo es casi un auto.
 ```
 
-- [ ] `c3_gl_primero_frenar.mp3`
+- [x] `c3_gl_primero_frenar.mp3`
 
 ```text
 [excited] Primero frenar. Después, todo lo demás. Lo aprendí en ese orden, pero al revés.
 ```
 
-- [ ] `c3_gl_volcar.mp3`
+- [x] `c3_gl_volcar.mp3`
 
 ```text
 [excited] ¡Agua va!
 ```
 
-- [ ] `c3_gl_se_va.mp3`
+- [x] `c3_gl_se_va.mp3`
 
 ```text
 [excited] ¡Se fueron las calzas! ¡Quieto, quieto, precioso! Falta la palanca de cambios.
 ```
 
-- [ ] `c3_gl_volante.mp3`
+- [x] `c3_gl_volante.mp3`
 
 ```text
 [excited] El volante es un timón. Me lo dieron por el precio de no preguntar.
 ```
 
-- [ ] `c3_gl_primera.mp3`
+- [x] `c3_gl_primera.mp3`
 
 ```text
 [excited] Bastón en su lugar. Primera marcha. ¡Primera de todas!
 ```
 
-- [ ] `c3_gl_calentando.mp3`
+- [x] `c3_gl_calentando.mp3`
 
 ```text
 [excited] Lo dejo calentando y piso el freno. Un auto nuevo necesita juntar coraje. Yo también.
@@ -941,31 +941,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### 12. el cruce
 
-- [ ] `c3_gl_quien.mp3`
+- [x] `c3_gl_quien.mp3`
 
 ```text
 [excited] ¿Quién habló? ... Un fantasma. Qué educado.
 ```
 
-- [ ] `c3_gl_hundido.mp3`
+- [x] `c3_gl_hundido.mp3`
 
 ```text
 [excited] No, no, no... Bueno. Flotó un poquito.
 ```
 
-- [ ] `c3_gl_diez.mp3`
+- [x] `c3_gl_diez.mp3`
 
 ```text
 [excited] Diez segundos. Fueron los mejores diez segundos de mi vida.
 ```
 
-- [ ] `c3_gl_media.mp3`
+- [x] `c3_gl_media.mp3`
 
 ```text
 [excited] Se salvaron el carburador y media corbata. ¿De quién será? Me queda bien en la muñeca.
 ```
 
-- [ ] `c3_gl_brum.mp3`
+- [x] `c3_gl_brum.mp3`
 
 ```text
 [excited] ¡Brrrum! ¡Brrrum! Segunda... tercera... ¡Cuidado con la curva!
@@ -973,31 +973,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Comentarios cuando pasa un rato sin avanzar
 
-- [ ] `c3_pi_chasis.mp3`
+- [x] `c3_pi_chasis.mp3`
 
 ```text
 [excited] El imán agarra lo de arriba. Si le hago lugar al chasis, sale solito.
 ```
 
-- [ ] `c3_pi_ruedas.mp3`
+- [x] `c3_pi_ruedas.mp3`
 
 ```text
 [excited] Las grandes, del lado hacia donde se inclina la calle. Las livianas, adelante.
 ```
 
-- [ ] `c3_pi_motor.mp3`
+- [x] `c3_pi_motor.mp3`
 
 ```text
 [excited] Carburador, cable y algo que queme lindo. Miro bien por el patio.
 ```
 
-- [ ] `c3_pi_freno.mp3`
+- [x] `c3_pi_freno.mp3`
 
 ```text
 [excited] El taxi del callejón tiene baúl. Y el cielo, de a ratos, hace mucho ruido.
 ```
 
-- [ ] `c3_pi_calzas.mp3`
+- [x] `c3_pi_calzas.mp3`
 
 ```text
 [excited] Mucha agua junta por la canaleta. ¡La bañera! ¡El caño! ¡La grúa!
@@ -1005,13 +1005,13 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ### Varios
 
-- [ ] `c3_gl_lejos.mp3`
+- [x] `c3_gl_lejos.mp3`
 
 ```text
 [excited] No llego. Algo me tapa el paso.
 ```
 
-- [ ] `c3_gl_no.mp3`
+- [x] `c3_gl_no.mp3`
 
 ```text
 [excited] Lo pensé con las dos manos, y no.

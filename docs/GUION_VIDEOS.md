@@ -1554,7 +1554,7 @@ He presses the drawing to the wall with his palm, steps back, turns to the camer
 
 **Voces**
 
-- `v34_gl_tarjeta.mp3` · **Glottis**, en el segundo 0,7: «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.»  
+- `v34_gl_tarjeta.mp3` · **Glottis**, en el segundo 0,2: «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.»  
   Boca: de frente desde el segundo 2: sincronizar.
 
   ```text

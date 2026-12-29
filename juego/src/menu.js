@@ -1,6 +1,6 @@
 import { crearMusica } from './musica.js';
 import { idioma, elegirIdioma, tr } from './idioma.js';
-import { completo, activarCompleto, continuar } from './completo.js';
+import { LISTOS, abierto, completo, activarCompleto, continuar } from './completo.js';
 
 // ---- idioma: el HTML está escrito en español; en inglés se cambia cada texto por su traducción ----
 // Las voces del juego siguen en español: en inglés se juega con subtítulos.
@@ -37,9 +37,9 @@ document.querySelector('#idioma b').textContent = tr('Idioma: Español', 'Langua
 // Los capítulos sin `url` todavía no se pueden jugar.
 const CAPITULOS = [
   { nombre: tr('El sótano y la ventanilla', 'The Basement and the Window'), url: 'capitulo1.html' },
-  { nombre: tr('El nacimiento del negocio', 'The Birth of the Business'), url: completo() && 'capitulo2.html' },
-  { nombre: tr('El primer encargo de LeMans', 'LeMans’s First Job'), url: completo() && 'capitulo3.html' },
-  { nombre: tr('El día antes', 'The Day Before'), url: completo() && 'capitulo4.html' },
+  { nombre: tr('El nacimiento del negocio', 'The Birth of the Business'), url: abierto(2) && 'capitulo2.html' },
+  { nombre: tr('El primer encargo de LeMans', 'LeMans’s First Job'), url: abierto(3) && 'capitulo3.html' },
+  { nombre: tr('El día antes', 'The Day Before'), url: abierto(4) && 'capitulo4.html' },
 ];
 const ANTES = { 'capitulo2.html': 'video.html?v=cap1_cap2', 'capitulo3.html': 'video.html?v=cap2_cap3', 'capitulo4.html': 'video.html?v=cap3_cap4' }; // desde el menú, cada capítulo empieza con su video (se puede saltar)
 
@@ -51,7 +51,7 @@ function boton(destino, titulo, { nota, ir, ver, foto, clase = '' }) {
   if (foto) { const i = new Image(), d = document.createElement('span'); i.src = foto; i.alt = ''; i.width = 640; i.height = 360; d.append(...b.childNodes); b.append(i, d); } // captura del capítulo, a la izquierda del nombre
   if (ir) b.dataset.ir = ir; if (ver) b.dataset.ver = ver; b.disabled = !ir && !ver; document.getElementById(destino).append(b);
 }
-CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? (i ? tr('Modo debug', 'Debug mode') : tr('Primer tramo jugable', 'First playable part')) : tr('Próximamente', 'Coming soon'), ir: c.url, foto: `menu/capitulo${i + 1}.webp` }));
+CAPITULOS.forEach((c, i) => boton('capitulos', `${i + 1}. ${c.nombre}`, { nota: c.url ? (i < LISTOS ? tr('Capítulo completo', 'Full chapter') : tr('Modo debug', 'Debug mode')) : tr('Próximamente', 'Coming soon'), ir: c.url, foto: `menu/capitulo${i + 1}.webp` }));
 for (const s of secciones.slice(1)) boton(s.id, tr('Volver', 'Back'), { ver: 'inicio', clase: 'volver' });
 
 // ---- sonidos del menú ----
@@ -76,7 +76,7 @@ function depurar() {
   if (completo()) { if (confirm(tr('El juego completo está habilitado. ¿Desactivarlo?', 'The full game is enabled. Disable it?'))) { activarCompleto(false); location.reload(); } return; }
   const c = prompt(tr('Contraseña:', 'Password:')); if (c === null) return;
   if (c.trim() !== 'grimfa') return alert(tr('Contraseña incorrecta.', 'Wrong password.'));
-  activarCompleto(true); alert(tr('Juego completo habilitado: del capítulo 1 se pasa al 2, y así hasta el final.', 'Full game enabled: chapter 1 leads to chapter 2, and so on to the end.')); location.reload();
+  activarCompleto(true); alert(tr('Juego completo habilitado: del capítulo 2 se pasa al 3, y así hasta el final.', 'Full game enabled: chapter 2 leads to chapter 3, and so on to the end.')); location.reload();
 }
 
 /** Elegir un capítulo lo empieza desde el principio. Si tenía una partida guardada, primero avisa que se borra. */

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { cursor } from './iconos.js';
 import { cargarPapeles, imagen } from './papeles.js';
 import { crearMusica } from '../musica.js';
-import { completo, marcarProgreso } from '../completo.js';
+import { marcarProgreso } from '../completo.js';
 import { tr } from '../idioma.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn, choca } from './edificio.js';
 import { GOTERA } from './texturas.js';
@@ -150,7 +150,7 @@ const caer = (desde, hasta, seg, liso) => new Promise(listo => { edificio.papel.
 const PUNTOS = [
   { id: 'reglamento', sala: 'pasillo', cursor: 'mirar', frente: true, x: -.75, z: -.7, zona: [.95, 1.25, .1, -.75, 6.6, -1.55], usar: () => { estado.reglamentoLeido = true; return mirar('ev_reglamento'); } },
   { id: 'afiche', sala: 'pasillo', cursor: 'mirar', frente: true, x: .62, z: -.7, zona: [.65, .92, .1, .62, 6.68, -1.55], usar: () => mirar('ev_afiche') },
-  { id: 'puerta', sala: 'pasillo', cursor: 'usar', frente: true, x: -5.75, z: -.8, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar(estado.pideSeco ? 'ev_puerta' : 'ev_puerta_antes') },
+  { id: 'puerta', sala: 'pasillo', cursor: 'usar', frente: true, x: -5.75, z: -.8, zona: [1.2, 2.4, .15, -5.75, 6.2, -1.52], usar: () => mirar(estado.tieneDuplicado ? 'ev_puerta_sello' : estado.pideSeco ? 'ev_puerta' : 'ev_puerta_antes') },
   { id: 'ventanillero', sala: 'pasillo', cursor: 'hablar', frente: true, x: 4.75, z: -.1, zona: [1.6, 1.25, .5, 4.75, 6.7, -.8], usar() { sonidos.tocar('timbre'); return hablarVentanillero(); }, con: {
     formulario: () => entregar('formulario', ...rechazo()), duplicado: () => entregar('duplicado', 've_duplicado', 'ev_duplicado_ya', 've_siguiente'), duplicado_firmado: () => entregar('duplicado_firmado', 've_firmado') } },
   { id: 'rejilla', sala: 'pasillo', cursor: 'usar', ...DUCTO, hasta: .74, zona: [1, .12, 1, DUCTO.x, 5.05, DUCTO.z], con: { formulario: () => estado.pideSeco ? perderFormulario() : mirar('ev_formulario_antes') },
@@ -323,9 +323,8 @@ function cruce() {
 function finDeCapitulo() {
   pausa = true; teclas.clear(); $('ptitulo').textContent = texto('fin_titulo');
   $('ptexto').replaceChildren(...texto('fin_texto').map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
-  $('seguir').textContent = texto('seguir'); $('salir').textContent = texto('menu');
-  $('seguir').onclick = () => { $('panel').hidden = true; pausa = false; reloj.update(); };
-  if (completo()) { $('seguir').textContent = tr('Seguir al capítulo 2', 'On to chapter 2'); $('seguir').onclick = () => { location.href = 'video.html?v=cap1_cap2'; }; marcarProgreso(2); } // modo debug: el juego sigue
+  $('seguir').textContent = tr('Seguir al capítulo 2', 'On to chapter 2'); $('salir').textContent = texto('menu');
+  $('seguir').onclick = () => { location.href = 'video.html?v=cap1_cap2'; }; marcarProgreso(2);
   $('panel').hidden = false; $('seguir').focus();
 }
 let tostadas = 0;

@@ -328,9 +328,11 @@ El cruce se dispara con `faroPuesto && copiaEscondida`. La partida se guarda sol
 
 **Detalles de puesta en escena:** Don Tacio, sentado, apoya las manos en las rodillas y respira (`sentadoTacio` en `main.js`); cuando habla, la mano derecha queda libre. Mientras el triciclo sube la limusina, las luces del garaje parpadean (`esc.titilar`), como aviso del apagón que viene arriba.
 
-**Guardado:** cada capítulo del 2 al 4 guarda su partida. Al terminar uno se anota cuál sigue (`progreso`), y el menú muestra «Continuar» si hay algo guardado, solo con el juego completo habilitado. Elegir un capítulo en «Elegir capítulo» lo empieza de cero: si tenía partida guardada, primero pide confirmación para borrarla. El capítulo 1 todavía no guarda a mitad de camino.
+**Guardado:** cada capítulo del 2 al 4 guarda su partida. Al terminar uno se anota cuál sigue (`progreso`), y el menú muestra «Continuar» si hay algo guardado, siempre que ese capítulo esté abierto. El 2 lo está para todos; el 3 y el 4 todavía piden el modo debug, y sin él el 2 termina en su panel, con «Volver al menú». Elegir un capítulo en «Elegir capítulo» lo empieza de cero: si tenía partida guardada, primero pide confirmación para borrarla. El capítulo 1 todavía no guarda a mitad de camino.
 
 **Música:** `public/audio/capitulo2.mp3` es una copia de `arte/musica/softsuicide-dark-bar-7386.mp3`. En la cafetería suena otra, `public/audio/bar.mp3`: «City Lights Saxophone Groove», de StockTune (el original está en `arte/musica/original/`). En las oficinas y el despacho de Domino, donde empieza el capítulo, suena `public/audio/noir.mp3`: «Tears In Minor Keys», de StockTune, un piano noir. La de «Dark Bar» queda para el garaje de Glottis. Al pasar de un lugar a otro, una música se funde con la siguiente.
+
+**Idiomas:** se juega en español o en inglés, con las voces de cada uno. En `textos.js` cada línea lleva el español y el inglés; los carteles (`escenario.js`) y los papeles (`papeles.js`) usan `tr(es, en)`.
 
 ## Cambios de escenario
 

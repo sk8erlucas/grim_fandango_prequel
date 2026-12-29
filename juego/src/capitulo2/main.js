@@ -1,4 +1,4 @@
-import { marcarProgreso } from '../completo.js';
+import { abierto, marcarProgreso } from '../completo.js';
 import * as THREE from 'three';
 import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
@@ -10,6 +10,8 @@ import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, pausarEn, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
+import { tr } from '../idioma.js';
+document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, 'The Prequel · Chapter 2');
 // Capítulo 2. Mismas reglas que el capítulo 1, y tres cosas nuevas: los secundarios se mueven (NPC), hay primeros planos donde se trabaja con las manos (`detalle`)
 // y, desde que ruge el motor, se cambia de personaje con Tab. La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
@@ -339,7 +341,10 @@ function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo'
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = 'index.html'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap2_cap3.mp4). */
-function terminar() { marcarProgreso(3); panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]); }
+function terminar() {
+  marcarProgreso(3); if (!abierto(3)) return panel(texto('fin_titulo'), [texto('fin_texto'), texto('fin_pronto')], [texto('menu'), alMenu], [texto('empezar'), () => location.reload()]);   // el capítulo 3 todavía no está listo
+  panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap2_cap3'; }], [texto('menu'), alMenu]);
+}
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica, saxo, piano;
@@ -377,5 +382,5 @@ const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(asy
 musica = crearMusica('audio/capitulo2.mp3', () => {}, .5); saxo = crearMusica('audio/bar.mp3', () => {}, .45); piano = crearMusica('audio/noir.mp3', () => {}, .5);
 /** Cada lugar con su música: piano noir en las oficinas y el despacho, saxo en la cafetería y la de siempre en el garaje. Se funden al cambiar. */
 const PISTAS = [musica, saxo, piano], PISTA = { oficinas: piano, despacho: piano, cafe: saxo, garaje: musica }; for (const m of PISTAS) m.atenuar(0);
-{ const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + ': empezar', comenzar], [texto('menu'), alMenu]); }
+{ const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + tr(': empezar', ': start'), comenzar], [texto('menu'), alMenu]); }
 if (import.meta.env.DEV) window.__cap2 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, choca, plano, colocar, cargar, NUEVO, usar, preguntar, disponible, saltar, cerrarDetalle, cambiar, poner, error: null, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta, get activo() { return activo; }, set activo(v) { activo = v; cam = null; }, get escena() { return escena; }, get detalle() { return detalle?.nombre ?? null; }, get toma() { return toma?.nombre ?? null; }, get viajando() { return viajando; }, get pausa() { return pausa; } };

@@ -8,7 +8,7 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
 Las tandas 1 a 4 son del capítulo 1. Los [personajes](#capítulos-2-3-y-4-personajes) y los [objetos](#capítulos-2-3-y-4-objetos) de los otros capítulos están más abajo.
 
-**Próximos, en este orden:** `domino`, `eva`, `escritorio`, `maquina_escribir` y `balde`. `escritorio` y `balde` ya están en el capítulo 1 como geometría provisoria y se ven en los pasos 6 y 7.
+**Próximos, en este orden:** `eva` (cap. 4), `tuerca` y `olmedo` (cap. 3) y `valvula` (cap. 1), que todavía es geometría provisoria y se ve de cerca en los pasos 4 y 5. `escritorio`, `maquina_escribir` y `balde` ya no hacen falta: en el capítulo 1 se usan modelos descargados (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
 
 ## Cómo entregarlos
 

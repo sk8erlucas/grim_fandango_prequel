@@ -200,15 +200,17 @@ La lamparita de "algo pasó del otro lado" queda para cuando exista el cambio li
 
 El cruce final se dispara con `firmado && selloColgado`.
 
-## Modo debug: el juego completo
+## Capítulos abiertos y modo debug
 
-En los créditos del menú hay un botón **Modo debug** que pide una contraseña (`grimfa`, a la vista en el repo). Con ella, el menú habilita los capítulos 2 a 4, y al terminar el capítulo 1 el panel ofrece «Seguir al capítulo 2», que lleva al video `cap1_cap2`. Desde ahí cada capítulo sigue con el siguiente hasta el final. Sin la contraseña, el capítulo 1 termina en su panel, como siempre. Queda guardado en `localStorage` (`juego_completo`), y el mismo botón lo desactiva. El código está en `src/completo.js`.
+Los capítulos 1 y 2 están abiertos para todos (`LISTOS` en `src/completo.js`; cuando el 3 esté listo, se sube ese número). Al terminar el 1, el panel ofrece «Seguir al capítulo 2», que lleva al video `cap1_cap2`. El 2 termina en su panel.
+
+En los créditos del menú hay un botón **Modo debug** que pide una contraseña (`grimfa`, a la vista en el repo). Con ella también se abren los capítulos 3 y 4, y cada uno sigue con el siguiente hasta el final. Queda guardado en `localStorage` (`juego_completo`), y el mismo botón lo desactiva. El código está en `src/completo.js`.
 
 ## Idiomas
 
-**Ahora:** se juega en español o en inglés; se elige en el menú, en "Idioma", y queda guardado en el navegador. La primera vez se usa el idioma del navegador. En inglés cambian la interfaz, los subtítulos, los carteles del escenario y los papeles dibujados; las voces siguen en español (ver [VOCES.md](VOCES.md)).
+**Ahora:** se juega en español o en inglés; se elige en el menú, en "Idioma", y queda guardado en el navegador. La primera vez se usa el idioma del navegador. En inglés cambian la interfaz, los subtítulos, los carteles del escenario, los papeles dibujados y las voces, en los cuatro capítulos. Una línea que no tiene voz en inglés suena en español. Los videos tienen subtítulos en inglés, pero sus voces siguen en español.
 
-**Meta:** voces en inglés, elegibles aparte de los subtítulos (por ejemplo, voz en inglés con subtítulos en español).
+**Meta:** poder elegir la voz aparte de los subtítulos (por ejemplo, voz en inglés con subtítulos en español).
 
 - Los textos están en `juego/src/capitulo1/textos.js`. Cada línea tiene un id; para traducirla se agrega `en` al lado de `es`.
 - Las voces van en `juego/public/voces/<es|en>/<id>.mp3` y se anotan en `voces.json`; lo hace `juego/arte/voces/voces.py`. Sin voz, el subtítulo dura según su largo.
@@ -227,4 +229,5 @@ En los créditos del menú hay un botón **Modo debug** que pide una contraseña
 
 - El escritorio de la secretaria, su máquina de escribir y el balde ahora son modelos descargados. Se sumaron de adorno un banco de espera junto a la ventanilla, el carro del correo junto al archivador y una caja de herramientas en el taller. No son parte de ningún puzle.
 - Al hacer clic en algo lejano, los personajes rodean los muebles. Antes se trababan, por ejemplo, entre el archivador y la puerta de recepción.
+- Al mirar la puerta de recepción, Manny dice lo que le falta en ese momento: primero ir a la ventanilla, después el papel seco y, cuando ya tiene el duplicado rosa, la firma y el sello.
 - La escalera de emergencia tiene huellas de madera con canto de bronce, baranda con barrotes, caños, un matafuegos y carteles. Las puertas de chapa (la de Mantenimiento y las dos caras de la verde) llevan marco remachado, nervios, zócalo y bisagras (`herrajes` en `edificio.js`).

@@ -6,9 +6,9 @@ import { idioma } from '../idioma.js';
 // Para sumar voces: ver docs/VOCES.md. arte/voces/voces.py las prepara y anota cuáles hay en voces.json.
 const VOCES = { es: new Set(), en: new Set() }, URL_VOZ = {};
 // Solo se usa una voz si se grabó con el texto actual.
-fetch('voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); URL_VOZ.es = precargarVoces(Object.keys(LINEAS).filter(id => VOCES.es.has(id)), 'voces/es'); }).catch(e => console.warn('Sin voces:', e));
-// Los textos siguen el idioma del menú; las voces, por ahora, siempre en español (no hay grabaciones en inglés).
-export const opciones = { subtitulos: true, idiomaTexto: idioma, idiomaVoz: 'es' };
+fetch('voces/voces.json').then(r => r.json()).then(v => { for (const i in v) VOCES[i] = new Set(Object.keys(v[i]).filter(id => LINEAS[id]?.[i] === v[i][id])); const i = opciones.idiomaVoz, ids = Object.keys(LINEAS); URL_VOZ.es = precargarVoces(ids.filter(id => VOCES.es.has(id) && (i === 'es' || !VOCES[i].has(id))), 'es'); if (i !== 'es') URL_VOZ[i] = precargarVoces(ids.filter(id => VOCES[i].has(id)), i); }).catch(e => console.warn('Sin voces:', e));
+// Los textos y las voces siguen el idioma del menú.
+export const opciones = { subtitulos: true, idiomaTexto: idioma, idiomaVoz: idioma };
 export const texto = id => UI[id][opciones.idiomaTexto] ?? UI[id].es;
 
 const caja = document.getElementById('sub'), RETRATOS = new Set(['evaristo', 'tizon', 'ventanillero', 'secretaria']); // public/retratos/<quien>.webp
@@ -40,10 +40,12 @@ function esperar(id, t) {
     const fin = () => { clearTimeout(reloj); audio?.pause(); conVoz = false; cortar = null; listo(); };
     const porTiempo = () => { clearTimeout(reloj); conVoz = false; reloj = setTimeout(fin, lectura(t)); };
     cortar = fin;
-    if (!VOCES[opciones.idiomaVoz].has(id)) return porTiempo();
-    audio = new Audio(URL_VOZ[opciones.idiomaVoz]?.(id) ?? `voces/${opciones.idiomaVoz}/${id}.mp3`);
+    const voz = VOCES[opciones.idiomaVoz].has(id) ? opciones.idiomaVoz : 'es'; if (!VOCES[voz].has(id)) return porTiempo();   // sin voz en ese idioma, la de español
+    const url = URL_VOZ[voz](id); audio = new Audio(); if (typeof url === 'string') audio.src = url;
     conVoz = analizar(audio) && ctx.state === 'running';
-    audio.onended = fin; audio.onerror = porTiempo; audio.play().catch(porTiempo);
+    audio.onended = fin; audio.onerror = porTiempo;
+    if (audio.src) audio.play().catch(porTiempo);
+    else { let tarde = false; const espera = setTimeout(() => { tarde = true; if (cortar === fin) porTiempo(); }, 5000); url.then(u => { clearTimeout(espera); if (cortar !== fin || tarde) return; audio.src = u; audio.play().catch(porTiempo); }, () => { clearTimeout(espera); if (cortar === fin && !tarde) porTiempo(); }); } // todavía bajando: se la espera un poco
   });
 }
 /** Dice una o más líneas seguidas. Si empieza otra conversación, esta se abandona. */

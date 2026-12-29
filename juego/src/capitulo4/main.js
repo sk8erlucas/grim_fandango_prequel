@@ -11,6 +11,8 @@ import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js'
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
 import { objeto } from './modelos.js';
+import { tr } from '../idioma.js';
+document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, 'The Prequel · Chapter 4');
 // Capítulo 4. Mismas reglas que el 2 y el 3. Lo nuevo: los objetos viajan por el tubo en las dos direcciones, los ruidos hay que apagarlos, y al final
 // Manny y Glottis están en el mismo lugar: de Manny solo se ve la sombra (`fantasma`). Se cambia de personaje con Tab desde el paso 4.
 // La partida se guarda sola después de cada acción.
@@ -422,7 +424,7 @@ const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(asy
   await telon(true, .5); poner(g, 'garaje', 3.0, -.2, -1.2); activo = 'evaristo'; poner(m, 'oficina', .15, .5, -2.3); plano('alma'); await telon(false, .5); await charlar('c4_al_hola', 'c4_ma_caminar', 'c4_al_charla'); plano(null);
 }); };
 musica = crearMusica('audio/capitulo4.mp3', () => {}, .5);
-{ const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + ': empezar', comenzar], [texto('menu'), alMenu]); }
+{ const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + tr(': empezar', ': start'), comenzar], [texto('menu'), alMenu]); }
 if (import.meta.env.DEV) window.__cap4 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, choca, plano, colocar, cargar, NUEVO, BOLSILLOS, usar, llegada, convergencia, final, invisible, preguntar, disponible, saltar, cerrarDetalle, abrirDetalle, cambiar, poner, decir, leer, objetivo, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta,
   /** Para probar: un píxel desde el que se puede tocar el punto `id`, o null si no se ve. */
   tocable(id) { camera.updateMatrixWorld(); const r = []; for (let y = .98; y > 0; y -= .02) for (let x = .01; x < 1; x += .0125) { rayo.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camera); if (rayo.intersectObjects(zonas.filter(o => disponible(o.userData.punto)))[0]?.object.userData.punto.id === id) r.push([x * innerWidth, y * innerHeight]); } return r[r.length >> 1] ?? null; }, get activo() { return activo; }, set activo(v) { activo = v; cam = null; }, get escena() { return escena; }, get detalle() { return detalle?.nombre ?? null; }, get toma() { return toma?.nombre ?? null; }, get fantasma() { return fantasma; }, get viajando() { return viajando; }, get pausa() { return pausa; } };

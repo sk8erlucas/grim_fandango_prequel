@@ -1,4 +1,4 @@
-// Idioma de los textos: interfaz, subtítulos, carteles y papeles. Las voces siguen en español: todavía no hay grabaciones en inglés.
+// Idioma del juego: interfaz, subtítulos, carteles, papeles y voces. Están los cuatro capítulos; una línea que no tiene voz en inglés suena en español.
 // Se elige en el menú y queda guardado en el navegador. La primera vez se usa el del navegador: español si empieza con «es» y, si no, inglés.
 export const IDIOMAS = ['es', 'en'];
 const guardado = (() => { try { return localStorage.getItem('idioma'); } catch { return null; } })();

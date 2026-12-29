@@ -144,7 +144,7 @@ def mezclar(nombre, v):
     for p, a, fn, vol, pan in EFECTOS[nombre]:
         x = fn(); m = np.abs(x).max() or 1; quepa = int((planos[p - 1] - a) * SR); largo = len(x) > quepa and quepa > SR; x = orilla(x[:quepa], .001, .25) if largo else x; poner(efectos, x / m, ini[p - 1] + a, vol, pan)
     faltan = []
-    for p, a, d, quien, idv, texto in v['lineas']:
+    for p, a, d, quien, idv, texto, *_ in v['lineas']:
         r = AQUI / 'voces' / f'{idv}.mp3'
         if r.exists():
             x = leer(r); x *= .85 / np.abs(x).max(); s = ini[p - 1] + a; poner(voces, x, s, 1); i, j = int(max(0, s - .15) * SR), int((s + len(x) / SR + .2) * SR); musica[:, i:j] *= .45

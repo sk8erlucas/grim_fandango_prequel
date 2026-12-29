@@ -1,18 +1,44 @@
-# Voces del Capítulo 1 para ElevenLabs
+# Voces del Capítulo 1
 
-Cada bloque es una línea: se copia entero, se genera y se descarga con el nombre que figura arriba.
+Cada bloque es una línea: se genera entero y se guarda con el nombre que figura arriba.
 
-1. Modelo: **Eleven v3**, idioma español. Lo que está entre corchetes es la actuación; v3 no lo lee en voz alta. Con otro modelo hay que borrarlo.
+**Manny (`ev_`) y Glottis (`ti_`) se generan con Fish Audio. Los demás personajes siguen en ElevenLabs.**
+
+### Manny y Glottis, con Fish Audio
+
+Desde `juego/arte/voces/`, con la clave de la API en la variable de entorno `FISH_API_KEY` (no se guarda en ningún archivo):
+
+    python fish.py 1                    # todas las de Manny y Glottis que figuran con [ ]
+    python fish.py 1 ev_puerta_sello    # solo esa, aunque ya esté marcada
+
+- Usa el modelo `s3-pro-free` y deja los MP3 en `voices`. Si el archivo ya está ahí, no lo vuelve a pedir: para otra toma, borrarlo antes.
+- También se puede copiar el bloque en la página de la voz, eligiendo un modelo S3 Pro.
+- Lo que está entre corchetes es la actuación: S3 Pro la interpreta y no la lee. Es libre, en inglés; si es para toda la frase, va al principio. Conviene no pasar de tres por frase. Las pausas son `[break]` y `[long-break]`.
+
+### En inglés, todos con Fish Audio
+
+    python fish.py 1 en    # las que faltan del capítulo 1, de todos los personajes
+    python fish.py 2 en    # las del capítulo 2; lo mismo con 3 y 4
+
+El texto sale de `textos.js` y la actuación, de esta lista. Quedan en `voices_en`, `voices2_en` y así; las pasan al juego los mismos `voces.py` y `vocesN.py`. Manny y Glottis usan su misma voz que en español. Las de los demás están en `INGLES`, en `fish.py`, y tienen licencia en la biblioteca de Fish Audio. No se usan copias de famosos ni de personajes de otras obras.
+
+### Los demás, con ElevenLabs
+
+- Modelo **Eleven v3**, idioma español. Lo que está entre corchetes es la actuación y no se lee. La pausa es `[pause]`.
+
+### Para todas
+
+1. Escuchar cada audio antes de usarlo, por si leyó en voz alta algo de lo que va entre corchetes.
 2. Todo en **español neutro**, sin voseo. Generar **una línea por audio**, en MP3. Si no convence, volver a generar: cada intento sale distinto.
-3. Dejar los MP3 en una carpeta `voices` en la raíz del proyecto, con el nombre exacto, por ejemplo `ev_inicio.mp3`. Si una voz ya estaba, la nueva la reemplaza.
+3. Dejar los MP3 en una carpeta `voices` en la raíz del proyecto, con el nombre exacto, por ejemplo `ev_inicio.mp3`. Después, desde `juego/arte/voces/`, correr `python voces.py`, que los pasa al juego. Si una voz ya estaba, la nueva la reemplaza.
 
 `[x]` ya está en el juego · `[ ]` falta generarla
 
 Los números van escritos en letras para que los pronuncie bien. En pantalla, el subtítulo no cambia.
 
-## Manny (24 líneas)
+## Manny (25 líneas)
 
-Voz: la nueva: anotar acá su id
+Voz, en Fish Audio: [`4d6c580e2b8a4a0b84e5bb5b5ef35e33`](https://fish.audio/m/4d6c580e2b8a4a0b84e5bb5b5ef35e33)
 
 Seco, cansado y educado. Hace los chistes sin reírse.
 
@@ -74,6 +100,12 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [tired] Recepción. No vuelvo ahí hasta tener el papel seco.
 ```
 
+- [x] `ev_puerta_sello.mp3`
+
+```text
+[tired] Recepción. No vuelvo ahí hasta que el papel tenga firma y sello.
+```
+
 - [x] `ev_archivador_antes.mp3`
 
 ```text
@@ -115,7 +147,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 - [x] `ev_perdido.mp3`
 
 ```text
-[awkward] El formulario ya no está mojado. [pause] Ya no está, directamente.
+[awkward] El formulario ya no está mojado. [break] Ya no está, directamente.
 ```
 
 - [x] `ev_duplicado_ya.mp3`
@@ -172,7 +204,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ## Glottis (14 líneas)
 
-Voz: la nueva: anotar acá su id (muestra en `recursos/voces_muestra/glottis.mp3`)
+Voz: `6b8f322b2db84aae9c9be74b089658ce` en Fish Audio
 
 Grandote, tierno y entusiasta. Le habla a la caldera como a una novia.
 
@@ -802,37 +834,37 @@ Las dice el personaje activo a los tres minutos sin avanzar, o cuando algo lo fr
 [thoughtful] Lo perdido se archiva por excusa. ¿Y cuál es la mía?
 ```
 
-- [ ] `ev_pista_sello.mp3`
+- [x] `ev_pista_sello.mp3`
 
 ```text
 [to himself] Ya tengo el duplicado. A ver si en la ventanilla me lo sellan.
 ```
 
-- [ ] `ev_pista_reglamento.mp3`
+- [x] `ev_pista_reglamento.mp3`
 
 ```text
 [dry] Ese hombre solo respeta las reglas. Alguna tiene que estar colgada en una pared.
 ```
 
-- [ ] `ev_pista_articulo.mp3`
+- [x] `ev_pista_articulo.mp3`
 
 ```text
 [thoughtful] Un sello sin usar en cuarenta años... El reglamento algo dice de eso.
 ```
 
-- [ ] `ev_pista_secretaria.mp3`
+- [x] `ev_pista_secretaria.mp3`
 
 ```text
 [curious] Ahora que se fue el humo, hay alguien en el escritorio del fondo.
 ```
 
-- [ ] `ev_pista_firma.mp3`
+- [x] `ev_pista_firma.mp3`
 
 ```text
 [dry] Ella firma lo rosa sin leer. Y yo tengo algo rosa.
 ```
 
-- [ ] `ev_pista_escalera.mp3`
+- [x] `ev_pista_escalera.mp3`
 
 ```text
 [to himself] Mantenimiento, por la escalera de emergencia. Eso dijo la secretaria.
