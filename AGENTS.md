@@ -57,6 +57,7 @@ En el código y en los archivos, Manny es `evaristo` y Glottis es `tizon`.
 - **Íconos del inventario:** `public/inventario/<id>.webp`, de 600 × 800 y con fondo transparente. Los originales van en `juego/arte/imagenes/`.
 - **Retratos de los subtítulos:** `public/retratos/<quien>.webp`, y el personaje se agrega a `RETRATOS` en `dialogos.js`.
 - **Videos:** el guion de producción está en `docs/GUION_VIDEOS.md`. Los clips, voces y música del usuario van en `juego/arte/videos/{clips,voces,musica}/` y se arman con `python sonido.py <video>` desde `juego/arte/videos/`.
+- **Tráiler:** se filma el juego y se monta desde `juego/arte/trailer/` (ver `docs/TRAILER.md`).
 - **Sonidos:** ver `docs/SONIDOS.md` y `juego/src/capitulo1/sonidos.js`. Los que todavía no están grabados se sintetizan con `sonar()` en `main.js`.
 
 Blender 5.3 y ffmpeg se usan desde la línea de comandos. No se borra nada de la raíz que haya dejado el usuario sin preguntar antes. Lo ya procesado se puede mover a `juego/arte/`.

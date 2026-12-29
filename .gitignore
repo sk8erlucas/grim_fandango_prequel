@@ -9,3 +9,4 @@ dist/
 itchio/*.zip
 # lo intermedio que arma sonido.py
 juego/arte/videos/mezcla/
+itchio/trailer/*.mp4
