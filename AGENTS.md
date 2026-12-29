@@ -26,6 +26,8 @@ No hay tests automáticos. Para probar, abrir `capitulo1.html` en el navegador. 
 | `juego/src/capitulo1/papeles.js` | Papeles e íconos del inventario, dibujados por código o cargados de `public/inventario/` |
 | `juego/src/personajes.js`, `juego/src/adaptador.js` | Carga de personajes. El adaptador viste el esqueleto de Manny con las mallas de Meshy y arma la boca |
 | `juego/src/objetos.js` | `cargarObjeto(nombre, { alto })` para los objetos de `public/objetos/` |
+| `juego/src/paso.js` | Por dónde se puede caminar: contorno de cada protagonista contra las `cajas` de `SALAS` y camino entre muebles, para los cuatro capítulos. Un mueble nuevo lleva su caja |
+| `juego/src/pelicula.js` | Grano y bordes oscuros sobre la imagen |
 | `juego/src/dialogos.js`, `juego/src/rendimiento.js` | Diálogos, reparto de sombras y nitidez automática de los capítulos 2 a 4 |
 | `juego/video.html`, `juego/src/video.js`, `juego/src/videos.js` | Videos entre capítulos: reproductor, tiempos y subtítulos |
 | `juego/cine.html`, `juego/src/cine/` | Estudio que filma los videos provisorios. Solo en desarrollo |

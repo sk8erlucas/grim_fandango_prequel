@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { JUSTO, aire } from '../paso.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cartel, letra, madera, superficie } from '../capitulo1/texturas.js';
+import { cartel, letra, madera, superficie, vetear } from '../capitulo1/texturas.js';
 import { ciudad, papelPicado } from '../capitulo2/escenografia.js';
 import { adoquines, azulejos, barro, cemento, cerco, cieloMar, encalada, fachada, tablones, vereda } from './escenografia.js';
 import { cargarModelos, objeto, pieza, repintar } from './modelos.js';
@@ -11,11 +12,11 @@ import { tr as segun } from '../idioma.js';
 const PENDIENTE = .13, cam = (a, b, pos, mira) => ({ x: [a, b], pos, mira });
 export const suelo = (sala, x) => (sala === 'calle' ? -PENDIENTE * x : 0);
 export const SALAS = {
-  deposito: { o: [0, 20, 0], x: [-4.7, 4.7], z: [-.95, 1.5], cajas: [[-4.0, -2.65, -1.6, -.75], [-2.65, -1.55, -1.6, -.62], [-1.25, -.75, -1.0, -.45], [2.75, 5.5, -1.6, .1], [.3, 2.75, -1.6, -1.0]],
+  deposito: { o: [0, 20, 0], x: [-4.7, 4.7], z: [-.95, 1.5], cajas: [[-4.0, -2.65, -1.6, -.75], [-2.65, -1.55, -1.6, -.62], [-1.25, -.75, -1.0, -.45], [2.75, 5.5, -1.6, .1], [.3, 2.75, -1.6, -1.0], [-.8, 1.2, -1.6, -.75], [-5.2, -4.68, -.35, 1.9], [4.72, 5.2, .35, 1.9]],
     camaras: [cam(-99, -1.3, [-1.1, 1.85, 4.0], [-3.0, 1.15, -1]), cam(-1.3, 99, [-.5, 2.0, 4.6], [1.7, 1.5, -1.1])] },
-  calle: { o: [0, 0, 0], x: [-9.4, 11.8], z: [-.95, 1.7], cajas: [[-4.35, -2.0, -1.6, -.52], [-.65, .55, -1.6, -.62], [-5.3, -5.12, -.95, -.72], [5.95, 7.5, -1.6, -.42], [0, 0, 9, 9]],
+  calle: { o: [0, 0, 0], x: [-9.4, 11.8], z: [-.95, 1.7], cajas: [[-4.35, -2.0, -1.6, -.52], [-.65, .55, -1.6, -.5], [-5.65, -4.75, -1, -.72], [5.95, 7.5, -1.6, -.42], [0, 0, 9, 9], ...[-8.6, -1.45, 1.45, 5.35].map(x => [x - .14, x + .14, -1.6, -.67])],
     camaras: [cam(-99, -5.6, [-5.3, 1.8, 4.5], [-7.7, 1.2, -.6]), cam(-5.6, -.9, [-1.3, 1.75, 4.6], [-3.5, 1.15, -.7]), cam(-.9, 5.1, [-.1, 1.65, 4.8], [2.4, 1.15, -.8]), cam(5.1, 99, [4.9, 1.8, 4.8], [7.6, 1.05, -.6])] },
-  chatarra: { o: [60, 0, 0], x: [-11.4, 9.6], z: [-.72, 1.9], cajas: [[-3.6, -3.0, -1.5, -.98]],
+  chatarra: { o: [60, 0, 0], x: [-11.4, 9.6], z: [-.72, 1.9], cajas: [[-3.6, -3.0, -1.5, -.98], [-12.1, -10.6, -1.6, 0], [-7, -5.9, -1.6, -.67], [4.35, 4.95, -1.6, -.67]],
     camaras: [cam(-99, -6.1, [-6.7, 1.9, 4.3], [-9.0, 1.2, -1.6]), cam(-6.1, -1.8, [-1.9, 2.1, 5.2], [-4.1, 1.5, -1.6]), cam(-1.8, 4.3, [-1.0, 1.9, 4.9], [1.7, 1.05, -1.5]), cam(4.3, 99, [3.9, 1.8, 4.5], [6.8, 1.0, -1.4])] },
   muelle: { o: [120, 0, 0], x: [-4.2, 7], z: [-1.1, 1.8], cajas: [], camaras: [cam(-99, 99, [-.6, 1.8, 5.0], [.6, 1.4, -1.5])] },
 };
@@ -50,7 +51,7 @@ for (const k in TOMAS) if (TOMAS[k][0] === 'calle') { const [, p, m] = TOMAS[k],
 for (const L of LUCES.calle) { for (const l of [...L.a, ...L.b]) l[4] = deCalle(l[3], l[4]); L.s[4] = deCalle(L.s[3], L.s[4]); L.s[7] = deCalle(L.s[6], L.s[7]); }
 /** Cámara para una posición. La actual se mantiene hasta pasar un poco el límite, para que no parpadee. */
 export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]) ?? c.reduce((a, k) => (Math.max(k.x[0] - p.x, p.x - k.x[1]) < Math.max(a.x[0] - p.x, p.x - a.x[1]) ? k : a)); } // fuera de todas: la más cercana
-export function choca(sala, p, r = .27) { const s = SALAS[sala]; return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r); }
+export const choca = (sala, p, r = JUSTO) => aire(SALAS[sala], p) < r;
 export const RUEDAS = ['rueda_avion', 'rueda_carretilla', 'rueda_piano', 'rueda_cochecito'], RADIO = { rueda_avion: .44, rueda_carretilla: .36, rueda_piano: .12, rueda_cochecito: .24 };
 /** Los cuatro ejes: adelante o atrás (d, t) e izquierda o derecha (i, d). El auto mira hacia +x, así que su derecha es la que se ve. */
 export const EJES = { dd: [1.10, .62], td: [-1.05, .62], di: [1.10, -.62], ti: [-1.05, -.62] };
@@ -76,7 +77,7 @@ export async function crearEscenario(scene, renderer) {
   }
   // ---- herramientas ----
   const pon = (geo, m, x, y, z, p) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
-  const box = (p, w, h, d, m, x, y, z) => pon(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+  const box = (p, w, h, d, m, x, y, z) => pon(vetear(new THREE.BoxGeometry(w, h, d), m), m, x, y, z, p);
   const lamina = (p, w, h, m, x, y, z, cara = 'muro') => { const o = pon(new THREE.PlaneGeometry(w, h), m, x, y, z, p); o.castShadow = false; if (cara === 'piso') o.rotation.x = -Math.PI / 2; else if (cara === 'techo') o.rotation.x = Math.PI / 2; else o.rotation.y = { muro: 0, izq: Math.PI / 2, der: -Math.PI / 2, frente: Math.PI }[cara]; return o; };
   const cano = (p, r, l, m, x, y, z, eje) => { const o = pon(new THREE.CylinderGeometry(r, r, l, 18), m, x, y, z, p); if (eje === 'x') o.rotation.z = Math.PI / 2; if (eje === 'z') o.rotation.x = Math.PI / 2; return o; };
   const rotulo = (p, w, h, t, x, y, z, { fondo: f = '#1d2a2a', tinta = '#e6cf94', k = .6, sub, cara } = {}) => lamina(p, w, h, cartel(w, h, { fondo: f, tinta }, (c, W, H) => { letra(c, t, W / 2, H * (sub ? .38 : .54), H * (sub ? k * .8 : k), { max: W * .9 }); if (sub) letra(c, sub, W / 2, H * .76, H * .22, { peso: 'italic', max: W * .9 }); }), x, y, z, cara);

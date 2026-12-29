@@ -4,19 +4,21 @@ import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, papel, PIZARRA } from './papeles.js';
 import { precargarBolsillos } from '../precarga.js';
+import { ponerPelicula } from '../pelicula.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, pausarEn, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
+import { CUERPO, avanzar, camino as trazar } from '../paso.js';
 import { tr } from '../idioma.js';
 document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, 'The Prequel · Chapter 2');
 // Capítulo 2. Mismas reglas que el capítulo 1, y tres cosas nuevas: los secundarios se mueven (NPC), hay primeros planos donde se trabaja con las manos (`detalle`)
 // y, desde que ruge el motor, se cambia de personaje con Tab. La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
 document.fonts.load('400 128px Limelight'); await Promise.all([precargarBolsillos(), cargarPapeles(), document.fonts.ready]);
-const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement);
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement); ponerPelicula(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, .05, 80), esc = await crearEscenario(scene, renderer);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }; addEventListener('resize', resize); resize();
 const sonidos = crearSonidos(), sonar = (n, v) => sonidos.sonar(n, v), espera = s => esc.espera(s);
@@ -58,15 +60,15 @@ async function pasar(sala, x, z, rumbo) { sonar('puerta'); await telon(true, .28
 // ---- gestos y caminata ----
 let gesto = null, camino = null; const mano = new THREE.Vector3();
 const girar = (q, a, dt, r = 11) => { const d = Math.atan2(Math.sin(a - q.rumbo), Math.cos(a - q.rumbo)); q.rumbo += d * (1 - Math.exp(-r * dt)); return d; };
-/** Camino sin atravesar muebles: directo, en ángulo recto o por el frente de la sala. */
-function ruta(q, x, z) { const p = q.pj.obj.position, frente = SALAS[q.sala].z[1] - .3; const libre = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .06) || 1; for (let i = 1; i <= n; i++) if (choca(q.sala, { x: a[0] + (b[0] - a[0]) * i / n, z: a[1] + (b[1] - a[1]) * i / n })) return false; return true; }; const ops = [[], [[p.x, z]], [[x, p.z]], [[p.x, frente], [x, frente]]].map(o => [...o, [x, z]]); return ops.find(o => o.every((b, i) => libre(i ? o[i - 1] : [p.x, p.z], b))) ?? ops[3]; }
+/** Camino sin atravesar muebles (ver paso.js). */
+function ruta(q, x, z) { const s = SALAS[q.sala], p = q.pj.obj.position; return trazar(s, p, x, z, CUERPO[q === quienes.tizon ? 'tizon' : 'evaristo']) ?? [[p.x, s.z[1] - .3], [x, s.z[1] - .3], [x, z]]; }
 function acercarse(p) { soltarGesto(); teclas.clear(); const q = yo(); return new Promise(listo => { camino = { q, pasos: p.quieto ? [[q.pj.obj.position.x, q.pj.obj.position.z]] : ruta(q, p.x, p.z), haciaX: p.haciaX ?? p.zona[3], haciaZ: p.haciaZ ?? p.zona[5], t: 0, listo }; }); }
 function hacer(clip, { papel: pa, mitad, contacto, libre } = {}) { soltarGesto(); if (pa) esc.enMano.poner(pa); return new Promise(listo => { gesto = { q: yo(), clip, papel: pa, mitad, contacto, libre, t: 0, dur: yo().pj.duracion(clip), listo }; }); }
 function soltarGesto() { const g = gesto; gesto = null; esc.enMano.visible = false; g?.listo(); }
 function gesticular(dt) { const g = gesto; g.t += dt; const k = g.t / g.dur, antes = k < .5, h = esc.enMano; g.q.pj.mano(mano); h.visible = !!g.papel && g.q.pj.obj.visible && k > .1 && k < .92 && (g.mitad === 'primera' ? antes : g.mitad === 'segunda' ? !antes : true); h.position.copy(mano); h.rotation.set(0, g.q.rumbo, 0); h.position.x += Math.sin(g.q.rumbo) * .07; h.position.z += Math.cos(g.q.rumbo) * .07; if (!antes && g.contacto) { const f = g.contacto; g.contacto = null; f(); } if (k >= 1 && gesto === g) soltarGesto(); }
 function caminar(dt) {
   const c = camino, { q } = c, p = q.pj.obj.position; c.t += dt; if (c.pasos.length > 1 && Math.hypot(c.pasos[0][0] - p.x, c.pasos[0][1] - p.z) < .05) c.pasos.shift(); const dx = c.pasos[0][0] - p.x, dz = c.pasos[0][1] - p.z, falta = Math.hypot(dx, dz);
-  if (falta > .04 && c.t < 9 && !c.quieto) { const d = girar(q, Math.atan2(dx, dz), dt), v = Math.min(falta, q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt), ax = p.x, az = p.z; p.x += dx / falta * v; if (choca(q.sala, p)) p.x = ax; p.z += dz / falta * v; if (choca(q.sala, p)) p.z = az; if (Math.abs(d) < .5 && Math.hypot(p.x - ax, p.z - az) < v * .3) c.trabado = (c.trabado ?? 0) + dt; if (c.trabado > .25) c.quieto = true; return 'walk'; }
+  if (falta > .04 && c.t < 9 && !c.quieto) { const d = girar(q, Math.atan2(dx, dz), dt), v = Math.min(falta, q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt), ax = p.x, az = p.z; avanzar(SALAS[q.sala], p, dx / falta * v, dz / falta * v); if (Math.abs(d) < .5 && Math.hypot(p.x - ax, p.z - az) < v * .3) c.trabado = (c.trabado ?? 0) + dt; if (c.trabado > .25) c.quieto = true; return 'walk'; }
   const d = girar(q, Math.atan2(c.haciaX - p.x, c.haciaZ - p.z), dt); c.giro = (c.giro ?? 0) + dt; if (Math.abs(d) < .05 || c.giro > .8) { camino = null; c.listo(); } return 'idle';
 }
 /** Un secundario camina por los puntos dados, a paso normal o corriendo. */
@@ -157,8 +159,8 @@ const PUNTOS = [
   { id: 'p_papelera', sala: 'despacho', x: .95, z: -.35, haciaX: .82, zona: [.4, .5, .4, .82, .25, -.95], usar() { if (estado.tieneCarbon) return mirar('c2_ma_papelera_vacia'); return enEscena(async () => { await hacer('agacharse', { papel: 'carbon', mitad: 'segunda', contacto() { sonar('papel'); } }); estado.tieneCarbon = true; dar('carbon'); await decir('c2_ma_papelera'); }); } },
   // ======== La Última Gota (Manny) ========
   { id: 'p_oficinas', sala: 'cafe', x: -6.05, z: -.7, zona: [1.1, 2.3, .2, -6.1, 1.15, -1.5], usar: () => enEscena(() => pasar('oficinas', 4.35, -.6, -.3)) },
-  { id: 'p_remedios', sala: 'cafe', cursor: 'hablar', x: -1.35, z: .5, zona: [.62, 1.0, .5, -1.55, 1.62, -.95], usar: hablarRemedios, con: { credencial: () => mostrarle('credencial'), folleto: () => mostrarle('folleto') } },
-  { id: 'p_comanda', sala: 'cafe', cursor: 'mirar', x: -1.45, z: .42, zona: [.24, .3, .22, -1.45, 1.2, -.16], si: () => estado.limusinaArriba && !estado.tazaCorrecta, usar() { estado.comandaLeida = true; return leer('comanda', 'c2_ma_comanda'); } },
+  { id: 'p_remedios', sala: 'cafe', cursor: 'hablar', x: -1.375, z: .5, zona: [.62, 1.0, .5, -1.55, 1.62, -.95], usar: hablarRemedios, con: { credencial: () => mostrarle('credencial'), folleto: () => mostrarle('folleto') } },
+  { id: 'p_comanda', sala: 'cafe', cursor: 'mirar', x: -1.375, z: .42, zona: [.24, .3, .22, -1.45, 1.2, -.16], si: () => estado.limusinaArriba && !estado.tazaCorrecta, usar() { estado.comandaLeida = true; return leer('comanda', 'c2_ma_comanda'); } },
   { id: 'p_tazas', sala: 'cafe', x: -2.42, z: .42, haciaX: -2.3, zona: [.95, .26, .3, -2.3, 1.16, -.2], si: () => estado.limusinaArriba && !estado.tazaCorrecta, usar() { abrirDetalle('tazas'); return decir('c2_ma_tazas'); }, con: { pimienta() { abrirDetalle('tazas'); enMano = 'pimienta'; hud(); return decir('c2_ma_tazas'); } } },
   ...[0, 1, 2].map(i => ({ id: `p_taza${i}`, sala: 'cafe', detalle: 'tazas', zona: [.2, .18, .2, -2.62 + i * .32, 1.13, -.22], usar: () => mirar(estado.exencionFirmada ? 'c2_ma_taza_no' : 'c2_ma_plan'), con: { pimienta: () => condimentar(i) } })),
   { id: 'p_mesa', sala: 'cafe', cursor: 'mirar', x: 1.4, z: .6, zona: [2.7, 1.5, 1.4, 4.6, .85, -.7], alcance: 9, quieto: true, usar: escucharMesa },
@@ -168,7 +170,7 @@ const PUNTOS = [
   { id: 'p_tambor', sala: 'garaje', x: 4.3, z: -1.35, zona: [.55, .5, .3, 4.3, .46, -2.2], alcance: 2.6, si: () => !estado.limusinaArriba, usar: () => mirar(estado.correaPuesta ? 'c2_gl_unido' : 'c2_gl_tambor'), con: { correa: ponerCorrea } },
   { id: 'p_cartel', sala: 'garaje', cursor: 'mirar', x: 3.9, z: 0, quieto: true, zona: [.75, .36, .1, 3.35, 2.1, -3.36], alcance: 4.5, usar: () => mirar('c2_gl_cartel') },
   { id: 'p_ventilador', sala: 'garaje', x: -4.15, z: -2.05, zona: [1.15, 1.3, .3, -4.35, 2.3, -3.25], alcance: 2.4, usar() { if (estado.tieneCorrea) return mirar('c2_gl_ventilador'); return tomar('correa', 'c2_gl_correa', () => { sonar('trapo'); esc.E.correaPuesta.visible = false; estado.tieneCorrea = true; dar('correa'); }); } },
-  { id: 'p_triciclo', sala: 'garaje', x: -2.1, z: 1.1, zona: [1.6, 1.0, .9, -2.05, .55, .55], si: () => !estado.tricicloEnRodillos, usar: () => enEscena(async () => { await hacer('alcanzar', { mitad: 'primera' }); postura = empujando; empujando.clip = 'walk'; plano('elevador'); sonar('empujar'); await esc.empujarTriciclo(); postura = null; sonar('clank'); poner(yo(), 'garaje', 5.6, -.6, Math.PI); plano(null); estado.tricicloEnRodillos = true; await decir('c2_gl_empujar'); }) },
+  { id: 'p_triciclo', sala: 'garaje', x: -2.1, z: 1.3, zona: [1.6, 1.0, .9, -2.05, .55, .55], si: () => !estado.tricicloEnRodillos, usar: () => enEscena(async () => { await hacer('alcanzar', { mitad: 'primera' }); postura = empujando; empujando.clip = 'walk'; plano('elevador'); sonar('empujar'); await esc.empujarTriciclo(); postura = null; sonar('clank'); poner(yo(), 'garaje', 5.6, -.6, Math.PI); plano(null); estado.tricicloEnRodillos = true; await decir('c2_gl_empujar'); }) },
   { id: 'p_triciclo', sala: 'garaje', x: 5.6, z: -.75, zona: [1.6, 1.1, .8, 5.98, .65, -1.6], si: () => estado.tricicloEnRodillos, alcance: 2.6, usar: pedalear, con: { correa: ponerCorrea } },
   { id: 'p_limusina', sala: 'garaje', cursor: 'mirar', x: .2, z: .1, zona: [5.6, 1.5, 1.0, .5, .95, -1.6], si: () => !estado.faroPuesto && !estado.limusinaArriba && !estado.motorRuge, alcance: 4, quieto: true, usar: () => mirar('c2_gl_limusina') },
   { id: 'p_motor', sala: 'garaje', x: 2.0, z: .05, zona: [2.0, 1.0, .8, 2.15, 2.0, -1.4], si: () => estado.limusinaArriba && !estado.motorRuge, alcance: 2.6, usar() { abrirDetalle('motor'); if (!estado.carburadorSacado && !estado.tornillos.length) return decir('c2_gl_motor'); }, con: Object.fromEntries(['llave_maestra', 'cafetera', 'lata_llena', 'trapo'].map(o => [o, () => { abrirDetalle('motor'); enMano = o; hud(); }])) },
@@ -177,8 +179,8 @@ const PUNTOS = [
   { id: 'p_banco', sala: 'garaje', x: -5.3, z: -2.1, zona: [1.9, 1.3, .8, -5.35, .7, -3.0], alcance: 2.4, usar() { if (estado.tieneLata) return mirar(estado.motorRuge && !estado.tieneBombilla ? 'c2_gl_linterna' : 'c2_gl_banco_vacio'); return tomar('lata', 'c2_gl_banco', () => { sonar('clank'); esc.E.lata.visible = esc.E.trapo.visible = false; estado.tieneLata = estado.tieneTrapo = true; dar('lata', 'trapo'); }); } },
   { id: 'p_cano', sala: 'garaje', x: -3.0, z: -2.3, zona: [.5, 1.1, .5, -3.0, 1.1, -3.05], alcance: 2.4, usar: () => mirar(!estado.tazaCorrecta ? 'c2_gl_cano_antes' : estado.lataLlena ? 'c2_gl_cano' : 'c2_gl_cano_mano'), con: { lata: () => !estado.tazaCorrecta ? mirar('c2_gl_cano_antes') : enEscena(async () => { await hacer('alcanzar', { papel: 'lata', contacto() { sonar('liquido'); } }); quitar('lata'); estado.lataLlena = true; dar('lata_llena'); await decir('c2_gl_cano', 'c2_gl_llena'); }) } },
   { id: 'p_porton', sala: 'garaje', cursor: 'mirar', x: -7.3, z: -.6, zona: [.2, 2.9, 2.6, -8.2, 1.45, -1.5], alcance: 3, usar: () => mirar('c2_gl_porton') },
-  { id: 'p_bombilla', sala: 'garaje', x: 6.9, z: -2.2, zona: [.44, .44, .2, 6.62, 2.17, -3.04], alcance: 2.6, si: () => !estado.tieneBombilla, usar: () => !estado.motorRuge ? mirar('c2_gl_bombilla_no') : enEscena(async () => { await hacer('alcanzar', { contacto() { sonar('quema'); } }); await decir('c2_gl_bombilla_quema'); }), con: { trapo: () => !estado.motorRuge ? mirar('c2_gl_bombilla_no') : tomar('bombilla', 'c2_gl_bombilla', () => { sonar('tornillo'); esc.sacarBombilla(); estado.tieneBombilla = true; dar('bombilla'); }) } },
-  { id: 'p_montacargas', sala: 'garaje', x: 6.9, z: -2.2, zona: [1.8, 2.5, .3, 6.9, 1.25, -3.3], alcance: 2.6, usar: () => !estado.faroPuesto ? mirar('c2_gl_montacargas') : estado.copiaEscondida ? cruce() : enEscena(async () => { await decir('c2_gl_espera'); avisar('evaristo'); }) },
+  { id: 'p_bombilla', sala: 'garaje', x: 7.3, z: -2.2, zona: [.44, .44, .2, 6.62, 2.17, -3.04], alcance: 2.6, si: () => !estado.tieneBombilla, usar: () => !estado.motorRuge ? mirar('c2_gl_bombilla_no') : enEscena(async () => { await hacer('alcanzar', { contacto() { sonar('quema'); } }); await decir('c2_gl_bombilla_quema'); }), con: { trapo: () => !estado.motorRuge ? mirar('c2_gl_bombilla_no') : tomar('bombilla', 'c2_gl_bombilla', () => { sonar('tornillo'); esc.sacarBombilla(); estado.tieneBombilla = true; dar('bombilla'); }) } },
+  { id: 'p_montacargas', sala: 'garaje', x: 7.3, z: -2.2, zona: [1.8, 2.5, .3, 6.9, 1.25, -3.3], alcance: 2.6, usar: () => !estado.faroPuesto ? mirar('c2_gl_montacargas') : estado.copiaEscondida ? cruce() : enEscena(async () => { await decir('c2_gl_espera'); avisar('evaristo'); }) },
   // primer plano del motor
   ...[0, 1, 2, 3].map(i => ({ id: 'p_tornillo', sala: 'garaje', detalle: 'motor', zona: [.075, .075, .06, 1.46 + .098 * Math.cos(Math.PI / 2 * i + Math.PI / 4), 2.1 + .098 * Math.sin(Math.PI / 2 * i + Math.PI / 4), -1.3], si: () => !estado.carburadorSacado && !estado.tornillos.includes(i), usar: () => mirar('c2_gl_tornillo_mano'), con: { llave_maestra: () => destornillar(i) } })),
   { id: 'p_carburador', sala: 'garaje', detalle: 'motor', cursor: 'mirar', zona: [.2, .24, .04, 1.46, 2.1, -1.36], si: () => !estado.carburadorSacado, usar: () => mirar('c2_gl_tornillo_mano') },
@@ -364,7 +366,7 @@ const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Time
 function mover(dt) {
   const q = yo(), { pj } = q; let x = 0, z = 0, quiere = postura?.clip ?? (conversando && hablante() === activo ? 'hablar' : 'idle'); if (!escena && !viajando && !detalle && !cerrarLectura) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
   if (camino) quiere = caminar(dt); else if (gesto && !(gesto.libre && (x || z))) { quiere = gesto.clip; gesticular(dt); }
-  else if (x || z) { if (gesto) soltarGesto(); if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); } mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x; const d = girar(q, Math.atan2(mv.x, mv.z), dt); quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk'; const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z; p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax; p.z += Math.cos(q.rumbo) * v; if (choca(q.sala, p)) p.z = az; if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle'; } else ejes = null;
+  else if (x || z) { if (gesto) soltarGesto(); if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); } mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x; const d = girar(q, Math.atan2(mv.x, mv.z), dt); quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk'; const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z; avanzar(SALAS[q.sala], p, Math.sin(q.rumbo) * v, Math.cos(q.rumbo) * v, CUERPO[activo]); if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle'; } else ejes = null;
   pj.animar(quiere);
 }
 function paso(dt, t) {

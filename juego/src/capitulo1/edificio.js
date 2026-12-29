@@ -1,20 +1,21 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { cargarObjeto } from '../objetos.js';
+import { JUSTO, aire } from '../paso.js';
 import { cargarDescargado } from '../descargados.js';
 import { crearCalor } from './calor.js';
 import { crearFuego, crearGoteo } from './fuego.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { papel as dibujo } from './papeles.js';
 import { tr } from '../idioma.js';
-import { GOTERA, cartel, chapa, friso, letra, madera, paredPasillo, paredTaller, pisoPasillo, pisoTaller, retrato, techo } from './texturas.js';
+import { GOTERA, cartel, chapa, friso, letra, madera, superficie, paredPasillo, paredTaller, pisoPasillo, pisoTaller, retrato, techo, vetear } from './texturas.js';
 // Pasillo arriba y taller abajo, abiertos hacia la cámara (+z) como un corte del edificio. Metros.
 // Estética: art déco y cine negro. Ocres y verdes, mucha sombra, cámaras bajas y cercanas.
 // La arquitectura es geometría propia; los objetos se van reemplazando por modelos de Meshy (ver docs/ASSETS_MESHY.md).
 export const DUCTO = { x: 2, z: -.9 };
 // Cámaras fijas: `x` es el tramo de la sala que cubre cada una.
 export const SALAS = {
-  pasillo: { y: 5, x: [-6.5, 6.5], z: [-1.2, 1], cajas: [[-4.6, -2.4, -1.6, -.75], [3.8, 5.7, -1.6, -.45], [-6.9, -5.55, -.25, 1.1]],
+  pasillo: { y: 5, x: [-6.5, 6.5], z: [-1.2, 1], cajas: [[-4.6, -2.4, -1.6, -.75], [3.7, 5.8, -1.6, -.2], [-6.9, -5.55, -.3, 1.2], [-4.95, -4.75, -1.6, -1.12], [3.4, 3.6, -1.6, -1.12]],
     camaras: [
       { x: [-9, -5], pos: [-3.7, 6.45, 2.5], mira: [-6.1, 5.85, -.2] }, // escritorio de la secretaria
       { x: [-5, -2.5], pos: [-1.9, 6.05, 3.1], mira: [-4.05, 6.05, -.9] },
@@ -27,7 +28,8 @@ export const SALAS = {
   escalera: { y: 0, x: [1, 6.5], z: [-6.7, -4.25], cajas: [], camaras: [{ x: [-99, 99], pos: [1.3, .45, -6.65], mira: [3.5, 1.4, -4.3] }] },
   // tomas breves del taller: la válvula y la caldera entera, para ver qué pasa al usar el tablero
   tomas: { valvula: { pos: [-.5, 2.05, 1.2], mira: [-1.95, 2.5, -2.05] }, caldera: { pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] } },
-  taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1.05], [3.7, 6.3, -3.9, -2.95], [6.5, 7.8, -1.4, -.2], [-6.15, -5.35, -1.5, -1.1], [6.68, 7.12, -3.52, -3.08]],
+  taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1], [3.7, 6.3, -3.9, -2.95], [6.6, 7.8, -1.3, -.3], [-6.2, -5.3, -1.5, -1.05], [6.68, 7.12, -3.52, -3.08],
+    [-1.8, -.25, -3.9, -1.85], [-.4, .2, -3.9, -3.6], [.6, 1.45, -3.9, -3.3], [3.34, 3.7, -3.6, -3.05]],
     camaras: [
       { x: [-9, -4.7], pos: [-3.5, 1.95, 3.7], mira: [-5.5, 1.1, -.9] },
       { x: [-4.7, -1.5], pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] },
@@ -49,7 +51,7 @@ export async function crearEdificio(scene, renderer) {
     luz: mat('#ffe2ad', { emissive: '#ffc26a', emissiveIntensity: 2.2 }), vidrioFrio: mat('#9fc3d6', { emissive: '#6f9fc4', emissiveIntensity: .55, roughness: .35 }),
   };
   const pon = (g, m, x, y, z, p = scene) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
-  const box = (w, h, d, m, x, y, z, p) => pon(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+  const box = (w, h, d, m, x, y, z, p) => pon(vetear(new THREE.BoxGeometry(w, h, d), m), m, x, y, z, p);
   const redonda = (w, h, d, r, m, x, y, z) => pon(new RoundedBoxGeometry(w, h, d, 2, r), m, x, y, z);
   const cano = (r, l, m, x, y, z, eje) => { const o = pon(new THREE.CylinderGeometry(r, r, l, 18), m, x, y, z); if (eje === 'x') o.rotation.z = Math.PI / 2; if (eje === 'z') o.rotation.x = Math.PI / 2; return o; };
   const sinSombra = o => { o.castShadow = false; return o; };
@@ -76,31 +78,38 @@ export async function crearEdificio(scene, renderer) {
   lamina(D, 3, paredPasillo(D, 3), -6.905, 6.5, M, 'izq'); lamina(D, 3, paredPasillo(D, 3), 6.905, 6.5, M, 'der');
   lamina(13.8, D, techo(13.8, D), 0, 8, M).rotation.set(Math.PI / 2, 0, 0); box(14.2, .1, D, G.corte, 0, 8.06, M);
   // zócalo escalonado y friso verde tallado con molduras
-  G.verde = mat('#2c7546', { roughness: .5 });
+  G.verde = mat('#2f6450', { roughness: .55 });
   const perfil = (y, h, d, m) => { box(13.8, h, d, m, 0, y, F + d / 2); for (const s of [-1, 1]) box(d, h, D, m, s * (6.9 - d / 2), y, M); };
   perfil(5.11, .22, .05, G.zocalo); perfil(5.03, .06, .09, G.zocalo); perfil(7.3, .05, .1, G.verde); perfil(7.245, .04, .06, G.verde); perfil(7.96, .08, .2, G.verde); perfil(7.88, .06, .15, G.verde); perfil(7.82, .04, .11, G.verde);
   lamina(13.8, .5, friso(13.8, .5), 0, 7.565, F + .045); const f2 = friso(D, .5); lamina(D, .5, f2, -6.855, 7.565, M, 'izq'); lamina(D, .5, f2, 6.855, 7.565, M, 'der');
   // pilastras con capitel escalonado
-  const pilastra = mat('#b98542', { roughness: .8 });
+  const pilastra = superficie(.26, 2.2, { color: '#a8855a', rugosidad: .8, ppm: 160, pintar(p) { p.ruido(.5, .16); p.ruido(.02, .06); p.humedad(.4, { c: '#3a2412', alfa: .3 }); } });
   for (const x of [-6.75, -4.85, -2.15, 1.25, 3.5, 6.1]) { box(.26, 2.2, .1, pilastra, x, 6.1, F + .05); box(.16, 2.1, .13, pilastra, x, 6.1, F + .065); box(.34, .26, .15, G.zocalo, x, 5.13, F + .075); [[.32, 7.2], [.4, 7.28], [.48, 7.36]].forEach(([w, y], i) => box(w, .08, .16 + i * .05, G.verde, x, y, F + .08 + i * .025)); box(.3, .46, .2, G.verde, x, 7.6, F + .1); }
 
+  /** Panel de carpintería: marco de listones finos, un filo que toma la luz y el tablero apenas levantado. */
+  function moldura(x, y, z, w, h, tablero) {
+    for (const s of [-1, 1]) { box(w, .03, .03, G.marco, x, y + s * (h - .03) / 2, z + .012); box(.03, h - .06, .03, G.marco, x + s * (w - .03) / 2, y, z + .012); box(w - .06, .008, .016, tablero, x, y + s * (h - .068) / 2, z + .01); box(.008, h - .076, .016, tablero, x + s * (w - .068) / 2, y, z + .01); }
+    box(w - .15, h - .15, .014, tablero, x, y, z + .006);
+  }
   // puerta de recepción: vidrio esmerilado con luz fría del otro lado
   { const x = -5.75; for (const s of [-1, 1]) box(.12, 2.3, .14, G.marco, x + s * .52, 6.15, -1.55); box(1.3, .16, .18, G.marco, x, 7.35, -1.54);
-    box(.92, 2.24, .06, madera('#4a3020', .92, 2.24), x, 6.12, -1.58); box(.68, .9, .03, G.marco, x, 6.62, -1.545); box(.58, .8, .03, G.vidrioFrio, x, 6.62, -1.535); box(.62, .62, .03, G.marco, x, 5.66, -1.545);
-    pon(new THREE.SphereGeometry(.045, 16, 12), G.bronce, x + .38, 6.02, -1.5);
+    const hoja = madera('#553421'); box(.92, 2.24, .06, hoja, x, 6.12, -1.58); box(.58, .8, .03, G.vidrioFrio, x, 6.62, -1.553); // junquillo del vidrio, tablero de abajo y chapa contra los puntapiés
+    for (const s of [-1, 1]) { box(.66, .04, .035, G.marco, x, 6.62 + s * .42, -1.545); box(.04, .8, .035, G.marco, x + s * .31, 6.62, -1.545); } moldura(x, 5.71, -1.55, .62, .68, hoja); box(.8, .16, .008, G.bronce, x, 5.13, -1.548);
+    box(.06, .2, .01, G.bronce, x + .39, 6.0, -1.547); cano(.012, .05, G.bronce, x + .39, 6.04, -1.52, 'z'); pon(new THREE.SphereGeometry(.036, 20, 14), G.bronce, x + .39, 6.04, -1.485); box(.008, .022, .004, G.negro, x + .39, 5.945, -1.541); // picaporte y bocallave
     lamina(.5, .13, cartel(.5, .13, { fondo: '#1d2a2a', tinta: '#e6cf94' }, (c, w, h) => letra(c, tr('RECEPCIÓN', 'RECEPTION'), w / 2, h * .54, h * .55)), x, 7.36, -1.445); }
 
   // ventanilla: un puesto de madera que sale de la pared; adentro atiende el ventanillero (ver main.js)
-  { const x = 4.75, z = -.55, caoba = madera('#5a2c16', 1.9, 1.05), hueco = mat('#2a160c');
+  { const x = 4.75, z = -.55, caoba = madera('#5a2c16'), hueco = mat('#2a160c');
     box(1.9, 1.05, .08, caoba, x, 5.525, z); for (const s of [-1, 1]) { box(.08, 2.7, 1.02, caoba, x + s * .95, 6.35, -1.08); box(.16, 2.7, .14, G.marco, x + s * .9, 6.35, z + .01); box(.22, .1, .2, G.bronce, x + s * .9, 7.14, z); }
     box(1.8, 2.7, .02, hueco, x, 6.35, F + .03); box(1.9, .05, 1.05, G.marco, x, 7.72, -1.08);
-    for (let i = 0; i < 3; i++) box(.46, .74, .03, G.marco, x - .54 + i * .54, 5.5, z + .045); // paneles del frente
+    for (let i = 0; i < 3; i++) moldura(x - .54 + i * .54, 5.5, z + .04, .46, .74, caoba); // paneles del frente
+    box(1.76, .1, .03, G.marco, x, 5.05, z + .05); box(1.76, .012, .034, G.bronce, x, 5.105, z + .05); // zócalo con filete
     box(2.06, .07, .46, G.mesa, x, 6.08, z + .08); box(2.1, .03, .5, G.bronce, x, 6.035, z + .08);
     // montante en abanico
     const arco = pon(new THREE.TorusGeometry(.62, .028, 8, 40, Math.PI), G.bronce, x, 7.16, z); arco.castShadow = false; const a2 = pon(new THREE.TorusGeometry(.26, .02, 8, 30, Math.PI), G.bronce, x, 7.16, z); a2.castShadow = false; box(1.7, .04, .06, G.bronce, x, 7.16, z);
     for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8, o = cano(.011, .37, G.bronce, x + Math.cos(a) * .44, 7.16 + Math.sin(a) * .44, z); o.rotation.z = a - Math.PI / 2; }
     [[2.1, 7.84], [1.7, 7.92]].forEach(([w, y]) => box(w, .08, .3, G.verde, x, y, z - .02));
-    lamina(1.1, .2, cartel(1.1, .2, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('VENTANILLA ÚNICA', 'SERVICE WINDOW'), w / 2, h * .55, h * .6, { max: w * .92 })), x, 5.5, z + .065);
+    lamina(1.1, .2, cartel(1.1, .2, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('VENTANILLA ÚNICA', 'SERVICE WINDOW'), w / 2, h * .55, h * .6, { max: w * .92 })), x, 5.5, z + .088); box(1.14, .24, .02, G.bronce, x, 5.5, z + .075);
     lamina(.34, .22, cartel(.34, .22, { fondo: '#e2d3a5', tinta: '#8a2318' }, (g, w, h) => { letra(g, tr('TURNO', 'NUMBER'), w / 2, h * .26, h * .2); letra(g, '0000017', w / 2, h * .62, h * .4, { max: w * .84 }); }), x - .72, 6.24, z + .2).rotation.x = -.18;
     pon(new THREE.SphereGeometry(.05, 20, 10, 0, 6.3, 0, 1.6), G.bronce, x + .62, 6.115, z + .14); // timbre
     for (let i = 0; i < 5; i++) box(.24, .025, .32, G.papel, x + .5, 6.13 + i * .025, z - .06).rotation.y = i * .3; }
@@ -164,19 +173,41 @@ export async function crearEdificio(scene, renderer) {
 
   // ======== paso 6: la secretaria entre humo y la puerta de la escalera ========
   // La secretaria es un personaje (ver main.js), de pie detrás, mirando al pasillo (+x).
-  { const x = -6.2, z = .42; dejar(escritorio, x + .1, 5, z, Math.PI / 2); dejar(maquina, x + .05, 5.805, z - .52, -Math.PI / 2 - .12); // los cajones miran al pasillo; las teclas, a ella
+  const tapado = []; // el puesto entero: no se dibuja hasta que el humo empieza a abrirse, para que no se adivine nada detrás
+  { const antes = new Set(scene.children), x = -6.2, z = .42; dejar(escritorio, x + .1, 5, z, Math.PI / 2); dejar(maquina, x + .05, 5.805, z - .52, -Math.PI / 2 - .12); // los cajones miran al pasillo; las teclas, a ella
     lamina(.72, .13, cartel(.72, .13, { fondo: '#16362a', tinta: '#e6c276' }, (g, w, h) => letra(g, tr('SECRETARÍA', 'SECRETARY'), w / 2, h * .55, h * .6, { max: w * .9 })), x + .475, 5.655, z, 'izq');
     for (let i = 0; i < 9; i++) box(.24, .025, .32, G.papel, x + .15, 5.82 + i * .026, z - .16).rotation.y = (i * 1.3) % .6 - .3; // pila por firmar
-    pon(new THREE.CylinderGeometry(.035, .04, .06, 14), G.negro, x + .2, 5.835, z + .4); } // tintero
+    pon(new THREE.CylinderGeometry(.035, .04, .06, 14), G.negro, x + .2, 5.835, z + .4); tapado.push(...scene.children.filter(o => !antes.has(o))); } // tintero
   // pluma de escribir, aparte para que la secretaria la tome (main.js): la punta en el origen y el cañón hacia +y
-  const PLUMA = { largo: .26, tintero: new THREE.Vector3(-6, 5.845, .82) }, pluma = new THREE.Group(), EJE_Y = new THREE.Vector3(0, 1, 0); scene.add(pluma);
+  const PLUMA = { largo: .26, tintero: new THREE.Vector3(-6, 5.845, .82) }, pluma = new THREE.Group(), EJE_Y = new THREE.Vector3(0, 1, 0); scene.add(pluma); tapado.push(pluma);
   { sinSombra(pon(new THREE.CylinderGeometry(.004, .0015, PLUMA.largo, 8), G.bronce, 0, PLUMA.largo / 2, 0, pluma));
     const f = new THREE.Shape(); f.moveTo(0, 0); f.quadraticCurveTo(.032, .06, .012, .17); f.quadraticCurveTo(-.004, .1, 0, 0); // la barba, de un solo lado del cañón
     sinSombra(pon(new THREE.ShapeGeometry(f, 8), mat('#d9cfbd', { side: THREE.DoubleSide, roughness: .9 }), 0, PLUMA.largo - .17, 0, pluma)); }
   const plumaEnTintero = () => { pluma.position.copy(PLUMA.tintero); pluma.rotation.set(0, 0, .5); pluma.scale.setScalar(1); }; plumaEnTintero();
-  // humo: nubes quietas que la tapan hasta que el vapor de la rejilla las barre
-  const nubeHumo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, '#ffffffee'); r.addColorStop(.5, '#ffffff88'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-  const humo = Array.from({ length: 26 }, (_, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: nubeHumo, color: '#d2cabb', transparent: true, depthWrite: false })); s.userData = { x: -6.75 + Math.random() * 1.3, y: 5.55 + (i % 6) * .25, z: -.15 + Math.random() * 1.4, f: Math.random() * 6, tam: 1.1 + Math.random() * .7 }; scene.add(s); return s; });
+  // humo: un banco espeso que tapa a la secretaria y su escritorio, del piso a la guarda, hasta que el vapor de la rejilla lo barre. Volutas con textura propia, más oscuras abajo y tibias arriba.
+  const volutas = Array.from({ length: 4 }, () => {
+    const T = 256, c = document.createElement('canvas'); c.width = c.height = T; const g = c.getContext('2d'), r = Math.random;
+    for (let i = 0; i < 46; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * 66, q = 22 + r() * 34, x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d, v = Math.round(168 + r() * 87), s = g.createRadialGradient(x, y - q * .25, 0, x, y, q); s.addColorStop(0, `rgba(${v},${v},${v},.55)`); s.addColorStop(.55, `rgba(${v - 26},${v - 26},${v - 26},.28)`); s.addColorStop(1, `rgba(${v - 40},${v - 40},${v - 40},0)`); g.fillStyle = s; g.fillRect(x - q, y - q, 2 * q, 2 * q); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  });
+  const humo = Array.from({ length: 84 }, (_, i) => {
+    const r = Math.random, k = (i % 12) / 11, capa = Math.floor(i / 12) / 6, tam = 1.05 + r() * .5; // 7 columnas de fondo a frente, 12 alturas
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: volutas[i % 4], color: new THREE.Color('#645c53').lerp(new THREE.Color('#c4b8a4'), k * .8 + r() * .2), transparent: true, depthWrite: false, rotation: r() * 6.28 }));
+    s.userData = { x: -6.75 + 1.05 * ((i * 5) % 7) / 6 + (r() - .5) * .2, y: 5.3 + k * 1.75, z: -.45 + capa * 1.95 + (r() - .5) * .25, f: r() * 6.28, tam, gira: (r() - .5) * .16, demora: r() * .35 }; scene.add(s); return s;
+  });
+  // el origen de tanto humo: el cigarrillo de la secretaria, en boquilla larga (la base en el origen y la brasa hacia +y; lo lleva main.js), y un cenicero lleno
+  const LARGO = .2, cigarrillo = new THREE.Group(), blanco = mat('#e9e2d2', { roughness: .95 }), ascua = mat('#5a1c0c', { emissive: '#ff5a1c', emissiveIntensity: 1 }); scene.add(cigarrillo); tapado.push(cigarrillo);
+  for (const [r0, r1, l, m, y] of [[.0045, .0032, .12, G.negro, .06], [.0056, .0056, .012, G.bronce, .122], [.005, .005, .064, blanco, .158], [.0052, .005, .01, ascua, LARGO - .006]]) sinSombra(pon(new THREE.CylinderGeometry(r0, r1, l, 10), m, 0, y, 0, cigarrillo));
+  { const c = new THREE.Group(); c.position.set(-6.02, 5.808, .98); scene.add(c); tapado.push(c); sinSombra(pon(new THREE.LatheGeometry([[0, .004], [.05, .004], [.066, .03], [.074, .03], [.06, 0], [0, 0]].map(q => new THREE.Vector2(...q)), 24), G.bronce, 0, 0, 0, c)); sinSombra(pon(new THREE.CylinderGeometry(.05, .046, .01, 18), mat('#4a4642', { roughness: 1 }), 0, .011, 0, c));
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, o = sinSombra(pon(new THREE.CylinderGeometry(.005, .005, .032, 8), i % 3 ? blanco : mat('#b98a52', { roughness: .9 }), Math.cos(a) * .026, .024 + (i % 3) * .005, Math.sin(a) * .026, c)); o.rotation.set(1.2 + (i % 2) * .3, a, 0); } }
+  const voluta = (color, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: volutas[i % 4], color, transparent: true, depthWrite: false, opacity: 0, rotation: i * 2.1 })); s.visible = false; s.userData = { p: new THREE.Vector3(), v: new THREE.Vector3(), u: 1 }; scene.add(s); return s; };
+  const hilo = Array.from({ length: 22 }, (_, i) => voluta('#cfc8ba', i)), pitada = Array.from({ length: 14 }, (_, i) => voluta('#d8d0c0', i)), punta = new THREE.Vector3(); let tHumo = 0;
+  /** El hilo que sube de la brasa y la bocanada que sale del pico. */
+  function humear(t) {
+    const dt = Math.min(.1, Math.max(0, t - tHumo)), hay = despeje > 0; tHumo = t; cigarrillo.updateWorldMatrix(true, false); cigarrillo.localToWorld(punta.set(0, LARGO, 0));
+    hilo.forEach((s, i) => { const d = s.userData, u = (t / 2.8 + i / hilo.length) % 1; if (u < d.u) d.p.copy(punta); d.u = u; s.visible = hay; s.position.set(d.p.x + Math.sin(u * 7 + t * .9) * .05 * u, d.p.y + u * .62, d.p.z + Math.cos(u * 6 + t * .7) * .06 * u); s.scale.setScalar(.026 + u * .16); s.material.opacity = .75 * Math.min(1, u * 12) * (1 - u) ** 1.2; });
+    for (const s of pitada) { const d = s.userData; if (d.u >= 1) { s.visible = false; continue; } d.u += dt / 2.6; if (d.u < 0) continue; s.visible = hay; d.p.addScaledVector(d.v, dt); d.v.multiplyScalar(1 - 1.5 * dt); d.v.y += .1 * dt; s.position.copy(d.p); s.scale.setScalar(.05 + Math.sqrt(Math.max(0, d.u)) * .42); s.material.opacity = .6 * Math.max(0, 1 - d.u); }
+  }
   let despeje = 0; // de 0 (humo espeso) a 1 (no queda nada)
   // puerta de la escalera de emergencia, en la pared derecha
   { const x = 6.87, z = .5; for (const s of [-1, 1]) box(.14, 2.3, .12, G.marco, x, 6.15, z + s * .47); box(.18, .16, 1.1, G.marco, x, 7.35, z);
@@ -434,7 +465,12 @@ export async function crearEdificio(scene, renderer) {
     vaporRejilla(seg = 3) { rejillaVapor = seg; },
     // ---- paso 6 ----
     /** El vapor barre el humo del escritorio: aparece la secretaria. */
+    get humoCerrado() { return despeje === 0; },
     despejarHumo: () => animar(3, k => { despeje = k; }),
+    /** El cigarrillo de la secretaria: la base en `base`, la brasa hacia `dir`; `aspira` de 0 a 1 la enciende. */
+    sostenerCigarrillo(base, dir, aspira) { cigarrillo.position.copy(base); cigarrillo.quaternion.setFromUnitVectors(EJE_Y, dir); ascua.emissiveIntensity = 1 + aspira * 2.2; },
+    /** Suelta el humo por el pico, hacia `dir`. */
+    exhalar(p, dir) { pitada.forEach((s, i) => { const d = s.userData; d.p.copy(p); d.u = -i * .035; d.v.copy(dir).multiplyScalar(.5 + Math.random() * .25).add(new THREE.Vector3((Math.random() - .5) * .12, (Math.random() - .3) * .12, (Math.random() - .5) * .12)); }); },
     // ---- paso 7 ----
     /** Con la caldera cantando, el sello que sujeta la válvula se pone al rojo. */
     calentarSello() { rojoValvula = 1.6; },
@@ -474,7 +510,8 @@ export async function crearEdificio(scene, renderer) {
       if (llamarada > 0) { llamarada = Math.max(0, llamarada - dt * 1.2); fogonazo.intensity = llamarada * 14 * (.8 + Math.random() * .4); }
       if (selloPuerta.visible) { rojoPuerta = Math.max(0, rojoPuerta - dt * .12); encender(selloPuerta, Math.min(.8, rojoPuerta)); }
       // humo del escritorio
-      for (const s of humo) { const u = s.userData; s.visible = despeje < 1; s.position.set(u.x + Math.sin(t * .3 + u.f) * .08 - despeje * 1.5, u.y + Math.sin(t * .2 + u.f) * .05 + despeje * 1.2, u.z); s.scale.setScalar(u.tam * (1 + despeje)); s.material.opacity = .9 * (1 - despeje); }
+      for (const o of tapado) o.visible = despeje > 0; humear(t);
+      if (despeje < 1 || humo[0].visible) for (const s of humo) { const u = s.userData, k = THREE.MathUtils.smoothstep(despeje, u.demora, u.demora + .65); s.visible = k < 1; s.position.set(u.x + Math.sin(t * .3 + u.f) * .07 - k * 1.1, u.y + Math.sin(t * .23 + u.f) * .06 + k * 1.3, u.z); s.scale.setScalar(u.tam * (1 + k)); s.material.rotation = u.f + t * u.gira; s.material.opacity = 1 - k; }
       if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45 }); }
       for (const b of [...bocanadas]) { const u = b.userData; u.t += dt; b.position.y += u.v * dt; const k = u.t / u.vida; b.scale.setScalar(u.tam * (1 + k * 2.5)); b.material.opacity = .45 * (1 - k); if (k >= 1) { scene.remove(b); b.material.dispose(); bocanadas.splice(bocanadas.indexOf(b), 1); } }
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco
@@ -486,7 +523,4 @@ export async function crearEdificio(scene, renderer) {
     },
   };
 }
-export function choca(sala, p, r = .28) {
-  const s = SALAS[sala];
-  return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r);
-}
+export const choca = (sala, p, r = JUSTO) => aire(SALAS[sala], p) < r;

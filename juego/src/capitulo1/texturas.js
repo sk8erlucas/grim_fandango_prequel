@@ -22,11 +22,16 @@ export function superficie(w, h, { color, rugosidad = .9, ppm = 130, relieve = 1
       const n = nube(w / tam + 2, h / tam + 2);
       for (const g of [C, R, B]) { g.save(); g.globalAlpha = alfa; g.globalCompositeOperation = 'overlay'; g.imageSmoothingQuality = 'high'; g.drawImage(n, 0, 0, W, H); g.restore(); }
     },
+    /** fibra de la madera: ruido estirado a lo largo de la tabla */
+    fibra(ancho, largo, alfa, parada) {
+      const n = parada ? nube(w / ancho + 2, h / largo + 2) : nube(w / largo + 2, h / ancho + 2);
+      for (const g of [C, R, B]) { g.save(); g.globalAlpha = alfa; g.globalCompositeOperation = 'overlay'; g.imageSmoothingQuality = 'high'; g.drawImage(n, 0, 0, W, H); g.restore(); }
+    },
     /** mancha irregular hecha de gotas suaves. r = rugosidad (baja = mojado) */
     mancha(x, y, radio, { c = '#1c1a14', alfa = .25, r, alto = 1 }) {
       for (let i = 0; i < 26; i++) {
         const a = azar(0, 6.28), d = radio * Math.sqrt(azar()) * .8, px = (x + Math.cos(a) * d) * ppm, py = H - (y + Math.sin(a) * d * alto) * ppm, q = radio * azar(.2, .5) * ppm;
-        for (const [g, f, al] of [[C, c, alfa * .35], [R, r != null && gris(r), .4]]) if (f) {
+        for (const [g, f, al] of [[C, c, alfa * .28], [R, r != null && gris(r), .4]]) if (f) {
           const s = g.createRadialGradient(px, py, 0, px, py, q); s.addColorStop(0, f); s.addColorStop(.6, f); s.addColorStop(1, f.startsWith('#') ? f + '00' : f.replace('rgb', 'rgba').replace(')', ',0)'));
           g.globalAlpha = al; g.fillStyle = s; g.fillRect(px - q, py - q, q * 2, q * 2); g.globalAlpha = 1;
         }
@@ -46,9 +51,12 @@ export function superficie(w, h, { color, rugosidad = .9, ppm = 130, relieve = 1
       for (let x = 0; x < w; x += azar(.25, .8)) p.mancha(x, azar(0, alto * .5), azar(.12, .4), { c, alfa: .4, r: .5 });
     },
     grieta(x, y, n = 9) {
-      for (const [g, f] of [[C, '#00000070'], [B, '#000']]) { g.strokeStyle = f; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x * ppm, H - y * ppm); }
-      for (let i = 0; i < n; i++) { x += azar(-.06, .09); y -= azar(.02, .1); for (const g of [C, B]) g.lineTo(x * ppm, H - y * ppm); }
-      C.stroke(); B.stroke();
+      // fisura fina: baja a los quiebres cortos, se afina hacia la punta y se abre en ramas
+      const rama = (x, y, a, pasos, grosor) => { for (let i = 0; i < pasos; i++) {
+        const x1 = x + Math.cos(a) * azar(.012, .045), y1 = y - Math.sin(a) * azar(.015, .05), k = grosor * (1 - i / pasos) + .3;
+        for (const [g, f] of [[C, '#1a0e0680'], [B, '#000']]) { g.strokeStyle = f; g.lineWidth = k; g.beginPath(); g.moveTo(x * ppm, H - y * ppm); g.lineTo(x1 * ppm, H - y1 * ppm); g.stroke(); }
+        x = x1; y = y1; a += azar(-.55, .55); a += (1.5 - a) * .12; if (pasos > 6 && azar() < .13) rama(x, y, a + (azar() < .5 ? -1 : 1) * azar(.5, 1), Math.round(pasos * azar(.25, .5)), k * .7);
+      } }; rama(x, y, azar(1, 2), n * 3, 1.5);
     },
   };
   pintar?.(p);
@@ -58,7 +66,7 @@ export function superficie(w, h, { color, rugosidad = .9, ppm = 130, relieve = 1
 
 // ---- pasillo ----
 export const GOTERA = { x: -1.75, z: .35 }; // gotera del techo, de decoración
-const OCRE = '#c8954f', VERDE = '#2c7546';
+const OCRE = '#b8945f', VERDE = '#2f6450';
 /** Abanico art déco de arcos concéntricos con rayos, en relieve. (x, y): centro de la base, en metros. */
 function abanico(g, ppm, H, x, y, r, trazo) {
   g.strokeStyle = trazo; g.lineWidth = .018 * ppm; const px = x * ppm, py = H - y * ppm;
@@ -68,7 +76,7 @@ function abanico(g, ppm, H, x, y, r, trazo) {
 /** Friso tallado: abanicos y galones alternados. */
 export const friso = (w, h = .62) => superficie(w, h, { color: VERDE, rugosidad: .55, ppm: 220, relieve: 6, pintar(p) {
   const H = h * 220, n = Math.round(w / 1.15), paso = w / n;
-  for (const [g, claro, oscuro] of [[p.C, '#4da067', '#143d26'], [p.B, '#fff', '#000']]) for (let i = 0; i < n; i++) {
+  for (const [g, claro, oscuro] of [[p.C, '#5b9279', '#17392d'], [p.B, '#fff', '#000']]) for (let i = 0; i < n; i++) {
     const x = (i + .5) * paso; for (const [d, t] of [[.012, oscuro], [0, claro]]) {
       abanico(g, 220, H, x + d, .05 - d, paso * .33, t); g.lineWidth = .02 * 220; g.strokeStyle = t;
       for (let k = 0; k < 4; k++) { g.beginPath(); const a = x + paso / 2, y = .1 + k * .12 - d; g.moveTo((a - .16 + d) * 220, H - y * 220); g.lineTo((a + d) * 220, H - (y + .13) * 220); g.lineTo((a + .16 + d) * 220, H - y * 220); g.stroke(); }
@@ -79,10 +87,11 @@ export const friso = (w, h = .62) => superficie(w, h, { color: VERDE, rugosidad:
 /** `gotera`: distancia desde el borde izquierdo a la que chorrea el agua */
 export const paredPasillo = (w, h, gotera) => superficie(w, h, { color: OCRE, rugosidad: .82, pintar(p) {
   p.ruido(2.2, .22); p.ruido(.4, .1); p.ruido(.015, .07);
-  p.caja(0, 0, w, 1.02, { c: '#7d4a22', alfa: .5, r: .6 }); // mitad baja más oscura
+  p.caja(0, 0, w, 1.02, { c: '#6a4730', alfa: .55, r: .6 }); // mitad baja más oscura
+  for (let i = 0; i < w * 1.3; i++) p.mancha(azar(0, w), azar(1.4, h - .5), azar(.12, .4), { c: '#d9c49a', alfa: .2, r: .95 }); // pintura lavada por los años
   // guarda de galones estarcida
   for (const y of [1.02, 1.27]) p.caja(0, y, w, .022, { c: '#40210f', r: .5, z: .35 });
-  for (let x = 0; x < w; x += .16) for (const d of [0, .045]) for (let k = 0; k < 8; k++) p.caja(x + k * .01, 1.07 + d + k * .012, .012, .022, { c: '#4a2611' }), p.caja(x + .15 - k * .01, 1.07 + d + k * .012, .012, .022, { c: '#4a2611' });
+  { const g = p.C, q = 130, H = h * q; g.strokeStyle = '#4a2611'; g.lineWidth = .02 * q; g.lineJoin = 'miter'; for (const d of [0, .045]) { g.beginPath(); for (let i = 0; i * .08 <= w + .08; i++) g.lineTo(i * .08 * q, H - (1.085 + d + (i % 2) * .09) * q); g.stroke(); } }
   // sombra pintada: arriba, abajo y en las esquinas, como los fondos de época
   const { C } = p, W = C.canvas.width, H = C.canvas.height;
   for (const [x0, y0, x1, y1, a] of [[0, 0, 0, H * .4, .5], [0, H, 0, H * .66, .62], [0, 0, 160, 0, .5], [W, 0, W - 160, 0, .5]]) { const g = C.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, `rgba(38,16,6,${a})`); g.addColorStop(1, 'rgba(38,16,6,0)'); C.fillStyle = g; C.fillRect(0, 0, W, H); }
@@ -94,11 +103,11 @@ export const paredPasillo = (w, h, gotera) => superficie(w, h, { color: OCRE, ru
   for (let i = 0; i < w / 5; i++) p.grieta(azar(0, w), azar(1.6, h - .7), 6);
 } });
 /** `fondo`: z del borde trasero, para ubicar el charco */
-export const pisoPasillo = (w, h, fondo) => superficie(w, h, { color: '#0e1512', rugosidad: .3, ppm: 110, pintar(p) {
+export const pisoPasillo = (w, h, fondo) => superficie(w, h, { color: '#0e1512', rugosidad: .3, ppm: 170, pintar(p) {
   const t = .6;
   for (let i = 0; i * t < w; i++) for (let k = 0; k * t < h; k++) {
     const x = i * t, y = h - (k + 1) * t; p.caja(x + .006, y + .006, t - .012, t - .012, { c: (i + k) % 2 ? '#7c5a33' : '#1f3d33', r: azar(.24, .38), z: azar(.56, .64) });
-    const g = p.C, q = 110, cx = (x + t / 2) * q, cy = g.canvas.height - (y + t / 2) * q; g.fillStyle = (i + k) % 2 ? '#1f3d33' : '#a37b45'; g.beginPath(); for (const [a, b] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) g.lineTo(cx + a * .085 * q, cy + b * .085 * q); g.fill();
+    const g = p.C, q = 170, cx = (x + t / 2) * q, cy = g.canvas.height - (y + t / 2) * q; g.fillStyle = (i + k) % 2 ? '#1f3d33' : '#a37b45'; g.beginPath(); for (const [a, b] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) g.lineTo(cx + a * .085 * q, cy + b * .085 * q); g.fill();
   }
   p.ruido(1.5, .26); p.ruido(.1, .1);
   for (let i = 0; i < 22; i++) p.mancha(azar(0, w), azar(0, h), azar(.2, .6), { c: '#080604', alfa: .25, r: .55 });
@@ -135,10 +144,23 @@ export const pisoTaller = (w, h) => superficie(w, h, { color: '#4b4238', rugosid
 } });
 
 // ---- materiales de objetos ----
-export const madera = (c = '#5a3a24', w = 1, h = 1) => superficie(w, h, { color: c, rugosidad: .65, pintar(p) {
-  for (let y = 0; y < h; y += azar(.006, .03)) p.caja(0, y, w, azar(.002, .008), { c: azar() > .5 ? '#1a0f08' : '#a9774a', alfa: azar(.08, .3), z: azar(.3, .6) });
-  p.ruido(.3, .4); p.ruido(.04, .2); for (let i = 0; i < 4; i++) p.mancha(azar(0, w), azar(0, h), .15, { alfa: .3 });
-} });
+/** Madera barnizada: veta fina y poco contraste, a lo largo de una tabla de VETA metros. Las cajas la reciben con `vetear`, para que la veta tenga siempre el mismo tamaño y siga el largo de cada pieza. */
+const VETA = [.6, 2.4];
+export const madera = (c = '#5a3a24') => {
+  const [w, h] = VETA, m = superficie(w, h, { color: c, rugosidad: .56, ppm: 400, relieve: .35, pintar(p) {
+    p.fibra(.09, 1.8, .2, true); p.fibra(.014, 1.1, .13, true); p.fibra(.004, .3, .1, true);
+    // dibujo del corte: anillos muy tenues que se cierran en punta
+    const g = p.C, q = 400; g.lineWidth = 1.6; for (const cx of [.17, .47]) { const y0 = azar(.5, 1.6); for (let k = 0; k < 9; k++) { const a = .012 + k * .014, b = .16 + k * .15; g.strokeStyle = '#1a0d06'; g.globalAlpha = .1 - k * .007; g.beginPath(); g.ellipse((cx + azar(-.003, .003)) * q, y0 * q, a * q, b * q, azar(-.012, .012), 0, 6.3); g.stroke(); } } g.globalAlpha = 1;
+    for (let i = 0; i < 420; i++) p.caja(azar(0, w), azar(0, h), .0025, azar(.01, .05), { c: '#140a05', alfa: azar(.05, .16) }); // poros
+  } });
+  for (const t of [m.map, m.roughnessMap, m.bumpMap]) t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; m.userData.veta = true; return m;
+};
+/** Pone la madera a escala en una caja: la veta corre por el lado más largo, y cada pieza toma otro pedazo de la tabla. */
+export function vetear(geo, material) {
+  if (!material.userData?.veta) return geo; const { width, height, depth } = geo.parameters, L = [width, height, depth], largo = L.indexOf(Math.max(...L)), p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv, a = azar(0, 2), b = azar(0, 2);
+  for (let i = 0; i < p.count; i++) { const N = [n.getX(i), n.getY(i), n.getZ(i)].findIndex(v => Math.abs(v) > .5), P = [p.getX(i), p.getY(i), p.getZ(i)], ejes = [0, 1, 2].filter(e => e !== N), v = ejes.includes(largo) ? largo : ejes[1], u = ejes.find(e => e !== v); uv.setXY(i, P[u] / VETA[0] + a, P[v] / VETA[1] + b); }
+  return geo;
+}
 export const chapa = (c = '#4c5a50', w = 1, h = 1) => superficie(w, h, { color: c, rugosidad: .5, pintar(p) {
   p.ruido(.5, .16); p.ruido(.05, .07); p.humedad(h * .12, { c: '#1c0f08', alfa: .45 });
   for (let i = 0; i < 4; i++) p.mancha(azar(0, w), azar(0, h), azar(.015, .05), { c: '#5c2f16', alfa: .55, r: .95 }); // óxido

@@ -126,7 +126,7 @@ Al final de cada prompt va el estilo común y esto:
   > sturdy cheerful café owner woman, dark hair bun with two pencils stuck in it, painted flower petals around the eye sockets, hoop earrings, raspberry red knee-length dress with short sleeves, cream apron, orange waistband, ankle socks and shoes
 - [x] **`tacio`**: el cliente que ahorra. Alto 1,42 m. Ya está: `personajes/tacio/malla`, rebajado a 24.000 triángulos y a 1,75 m, porque el modelo salió derecho y no encorvado.
   > very short stooped old man, wide flat skull, green beret, round glasses mended with tape, patched brown coat to mid-thigh, frayed green scarf, small coin purse with padlock on the belt
-- [ ] **`cuna`**: uno de los dos grandotes. Alto 1,8 m.
+- [ ] **`cuna`**: uno de los dos grandotes. Alto 1,8 m. Ya hay un dibujo de referencia para generarlo: `juego/arte/personajes/cuna_referencia.jpeg`.
   > broad thug with wedge-shaped skull wider at the jaw, tall narrow black hat, slate grey tight jacket, very wide shoulders, short rust red tie, scar over one eye socket
 - [ ] **`callado`**: el otro, el que no habla. Alto 1,99 m.
   > tall silent henchman, long skull, high stiff collar covering the mouth, dark bowler hat with green band, black double-breasted coat to the knee, black gloves

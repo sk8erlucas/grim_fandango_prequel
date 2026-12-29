@@ -1,6 +1,7 @@
 import * as THREE from 'three';
+import { JUSTO, aire } from '../paso.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { cartel, letra, madera, superficie } from '../capitulo1/texturas.js';
+import { cartel, letra, madera, superficie, vetear } from '../capitulo1/texturas.js';
 import { cieloTorre, ciudad, hormigon, papelPicado, paredSeda, paredTorre, parque, pisoGaraje, pisoTorre, vidrioBloque } from '../capitulo2/escenografia.js';
 import { cargarObjeto } from '../objetos.js';
 import { cargarModelos, objeto, pieza, repintar } from './modelos.js';
@@ -10,12 +11,12 @@ import { tr } from '../idioma.js';
 // Lo nuevo: el tubo neumático (`mandar`, `recibir`), los ruidos que se ven como ondas y la escena final, donde de Manny solo queda la sombra (`modoSombra`).
 const cam = (a, b, pos, mira) => ({ x: [a, b], pos, mira });
 export const SALAS = {
-  oficina: { o: [0, 0, 0], x: [-4.4, 4.4], z: [-.95, 1.5], cajas: [[-.1, 1.6, -1.6, -.15], [-1.05, -.5, -.8, -.2], [-4.7, -3.95, .1, 1.1]],
+  oficina: { o: [0, 0, 0], x: [-4.4, 4.4], z: [-.95, 1.5], cajas: [[-.1, 1.6, -1.6, -.15], [-1.05, -.5, -.8, -.2], [-4.75, -4.05, -.22, 1.42], [-4.25, -3.8, -1.6, -1], [1.6, 2.2, -1.6, -.95]],
     camaras: [cam(-99, -.9, [-.7, 1.75, 4.1], [-2.35, 1.2, -1.1]), cam(-.9, 99, [.35, 1.85, 4.2], [1.65, 1.15, -1.1])] },
-  recepcion: { o: [0, 20, 0], x: [-4.6, 4.6], z: [-1.75, 1.5], cajas: [[-1.0, 1.0, -2.4, -.3], [-2.25, -.9, -2.4, -1.45], [1.2, 1.9, -2.4, -1.55]], camaras: [cam(-99, 99, [0, 1.8, 4.5], [0, 1.25, -1.5])] },
-  pasillo: { o: [0, 40, 0], x: [-6.4, 6.4], z: [-.95, 1.5], cajas: [[-3.3, -2.5, -1.6, -.92], [1.2, 1.75, -1.6, -.95]],
+  recepcion: { o: [0, 20, 0], x: [-4.6, 4.6], z: [-1.75, 1.5], cajas: [[-1.0, 1.0, -2.4, -.3], [-2.25, -.9, -2.4, -1.45], [1.2, 2.1, -2.4, -1.5]], camaras: [cam(-99, 99, [0, 1.8, 4.5], [0, 1.25, -1.5])] },
+  pasillo: { o: [0, 40, 0], x: [-6.4, 6.4], z: [-.95, 1.5], cajas: [[-3.3, -2.5, -1.6, -.92], [1.2, 1.75, -1.6, -.95], [-4.85, -4.4, -1.6, -.9], [-3.95, -3.35, -1.6, -.85]],
     camaras: [cam(-99, -2.1, [-2.4, 1.85, 4.3], [-4.2, 1.2, -1]), cam(-2.1, 1.0, [1.2, 1.8, 4.6], [-.7, 1.25, -1.1]), cam(1.0, 99, [1.2, 1.75, 4.5], [3.7, 1.25, -1.2])] },
-  garaje: { o: [60, 0, 0], x: [-8.1, 8.2], z: [-2.35, 1.5], cajas: [[-1.95, 2.6, -2.5, -.5], [-6.3, -4.1, -3, -1.95], [-4.05, -3.45, -3, -2.2], [-7.5, -6.5, -3, -2.05], [2.95, 4.2, -3, -2.05], [5.2, 6.95, -3, -2.3]],
+  garaje: { o: [60, 0, 0], x: [-8.1, 8.2], z: [-2.35, 1.5], cajas: [[-1.95, 2.6, -2.5, -.5], [-6.3, -4.1, -3, -1.95], [-4.05, -3.45, -3, -2.2], [-7.5, -6.5, -3, -2.05], [2.95, 4.2, -3, -2.05], [5.2, 6.95, -3, -2.3], [-2.75, -2.25, -3.1, -2.6], [-2.35, -2.05, -2.5, -2.2]],
     camaras: [cam(-99, -3.3, [-3.9, 1.95, 3.7], [-5.5, 1.2, -2.2]), cam(-3.3, 2.9, [-.7, 1.8, 4.6], [.25, 1.0, -1.8]), cam(2.9, 99, [3.7, 1.9, 4.0], [5.7, 1.25, -2.4])], sombra: cam(-99, 99, [4.3, 1.75, 4.0], [4.7, 1.45, -2.6]) },
 };
 /** Tomas para escenas y primeros planos: [sala, posición, hacia dónde mira]. */
@@ -39,7 +40,7 @@ const LUCES = { // [color, intensidad, alcance, x, y, z]; las dos primeras y el 
 };
 /** Cámara para una posición. La actual se mantiene hasta pasar un poco el límite, para que no parpadee. */
 export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]) ?? c.reduce((a, k) => (Math.max(k.x[0] - p.x, p.x - k.x[1]) < Math.max(a.x[0] - p.x, p.x - a.x[1]) ? k : a)); } // fuera de todas: la más cercana
-export function choca(sala, p, r = .27) { const s = SALAS[sala]; return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r); }
+export const choca = (sala, p, r = JUSTO) => aire(SALAS[sala], p) < r;
 /** Dónde está cada auto, tubo y pila. */
 export const AUTO = { x: .3, z: -1.5 }, TUBOS = { oficina: [2.45, -1.44], recepcion: [3.0, -2.24], garaje: [-3.1, -2.84] };
 const ESPEJO = [4.95, 1.45, .3], COLORES = { gris: '#8e9296', azul: '#2f5c8c', amarilla: '#d9b13a', roja: '#a8322a' };
@@ -62,7 +63,7 @@ export async function crearEscenario(scene, renderer) {
   }
   // ---- herramientas ----
   const pon = (geo, m, x, y, z, p) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
-  const box = (p, w, h, d, m, x, y, z) => pon(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+  const box = (p, w, h, d, m, x, y, z) => pon(vetear(new THREE.BoxGeometry(w, h, d), m), m, x, y, z, p);
   const lamina = (p, w, h, m, x, y, z, cara = 'muro') => { const o = pon(new THREE.PlaneGeometry(w, h), m, x, y, z, p); o.castShadow = false; if (cara === 'piso') o.rotation.x = -Math.PI / 2; else if (cara === 'techo') o.rotation.x = Math.PI / 2; else o.rotation.y = { muro: 0, izq: Math.PI / 2, der: -Math.PI / 2 }[cara]; return o; };
   const cano = (p, r, l, m, x, y, z, eje) => { const o = pon(new THREE.CylinderGeometry(r, r, l, 18), m, x, y, z, p); if (eje === 'x') o.rotation.z = Math.PI / 2; if (eje === 'z') o.rotation.x = Math.PI / 2; return o; };
   /** Pared del fondo con huecos rectangulares [x0, x1, alto] y uno redondo [x, y, radio], si hace falta. */

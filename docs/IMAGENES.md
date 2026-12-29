@@ -80,69 +80,69 @@ Al final de cada prompt, en lugar del estilo común, agregar este, para que pare
   > small glass pepper shaker with a dented chrome cap, pale glowing ghostly green powder inside, blank label with a tiny skull
 - [x] **`carburador`**: carburador (también en el 3)
   > vintage brass and copper car carburetor, round float bowl, intake horn, screws, oil grime
-- [ ] **`bombilla`**: bombilla encendida
+- [x] **`bombilla`**: bombilla encendida
   > vintage round light bulb, glowing amber filament visible through the glass, brass screw base
 - [x] **`lata`**: lata con embudo
   > old dented tin can with a brass funnel on top, worn red paint band, empty
-- [ ] **`lata_llena`**: la misma lata, llena. Conviene generarla a partir de la anterior
+- [x] **`lata_llena`**: la misma lata, llena. Conviene generarla a partir de la anterior
   > same dented tin can with brass funnel, full of dark bubbling coffee, faint ghostly green steam
-- [ ] **`cafetera`**: cafetera italiana
+- [x] **`cafetera`**: cafetera italiana
   > eight-sided aluminum moka pot, black bakelite handle and knob, brass safety valve, burnt base, scratches
 
 #### Capítulo 3
 
-- [ ] **`ramo`**: ramo de tres flores
+- [x] **`ramo`**: ramo de tres flores
   > small bouquet of an orange chrysanthemum, a white carnation and a purple lily, brown paper wrap, thin red ribbon
-- [ ] **`corbata`**: corbata de Manny
+- [x] **`corbata`**: corbata de Manny
   > dark teal 1930s silk necktie with thin mustard diagonal stripes, knotted, slightly wrinkled
-- [ ] **`farol`**: farol
+- [x] **`farol`**: farol
   > old red railway lantern, wire handle, thick glass, warm yellow flame inside, soot marks
-- [ ] **`papel_azul`**: celofán azul
+- [x] **`papel_azul`**: celofán azul
   > roll of translucent blue cellophane, partly unrolled, crinkled shiny surface
-- [ ] **`papel_rojo`**: celofán rojo. Igual al anterior, en rojo
+- [x] **`papel_rojo`**: celofán rojo. Igual al anterior, en rojo
   > roll of translucent red cellophane, partly unrolled, crinkled shiny surface
-- [ ] **`tabla`**: tabla
+- [x] **`tabla`**: tabla
   > weathered wooden plank, visible grain, bent nails, damp dark edges
-- [ ] **`jabon`**: jabón de lavanda
+- [x] **`jabon`**: jabón de lavanda
   > worn bar of lavender soap, wet and shiny, a few bubbles, small lavender sprig
-- [ ] **`cinta_ramo`**: cinta del ramo
+- [x] **`cinta_ramo`**: cinta del ramo
   > thin red satin ribbon, loosely coiled, frayed ends
-- [ ] **`tuerca_suerte`**: tuerca de la suerte
+- [x] **`tuerca_suerte`**: tuerca de la suerte
   > large brass hexagonal nut on a worn leather loop, polished by touch, scratches
-- [ ] **`rueda_avion`**: rueda de avión
+- [x] **`rueda_avion`**: rueda de avión
   > small vintage airplane wheel, thick black rubber tire, riveted steel hub, front view
-- [ ] **`rueda_carretilla`**: rueda de carretilla
+- [x] **`rueda_carretilla`**: rueda de carretilla
   > old wheelbarrow wheel, thin rubber tire, green painted iron spokes, rust, front view
-- [ ] **`rueda_piano`**: rueda de piano
+- [x] **`rueda_piano`**: rueda de piano
   > tiny antique piano caster wheel, brass fork, amber glass wheel
-- [ ] **`rueda_cochecito`**: rueda de cochecito
+- [x] **`rueda_cochecito`**: rueda de cochecito
   > vintage baby carriage wheel, white rubber tire, thin chrome spokes, candies stuck inside, front view
-- [ ] **`cable`**: cable
+- [x] **`cable`**: cable
   > coil of thick black cloth-covered electric cable, copper ends, red clamp
-- [ ] **`petalos`**: pétalos
+- [x] **`petalos`**: pétalos
   > small pile of glowing warm marigold petals, magical soft light
-- [ ] **`agua`**: lata de agua
+- [x] **`agua`**: lata de agua
   > old dented tin can with a brass funnel, full of clear rain water, drops on the outside
-- [ ] **`cafe`**: termo de café
+- [x] **`cafe`**: termo de café
   > dark green 1930s thermos flask, metal cup lid, dents and scratches
-- [ ] **`freno`**: palanca de freno
+- [x] **`freno`**: palanca de freno
   > vintage car hand brake lever, brake drum with brass bolts, red knob, new and clean
 
 #### Capítulo 4
 
-- [ ] **`capsula`**: cápsula del tubo
+- [x] **`capsula`**: cápsula del tubo
   > pneumatic tube mail capsule, thick glass cylinder, brass caps, red felt rings
-- [ ] **`betun`**: lata de betún
+- [x] **`betun`**: lata de betún
   > open round tin of glossy black shoe polish, brass lid leaning behind, small star emblem
-- [ ] **`bufanda`**: bufanda de Domino
+- [x] **`bufanda`**: bufanda de Domino
   > elegant folded mustard silk scarf, red stripes, fringed ends, soft sheen
-- [ ] **`bufanda_manchada`**: la misma bufanda, manchada. Conviene generarla a partir de la anterior
+- [x] **`bufanda_manchada`**: la misma bufanda, manchada. Conviene generarla a partir de la anterior
   > same mustard silk scarf ruined with black shoe polish smears
-- [ ] **`reglamento`**: reglamento
+- [x] **`reglamento`**: reglamento
   > very thick old burgundy leather rule book, brass corners, blank cover plate, yellowed pages
-- [ ] **`bujia`**: bujía
+- [x] **`bujia`**: bujía
   > vintage car spark plug, white ceramic body, brass terminal, steel thread, tiny blue spark
-- [ ] **`cinta_roja`**: cinta roja con moño
+- [x] **`cinta_roja`**: cinta roja con moño
   > red satin ribbon tied in a formal bow, loose tail
 - [ ] **`corneta`**: corneta
   > large golden phonograph horn, fluted flower-shaped bell, brass patina

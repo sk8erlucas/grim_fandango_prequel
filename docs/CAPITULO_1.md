@@ -118,6 +118,8 @@ Manny le deja el duplicado sobre el escritorio. Ella estira el brazo, toma la pl
 
 Falta el sello. Ella le indica la escalera: "Lo que se tira, lo repone Mantenimiento. Escalera de emergencia, al fondo". Cambio automático a Glottis.
 
+El humo es de ella: fuma en boquilla larga, con la mano izquierda (la derecha firma), y tiene un cenicero lleno al lado del tintero. Hasta que sube el vapor, el humo tapa todo el puesto, y ni ella ni el escritorio se dibujan, para que sea una sorpresa. Después sigue fumando: lleva la boquilla al pico, aspira, la baja y suelta el humo. Si habla o firma, la deja en alto.
+
 La secretaria (no es Eva, la del capítulo 4: son dos personajes distintos) es una mujer lechuza de traje ciruela (modelo de Meshy), de pie detrás de su escritorio. Gira hacia Manny cuando se acerca.
 
 ### 7. El sello caliente (Glottis)
@@ -231,3 +233,5 @@ En los créditos del menú hay un botón **Modo debug** que pide una contraseña
 - Al hacer clic en algo lejano, los personajes rodean los muebles. Antes se trababan, por ejemplo, entre el archivador y la puerta de recepción.
 - Al mirar la puerta de recepción, Manny dice lo que le falta en ese momento: primero ir a la ventanilla, después el papel seco y, cuando ya tiene el duplicado rosa, la firma y el sello.
 - La escalera de emergencia tiene huellas de madera con canto de bronce, baranda con barrotes, caños, un matafuegos y carteles. Las puertas de chapa (la de Mantenimiento y las dos caras de la verde) llevan marco remachado, nervios, zócalo y bisagras (`herrajes` en `edificio.js`).
+- Manny y Glottis ya no atraviesan los muebles: cada uno choca con el ancho de su cuerpo (`juego/src/paso.js`), y los apliques, el mostrador, los caños y los muebles chicos tienen su caja en `SALAS`.
+- La puerta de recepción y el frente de la ventanilla tienen tableros con moldura, y la madera lleva la veta a lo largo de cada pieza (`madera` y `vetear` en `texturas.js`).

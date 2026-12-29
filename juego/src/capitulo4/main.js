@@ -4,12 +4,14 @@ import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, marcarPedido, papel } from './papeles.js';
 import { precargarBolsillos } from '../precarga.js';
+import { ponerPelicula } from '../pelicula.js';
 import { crearMusica } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, AUTO, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
 import { acomodar } from '../postura.js';
+import { CUERPO, avanzar, camino as trazar } from '../paso.js';
 import { objeto } from './modelos.js';
 import { tr } from '../idioma.js';
 document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, 'The Prequel · Chapter 4');
@@ -18,7 +20,7 @@ document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'
 // La partida se guarda sola después de cada acción.
 const $ = id => document.getElementById(id), PRUEBA = import.meta.env.DEV && new URLSearchParams(location.search).has('prueba');
 document.fonts.load('400 128px Limelight'); await Promise.all([precargarBolsillos(), cargarPapeles(), document.fonts.ready]);
-const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement);
+const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement); ponerPelicula(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, .05, 80), esc = await crearEscenario(scene, renderer);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }; addEventListener('resize', resize); resize();
 const sonidos = crearSonidos(), sonar = (n, v) => sonidos.sonar(n, v), espera = s => esc.espera(s);
@@ -64,15 +66,15 @@ async function pasar(sala, x, z, rumbo) { sonar('puerta'); await telon(true, .28
 // ---- gestos y caminata ----
 let gesto = null, camino = null; const mano = new THREE.Vector3();
 const girar = (q, a, dt, r = 11) => { const d = Math.atan2(Math.sin(a - q.rumbo), Math.cos(a - q.rumbo)); q.rumbo += d * (1 - Math.exp(-r * dt)); return d; };
-/** Camino sin atravesar muebles: directo, en ángulo recto o por el frente de la sala. */
-function ruta(q, x, z) { const p = q.pj.obj.position, frente = SALAS[q.sala].z[1] - .3; const libre = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .06) || 1; for (let i = 1; i <= n; i++) if (choca(q.sala, { x: a[0] + (b[0] - a[0]) * i / n, z: a[1] + (b[1] - a[1]) * i / n })) return false; return true; }; const ops = [[], [[p.x, z]], [[x, p.z]], [[p.x, frente], [x, frente]]].map(o => [...o, [x, z]]); return ops.find(o => o.every((b, i) => libre(i ? o[i - 1] : [p.x, p.z], b))) ?? ops[3]; }
+/** Camino sin atravesar muebles (ver paso.js). */
+function ruta(q, x, z) { const s = SALAS[q.sala], p = q.pj.obj.position; return trazar(s, p, x, z, CUERPO[q === quienes.tizon ? 'tizon' : 'evaristo']) ?? [[p.x, s.z[1] - .3], [x, s.z[1] - .3], [x, z]]; }
 function acercarse(p) { soltarGesto(); teclas.clear(); const q = yo(); return new Promise(listo => { camino = { q, pasos: p.quieto ? [[q.pj.obj.position.x, q.pj.obj.position.z]] : ruta(q, p.x, p.z), haciaX: p.haciaX ?? p.zona[3], haciaZ: p.haciaZ ?? p.zona[5], t: 0, listo }; }); }
 function hacer(clip, { papel: pa, mitad, contacto, libre } = {}) { soltarGesto(); if (pa) esc.enMano.poner(pa); return new Promise(listo => { gesto = { q: yo(), clip, papel: pa, mitad, contacto, libre, t: 0, dur: yo().pj.duracion(clip), listo }; }); }
 function soltarGesto() { const g = gesto; gesto = null; esc.enMano.visible = false; g?.listo(); }
 function gesticular(dt) { const g = gesto; g.t += dt; const k = g.t / g.dur, antes = k < .5, h = esc.enMano; g.q.pj.mano(mano); h.visible = !!g.papel && g.q.pj.obj.visible && k > .1 && k < .92 && (g.mitad === 'primera' ? antes : g.mitad === 'segunda' ? !antes : true); h.position.copy(mano); h.rotation.set(0, g.q.rumbo, 0); h.position.x += Math.sin(g.q.rumbo) * .07; h.position.z += Math.cos(g.q.rumbo) * .07; if (!antes && g.contacto) { const f = g.contacto; g.contacto = null; f(); } if (k >= 1 && gesto === g) soltarGesto(); }
 function caminar(dt) {
   const c = camino, { q } = c, p = q.pj.obj.position; c.t += dt; if (c.pasos.length > 1 && Math.hypot(c.pasos[0][0] - p.x, c.pasos[0][1] - p.z) < .05) c.pasos.shift(); const dx = c.pasos[0][0] - p.x, dz = c.pasos[0][1] - p.z, falta = Math.hypot(dx, dz);
-  if (falta > .04 && c.t < 9 && !c.quieto) { const d = girar(q, Math.atan2(dx, dz), dt), v = Math.min(falta, q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt), ax = p.x, az = p.z; p.x += dx / falta * v; if (choca(q.sala, p)) p.x = ax; p.z += dz / falta * v; if (choca(q.sala, p)) p.z = az; if (Math.abs(d) < .5 && Math.hypot(p.x - ax, p.z - az) < v * .3) c.trabado = (c.trabado ?? 0) + dt; if (c.trabado > .25) c.quieto = true; return 'walk'; }
+  if (falta > .04 && c.t < 9 && !c.quieto) { const d = girar(q, Math.atan2(dx, dz), dt), v = Math.min(falta, q.pj.vel.walk * Math.max(0, Math.cos(d)) * dt), ax = p.x, az = p.z; avanzar(SALAS[q.sala], p, dx / falta * v, dz / falta * v); if (Math.abs(d) < .5 && Math.hypot(p.x - ax, p.z - az) < v * .3) c.trabado = (c.trabado ?? 0) + dt; if (c.trabado > .25) c.quieto = true; return 'walk'; }
   const d = girar(q, Math.atan2(c.haciaX - p.x, c.haciaZ - p.z), dt); c.giro = (c.giro ?? 0) + dt; if (Math.abs(d) < .05 || c.giro > .8) { camino = null; c.listo(); } return 'idle';
 }
 /** Un secundario camina por los puntos dados, a paso normal o corriendo. */
@@ -405,7 +407,7 @@ const fw = new THREE.Vector3(), mv = new THREE.Vector3(), reloj = new THREE.Time
 function mover(dt) {
   const q = yo(), { pj } = q; let x = 0, z = 0, quiere = postura?.clip ?? (conversando && hablante() === activo ? 'hablar' : 'idle'); if (!escena && !viajando && !detalle && !cerrarLectura) for (const t of teclas) if (DIR[t]) { x += DIR[t][0]; z += DIR[t][1]; }
   if (camino) quiere = caminar(dt); else if (gesto && !(gesto.libre && (x || z))) { quiere = gesto.clip; gesticular(dt); }
-  else if (x || z) { if (gesto) soltarGesto(); if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); } mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x; const d = girar(q, Math.atan2(mv.x, mv.z), dt); quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk'; const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z; p.x += Math.sin(q.rumbo) * v; if (choca(q.sala, p)) p.x = ax; p.z += Math.cos(q.rumbo) * v; if (choca(q.sala, p)) p.z = az; if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle'; } else ejes = null;
+  else if (x || z) { if (gesto) soltarGesto(); if (!ejes) { camera.getWorldDirection(fw); fw.y = 0; ejes = fw.normalize().clone(); } mv.copy(ejes).multiplyScalar(z); mv.x += -ejes.z * x; mv.z += ejes.x * x; const d = girar(q, Math.atan2(mv.x, mv.z), dt); quiere = teclas.has('ShiftLeft') || teclas.has('ShiftRight') ? 'run' : 'walk'; const v = pj.vel[quiere] * Math.max(0, Math.cos(d)) * dt, p = pj.obj.position, ax = p.x, az = p.z; avanzar(SALAS[q.sala], p, Math.sin(q.rumbo) * v, Math.cos(q.rumbo) * v, CUERPO[activo]); if (Math.hypot(p.x - ax, p.z - az) < v * .15 && Math.abs(d) < .3) quiere = 'idle'; } else ejes = null;
   pj.animar(quiere);
 }
 function paso(dt, t) {

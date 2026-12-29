@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { cargarObjeto } from '../objetos.js';
-import { cartel, letra, madera, superficie } from '../capitulo1/texturas.js';
+import { JUSTO, aire } from '../paso.js';
+import { cartel, letra, madera, superficie, vetear } from '../capitulo1/texturas.js';
 import { cieloTorre, ciudad, hormigon, papelPicado, paredSeda, paredTorre, parque, piedra, pisoGaraje, pisoTorre, vidrioBloque } from './escenografia.js';
 import { cargarModelos, objeto, pieza } from './modelos.js';
 import { PIZARRA, papel as dibujo } from './papeles.js';
@@ -10,13 +11,13 @@ import { tr as segun } from '../idioma.js';   // `tr` acá es el triciclo
 // Solo se dibuja el que se está mirando. Las luces son siempre las mismas, y se mudan de un ambiente a otro (ver `LUCES`): así no se recompilan los materiales al cambiar.
 const cam = (a, b, pos, mira) => ({ x: [a, b], pos, mira });
 export const SALAS = {
-  oficinas: { o: [0, 14, 0], x: [-6.9, 7], z: [-1, 1.35], cajas: [[-6.3, -4.6, -1.05, -.2], [-3.95, -3.35, -1.1, -.35], [-2.6, -2.35, -1.6, -.3], [-3.2, -2.65, -1.6, -.75], [-1.75, -.1, -1.3, -.55]],
+  oficinas: { o: [0, 14, 0], x: [-6.9, 7], z: [-1, 1.35], cajas: [[-6.3, -4.6, -1.05, -.2], [-3.95, -3.35, -1.1, -.35], [-2.6, -2.35, -1.6, -.13], [-3.2, -2.65, -1.6, -.75], [-1.75, -.1, -1.3, -.55], [-1.2, -.6, -.6, .1], [2.95, 3.75, -1.6, -.75], [6.65, 7.4, 1.1, 1.7], [-7, -6.5, -1.6, -1.05]],
     camaras: [cam(-9, -2.4, [-2.5, 1.85, 3.5], [-4.95, 1.0, -.6]), cam(-2.4, 1.9, [1.9, 2.0, 3.7], [-.2, 1.2, -1]), cam(1.9, 9, [1.9, 1.75, 3.6], [4.6, 1.25, -.9])] },
-  despacho: { o: [24, 14, 0], x: [-3.1, 3.1], z: [-1, 1.35], cajas: [[-1.3, .5, -1.1, -.25], [-2.9, -2.3, -1.6, -.9], [2.2, 3.4, .3, 1.5]], camaras: [cam(-9, .7, [1.9, 1.9, 3.6], [-.9, 1.15, -1]), cam(.7, 9, [-.7, 1.75, 3], [1.75, 1.25, -1.2])] },
-  cafe: { o: [0, 7, 0], x: [-6.4, 6.4], z: [-.9, 1.6], cajas: [[-3.75, .75, -1.6, .02], [1.65, 2.4, -1.6, -.75], [3.2, 6.0, -1.6, .35]],
+  despacho: { o: [24, 14, 0], x: [-3.1, 3.1], z: [-1, 1.35], cajas: [[-1.3, .5, -1.1, -.25], [-3.5, -2.35, -1.6, -.65], [2.05, 3.4, .3, 1.5], [.63, 1.02, -1.6, -.75], [2.72, 3.4, -1.6, -.93], [-3.6, -3.3, -1.6, 1.7]], camaras: [cam(-9, .7, [1.9, 1.9, 3.6], [-.9, 1.15, -1]), cam(.7, 9, [-.7, 1.75, 3], [1.75, 1.25, -1.2])] },
+  cafe: { o: [0, 7, 0], x: [-6.4, 6.4], z: [-.9, 1.6], cajas: [[-3.75, .75, -1.6, .02], [1.5, 2.55, -1.6, -.75], [3.2, 6.0, -1.6, .35], ...[-2.95, -1.9, -.85, .2].map(x => [x - .25, x + .25, .1, .6])],
     camaras: [cam(-9, -3.2, [-3.2, 1.75, 4.1], [-4.7, 1.2, -.6]), cam(-3.2, 1.3, [.6, 1.9, 3.7], [-1.35, 1.12, -.7]), cam(1.3, 9, [1.9, 1.85, 3.7], [4.3, 1.0, -.6])] },
-  callejon: { o: [24, 7, 0], x: [-4, 4.2], z: [-1, 1.6], cajas: [[.5, 1.75, -1.6, -.75], [-2.5, -1.2, -1.6, -.6]], camaras: [cam(-9, 9, [1.75, 1.65, 4.7], [-.35, 1.4, -.8])] },
-  garaje: { o: [0, 0, 0], x: [-7.7, 7.7], z: [-2.5, 1.5], cajas: [[-2.6, 3.9, -3.4, -.62], [4.0, 4.7, -3, -2], [-8, -4.1, -3.4, -2.45]],
+  callejon: { o: [24, 7, 0], x: [-4, 4.2], z: [-1, 1.6], cajas: [[.35, 1.85, -1.6, -.75], [-2.5, -1.2, -1.6, -.5]], camaras: [cam(-9, 9, [1.75, 1.65, 4.7], [-.35, 1.4, -.8])] },
+  garaje: { o: [0, 0, 0], x: [-7.7, 7.7], z: [-2.5, 1.7], cajas: [[-2.6, 3.9, -3.4, -.62], [4.0, 4.7, -3, -2], [-8, -4.1, -3.4, -2.45], [-3.15, -1.2, -.15, 1], [-3.85, -3.3, -3.4, -2.82], [-3.1, -2.9, -3.4, -2.95], [4.9, 5.5, -3.4, -2.85], [5.1, 5.9, -2.2, -1.35]],
     camaras: [cam(-9, -2.9, [-2.9, 2.1, 4.2], [-5.0, 1.35, -1.6]), cam(-2.9, 3.4, [-1.2, 1.75, 5.0], [1.05, 1.5, -1.4]), cam(3.4, 9, [2.7, 2.1, 4.4], [5.6, 1.15, -1.5])] },
 };
 /** Tomas para escenas y primeros planos: [sala, posición, hacia dónde mira]. */
@@ -35,7 +36,7 @@ const LUCES = { // [color, intensidad, alcance, x, y, z]; las dos primeras y el 
 };
 /** Cámara para una posición. La actual se mantiene hasta pasar un poco el límite, para que no parpadee. */
 export function camaraEn(sala, p, actual) { const c = SALAS[sala].camaras; return c.includes(actual) && p.x > actual.x[0] - .3 && p.x < actual.x[1] + .3 ? actual : c.find(k => p.x >= k.x[0] && p.x < k.x[1]) ?? c.reduce((a, k) => (Math.max(k.x[0] - p.x, p.x - k.x[1]) < Math.max(a.x[0] - p.x, p.x - a.x[1]) ? k : a)); } // fuera de todas: la más cercana
-export function choca(sala, p, r = .27) { const s = SALAS[sala]; return p.x < s.x[0] || p.x > s.x[1] || p.z < s.z[0] || p.z > s.z[1] || s.cajas.some(([a, b, c, d]) => p.x > a - r && p.x < b + r && p.z > c - r && p.z < d + r); }
+export const choca = (sala, p, r = JUSTO) => aire(SALAS[sala], p) < r;
 
 // ---- superficies propias del capítulo ----
 const azar = (s => (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + (b - a) * s / 2147483647; })(97);
@@ -66,7 +67,7 @@ export async function crearEscenario(scene, renderer) {
   }
   // ---- herramientas ----
   const pon = (geo, m, x, y, z, p) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
-  const box = (p, w, h, d, m, x, y, z) => pon(new THREE.BoxGeometry(w, h, d), m, x, y, z, p);
+  const box = (p, w, h, d, m, x, y, z) => pon(vetear(new THREE.BoxGeometry(w, h, d), m), m, x, y, z, p);
   const lamina = (p, w, h, m, x, y, z, cara = 'muro') => { const o = pon(new THREE.PlaneGeometry(w, h), m, x, y, z, p); o.castShadow = false; if (cara === 'piso') o.rotation.x = -Math.PI / 2; else if (cara === 'techo') o.rotation.x = Math.PI / 2; else o.rotation.y = { muro: 0, izq: Math.PI / 2, der: -Math.PI / 2 }[cara]; return o; };
   const cano = (p, r, l, m, x, y, z, eje) => { const o = pon(new THREE.CylinderGeometry(r, r, l, 18), m, x, y, z, p); if (eje === 'x') o.rotation.z = Math.PI / 2; if (eje === 'z') o.rotation.x = Math.PI / 2; return o; };
   /** Pared del fondo con huecos rectangulares [x0, x1, alto]. */
@@ -101,7 +102,7 @@ export async function crearEscenario(scene, renderer) {
   { const p = g.oficinas, F = -1.6, W = 14.6, H = 3.7; cuarto(p, W, H, 6.4, F, { pared: paredTorre(W, H), lateral: paredTorre(6.4, H), piso: pisoTorre(W, 6.4), cielo: cieloTorre(W, 6.4), huecos: [[5.42, 7.18, 2.62]] });
     for (const x of [-7.0, -3.75, -2.1, 1.22, 3.48, 5.1]) objeto('columna_torre', p, x, 0, F + .11); for (const x of [-4.6, 2.6]) arana(p, x, H, .7); objeto('dintel', p, 6.3, 2.84, F + .1); guirnalda(p, -7.2, 0, 3.3, .1, 14); guirnalda(p, 0, 7.2, 3.3, .1, 14);
     // la ciudad por las ventanas, el sol de la compañía en la pared de la derecha y una palmera que nadie riega
-    ventana(p, -5.4, 2.0, F + .01, 1.7, 1.65, { luna: .3 }); ventana(p, -1.12, 1.95, F + .01, 1.2, 1.6, { luna: 0, persiana: .6 }); ventana(p, -W / 2 + .02, 1.95, .75, 2.9, 2.0, { giro: Math.PI / 2, luna: .62, persiana: .3 }); objeto('sol', p, W / 2 - .05, 1.98, .75, -Math.PI / 2, .98); objeto('palmera', p, 3.42, 0, F + .42, 0, 1.25); objeto('archivadores', p, W / 2 - .34, 0, 1.9, -Math.PI / 2);
+    ventana(p, -5.4, 2.0, F + .01, 1.7, 1.65, { luna: .3 }); ventana(p, -1.12, 1.95, F + .01, 1.2, 1.6, { luna: 0, persiana: .6 }); ventana(p, -W / 2 + .02, 1.95, .75, 2.9, 2.0, { giro: Math.PI / 2, luna: .62, persiana: .3 }); objeto('sol', p, W / 2 - .05, 1.98, .75, -Math.PI / 2, .98); objeto('palmera', p, 3.35, 0, F + .42, 0, .95); objeto('archivadores', p, W / 2 - .34, 0, 1.9, -Math.PI / 2);
     // el puesto de Manny
     objeto('escritorio', p, -5.45, 0, -.62); const c = objeto('cosas_escritorio', p, -5.45, 0, -.62); E.fichaMesa = pieza(c, 'ficha'); objeto('silla_sola', p, -3.65, 0, -.72, -.75);
     lamina(p, .16, .21, texto('ficha'), -5.09, .815, -.45, 'piso').rotation.z = -.1;
@@ -205,7 +206,7 @@ export async function crearEscenario(scene, renderer) {
   let motor = 0, temblor = 0, vapores = 0, giros = 0;
   const alturaLimo = k => { E.plataforma.position.y = k * 1.12; E.limusina.position.y = .15 + k * 1.12; E.alto = k; };
   const abrirPanel = k => { E.panel.rotation.x = -k * 2.0; };
-  const triciclo = k => { E.triciclo.position.set(-2.2 + (5.98 - -2.2) * k, .16 * Math.max(0, k * 6 - 5), .55 + (-1.72 - .55) * suave(Math.max(0, k * 2 - 1))); E.triciclo.rotation.y = .25 * (1 - k); };
+  const triciclo = k => { E.triciclo.position.set(-2.2 + (5.98 - -2.2) * k, .16 * Math.max(0, k * 6 - 5), .55 + (-1.72 - .55) * suave(Math.max(0, k * 2 - 1))); E.triciclo.rotation.y = .25 * (1 - k); SALAS.garaje.cajas[3] = k < .5 ? [-3.15, -1.2, -.15, 1] : [5.0, 6.95, -2.1, -1.35]; };
   const cablePuesto = (i, si) => { const c = E.cables[i]; c.position.y = c.userData.y - (si ? 0 : .05); c.rotation.x = si ? 0 : .5; };
   const reja = (o, k) => { o.scale.x = 1 - .86 * k; };
   const correr = k => { E.retrato.rotation.z = .1 + 1.85 * k; E.retrato.position.x = 1.78 + .5 * k; E.retrato.position.y = E.retrato.userData.y + .12 * k; };
