@@ -1,4 +1,4 @@
-// Papeles e íconos del capítulo 4. Los papeles se dibujan por código a 600 × 800; los objetos son fotos de los modelos de Blender (public/inventario/<id>.webp).
+// Papeles e íconos del capítulo 4. Los papeles se dibujan por código a 600 × 800; los objetos son imágenes de public/inventario/<id>.webp, recortadas por arte/imagenes/iconos.py.
 import { tr } from '../idioma.js';
 const W = 600, H = 800, hechos = {}, fotos = {};
 const FOTOS = ['capsula', 'betun', 'bufanda', 'bufanda_manchada', 'reglamento', 'bujia', 'cinta_roja', 'corneta', 'llave_armario', 'cera', 'aceite_tibio', 'hollin', 'destornillador', 'pera_goma', 'bocina_armada', 'llave_inglesa', 'trapo'];

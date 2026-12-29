@@ -1,6 +1,6 @@
 """Objetos del capitulo 4, modelados por codigo. Disenos propios. Las herramientas son las de ../capitulo2/modelos.py y ../capitulo3/modelos.py.
 Uso: blender -b --factory-startup -P modelos.py -- ../../public <nombre>... [--iconos] [--prueba carpeta]
-Escribe objetos4/<nombre>.glb. Con --iconos hace public/inventario/<id>.webp de los que van al bolsillo. El frente mira a -Y (en el juego, +z). Metros."""
+Escribe objetos4/<nombre>.glb. Con --iconos hace public/inventario/<id>.webp de los que van al bolsillo. Ojo: pisa las imágenes dibujadas que hoy usa el juego (arte/imagenes/iconos.py). El frente mira a -Y (en el juego, +z). Metros."""
 from pathlib import Path
 tres = Path(__file__).resolve().parent.parent/'capitulo3/modelos.py'; TITULO = '# ================= deposito de flores'; f3 = tres.read_text('utf8'); assert f3.count(TITULO) == 1
 exec(compile(f3.split(TITULO)[0], str(tres), 'exec'))     # Pieza, catmull, flor, anillo, casco, y `base`, `CORTE`, `abajo`

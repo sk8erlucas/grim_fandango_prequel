@@ -27,7 +27,9 @@ export const SALAS = {
   // hueco de la escalera de emergencia, detrás de la pared del taller: solo para el cruce del paso 8
   escalera: { y: 0, x: [1, 6.5], z: [-6.7, -4.25], cajas: [], camaras: [{ x: [-99, 99], pos: [1.3, .45, -6.65], mira: [3.5, 1.4, -4.3] }] },
   // tomas breves del taller: la válvula y la caldera entera, para ver qué pasa al usar el tablero
-  tomas: { valvula: { pos: [-.5, 2.05, 1.2], mira: [-1.95, 2.5, -2.05] }, caldera: { pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] } },
+  tomas: { valvula: { pos: [-.5, 2.05, 1.2], mira: [-1.95, 2.5, -2.05] }, caldera: { pos: [-.7, 1.25, 4.3], mira: [-3.1, 1.75, -1.6] },
+    // y del pasillo, para el vapor: sale por la rejilla y barre el humo de la secretaria
+    rejilla: { pos: [3.7, 6.2, 2.1], mira: [1.1, 5.65, -.8] }, humo: { pos: [-2.7, 6.5, 2.9], mira: [-5.6, 5.95, -.1] } },
   taller: { y: 0, x: [-7.3, 7.5], z: [-3.5, 1.5], cajas: [[-5.2, -1.8, -3.9, -1], [3.7, 6.3, -3.9, -2.95], [6.6, 7.8, -1.3, -.3], [-6.2, -5.3, -1.5, -1.05], [6.68, 7.12, -3.52, -3.08],
     [-1.8, -.25, -3.9, -1.85], [-.4, .2, -3.9, -3.6], [.6, 1.45, -3.9, -3.3], [3.34, 3.7, -3.6, -3.05]],
     camaras: [
@@ -193,7 +195,7 @@ export async function crearEdificio(scene, renderer) {
   const humo = Array.from({ length: 84 }, (_, i) => {
     const r = Math.random, k = (i % 12) / 11, capa = Math.floor(i / 12) / 6, tam = 1.05 + r() * .5; // 7 columnas de fondo a frente, 12 alturas
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: volutas[i % 4], color: new THREE.Color('#645c53').lerp(new THREE.Color('#c4b8a4'), k * .8 + r() * .2), transparent: true, depthWrite: false, rotation: r() * 6.28 }));
-    s.userData = { x: -6.75 + 1.05 * ((i * 5) % 7) / 6 + (r() - .5) * .2, y: 5.3 + k * 1.75, z: -.45 + capa * 1.95 + (r() - .5) * .25, f: r() * 6.28, tam, gira: (r() - .5) * .16, demora: r() * .35 }; scene.add(s); return s;
+    s.userData = { x: -6.75 + 1.05 * ((i * 5) % 7) / 6 + (r() - .5) * .2, y: 5.3 + k * 1.75, z: -.45 + capa * 1.95 + (r() - .5) * .25, f: r() * 6.28, tam, gira: (r() - .5) * .16, demora: 0 }; s.userData.demora = THREE.MathUtils.clamp((-5.6 - s.userData.x) / 1.35, 0, 1) * .28 + r() * .07 /* el vapor llega desde la derecha */; scene.add(s); return s;
   });
   // el origen de tanto humo: el cigarrillo de la secretaria, en boquilla larga (la base en el origen y la brasa hacia +y; lo lleva main.js), y un cenicero lleno
   const LARGO = .2, cigarrillo = new THREE.Group(), blanco = mat('#e9e2d2', { roughness: .95 }), ascua = mat('#5a1c0c', { emissive: '#ff5a1c', emissiveIntensity: 1 }); scene.add(cigarrillo); tapado.push(cigarrillo);
@@ -311,10 +313,10 @@ export async function crearEdificio(scene, renderer) {
   // vapor: bocanadas blancas que suben y se abren
   const nube = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#ffffffcc'); r.addColorStop(1, '#ffffff00'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const bocanadas = [];
-  function soplar(x, y, z, { n = 1, fuerza = 1, tam = .25 } = {}) {
-    for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: nube, transparent: true, depthWrite: false, opacity: .5 })); s.position.set(x + (Math.random() - .5) * .2, y, z + (Math.random() - .5) * .2); s.userData = { v: (.8 + Math.random() * .6) * fuerza, t: 0, vida: 1.2 + Math.random() * .6, tam }; scene.add(s); bocanadas.push(s); }
+  function soplar(x, y, z, { n = 1, fuerza = 1, tam = .25, vx = 0, mapa = nube } = {}) { // `vx`: cuánto lo arrastra a lo largo del pasillo
+    for (let i = 0; i < n; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: mapa, transparent: true, depthWrite: false, opacity: .5, rotation: mapa === nube ? 0 : Math.random() * 6.28 })); s.position.set(x + (Math.random() - .5) * .2, y, z + (Math.random() - .5) * .2); s.userData = { v: (.8 + Math.random() * .6) * fuerza, t: 0, vida: 1.2 + Math.random() * .6, tam, vx }; scene.add(s); bocanadas.push(s); }
   }
-  let chorro = 0, escape = 0, fuerzaEscape = 0, aireBajo = false, pulsado = 0, temblor = 0, tiempoTemblor = 0, rejillaVapor = 0;
+  let chorro = 0, escape = 0, fuerzaEscape = 0, aireBajo = false, pulsado = 0, temblor = 0, tiempoTemblor = 0, rejillaVapor = 0, rafaga = 0;
   const selloPiso = bronce(); selloPiso.visible = false;
   const animaciones = [], animar = (seg, f) => new Promise(listo => animaciones.push({ t: 0, seg, f, listo }));
   /** Lleva un objeto de `a` a `b` en `seg` segundos, en arco de `alto` metros, girando `giro`. */
@@ -466,7 +468,8 @@ export async function crearEdificio(scene, renderer) {
     // ---- paso 6 ----
     /** El vapor barre el humo del escritorio: aparece la secretaria. */
     get humoCerrado() { return despeje === 0; },
-    despejarHumo: () => animar(3, k => { despeje = k; }),
+    /** Entra la ráfaga de vapor por la derecha y, al llegar al escritorio, arrastra el humo. */
+    despejarHumo() { rafaga = 2.4; return animar(.55, () => {}).then(() => animar(2.8, k => { despeje = k; })); },
     /** El cigarrillo de la secretaria: la base en `base`, la brasa hacia `dir`; `aspira` de 0 a 1 la enciende. */
     sostenerCigarrillo(base, dir, aspira) { cigarrillo.position.copy(base); cigarrillo.quaternion.setFromUnitVectors(EJE_Y, dir); ascua.emissiveIntensity = 1 + aspira * 2.2; },
     /** Suelta el humo por el pico, hacia `dir`. */
@@ -512,8 +515,9 @@ export async function crearEdificio(scene, renderer) {
       // humo del escritorio
       for (const o of tapado) o.visible = despeje > 0; humear(t);
       if (despeje < 1 || humo[0].visible) for (const s of humo) { const u = s.userData, k = THREE.MathUtils.smoothstep(despeje, u.demora, u.demora + .65); s.visible = k < 1; s.position.set(u.x + Math.sin(t * .3 + u.f) * .07 - k * 1.1, u.y + Math.sin(t * .23 + u.f) * .06 + k * 1.3, u.z); s.scale.setScalar(u.tam * (1 + k)); s.material.rotation = u.f + t * u.gira; s.material.opacity = 1 - k; }
-      if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45 }); }
-      for (const b of [...bocanadas]) { const u = b.userData; u.t += dt; b.position.y += u.v * dt; const k = u.t / u.vida; b.scale.setScalar(u.tam * (1 + k * 2.5)); b.material.opacity = .45 * (1 - k); if (k >= 1) { scene.remove(b); b.material.dispose(); bocanadas.splice(bocanadas.indexOf(b), 1); } }
+      if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45, vx: -1.2 - Math.random() * 2.2 }); }
+      if (rafaga > 0) { rafaga -= dt; for (let n = dt * 60 + Math.random(); n >= 1; n--) soplar(-2.2 - Math.random() * .8, 5.25 + Math.random() * 1.3, -.7 + Math.random() * 1.5, { fuerza: .35, tam: .55, vx: -3 - Math.random() * 1.6, mapa: volutas[Math.floor(Math.random() * 4)] }); }
+      for (const b of [...bocanadas]) { const u = b.userData; u.t += dt; b.position.y += u.v * dt; if (u.vx) b.position.x = Math.max(-6.7, b.position.x + u.vx * dt); const k = u.t / u.vida; b.scale.setScalar(u.tam * (1 + k * 2.5)); b.material.opacity = .45 * (1 - k); if (k >= 1) { scene.remove(b); b.material.dispose(); bocanadas.splice(bocanadas.indexOf(b), 1); } }
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco
       this.gotas.aceite = goteo.actualizar(t) && gota.visible; this.gotas.agua = g >= .77 && this.gAntes < .77; this.gAntes = g; fuegoCaldera.actualizar(t, f); fuego.intensity = 12 + f * 1.8;
       tibia.intensity = 2 + Math.sin(t * 1.7) * .35; pozo.emissiveIntensity = .7 + Math.sin(t * 1.7) * .15; calor.actualizar(t, camara);

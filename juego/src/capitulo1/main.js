@@ -2,7 +2,7 @@ import { enMarcha, fin as finDelVideo } from './intro.js'; // primero, para que 
 import * as THREE from 'three';
 import { cursor } from './iconos.js';
 import { cargarPapeles, imagen } from './papeles.js';
-import { crearMusica } from '../musica.js';
+import { crearMusica, BAJO_VOZ } from '../musica.js';
 import { marcarProgreso } from '../completo.js';
 import { tr } from '../idioma.js';
 import { crearEdificio, SALAS, DUCTO, camaraEn } from './edificio.js';
@@ -44,16 +44,17 @@ const mostrar = () => { for (const k in quienes) quienes[k].pj.obj.visible = k =
 const mira = new THREE.Vector3(); let cam = null, toma = null; // `toma`: cámara puntual que manda sobre la de la zona
 const elegir = () => camaraEn(yo().sala, yo().pj.obj.position, cam);
 /** Muestra una toma durante `ms` y vuelve a la cámara de la zona. */
+let cine = false; // franjas negras arriba y abajo: solo en el formulario que se cae, el vapor y el cruce, para no gastarlas
 async function enfocar(t, ms) { toma = SALAS.tomas[t]; await new Promise(r => setTimeout(r, ms)); toma = null; }
 function cortarA(c) { cam = c; camera.position.set(...c.pos); mira.set(...c.mira); camera.lookAt(mira); }
 
 // ---- cambio de personaje: la cámara recorre el conducto ----
 const DURACION = 1.5;
-function cambiar() {
+/** `destino`: con qué cámara termina el viaje; si no se dice, la de la zona del otro. */
+function cambiar(destino = camaraEn(quienes[otro()].sala, quienes[otro()].pj.obj.position)) {
   if (viaje) return viaje.promesa;
   callar(); soltarGesto(); enMano = null; yo().pj.animar('idle');
   const desde = { pos: camera.position.clone(), mira: mira.clone() }, sale = SALAS[yo().sala].y, entra = SALAS[quienes[otro()].sala].y;
-  const destino = camaraEn(quienes[otro()].sala, quienes[otro()].pj.obj.position);
   const punto = y => [new THREE.Vector3(DUCTO.x, y + 1.6, 5.5), new THREE.Vector3(DUCTO.x, y + 1.3, DUCTO.z)];
   const [p1, m1] = punto(sale), [p2, m2] = punto(entra);
   viaje = { t: 0, medio: false, destino,
@@ -225,10 +226,11 @@ function hacerCantar() {
   return enEscena(async () => {
     const bien = estado.aire; await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.pulsarCantar(); sonar('palanca'); sonar(bien ? 'nota' : 'desafina'); edificio.caldera(bien ? 1 : .5, bien); if (bien) sonrisa = 5; } });
     if (!bien) { await enfocar('caldera', 1300); return decir('ti_desafina'); }
-    await enfocar('caldera', 1900); if (estado.notaPerfecta) return;
+    cine = !estado.notaPerfecta; hud(); await enfocar('caldera', 1900); if (estado.notaPerfecta) return;
     estado.notaPerfecta = true; hud(); await decir('ti_nota');
-    // el vapor sube por el conducto: arriba plancha a Manny
-    edificio.calentarSello(); await cambiar(); edificio.vaporRejilla(4); edificio.despejarHumo(); sonar('vapor'); hud(); await decir('ev_vapor');
+    // el vapor sube por el conducto, sale por la rejilla, corre por el pasillo y se lleva el humo de la secretaria; de paso plancha a Manny
+    edificio.calentarSello(); edificio.vaporRejilla(4.5); await cambiar(SALAS.tomas.rejilla); sonar('vapor'); await enfocar('rejilla', 1500);
+    edificio.despejarHumo(); sonar('vapor'); await enfocar('humo', 4200); await decir('ev_vapor');
   });
 }
 // ---- paso 6: la firma ----
@@ -284,6 +286,7 @@ function pasear(dt) {
  *  La puerta batiente no se mueve. Glottis no está: nunca están en el mismo plano. */
 function cruce() {
   return enEscena(async () => {
+    cine = true; hud();
     const q = quienes.evaristo; await fundido(true);
     q.sala = 'escalera'; q.pj.obj.position.set(6.45, 2.34, -4.75); q.rumbo = -Math.PI / 2; llevando = 'duplicado_firmado'; edificio.abrirArriba(); cortarA(elegir());
     await fundido(false); edificio.cerrarArriba().then(() => sonar('clank'));
@@ -348,7 +351,7 @@ function sonar(cual) {
   if (cual === 'nota') { zumbido([220, 440, 660, 880], 3.2, .09, 'sine'); zumbido([110], 3.2, .12, 'triangle'); ruido(2.5, .35, 5000, .3); }
 }
 /** Bloquea los controles mientras dura una acción. */
-async function enEscena(f) { escena = true; hud(); try { await f(); } finally { escena = false; hud(); } }
+async function enEscena(f) { escena = true; hud(); try { await f(); } finally { escena = cine = false; hud(); } }
 function entregar(id, ...ids) { if (id === 'formulario') sonidos.tocar('papel_mojado'); hacer('entregar', { papel: id, libre: true }); return charlar(...ids); }
 let charla = 0;
 /** El ventanillero rechaza el papel mojado. La primera vez, Manny se queda pensando dónde secarlo. */
@@ -385,14 +388,14 @@ function preguntar(ids) {
 let gestoVent = null;
 const gestoVentanillero = clip => { gestoVent = { clip, t: ventanillero.duracion(clip) }; };
 async function perderFormulario() {
-  escena = true; const { x, z } = DUCTO;
+  escena = cine = true; hud(); const { x, z } = DUCTO;
   await decir('ev_rejilla1');
   let cayo;
   await hacer('agacharse', { papel: 'formulario', mitad: 'primera', contacto(p) { sonidos.tocar('papel_mojado'); cayo = caer([p.x, p.y, p.z], [x, 4.93, z], .55).then(() => { edificio.papel.visible = false; }); } });
   await cayo; estado.formularioCaido = true; quitar('formulario'); hud();
   hacer('susto'); await decir('ev_rejilla2'); await cambiar();
   sonidos.tocar('papel_cae'); await caer([x, 3.2, z], [x, .02, z], 1.6); sonidos.tocar('papel_aterriza');
-  escena = false; hud(); decir('ti_papel');
+  escena = cine = false; hud(); decir('ti_papel');
 }
 // ---- objetivo: qué hacer ahora ----
 function objetivo() {
@@ -476,7 +479,7 @@ $('aviso').lastChild.textContent = texto('aviso');
 function hud() {
   $('inv').textContent = `${texto(activo)} · ` + (enMano ? `${texto('en_mano')}: ${texto(enMano)} (${texto('guardar')})` : texto('abrir_inv'));
   $('objetivo').textContent = `${texto('objetivo')}: ${texto(objetivo())}`;
-  $('aviso').hidden = !quienes[otro()].aviso || !!viaje;
+  $('aviso').hidden = !quienes[otro()].aviso || !!viaje; document.body.classList.toggle('cine', cine);
 }
 
 // ---- panel de pausa ----
@@ -598,8 +601,8 @@ cortarA(elegir()); await renderer.compileAsync(scene, camera);
 { const texturas = new Set(); scene.traverse(o => { for (const m of [o.material ?? []].flat()) for (const v of Object.values(m)) if (v?.isTexture) texturas.add(v); });
   for (const t of texturas) { renderer.initTexture(t); await new Promise(r => setTimeout(r)); } }
 mostrar(); cortarA(elegir()); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
-await finDelVideo; musica = crearMusica('audio/capitulo1.mp3', () => {}, .75);
+await finDelVideo; musica = crearMusica('audio/capitulo1.mp3', () => {}, .4);
 let atenuada = false; const sonidos = crearSonidos();
-renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? .5 : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
+renderer.setAnimationLoop(() => { reloj.update(); apuntar(); if (!!hablante() !== atenuada) { atenuada = !atenuada; musica?.atenuar(atenuada ? BAJO_VOZ : 1); } /* la música baja mientras alguien habla */ if (!pausa) paso(Math.min(reloj.getDelta(), .1), reloj.getElapsed()); renderer.render(scene, camera); });
 pausa = false; reloj.update(); decir('ev_inicio'); // el video ya contó todo: se empieza jugando
 if (import.meta.env.DEV) window.__cap1 = { estado, musica, secretaria, scene, camera, renderer, THREE, edificio, enMano(x) { enMano = x; }, pantalla(id) { const [, , , x, y, z] = PUNTOS.find(q => q.id === id).zona, v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, quienes, ir(quien, x, z) { activo = quien; mostrar(); const p = yo().pj.obj.position; if (x !== undefined) p.set(x, p.y, z); cortarA(elegir()); hud(); }, get gesto() { return gesto?.clip; }, get activo() { return activo; }, get viajando() { return !!viaje; }, get escena() { return escena; }, cruce, firmarDuplicado, finDeCapitulo, pista, adelantarPista() { sinAvanzar = PISTA; } };

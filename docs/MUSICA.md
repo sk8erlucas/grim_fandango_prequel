@@ -24,7 +24,7 @@ Si el generador acepta un audio de referencia, conviene grabarla con cualquier t
 ## Cómo entregarlas
 
 1. MP3 de 192 kbps o más, con el nombre de la lista, en una carpeta `musica` en la raíz del proyecto.
-2. Los temas de capítulo van en **bucle**: el final tiene que empalmar con el principio, sin fundido. Se bajan solos cuando alguien habla.
+2. Los temas de capítulo van en **bucle**: el final tiene que empalmar con el principio, sin fundido. Se bajan solos cuando alguien habla: quedan unos 17 dB por debajo de la voz (`BAJO_VOZ` en `juego/src/musica.js`) y vuelven despacio.
 3. Duración: la que dice cada uno. En bucle, cuanto más largo, menos cansa.
 
 ## Temas de capítulo (en bucle)

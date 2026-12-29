@@ -102,7 +102,7 @@ Al costado de la caldera hay una palanca (**Aire**) y un botón grande (**Cantar
 
 No se puede perder: se puede probar en cualquier orden.
 
-**Efecto arriba:** un chorro de vapor seco sale por la rejilla, plancha el traje de Manny y despeja el humo del pasillo.
+**Efecto arriba:** un chorro de vapor seco sale por la rejilla, plancha el traje de Manny y despeja el humo del pasillo. Se ve en dos tomas: el chorro que sale por la rejilla y se va hacia la izquierda, y la ráfaga que llega al escritorio y se lleva el humo hasta que aparece la secretaria (`tomas.rejilla` y `tomas.humo` en `SALAS`).
 
 ### 6. La firma (Manny)
 
@@ -235,3 +235,4 @@ En los créditos del menú hay un botón **Modo debug** que pide una contraseña
 - La escalera de emergencia tiene huellas de madera con canto de bronce, baranda con barrotes, caños, un matafuegos y carteles. Las puertas de chapa (la de Mantenimiento y las dos caras de la verde) llevan marco remachado, nervios, zócalo y bisagras (`herrajes` en `edificio.js`).
 - Manny y Glottis ya no atraviesan los muebles: cada uno choca con el ancho de su cuerpo (`juego/src/paso.js`), y los apliques, el mostrador, los caños y los muebles chicos tienen su caja en `SALAS`.
 - La puerta de recepción y el frente de la ventanilla tienen tableros con moldura, y la madera lleva la veta a lo largo de cada pieza (`madera` y `vetear` en `texturas.js`).
+- Franjas negras de cine, como en el capítulo 2, solo en tres escenas: el formulario que cae por la rejilla, el vapor que despeja el humo y el cruce final. Las tomas breves del taller (desafinar, palanca del aire) no las llevan, para no abusar.

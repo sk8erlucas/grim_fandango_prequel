@@ -5,7 +5,7 @@ import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, papel } from './papeles.js';
 import { precargarBolsillos } from '../precarga.js';
 import { ponerPelicula } from '../pelicula.js';
-import { crearMusica } from '../musica.js';
+import { crearMusica, BAJO_VOZ } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, EJES, RUEDAS, RADIO, camaraEn, choca, suelo } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
@@ -312,7 +312,7 @@ async function cruce() { return enEscena(async () => {
   fondo = 0; sonidos.motor(1); m.rumbo = -1.5; const llega = esc.embestir(2.3); await espera(1.3); hacer('susto'); esc.temblarTodo(1.6); await llega; sonar('soga'); sonar('autoPasa'); esc.soplar('calle', 9.4, y + .7, .4, { n: 26, tam: 1.2, color: '#d6dce6', abre: 1, op: .7 }); esc.atar(null); soltarGesto(); m.sala = null; esc.E.cajaCalle.visible = false; esc.E.embestida.visible = false; plano('aire', true); await espera(.3); await esc.papelAlAire(); await espera(.2);
   plano('reloj', true); esc.hora(.17); sonar('rueda'); await espera(.7); sonar('rueda'); await espera(.7); sonar('rueda'); await espera(.4);
   // diez segundos cuesta abajo, desde la caja
-  plano('cruce', true); npc.olmedo.clip = 'susto'; let grito = null; const corta = temita('persecucion', 1.1); sonidos.motor(1); await esc.bajar(6.4, (x, yy, k) => { if (x > 1.5) grito ??= decir('c3_ol_ojos'); camera.position.set(x, yy + 1.0 + Math.sin(k * 90) * .03, .45 + Math.sin(k * 14) * .35); camera.lookAt(x + 5, yy - .65 + .75, .1 + Math.sin(k * 14 + .6) * .4); camera.rotation.z += Math.sin(k * 11) * .06; if (Math.random() < .25) esc.soplar('calle', x + .8, yy + .3, 1.0, { tam: .3, color: '#7cff6a', op: .3 }); }); callar(); corta();
+  plano('cruce', true); npc.olmedo.clip = 'susto'; let grito = null; const corta = temita('persecucion', .65); sonidos.motor(1); await esc.bajar(6.4, (x, yy, k) => { if (x > 1.5) grito ??= decir('c3_ol_ojos'); camera.position.set(x, yy + 1.0 + Math.sin(k * 90) * .03, .45 + Math.sin(k * 14) * .35); camera.lookAt(x + 5, yy - .65 + .75, .1 + Math.sin(k * 14 + .6) * .4); camera.rotation.z += Math.sin(k * 11) * .06; if (Math.random() < .25) esc.soplar('calle', x + .8, yy + .3, 1.0, { tam: .3, color: '#7cff6a', op: .3 }); }); callar(); corta();
   sonar('frenada'); await humo(1, .25); sonidos.motor(0); esc.hora(0); poner(m, 'muelle', .55, .5, .2); m.sala = 'muelle'; esc.E.cajaMuelle.visible = true; plano('solo', true); await espera(1); sonar('campanada'); await espera(1.4); await decir('c3_ma_oiga'); sonar('campanada'); await espera(.5);
   activo = 'tizon'; poner(g, 'muelle', -3.3, .3, .4); plano('humo_tizon'); await humo(.72, .8); g.rumbo = 1.2; hacer('susto'); await decir('c3_gl_quien'); await humo(1, .5); activo = 'evaristo'; plano('solo'); sonar('campanada'); await humo(0, 2.6); await decir('c3_ma_solo');
   // epílogo de Manny
@@ -405,12 +405,12 @@ poner(quienes.evaristo, 'calle', -6.9, 1.62, Math.PI); poner(quienes.tizon, 'cha
 // se preparan los materiales de cada ambiente antes de empezar, para que no se trabe al cambiar
 for (const s in SALAS) { esc.ver(s, 0); const c = SALAS[s].camaras[0]; cortarA(s, c.pos, c.mira); renderer.render(scene, camera); } cam = null; encuadrar(); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
 const sombras = repartirSombras(scene), fluidez = cuidarFluidez(renderer);
-let atenuada = 1, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); { const f = fondo * (hablante() ? .5 : 1); if (f !== atenuada) musica?.atenuar(atenuada = f); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
+let atenuada = 1, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); { const f = fondo * (hablante() ? BAJO_VOZ : 1); if (f !== atenuada) musica?.atenuar(atenuada = f); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
 /** Escena de apertura: el auto negro. */
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => {
   const m = quienes.evaristo; poner(m, 'calle', -6.9, 1.62, Math.PI); plano('apertura'); sonar('autoPasa', .5); await esc.pasarAuto('limusina', -17, -7.0, 3.4, .1, k => 1 - (1 - k) ** 2.2); await espera(.5); plano('ventanilla'); sonar('retrato'); esc.soplar('calle', -7.2, 2.2, 1.1, { n: 5, tam: .2, color: '#b8c0d0', fuerza: .4 }); await charlar('c3_le_baston', 'c3_ma_suerte', 'c3_le_suerte', 'c3_ma_que_hay', 'c3_le_ascenso', 'c3_ma_de_verdad', 'c3_le_caja'); hacer('alcanzar', { papel: 'ramo', mitad: 'segunda' }); dar(...BOLSILLOS.evaristo); await espera(1.6); plano('apertura'); sonar('autoPasa', .5); await esc.pasarAuto('limusina', -7.0, 17, 4, .1, k => k * k); esc.E.limusina.visible = false; poner(m, 'calle', -6.9, .9, .4); plano(null); await decir('c3_ma_sin_salpicar'); await leer('ramo_cintas', 'c3_ma_ramo');
 }); };
-musica = crearMusica('audio/capitulo3.mp3', () => {}, .45);
+musica = crearMusica('audio/capitulo3.mp3', () => {}, .4);
 { const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + tr(': empezar', ': start'), comenzar], [texto('menu'), alMenu]); }
 if (import.meta.env.DEV) window.__cap3 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, RADIO, choca, plano, colocar, cargar, NUEVO, BOLSILLOS, usar, preguntar, disponible, saltar, cerrarDetalle, abrirDetalle, cambiar, poner, cruce, decir, leer, objetivo, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta,
   /** Para probar: un píxel desde el que se puede tocar el punto `id`, o null si no se ve. */

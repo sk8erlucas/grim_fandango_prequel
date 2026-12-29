@@ -5,7 +5,7 @@ import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
 import { cargarPapeles, imagen, marcarPedido, papel } from './papeles.js';
 import { precargarBolsillos } from '../precarga.js';
 import { ponerPelicula } from '../pelicula.js';
-import { crearMusica } from '../musica.js';
+import { crearMusica, BAJO_VOZ } from '../musica.js';
 import { crearEscenario, SALAS, TOMAS, AUTO, camaraEn, choca } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
@@ -277,8 +277,8 @@ const llevarGuadana = () => { guadana.visible = fantasma && estado.tieneGuadana 
 
 // ---- lo que se oye: cada ruido con su volumen, según dónde esté uno y qué siga prendido ----
 function ruidos() {
-  const e = estado, v = vista(), o = {}, m = detalle?.nombre === 'motor'; esc.rugir(m ? 1 : 0); if (e.convergio) return o; if (!e.tieneCorneta) o.fiesta = { pasillo: .9, recepcion: .22, oficina: .07, garaje: .12 }[v]; if (v === 'recepcion' && e.carpetaEnRepisa) o.ronquido = .7;
-  if (v === 'garaje') { const k = m ? .12 : e.motorSuave ? 1 : .45; if (!e.compresorApagado) o.compresor = .8 * k; if (!e.radioApagada) o.radio = .8 * k; if (!e.goteraApagada) o.gota = .9 * k; if (m) { const f = p => (oyendo ? (oyendo === p ? 1.5 : 0) : .7); if (!e.bujiaPuesta) o.tac = f('bujias'); if (!e.correaTensa) o.chillido = f('correa'); if (!e.escapeRemendado) o.silbido = f('escape'); o.ronroneo = oyendo === 'aspas' ? 1.4 : .6; if (oyendo === 'filtro') o.soplido = 1.4; } } return o;
+  const e = estado, v = vista(), o = {}, m = detalle?.nombre === 'motor'; esc.rugir(m ? 1 : 0); if (e.convergio) return o; const baja = hablante() ? .4 : 1; /* la música de los aparatos también cede ante las voces */ if (!e.tieneCorneta) o.fiesta = baja * { pasillo: .9, recepcion: .22, oficina: .07, garaje: .12 }[v]; if (v === 'recepcion' && e.carpetaEnRepisa) o.ronquido = .7;
+  if (v === 'garaje') { const k = m ? .12 : e.motorSuave ? 1 : .45; if (!e.compresorApagado) o.compresor = .8 * k; if (!e.radioApagada) o.radio = .8 * k * baja; if (!e.goteraApagada) o.gota = .9 * k; if (m) { const f = p => (oyendo ? (oyendo === p ? 1.5 : 0) : .7); if (!e.bujiaPuesta) o.tac = f('bujias'); if (!e.correaTensa) o.chillido = f('correa'); if (!e.escapeRemendado) o.silbido = f('escape'); o.ronroneo = oyendo === 'aspas' ? 1.4 : .6; if (oyendo === 'filtro') o.soplido = 1.4; } } return o;
 }
 /** Cuánta música de fondo: compite con la fiesta en el pasillo y se calla cuando el garaje consigue su silencio. */
 let cierre = false; const fondoMusical = () => cierre ? 1 : estado.convergio ? 0 : vista() === 'garaje' && estado.silencio && estado.cornetaCaida ? 0 : vista() === 'pasillo' && !estado.tieneCorneta ? .15 : vista() === 'garaje' && (estado.motorSuave || detalle?.nombre === 'motor') ? .35 : 1;
@@ -419,7 +419,7 @@ poner(quienes.evaristo, 'oficina', .15, .35, -1.9); poner(quienes.tizon, 'garaje
 // se preparan los materiales de cada ambiente antes de empezar, para que no se trabe al cambiar
 for (const s in SALAS) { esc.ver(s, 0); const c = SALAS[s].camaras[0]; cortarA(s, c.pos, c.mira); renderer.render(scene, camera); } cam = null; encuadrar(); hud(); renderer.render(scene, camera); $('cargando').hidden = true;
 const sombras = repartirSombras(scene), fluidez = cuidarFluidez(renderer);
-let atenuada = 1, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); { const f = fondoMusical() * (hablante() ? .5 : 1); if (f !== atenuada) musica?.atenuar(atenuada = f); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
+let atenuada = 1, reloj2 = 0; renderer.setAnimationLoop(ahora => { fluidez(ahora); reloj.update(); apuntar(); { const f = fondoMusical() * (hablante() ? BAJO_VOZ : 1); if (f !== atenuada) musica?.atenuar(atenuada = f); } if (!pausa) { const d = Math.min(reloj.getDelta(), .1); for (let i = 0; i < prisa; i++) paso(d, reloj2 += d); } sombras(); renderer.render(scene, camera); });
 /** Escena de apertura: Manny frente a la ciudad encendida, Glottis colgando papel picado, y una clienta que espera. */
 const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(async () => {
   const m = quienes.evaristo, g = quienes.tizon; poner(m, 'oficina', -2.35, -.7, Math.PI); plano('ciudad', true); await espera(1.6); plano('ventana'); await decir('c4_ma_apertura'); await telon(true, .5); activo = 'tizon'; poner(g, 'garaje', 2.0, -.25, Math.PI + .3); plano('colgar'); await telon(false, .5); hacer('alcanzar'); sonar('papel'); await espera(1.1); await decir('c4_gl_apertura');

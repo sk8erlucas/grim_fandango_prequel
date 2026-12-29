@@ -1,22 +1,25 @@
 """Recorta los objetos del inventario, que llegan sobre un fondo gris claro liso, y los deja transparentes en public/inventario/<id>.webp (600 x 800).
 Saca el fondo desde los bordes y también el que se ve por los huecos cerrados (HUECOS: área mínima, en píxeles). En el vidrio no se buscan huecos.
+`icono` es el de la pestaña del navegador: sale cuadrado, de 256 x 256, en public/icono.png.
 Uso: python iconos.py <id>...   (originales en esta carpeta: <id>.jpeg o .png; necesita numpy, scipy y Pillow)"""
 import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-AQUI = Path(__file__).resolve().parent; SALIDA = AQUI.parents[1]/'public/inventario'; W, H, MARGEN = 600, 800, 26
-HUECOS = {'pimienta': None, 'bombilla': None, 'capsula': None, 'farol': 8}; TOLERANCIA = 13
+AQUI = Path(__file__).resolve().parent; SALIDA = AQUI.parents[1]/'public/inventario'
+HUECOS = {'pimienta': None, 'bombilla': None, 'capsula': None, 'farol': 8, 'aceite_tibio': None}; TOLERANCIA = 13
 # Retoques por zona (x0, y0, x1, y1, en fracción de la foto), para lo que el recorte por bordes no separa bien.
-# 'color': queda solo lo que tiene color o es oscuro (pétalos con halo, flecos). 'humo': vapor y destellos, según cuánto se apartan del fondo. 'vidrio': lo que se parece al fondo queda translúcido.
+# 'color': queda solo lo que tiene color o es oscuro (pétalos con halo, flecos). 'pelusa': saca los hilitos blancos que rodean un cordón. 'humo': vapor y destellos, según cuánto se apartan del fondo. 'vidrio': lo que se parece al fondo queda translúcido.
 RETOQUES = {'petalos': [('color', 0, 0, 1, 1)], 'bufanda': [('color', 0, .7, 1, 1)], 'bufanda_manchada': [('color', 0, .7, 1, 1)], 'lata_llena': [('humo', .1, .012, .9, .125)], 'bujia': [('humo', .42, .9, .535, .985)],
-  'bombilla': [('vidrio', .15, .09, .85, .655)], 'capsula': [('vidrio', .24, .33, .77, .67)], 'farol': [('vidrio', .33, .47, .67, .72)]}
+  'bombilla': [('vidrio', .15, .09, .85, .655)], 'capsula': [('vidrio', .24, .33, .77, .67)], 'farol': [('vidrio', .33, .47, .67, .72)],
+  'aceite_tibio': [('vidrio', .26, .37, .74, .5), ('vidrio', .26, .835, .74, .93)], 'llave_armario': [('pelusa', .46, .25, .7, .5)], 'bocina_armada': [('vidrio', .33, .43, .6, .68)]}
 def retocar(r, im, zonas):
     p = np.asarray(r).astype(float); c = np.asarray(im.convert('RGB'), float); H0, W0 = c.shape[:2]; fondo = np.median(np.concatenate([c[14:30].reshape(-1, 3), c[-30:-14].reshape(-1, 3)]), 0); s = lambda v, a, b: (t := np.clip((v-a)/(b-a), 0, 1))*t*(3-2*t)
     for modo, x0, y0, x1, y1 in zonas:
         z = np.s_[int(y0*H0):int(y1*H0), int(x0*W0):int(x1*W0)]; q = c[z]; a = p[z][..., 3]/255; croma = np.ptp(q, 2); lejos = np.abs(q-fondo).max(2)
         if modo == 'color': k = np.maximum(s(croma, 45, 85), s(150-q.max(2), 0, 50)); a = k if (x0, y0, x1, y1) == (0, 0, 1, 1) else np.minimum(a, k); color = p[z][..., :3]; color = np.where(k[..., None] > .02, np.clip((q-(1-k[..., None])*fondo)/np.maximum(k, .3)[..., None], 0, 255), color)
+        elif modo == 'pelusa': a = np.minimum(a, np.maximum(s(croma, 14, 34), s(185-q.max(2), 0, 30))); color = p[z][..., :3]
         elif modo == 'humo': k = s(nd.gaussian_filter(lejos, .8), 5, 75); k = np.where(lejos > 90, 1, k); a = k; color = np.clip((q-(1-k[..., None])*fondo)/np.maximum(k, .25)[..., None], 0, 255)
         else: k = .3+.7*np.maximum.reduce([s(nd.gaussian_filter(lejos, .6), 12, 75), s(q.max(2)-fondo.max(), 6, 24), s(croma, 25, 70)]); a = a*k; color = np.clip((q-(1-k[..., None])*fondo*.92)/k[..., None], 0, 255)
         p[z] = np.dstack([color, a*255])
@@ -50,6 +53,7 @@ def recortar(im, huecos=35):
 for id in sys.argv[1:]:
     foto = 'corbata' if id == 'media_corbata' else id; im = Image.open(next(p for e in ('jpeg', 'jpg', 'png') if (p := AQUI/f'{foto}.{e}').exists()))
     r = recortar(im, HUECOS.get(id, 35)); r = retocar(r, im, RETOQUES[id]) if id in RETOQUES else media_corbata(r) if id == 'media_corbata' else ramo(r) if id == 'ramo' else r; r = r.crop(r.getchannel('A').point(lambda v: 255*(v > 40)).getbbox())
+    W, H, MARGEN = (256, 256, 4) if id == 'icono' else (600, 800, 26); destino = SALIDA.parent/'icono.png' if id == 'icono' else SALIDA/f'{id}.webp'
     k = min((W-2*MARGEN)/r.width, (H-2*MARGEN)/r.height); t = (round(r.width*k), round(r.height*k)); p = np.asarray(r, float)/255; m = np.dstack([p[..., :3]*p[..., 3:], p[..., 3:]])  # se escala con el color premultiplicado: sin halo
     m = np.dstack([np.asarray(Image.fromarray(m[..., j].astype('float32')).resize(t, Image.LANCZOS)) for j in range(4)]).clip(0, 1); q = np.dstack([m[..., :3]/np.maximum(m[..., 3:], 1e-3), m[..., 3:]]).clip(0, 1)
-    h = Image.new('RGBA', (W, H)); h.paste(Image.fromarray((q*255).round().astype('uint8'), 'RGBA'), ((W-t[0])//2, (H-t[1])//2)); h.save(SALIDA/f'{id}.webp', quality=88, method=6); print(id, t, (SALIDA/f'{id}.webp').stat().st_size//1024, 'KB')
+    h = Image.new('RGBA', (W, H)); h.paste(Image.fromarray((q*255).round().astype('uint8'), 'RGBA'), ((W-t[0])//2, (H-t[1])//2)); h.save(destino, quality=88, method=6) if id != 'icono' else h.save(destino, optimize=True); print(id, t, destino.stat().st_size//1024, 'KB')

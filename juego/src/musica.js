@@ -1,5 +1,7 @@
 // Música de fondo en bucle. El navegador solo deja sonar tras un gesto del usuario, así que si no lo permite de entrada, arranca con la primera tecla o clic.
 // `clave` guarda si está prendida o apagada; cada página puede tener la suya (el menú no hereda la M del capítulo).
+/** A cuánto queda la música mientras alguien habla: unos 17 dB por debajo de la voz. Baja rápido y vuelve despacio, para no subir entre una línea y la otra. */
+export const BAJO_VOZ = .3;
 export function crearMusica(url, alCambiar, VOLUMEN = .3, clave = 'musica') {
   let ctx, gan, fuente, si = localStorage.getItem(clave) !== 'no', k = 1, desde = 0, bucle = true;
   async function iniciar() {
@@ -21,7 +23,7 @@ export function crearMusica(url, alCambiar, VOLUMEN = .3, clave = 'musica') {
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
   alCambiar(si);
   return { /** Baja el volumen hasta el silencio. */ apagar(seg) { si = false; gan?.gain.cancelScheduledValues(ctx.currentTime); gan?.gain.setTargetAtTime(0, ctx.currentTime, seg / 4); },
-    /** Multiplica el volumen por `f` (1 = normal), con una transición suave. */ atenuar(f) { k = f; volumen(.25); },
+    /** Multiplica el volumen por `f` (1 = normal), con una transición suave. */ atenuar(f) { const sube = f > k; k = f; volumen(sube ? .9 : .15); },
     /** Pasa a otro tema. `inicio`: desde qué segundo; `vuelve`: si se repite al terminar. */ cambiar(otro, { inicio = 0, vuelve = true } = {}) { if (otro === url) return; url = otro; desde = inicio; bucle = vuelve; if (ctx) tocar(); },
     alternar() { si = !si; localStorage.setItem(clave, si ? 'si' : 'no'); iniciar(); volumen(); alCambiar(si); }, estado: () => ({ si, audio: ctx?.state, volumen: gan?.gain.value }) };
 }

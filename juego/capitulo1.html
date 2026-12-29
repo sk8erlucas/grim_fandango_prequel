@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Grim Fandango - La precuela · Capítulo 1</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/icono.png"><title>Grim Fandango - La precuela · Capítulo 1</title>
 <link rel="preload" href="/menu/fondo.jpg" as="image">
 <style>
 @font-face{font-family:Limelight;src:url(/fuentes/limelight.woff2) format('woff2');font-display:swap}
@@ -28,6 +28,8 @@ body{margin:0;overflow:hidden;background:#0d1117;color:#f3e6c8;font:15px/1.5 Geo
 #opciones button::before{content:"";position:absolute;left:0;top:13px;width:52px;height:21px;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32"><g fill="%23f1e6cb"><circle cx="9" cy="10" r="7"/><circle cx="9" cy="22" r="7"/><circle cx="71" cy="10" r="7"/><circle cx="71" cy="22" r="7"/><path d="M8 11h64v10H8z"/></g></svg>') center/contain no-repeat;filter:drop-shadow(0 1px 3px #000);opacity:0;transform:translateX(-14px) rotate(-25deg);transition:.18s}
 #opciones button:focus{padding-left:66px;color:#f0a63a}#opciones button:focus::before{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){#opciones button,#opciones button::before{transition:none}}
+/* franjas de cine, solo en las escenas contadas de `cine` (main.js) */
+.cine #inv,.cine #objetivo,.cine #aviso{visibility:hidden}body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;transition:height .35s;z-index:1;pointer-events:none}body::before{top:0}body::after{bottom:0}body.cine::before,body.cine::after{height:7vh}#sub,#negro,#mochila,#panel{z-index:2}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="inv" class="caja"></div><div id="objetivo" class="caja"></div><div id="aviso" class="caja" hidden><i></i><span></span></div>

@@ -144,21 +144,21 @@ Al final de cada prompt, en lugar del estilo común, agregar este, para que pare
   > vintage car spark plug, white ceramic body, brass terminal, steel thread, tiny blue spark
 - [x] **`cinta_roja`**: cinta roja con moño
   > red satin ribbon tied in a formal bow, loose tail
-- [ ] **`corneta`**: corneta
+- [x] **`corneta`**: corneta
   > large golden phonograph horn, fluted flower-shaped bell, brass patina
-- [ ] **`llave_armario`**: llave del armario
+- [x] **`llave_armario`**: llave del armario
   > small brass locker key, round bow, blank cardboard tag on a string
-- [ ] **`cera`**: cera de carrocería
+- [x] **`cera`**: cera de carrocería
   > open round tin of creamy yellow car wax, used surface, blank label
-- [ ] **`aceite_tibio`**: aceite tibio
+- [x] **`aceite_tibio`**: aceite tibio
   > small glass bottle of golden oil, conical spout, blank label, warm glow
-- [ ] **`hollin`**: hollín
+- [x] **`hollin`**: hollín
   > pile of fine black soot on a sheet of old paper, dust floating
-- [ ] **`destornillador`**: destornillador
+- [x] **`destornillador`**: destornillador
   > long vintage screwdriver, worn red wooden handle, brass ferrule
-- [ ] **`pera_goma`**: pera de goma
+- [x] **`pera_goma`**: pera de goma
   > red rubber squeeze bulb of an old car horn, brass collar, worn rubber
-- [ ] **`bocina_armada`**: bocina armada: la pera, la cápsula y la corneta de arriba, unidas
+- [x] **`bocina_armada`**: bocina armada: la pera, la cápsula y la corneta de arriba, unidas
   > improvised car horn, red rubber bulb joined by a glass and brass tube to a golden phonograph horn
 
 ## Elegir capítulo
@@ -182,7 +182,7 @@ Hecho con capturas del juego, de 640 × 360, en `juego/public/menu/capitulo1-4.w
   > head and shoulders portrait, looking slightly to the side, plain dark teal background
 
   Como referencia, adjuntar una captura de cada personaje tomada en el simulador, para que coincidan con los modelos.
-- [ ] **`icono`**: el de la pestaña del navegador. 512 × 512, fondo transparente.
+- [x] **`icono`**: el de la pestaña del navegador. 512 × 512, fondo transparente.
   > simple ivory skull wearing a postman cap, bold flat shapes, readable at very small size, isolated on a plain flat background
 - [x] **`afiche1`** y **`afiche2`**: en las paredes laterales del pasillo. 620 × 880, vertical, sin texto: las letras las pone el juego.
   > vintage art deco travel poster of a train crossing a desert under a huge moon, limited palette of teal, terracotta and mustard
