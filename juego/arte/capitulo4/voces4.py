@@ -13,11 +13,11 @@ indice_viejo = json.loads((destino/'voces4.json').read_text('utf8')).get('es', {
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`4d6c580e2b8a4a0b84e5bb5b5ef35e33` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', '`6b8f322b2db84aae9c9be74b089658ce` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
-    'eva': ('Eva', 'a elegir', 'Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.', 'dry, unimpressed'),
-    'alma': ('Alma Buendía', 'a elegir', 'Maestra rural. Corrige con dulzura, pero corrige.', 'warm'),
+    'eva': ('Eva', '[`db7db8ac290d4b3d8936127e632dbb7d`](https://fish.audio/m/db7db8ac290d4b3d8936127e632dbb7d) en Fish Audio, «Lucía Narrativa Serena» (se genera con `arte/voces/fish.py`)', 'Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.', 'dry, unimpressed'),
+    'alma': ('Alma Buendía', '[`d132ab8294a04dd0abc596d35627c58c`](https://fish.audio/m/d132ab8294a04dd0abc596d35627c58c) en Fish Audio, «Calm Reflective female», la misma del inglés (se genera con `arte/voces/fish.py`)', 'Maestra rural. Corrige con dulzura, pero corrige.', 'warm'),
     'domino': ('Domino Hurley', '(la misma del capítulo 2)', 'Vendedor estrella. Sonríe hasta con la voz.', 'smug'),
     'copal': ('Don Copal', '`9TcPbUAhHnAV8mzFDAWU` (la misma del capítulo 2)', 'Siempre detrás de una puerta o de un intercomunicador: conviene que suene a parlante viejo.', 'shouting, irritated'),
-    'maquina': ('La lustradora', 'a elegir', 'Grabación de feria, alegre y sin piedad.', 'cheerful announcer'),
+    'maquina': ('La lustradora', '[`52f28d67f67543f7b8d8c875261d4643`](https://fish.audio/m/52f28d67f67543f7b8d8c875261d4643) en Fish Audio, «Dea Delia», la misma del inglés (se genera con `arte/voces/fish.py`)', 'Grabación de feria, alegre y sin piedad.', 'cheerful announcer'),
 }
 def lista():
     paso = {}; actual = ''

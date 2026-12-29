@@ -2,13 +2,38 @@
 
 Cada bloque es una línea: se genera entero y se guarda con el nombre que figura arriba.
 
-**Manny (`ev_`) y Glottis (`ti_`) se generan con Fish Audio. Los demás personajes siguen en ElevenLabs.**
+**Manny (`ev_`) y Glottis (`ti_`) se generan con Fish Audio, y también los personajes de los capítulos 3 y 4 que no tenían voz. Los que ya tenían una de ElevenLabs siguen ahí.**
 
-### Manny y Glottis, con Fish Audio
+### Qué voz usa cada personaje
+
+Las de Fish Audio, salvo Manny y Glottis, son de su biblioteca: figuran con licencia o las publica la propia Fish Audio. Las de ElevenLabs no se vuelven a generar con otra voz.
+
+| Personaje | Capítulo | En español | En inglés |
+|---|---|---|---|
+| Manny | 1 a 4 | «Manny» [`4d6c580e2b8a4a0b84e5bb5b5ef35e33`](https://fish.audio/m/4d6c580e2b8a4a0b84e5bb5b5ef35e33) | la misma |
+| Glottis | 1 a 4 | «Glottis» [`6b8f322b2db84aae9c9be74b089658ce`](https://fish.audio/m/6b8f322b2db84aae9c9be74b089658ce) | la misma |
+| Ventanillero | 1 | ElevenLabs | «Don Refined British» [`c5faad83b90e47b9af64c8073f83afc9`](https://fish.audio/m/c5faad83b90e47b9af64c8073f83afc9) |
+| Secretaria (la mujer lechuza; no es Eva) | 1 | ElevenLabs | «Wenona» [`67a870d2cdc347878f363224d2abaf9c`](https://fish.audio/m/67a870d2cdc347878f363224d2abaf9c) |
+| Domino | 2 y 4 | ElevenLabs (cap. 4 pendiente) | «Don Premium» [`e1d59471098b4d5f80f4e2ba1d0bca69`](https://fish.audio/m/e1d59471098b4d5f80f4e2ba1d0bca69) |
+| Don Tacio | 2 | ElevenLabs | «Big Dan Tracy» [`9f5aabf3ac92443e821e2dc9c7914684`](https://fish.audio/m/9f5aabf3ac92443e821e2dc9c7914684) |
+| Remedios | 2 | ElevenLabs | «Laura» [`e3cd384158934cc9a01029cd7d278634`](https://fish.audio/m/e3cd384158934cc9a01029cd7d278634) |
+| Cuña | 2 | ElevenLabs | «Deep Bass» [`f09bb6b7e2404b39849082708a3d0b75`](https://fish.audio/m/f09bb6b7e2404b39849082708a3d0b75) |
+| El Callado | 2 | ElevenLabs | «Adrian» [`bf322df2096a46f18c579d0baa36f41d`](https://fish.audio/m/bf322df2096a46f18c579d0baa36f41d) |
+| Don Copal | 2 y 4 | ElevenLabs (cap. 4 pendiente) | «Jordan» [`79d0bd3e4e5444b18f7b6d89b5927bf1`](https://fish.audio/m/79d0bd3e4e5444b18f7b6d89b5927bf1) |
+| LeMans | 3 y videos | «GABRIEL VO» [`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) | «Callum 5» [`38a25223299e4a439c352c4335fbb709`](https://fish.audio/m/38a25223299e4a439c352c4335fbb709) |
+| Florián | 3 | ElevenLabs (pendiente) | «Andy» [`5221ebea09ab4d4a82b3030a345c65a8`](https://fish.audio/m/5221ebea09ab4d4a82b3030a345c65a8) |
+| Doña Tuerca | 3 | «Akene» [`dea300cd22d74bcebb2ab2e0e50636e2`](https://fish.audio/m/dea300cd22d74bcebb2ab2e0e50636e2) | la misma |
+| El taxista | 3 | «Mateo Relajado» [`35baa16dda644e90b9fd5d199e3a7f91`](https://fish.audio/m/35baa16dda644e90b9fd5d199e3a7f91) | «Dave» [`a754ca8729d642d9a918a42b5b6a77d1`](https://fish.audio/m/a754ca8729d642d9a918a42b5b6a77d1) |
+| Juez Olmedo | 3 | «BRIAN» [`f40c5dc43e7e4e3ba641b6e8b53ad7c2`](https://fish.audio/m/f40c5dc43e7e4e3ba641b6e8b53ad7c2) | «A Calm Reflective Narrator» [`8924018e63db4937a53c90b1d944caec`](https://fish.audio/m/8924018e63db4937a53c90b1d944caec) |
+| Eva | 4 | «Lucía Narrativa Serena» [`db7db8ac290d4b3d8936127e632dbb7d`](https://fish.audio/m/db7db8ac290d4b3d8936127e632dbb7d) | «Luminous Expressive Female» [`57bdc0132f1d4e658a3e0f418d4d939d`](https://fish.audio/m/57bdc0132f1d4e658a3e0f418d4d939d) |
+| Alma Buendía | 4 | «Calm Reflective female» [`d132ab8294a04dd0abc596d35627c58c`](https://fish.audio/m/d132ab8294a04dd0abc596d35627c58c) | la misma |
+| La lustradora | 4 | «Dea Delia» [`52f28d67f67543f7b8d8c875261d4643`](https://fish.audio/m/52f28d67f67543f7b8d8c875261d4643) | la misma |
+
+### En español, con Fish Audio
 
 Desde `juego/arte/voces/`, con la clave de la API en la variable de entorno `FISH_API_KEY` (no se guarda en ningún archivo):
 
-    python fish.py 1                    # todas las de Manny y Glottis que figuran con [ ]
+    python fish.py 1                    # las que figuran con [ ], salvo las de ElevenLabs
     python fish.py 1 ev_puerta_sello    # solo esa, aunque ya esté marcada
 
 - Usa el modelo `s3-pro-free` y deja los MP3 en `voices`. Si el archivo ya está ahí, no lo vuelve a pedir: para otra toma, borrarlo antes.
@@ -20,7 +45,7 @@ Desde `juego/arte/voces/`, con la clave de la API en la variable de entorno `FIS
     python fish.py 1 en    # las que faltan del capítulo 1, de todos los personajes
     python fish.py 2 en    # las del capítulo 2; lo mismo con 3 y 4
 
-El texto sale de `textos.js` y la actuación, de esta lista. Quedan en `voices_en`, `voices2_en` y así; las pasan al juego los mismos `voces.py` y `vocesN.py`. Manny y Glottis usan su misma voz que en español. Las de los demás están en `INGLES`, en `fish.py`, y tienen licencia en la biblioteca de Fish Audio. No se usan copias de famosos ni de personajes de otras obras.
+El texto sale de `textos.js` y la actuación, de esta lista. Quedan en `voices_en`, `voices2_en` y así; las pasan al juego los mismos `voces.py` y `vocesN.py`. Manny y Glottis usan su misma voz que en español. Las de los demás están en `INGLES`, en `fish.py`, y en la biblioteca figuran con licencia o las publica la propia Fish Audio. No se usan copias de famosos ni de personajes de otras obras.
 
 ### Los demás, con ElevenLabs
 

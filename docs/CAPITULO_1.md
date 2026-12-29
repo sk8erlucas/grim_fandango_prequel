@@ -118,7 +118,7 @@ Manny le deja el duplicado sobre el escritorio. Ella estira el brazo, toma la pl
 
 Falta el sello. Ella le indica la escalera: "Lo que se tira, lo repone Mantenimiento. Escalera de emergencia, al fondo". Cambio automático a Glottis.
 
-La secretaria es una mujer lechuza de traje ciruela (modelo de Meshy), de pie detrás de su escritorio. Gira hacia Manny cuando se acerca.
+La secretaria (no es Eva, la del capítulo 4: son dos personajes distintos) es una mujer lechuza de traje ciruela (modelo de Meshy), de pie detrás de su escritorio. Gira hacia Manny cuando se acerca.
 
 ### 7. El sello caliente (Glottis)
 

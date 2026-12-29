@@ -17,7 +17,7 @@ Las 19 líneas de los cinco videos. Cada bloque es una línea: se copia entero, 
 | Glottis | `6b8f322b2db84aae9c9be74b089658ce` en Fish Audio, la misma del juego | 6 |
 | La Parca | la que ya tiene en la intro | 2 |
 | El Callado | la del capítulo 2: casi un susurro | 1 |
-| LeMans | a elegir: profunda, cálida, demasiado amable | 3 |
+| LeMans | [`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) en Fish Audio, «GABRIEL VO», la misma del capítulo 3 | 3 |
 
 ## Intro
 
@@ -91,7 +91,7 @@ Video: `cap1_cap2.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 
 Video: `cap2_cap3.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md).
 
-- [ ] `v23_le_vendio.mp3` · **LeMans** · clip `cap2_cap3_3`, segundo 0,8: «¿Y vendió el bastón?»
+- [x] `v23_le_vendio.mp3` · **LeMans** · clip `cap2_cap3_3`, segundo 0,8: «¿Y vendió el bastón?»
 
 ```text
 [deep, warm, unhurried] ¿Y vendió el bastón?
@@ -103,7 +103,7 @@ Video: `cap2_cap3.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 [almost a whisper] Rompió una pared.
 ```
 
-- [ ] `v23_le_suerte.mp3` · **LeMans** · clip `cap2_cap3_4`, segundo 1: «Un hombre con suerte. Hay que darle trabajo antes de que se dé cuenta.»
+- [x] `v23_le_suerte.mp3` · **LeMans** · clip `cap2_cap3_4`, segundo 1: «Un hombre con suerte. Hay que darle trabajo antes de que se dé cuenta.»
 
 ```text
 [amused, kind] Un hombre con suerte. [pause, colder] Hay que darle trabajo... antes de que se dé cuenta.
@@ -119,7 +119,7 @@ Video: `cap2_cap3.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md)
 
 Video: `cap3_cap4.mp4`. Guion de cada clip en [GUION_VIDEOS.md](GUION_VIDEOS.md).
 
-- [ ] `v34_le_jardin.mp3` · **LeMans** · clip `cap3_cap4_3`, segundo 2,4: «Todo negocio necesita un jardín.»
+- [x] `v34_le_jardin.mp3` · **LeMans** · clip `cap3_cap4_3`, segundo 2,4: «Todo negocio necesita un jardín.»
 
 ```text
 [warm, satisfied] Todo negocio... necesita un jardín.

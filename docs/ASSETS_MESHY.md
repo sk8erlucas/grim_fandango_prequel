@@ -146,7 +146,7 @@ Al final de cada prompt va el estilo común y esto:
 
 ### Capítulo 4
 
-- [ ] **`eva`**: la secretaria de Don Copal. Está casi siempre sentada detrás del escritorio. Alto 1,77 m. Los documentos la nombran también en el capítulo 1: si es la misma persona, este modelo reemplaza a la `secretaria` lechuza de la Tanda 3.
+- [ ] **`eva`**: la secretaria de Don Copal. Está casi siempre sentada detrás del escritorio. Alto 1,77 m. No es la `secretaria` lechuza del capítulo 1 (Tanda 3): son dos personajes distintos, cada una con su modelo y su voz.
   > sharp witty 1940s secretary woman, short black wavy bob hair, red cat-eye glasses, pencil behind the ear, pearl necklace, emerald green fitted knee-length suit dress with cream lapels, leather belt, red camellia brooch
 - [ ] **`alma`**: Alma Buendía, maestra rural. Alto 1,57 m.
   > gentle elderly rural schoolteacher woman, grey hair bun with a piece of chalk stuck in it, round gold glasses, plum knee-length wool dress, cream knitted shawl over the shoulders, red apple brooch, pocket with colored pencils

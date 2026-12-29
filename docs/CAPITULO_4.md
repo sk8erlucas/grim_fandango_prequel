@@ -18,7 +18,7 @@ Durante todo el capítulo se ayudan por correo sin saberlo.
 
 | Personaje | En este capítulo |
 |---|---|
-| Eva | Secretaria. Más despierta que todo el edificio junto. Firma, atiende, sospecha y lee una novela a la vez |
+| Eva | Secretaria de Don Copal. No es la mujer lechuza que firma en el capítulo 1: son dos personajes distintos, con voces distintas. Más despierta que todo el edificio junto. Firma, atiende, sospecha y lee una novela a la vez |
 | Don Copal | Una puerta cerrada y un intercomunicador |
 | Domino Hurley | Festeja en su oficina sus ventas de primera clase |
 | Alma Buendía | La última clienta de Manny. Maestra rural, una vida impecable |

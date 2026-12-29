@@ -1019,31 +1019,31 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ## La voz del auto (7 líneas)
 
-Voz: a elegir
+Voz: [`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) en Fish Audio, «GABRIEL VO» (se genera con `arte/voces/fish.py`)
 
 Amable. Demasiado. Nunca levanta la voz: no le hace falta.
 
 ### Apertura
 
-- [ ] `c3_le_baston.mp3`
+- [x] `c3_le_baston.mp3`
 
 ```text
 [soft, polite] Usted es el del bastón de acero.
 ```
 
-- [ ] `c3_le_suerte.mp3`
+- [x] `c3_le_suerte.mp3`
 
 ```text
 [soft, polite] Me gusta la gente con suerte. Sale más barata que la gente con talento.
 ```
 
-- [ ] `c3_le_ascenso.mp3`
+- [x] `c3_le_ascenso.mp3`
 
 ```text
 [soft, polite] Un ascenso. Para usted. Muelle Viejo, antes de medianoche. La retira en el Depósito de Flores.
 ```
 
-- [ ] `c3_le_caja.mp3`
+- [x] `c3_le_caja.mp3`
 
 ```text
 [soft, polite] Entonces hay una caja, y ningún ascenso. Tome. Son flores para la puerta.
@@ -1051,19 +1051,19 @@ Amable. Demasiado. Nunca levanta la voz: no le hace falta.
 
 ### 12. el cruce
 
-- [ ] `c3_le_oficina.mp3`
+- [x] `c3_le_oficina.mp3`
 
 ```text
 [soft, polite] Puntual. Oficina propia, piso de arriba. Su deuda bajó un tercio.
 ```
 
-- [ ] `c3_le_intereses.mp3`
+- [x] `c3_le_intereses.mp3`
 
 ```text
 [soft, polite] Subieron un tercio. No me gusta deberle nada a nadie.
 ```
 
-- [ ] `c3_le_negocio.mp3`
+- [x] `c3_le_negocio.mp3`
 
 ```text
 [soft, polite] El negocio, señor Calavera.
@@ -1167,31 +1167,31 @@ Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.
 
 ## Doña Tuerca (10 líneas)
 
-Voz: a elegir
+Voz: [`dea300cd22d74bcebb2ab2e0e50636e2`](https://fish.audio/m/dea300cd22d74bcebb2ab2e0e50636e2) en Fish Audio, «Akene», la misma del inglés (se genera con `arte/voces/fish.py`)
 
 Vieja comerciante de chatarra. Pone precio hasta a las pausas.
 
 ### 3. se vende auto, falta auto
 
-- [ ] `c3_tu_pagas.mp3`
+- [x] `c3_tu_pagas.mp3`
 
 ```text
 [gruff] Lo que levantes con mi grúa, lo pagas.
 ```
 
-- [ ] `c3_tu_con_eso.mp3`
+- [x] `c3_tu_con_eso.mp3`
 
 ```text
 [gruff] Con lo que levantes. Y no toques las tuercas de adorno.
 ```
 
-- [ ] `c3_tu_consejo_grua.mp3`
+- [x] `c3_tu_consejo_grua.mp3`
 
 ```text
 [gruff] Un consejo de regalo, no te acostumbres: la bañera al patio, y la heladera adentro de la bañera.
 ```
 
-- [ ] `c3_tu_heladera.mp3`
+- [x] `c3_tu_heladera.mp3`
 
 ```text
 [gruff] Yo me cobro la heladera. Enfría poco, pero escucha bien.
@@ -1199,19 +1199,19 @@ Vieja comerciante de chatarra. Pone precio hasta a las pausas.
 
 ### 4. cuatro ruedas que no se conocen
 
-- [ ] `c3_tu_calle.mp3`
+- [x] `c3_tu_calle.mp3`
 
 ```text
 [gruff] La calle se inclina hacia la derecha. Las grandes van de ese lado, o terminas dentro de una panadería.
 ```
 
-- [ ] `c3_tu_peso.mp3`
+- [x] `c3_tu_peso.mp3`
 
 ```text
 [gruff] El dato del peso es gratis porque da risa: la de piano es más liviana que la de cochecito. El piano era de juguete.
 ```
 
-- [ ] `c3_tu_consejo_ruedas.mp3`
+- [x] `c3_tu_consejo_ruedas.mp3`
 
 ```text
 [gruff] Otro de regalo, y se terminó: a la derecha, carretilla adelante y avión atrás. A la izquierda, piano adelante.
@@ -1219,7 +1219,7 @@ Vieja comerciante de chatarra. Pone precio hasta a las pausas.
 
 ### 5. chispas verdes
 
-- [ ] `c3_tu_termo.mp3`
+- [x] `c3_tu_termo.mp3`
 
 ```text
 [gruff] El café te lo presto. El termo, te lo cobro.
@@ -1227,13 +1227,13 @@ Vieja comerciante de chatarra. Pone precio hasta a las pausas.
 
 ### Varios
 
-- [ ] `c3_tu_charla.mp3`
+- [x] `c3_tu_charla.mp3`
 
 ```text
 [gruff] Hasta la lluvia cobro. A ti te hago precio porque haces sombra.
 ```
 
-- [ ] `c3_tu_charla2.mp3`
+- [x] `c3_tu_charla2.mp3`
 
 ```text
 [gruff] Ese auto no tiene arreglo, ni patente, ni sentido. Me gusta.
@@ -1241,37 +1241,37 @@ Vieja comerciante de chatarra. Pone precio hasta a las pausas.
 
 ## El taxista (8 líneas)
 
-Voz: a elegir
+Voz: [`35baa16dda644e90b9fd5d199e3a7f91`](https://fish.audio/m/35baa16dda644e90b9fd5d199e3a7f91) en Fish Audio, «Mateo Relajado» (se genera con `arte/voces/fish.py`)
 
 Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.
 
 ### 6. luz verde
 
-- [ ] `c3_tx_sube.mp3`
+- [x] `c3_tx_sube.mp3`
 
 ```text
 [nervous] ¡Luz verde! Suba. ¿Eso también viaja? Lo pongo adelante, que atrás guardo lo mío.
 ```
 
-- [ ] `c3_tx_espejo.mp3`
+- [x] `c3_tx_espejo.mp3`
 
 ```text
 [nervous] Eh. Mi amuleto. Los huesitos del espejo... ¡están floreciendo!
 ```
 
-- [ ] `c3_tx_que_lleva.mp3`
+- [x] `c3_tx_que_lleva.mp3`
 
 ```text
 [nervous] ¿Qué lleva ahí?
 ```
 
-- [ ] `c3_tx_bajese.mp3`
+- [x] `c3_tx_bajese.mp3`
 
 ```text
 [nervous] Bájese.
 ```
 
-- [ ] `c3_tx_pasajero.mp3`
+- [x] `c3_tx_pasajero.mp3`
 
 ```text
 [nervous] ¿Y esa luz verde, calle arriba? ¡Pasajero!
@@ -1279,19 +1279,19 @@ Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.
 
 ### 9. freno en préstamo
 
-- [ ] `c3_tx_pasajero2.mp3`
+- [x] `c3_tx_pasajero2.mp3`
 
 ```text
 [nervous] ¿Pasajero? ¿Hola? Vi una luz verde. ¿O fue otra vez el amuleto?
 ```
 
-- [ ] `c3_tx_ratas.mp3`
+- [x] `c3_tx_ratas.mp3`
 
 ```text
 [nervous] ¿Quién anda ahí? ... Las ratas de este barrio usan herramientas.
 ```
 
-- [ ] `c3_tx_se_va.mp3`
+- [x] `c3_tx_se_va.mp3`
 
 ```text
 [nervous] Una tuerca. Donde había un freno, una tuerca. ¡Este callejón está embrujado! ¡Me voy!
@@ -1299,55 +1299,55 @@ Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.
 
 ## Juez Olmedo (9 líneas)
 
-Voz: a elegir
+Voz: [`f40c5dc43e7e4e3ba641b6e8b53ad7c2`](https://fish.audio/m/f40c5dc43e7e4e3ba641b6e8b53ad7c2) en Fish Audio, «BRIAN» (se genera con `arte/voces/fish.py`)
 
 Voz de tribunal, bolsillos de feria.
 
 ### 8. el juez del puerto
 
-- [ ] `c3_ol_alto.mp3`
+- [x] `c3_ol_alto.mp3`
 
 ```text
 [pompous] ¡Alto! Todo lo que baja al muelle pasa por mí. Juez Olmedo. La ley es ciega.
 ```
 
-- [ ] `c3_ol_barrio.mp3`
+- [x] `c3_ol_barrio.mp3`
 
 ```text
 [pompous] Yo soy de este barrio.
 ```
 
-- [ ] `c3_ol_abrir.mp3`
+- [x] `c3_ol_abrir.mp3`
 
 ```text
 [pompous] ¿No sabe qué hay adentro? Entonces hay que abrirla.
 ```
 
-- [ ] `c3_ol_vendedor.mp3`
+- [x] `c3_ol_vendedor.mp3`
 
 ```text
 [pompous] Agente de viajes... Un vendedor. Con más razón.
 ```
 
-- [ ] `c3_ol_doble.mp3`
+- [x] `c3_ol_doble.mp3`
 
 ```text
 [pompous] ¿LeMans? No escuché nada. Y lo que no escuché cuesta el doble.
 ```
 
-- [ ] `c3_ol_visto.mp3`
+- [x] `c3_ol_visto.mp3`
 
 ```text
 [pompous] ¡Para mí! ¿Y cómo supo mi nombre? No, no me diga. Visto. Visto y vistísimo.
 ```
 
-- [ ] `c3_ol_recibo.mp3`
+- [x] `c3_ol_recibo.mp3`
 
 ```text
 [pompous] Su recibo. Uno es corrupto, pero no desordenado. La cinta llévesela, que no es de mi color.
 ```
 
-- [ ] `c3_ol_circule.mp3`
+- [x] `c3_ol_circule.mp3`
 
 ```text
 [pompous] Circule, circule. No lo vi pasar, y lo hice con mucha atención.
@@ -1355,7 +1355,7 @@ Voz de tribunal, bolsillos de feria.
 
 ### 12. el cruce
 
-- [ ] `c3_ol_ojos.mp3`
+- [x] `c3_ol_ojos.mp3`
 
 ```text
 [pompous] ¡No veo nada! ¡No vi nada! ¡No quiero ver nada!

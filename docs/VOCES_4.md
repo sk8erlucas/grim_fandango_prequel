@@ -1123,43 +1123,43 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 
 ## Eva (22 líneas)
 
-Voz: a elegir
+Voz: [`db7db8ac290d4b3d8936127e632dbb7d`](https://fish.audio/m/db7db8ac290d4b3d8936127e632dbb7d) en Fish Audio, «Lucía Narrativa Serena» (se genera con `arte/voces/fish.py`)
 
 Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.
 
 ### 2. orden de salida
 
-- [ ] `c4_ev_hola.mp3`
+- [x] `c4_ev_hola.mp3`
 
 ```text
 [dry, unimpressed] Si vienes por un milagro, los firmo los jueves.
 ```
 
-- [ ] `c4_ev_orden.mp3`
+- [x] `c4_ev_orden.mp3`
 
 ```text
 [dry, unimpressed] Orden de salida. Zapatos lustrados, guadaña y firma de Don Copal.
 ```
 
-- [ ] `c4_ev_paseo.mp3`
+- [x] `c4_ev_paseo.mp3`
 
 ```text
 [dry, unimpressed] Entonces es un paseo.
 ```
 
-- [ ] `c4_ev_zapatos.mp3`
+- [x] `c4_ev_zapatos.mp3`
 
 ```text
 [dry, unimpressed] Empecemos por los zapatos. ... No. Eso no es calzado, es una confesión.
 ```
 
-- [ ] `c4_ev_betun.mp3`
+- [x] `c4_ev_betun.mp3`
 
 ```text
 [dry, unimpressed] El betún del piso se lo llevó Domino, para una emergencia estética. Pide más por el tubo: tienes pedidos en tu cajón.
 ```
 
-- [ ] `c4_ev_recuerda.mp3`
+- [x] `c4_ev_recuerda.mp3`
 
 ```text
 [dry, unimpressed] Zapatos, firma, guadaña. En ese orden, que es el orden en que la gente se rinde.
@@ -1167,37 +1167,37 @@ Más despierta que todo el edificio junto. Habla sin levantar la vista de la nov
 
 ### 5. ¿tiene bujías?
 
-- [ ] `c4_ev_recuerdo.mp3`
+- [x] `c4_ev_recuerdo.mp3`
 
 ```text
 [dry, unimpressed] No se toca. Es un recuerdo. Me la dio un hombre que decía que volvía en cinco minutos.
 ```
 
-- [ ] `c4_ev_optimista.mp3`
+- [x] `c4_ev_optimista.mp3`
 
 ```text
 [dry, unimpressed] Todavía no son cinco minutos, si uno es optimista.
 ```
 
-- [ ] `c4_ev_novela.mp3`
+- [x] `c4_ev_novela.mp3`
 
 ```text
 [dry, unimpressed] Lo peor es que terminé la novela. Se casan. Y ahora no tengo nada que leer ni nada más pesado que un suspiro.
 ```
 
-- [ ] `c4_ev_de_que.mp3`
+- [x] `c4_ev_de_que.mp3`
 
 ```text
 [dry, unimpressed] ¿De qué trata?
 ```
 
-- [ ] `c4_ev_terror.mp3`
+- [x] `c4_ev_terror.mp3`
 
 ```text
 [dry, unimpressed] Terror, entonces. Llévate la bujía. Cinco minutos ya son bastantes.
 ```
 
-- [ ] `c4_ev_regalo_no.mp3`
+- [x] `c4_ev_regalo_no.mp3`
 
 ```text
 [dry, unimpressed] ¿Y eso para qué lo quiero?
@@ -1205,37 +1205,37 @@ Más despierta que todo el edificio junto. Habla sin levantar la vista de la nov
 
 ### 7. la bandeja de los urgentes
 
-- [ ] `c4_ev_martes.mp3`
+- [x] `c4_ev_martes.mp3`
 
 ```text
 [dry, unimpressed] Dejó de firmar lo urgente el martes. Ahora firma lo que está arriba de lo urgente.
 ```
 
-- [ ] `c4_ev_carpeta.mp3`
+- [x] `c4_ev_carpeta.mp3`
 
 ```text
 [dry, unimpressed] Pon la orden en su carpeta, la gris con las letras D. C. Lo que yo haga con la pila es por color. Una secretaria también tiene arte.
 ```
 
-- [ ] `c4_ev_rojo.mp3`
+- [x] `c4_ev_rojo.mp3`
 
 ```text
 [dry, unimpressed] ¿Rojo? Los rojos van arriba. No hago las reglas. Bueno, sí, las hago yo.
 ```
 
-- [ ] `c4_ev_humo.mp3`
+- [x] `c4_ev_humo.mp3`
 
 ```text
 [dry, unimpressed] Ese humo de cigarro sale por debajo de la puerta desde el almuerzo. Un día voy a firmar una carta con la tos.
 ```
 
-- [ ] `c4_ev_vuelan.mp3`
+- [x] `c4_ev_vuelan.mp3`
 
 ```text
 [dry, unimpressed] Gracias. Se respira. Pero así se me vuela la pila. La dejo en la repisa, al lado del tubo.
 ```
 
-- [ ] `c4_ev_duerme.mp3`
+- [x] `c4_ev_duerme.mp3`
 
 ```text
 [dry, unimpressed] Se durmió. Hasta que no lo despierte algo grande, hoy no firma nadie.
@@ -1243,19 +1243,19 @@ Más despierta que todo el edificio junto. Habla sin levantar la vista de la nov
 
 ### 10. se acabó la fiesta
 
-- [ ] `c4_ev_llave.mp3`
+- [x] `c4_ev_llave.mp3`
 
 ```text
 [dry, unimpressed] Está abajo, en tu armario. Todo lo importante está abajo; lo que pasa es que nadie baja. Toma la llave.
 ```
 
-- [ ] `c4_ev_silencio.mp3`
+- [x] `c4_ev_silencio.mp3`
 
 ```text
 [dry, unimpressed] Qué silencio. Hacía años que no oía mis propias páginas.
 ```
 
-- [ ] `c4_ev_falta.mp3`
+- [x] `c4_ev_falta.mp3`
 
 ```text
 [dry, unimpressed] Te falta algo todavía, y no es encanto. Eso ya lo di por perdido.
@@ -1263,7 +1263,7 @@ Más despierta que todo el edificio junto. Habla sin levantar la vista de la nov
 
 ### 12. la convergencia
 
-- [ ] `c4_ev_si.mp3`
+- [x] `c4_ev_si.mp3`
 
 ```text
 [dry, unimpressed] Sí, Don Copal.
@@ -1271,37 +1271,37 @@ Más despierta que todo el edificio junto. Habla sin levantar la vista de la nov
 
 ## Alma Buendía (5 líneas)
 
-Voz: a elegir
+Voz: [`d132ab8294a04dd0abc596d35627c58c`](https://fish.audio/m/d132ab8294a04dd0abc596d35627c58c) en Fish Audio, «Calm Reflective female», la misma del inglés (se genera con `arte/voces/fish.py`)
 
 Maestra rural. Corrige con dulzura, pero corrige.
 
 ### 1. una vida impecable
 
-- [ ] `c4_al_hola.mp3`
+- [x] `c4_al_hola.mp3`
 
 ```text
 [warm] Buenas noches, joven. Alma Buendía. Cuarenta años enseñando a leer y ni una deuda. Dicen que me toca caminar.
 ```
 
-- [ ] `c4_al_charla.mp3`
+- [x] `c4_al_charla.mp3`
 
 ```text
 [warm] Tómese su tiempo. Esperé a que leyeran niños más lentos que usted.
 ```
 
-- [ ] `c4_al_error.mp3`
+- [x] `c4_al_error.mp3`
 
 ```text
 [warm] ¿Hay un error?
 ```
 
-- [ ] `c4_al_examenes.mp3`
+- [x] `c4_al_examenes.mp3`
 
 ```text
 [warm] Corregí exámenes cuarenta años, joven. Los errores siempre son de alguien.
 ```
 
-- [ ] `c4_al_chau.mp3`
+- [x] `c4_al_chau.mp3`
 
 ```text
 [warm] Esperar sé. Usted estudie.
@@ -1439,13 +1439,13 @@ Siempre detrás de una puerta o de un intercomunicador: conviene que suene a par
 
 ## La lustradora (3 líneas)
 
-Voz: a elegir
+Voz: [`52f28d67f67543f7b8d8c875261d4643`](https://fish.audio/m/52f28d67f67543f7b8d8c875261d4643) en Fish Audio, «Dea Delia», la misma del inglés (se genera con `arte/voces/fish.py`)
 
 Grabación de feria, alegre y sin piedad.
 
 ### 4. lustre de primera
 
-- [ ] `c4_mq_estrella.mp3`
+- [x] `c4_mq_estrella.mp3`
 
 ```text
 [cheerful announcer] Inserte su ficha de vendedor estrella. ¿No tiene? Usted no es una estrella.
@@ -1453,13 +1453,13 @@ Grabación de feria, alegre y sin piedad.
 
 ### 10. se acabó la fiesta
 
-- [ ] `c4_mq_ya_no.mp3`
+- [x] `c4_mq_ya_no.mp3`
 
 ```text
 [cheerful announcer] ¡Atención, atención! ¡Betún en la ficha! ¡Usted ya no es una estrella!
 ```
 
-- [ ] `c4_mq_repite.mp3`
+- [x] `c4_mq_repite.mp3`
 
 ```text
 [cheerful announcer] Usted ya no es una estrella. Gracias por participar.

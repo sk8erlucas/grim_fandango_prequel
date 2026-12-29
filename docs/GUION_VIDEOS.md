@@ -64,7 +64,7 @@ Subirlas siempre. El generador no los conoce: por eso los prompts los describen 
 | Glottis | `juego/public/retratos/tizon.webp` | la nueva (muestra en `recursos/voces_muestra/glottis.mp3`) |
 | La Parca | Un cuadro de la intro actual (abajo) | a elegir: grave, ceremoniosa, sin apuro |
 | El Callado | `juego/public/retratos/callado.webp` | la que elijas para el capítulo 2: casi un susurro |
-| LeMans | No se le ve la cara: solo un guante blanco, humo y un cigarro | a elegir: profunda, cálida, demasiado amable (la misma para el resto del juego) |
+| LeMans | No se le ve la cara: solo un guante blanco, humo y un cigarro | [`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) en Fish Audio, «GABRIEL VO», la misma del capítulo 3 |
 | Domino | `juego/public/retratos/domino.webp` | No habla |
 
 **Ajustes de voz:** modelo Eleven v3, español, una línea por archivo, en MP3. Todo en español neutro. Lo que va entre corchetes es la actuación y no se lee.
@@ -1013,7 +1013,7 @@ He walks at a steady pace without looking around while the rain starts to fall. 
 **Archivo:** `cap2_cap3_3.mp4` · **Generar:** 6 s · **En el video:** 0:12 a 0:18
 
 - [ ] Clip: `recursos/videos/cap2_cap3_3.mp4`
-- [ ] Voz: `v23_le_vendio.mp3`
+- [x] Voz: `v23_le_vendio.mp3`
 - [x] Voz: `v23_ca_pared.mp3`
 
 | Cuadro inicial | Cuadro final |
@@ -1072,7 +1072,7 @@ The window lowers a few centimeters and cigar smoke comes out. A bony hand passe
 **Archivo:** `cap2_cap3_4.mp4` · **Generar:** 6 s · **En el video:** 0:18 a 0:24
 
 - [ ] Clip: `recursos/videos/cap2_cap3_4.mp4`
-- [ ] Voz: `v23_le_suerte.mp3`
+- [x] Voz: `v23_le_suerte.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|
@@ -1430,7 +1430,7 @@ A green stem grows out of the slit, climbs along the red wood and opens a white 
 **Archivo:** `cap3_cap4_3.mp4` · **Generar:** 6 s · **En el video:** 0:12 a 0:18
 
 - [ ] Clip: `recursos/videos/cap3_cap4_3.mp4`
-- [ ] Voz: `v34_le_jardin.mp3`
+- [x] Voz: `v34_le_jardin.mp3`
 
 | Cuadro inicial | Cuadro final |
 |---|---|

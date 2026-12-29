@@ -1,4 +1,4 @@
-"""Genera con la API de fish.audio las voces de Manny y Glottis que figuran con [ ] en docs/VOCES*.md y las deja en /voices, /voices2, /voices3 o /voices4,
+"""Genera con la API de fish.audio las voces en español que figuran con [ ] en docs/VOCES*.md y las deja en /voices, /voices2, /voices3 o /voices4,
 listas para voces.py y vocesN.py (las de los videos, en /voices_videos, para copiar a arte/videos/voces). Lo que está entre corchetes en la lista va como indicación de actuación. No vuelve a pedir las que ya están en la carpeta.
 La clave no se guarda en ningún archivo: va en la variable de entorno FISH_API_KEY. El modelo gratuito alcanza para esto; con crédito de API se puede poner s3-pro (15 USD por millón de bytes de texto).
 En inglés hace las de todos los personajes: el texto sale de textos.js, la actuación de la misma lista y quedan en /voices_en, /voices2_en...
@@ -6,12 +6,21 @@ Uso: python fish.py <capítulo | videos> [en] [línea...]   (con líneas, genera
 import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-raiz = Path(__file__).resolve().parents[3]; VOZ = {'Manny': '4d6c580e2b8a4a0b84e5bb5b5ef35e33', 'Glottis': '6b8f322b2db84aae9c9be74b089658ce'}; MODELO = 's3-pro-free'; A_LA_VEZ = 5  # el máximo del plan gratuito
-INGLES = {'evaristo': VOZ['Manny'], 'tizon': VOZ['Glottis'],   # las demás son voces de la biblioteca de Fish Audio, todas con licencia (`licensed`): nada de copias de famosos ni de otros juegos
+raiz = Path(__file__).resolve().parents[3]; VOZ = {'Manny': '4d6c580e2b8a4a0b84e5bb5b5ef35e33', 'Glottis': '6b8f322b2db84aae9c9be74b089658ce',
+    'La voz del auto': '53ac6dc4ad314fed88aa28732ad9c87d', 'LeMans': '53ac6dc4ad314fed88aa28732ad9c87d', 'El taxista': '35baa16dda644e90b9fd5d199e3a7f91', 'Juez Olmedo': 'f40c5dc43e7e4e3ba641b6e8b53ad7c2', 'Eva': 'db7db8ac290d4b3d8936127e632dbb7d',   # de la biblioteca, en español y con licencia
+    'Doña Tuerca': 'dea300cd22d74bcebb2ab2e0e50636e2', 'Alma Buendía': 'd132ab8294a04dd0abc596d35627c58c', 'La lustradora': '52f28d67f67543f7b8d8c875261d4643'}   # las mismas de su versión en inglés
+# Florián, Domino y Don Copal no están: su voz en español es de ElevenLabs y no se cambia.
+MODELO = 's3-pro-free'; A_LA_VEZ = 5  # el máximo del plan gratuito
+INGLES = {'evaristo': VOZ['Manny'], 'tizon': VOZ['Glottis'],   # las demás son voces de la biblioteca de Fish Audio, todas con licencia (`licensed`) o publicadas por la propia Fish Audio: nada de copias de famosos ni de otros juegos
     'ventanillero': 'c5faad83b90e47b9af64c8073f83afc9', 'secretaria': '67a870d2cdc347878f363224d2abaf9c', 'domino': 'e1d59471098b4d5f80f4e2ba1d0bca69', 'tacio': '9f5aabf3ac92443e821e2dc9c7914684',
-    'remedios': 'e3cd384158934cc9a01029cd7d278634', 'cuna': 'f09bb6b7e2404b39849082708a3d0b75', 'callado': 'bf322df2096a46f18c579d0baa36f41d', 'copal': '79d0bd3e4e5444b18f7b6d89b5927bf1'}
+    'remedios': 'e3cd384158934cc9a01029cd7d278634', 'cuna': 'f09bb6b7e2404b39849082708a3d0b75', 'callado': 'bf322df2096a46f18c579d0baa36f41d', 'copal': '79d0bd3e4e5444b18f7b6d89b5927bf1',
+    'lemans': '38a25223299e4a439c352c4335fbb709', 'florian': '5221ebea09ab4d4a82b3030a345c65a8', 'tuerca': 'dea300cd22d74bcebb2ab2e0e50636e2', 'taxista': 'a754ca8729d642d9a918a42b5b6a77d1', 'olmedo': '8924018e63db4937a53c90b1d944caec',
+    'eva': '57bdc0132f1d4e658a3e0f418d4d939d', 'alma': 'd132ab8294a04dd0abc596d35627c58c', 'maquina': '52f28d67f67543f7b8d8c875261d4643'}   # Eva y la secretaria del capítulo 1 son dos personajes distintos: cada una con su voz
 A_MANO = {'c2_do_brindis': '[smug] To first-class clients, gentlemen. And to those who know... [struggling] to those... [choking] AGH!', 'c2_do_tos': '[choking] AGH!', 'c2_do_seda': '[horrified, shouting] This is silk!',
-    'c2_do_bano': '[mortified, shouting] Nobody touch anything. Nobody look at me!', 'c2_do_apagon': '[annoyed] No coffee? With my guests on their way? [smug] I’m moving the meeting to the café.'}   # líneas en inglés con su propia actuación
+    'c2_do_bano': '[mortified, shouting] Nobody touch anything. Nobody look at me!', 'c2_do_apagon': '[annoyed] No coffee? With my guests on their way? [smug] I’m moving the meeting to the café.',
+    'c3_fl_estornudo': '[dramatic] May I smell it? Ah... [sneezing] AH-CHOO! [offended] Take it back. Beauty gives me allergies.', 'c4_co_ronca': '[snoring, sleepy, mumbling] Zzz... I’ll sign... zzz...',
+    'c4_co_nofirmo': '[shouting, irritated] What’s all that racket? I’m not signing anything! [sleepy, mumbling] Zzz...', 'c4_do_que': '[furious, shouting] WHAT? What did it say? Say that to my face, tin can!',
+    'c4_do_discute': '[furious, shouting] Thirty tickets! Thirty! I want to speak to your manager!'}   # líneas en inglés con su propia actuación
 ingles = 'en' in sys.argv[2:3]; cap, pedidas = sys.argv[1], set(sys.argv[3 if ingles else 2:]); n = '' if cap == '1' else cap
 lista = (raiz/f"docs/VOCES{n and '_'+n.upper()}.md").read_text('utf8'); carpeta = raiz/f"voices{'_' if cap == 'videos' else ''}{n}"; carpeta.mkdir(exist_ok=True)
 DE = {'ev': 'Manny', 'ti': 'Glottis'}   # por el comienzo del id, solo en el capítulo 1; en los demás, por la sección de la lista

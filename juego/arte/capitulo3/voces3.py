@@ -13,11 +13,11 @@ indice_viejo = json.loads((destino/'voces3.json').read_text('utf8')).get('es', {
 VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`4d6c580e2b8a4a0b84e5bb5b5ef35e33` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', '`6b8f322b2db84aae9c9be74b089658ce` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
-    'lemans': ('La voz del auto', 'a elegir', 'Amable. Demasiado. Nunca levanta la voz: no le hace falta.', 'soft, polite'),
+    'lemans': ('La voz del auto', '[`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) en Fish Audio, «GABRIEL VO» (se genera con `arte/voces/fish.py`)', 'Amable. Demasiado. Nunca levanta la voz: no le hace falta.', 'soft, polite'),
     'florian': ('Florián', '`2lj4aExF052KSi14NJCI` (tipo caricatura)', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
-    'tuerca': ('Doña Tuerca', 'a elegir', 'Vieja comerciante de chatarra. Pone precio hasta a las pausas.', 'gruff'),
-    'taxista': ('El taxista', 'a elegir', 'Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.', 'nervous'),
-    'olmedo': ('Juez Olmedo', 'a elegir', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
+    'tuerca': ('Doña Tuerca', '[`dea300cd22d74bcebb2ab2e0e50636e2`](https://fish.audio/m/dea300cd22d74bcebb2ab2e0e50636e2) en Fish Audio, «Akene», la misma del inglés (se genera con `arte/voces/fish.py`)', 'Vieja comerciante de chatarra. Pone precio hasta a las pausas.', 'gruff'),
+    'taxista': ('El taxista', '[`35baa16dda644e90b9fd5d199e3a7f91`](https://fish.audio/m/35baa16dda644e90b9fd5d199e3a7f91) en Fish Audio, «Mateo Relajado» (se genera con `arte/voces/fish.py`)', 'Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.', 'nervous'),
+    'olmedo': ('Juez Olmedo', '[`f40c5dc43e7e4e3ba641b6e8b53ad7c2`](https://fish.audio/m/f40c5dc43e7e4e3ba641b6e8b53ad7c2) en Fish Audio, «BRIAN» (se genera con `arte/voces/fish.py`)', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
 }
 def lista():
     paso = {}; actual = ''
