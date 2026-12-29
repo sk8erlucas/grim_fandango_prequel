@@ -515,7 +515,7 @@ export async function crearEdificio(scene, renderer) {
       // humo del escritorio
       for (const o of tapado) o.visible = despeje > 0; humear(t);
       if (despeje < 1 || humo[0].visible) for (const s of humo) { const u = s.userData, k = THREE.MathUtils.smoothstep(despeje, u.demora, u.demora + .65); s.visible = k < 1; s.position.set(u.x + Math.sin(t * .3 + u.f) * .07 - k * 1.1, u.y + Math.sin(t * .23 + u.f) * .06 + k * 1.3, u.z); s.scale.setScalar(u.tam * (1 + k)); s.material.rotation = u.f + t * u.gira; s.material.opacity = 1 - k; }
-      if (rejillaVapor > 0) { rejillaVapor -= dt; for (let i = 0; i < 2; i++) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45, vx: -1.2 - Math.random() * 2.2 }); }
+      if (rejillaVapor > 0) { rejillaVapor -= dt; for (let n = dt * 120 + Math.random(); n >= 1; n--) soplar(DUCTO.x, 5.05, DUCTO.z, { fuerza: 1.8, tam: .45, vx: -1.2 - Math.random() * 2.2 }); }
       if (rafaga > 0) { rafaga -= dt; for (let n = dt * 60 + Math.random(); n >= 1; n--) soplar(-2.2 - Math.random() * .8, 5.25 + Math.random() * 1.3, -.7 + Math.random() * 1.5, { fuerza: .35, tam: .55, vx: -3 - Math.random() * 1.6, mapa: volutas[Math.floor(Math.random() * 4)] }); }
       for (const b of [...bocanadas]) { const u = b.userData; u.t += dt; b.position.y += u.v * dt; if (u.vx) b.position.x = Math.max(-6.7, b.position.x + u.vx * dt); const k = u.t / u.vida; b.scale.setScalar(u.tam * (1 + k * 2.5)); b.material.opacity = .45 * (1 - k); if (k >= 1) { scene.remove(b); b.material.dispose(); bocanadas.splice(bocanadas.indexOf(b), 1); } }
       const f = Math.sin(t * 5) * .5 + Math.sin(t * 11.3) * .3 + Math.sin(t * 17.9) * .2, g = t % 1.6, k = (g - .77) / .7, alto = camara.position.y; // parpadeo, caída de la gota, onda en el charco

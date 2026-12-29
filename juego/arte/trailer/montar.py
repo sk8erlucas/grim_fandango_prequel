@@ -12,22 +12,22 @@ AQUI = Path(__file__).resolve().parent; JUEGO = AQUI.parents[1]; sys.path.insert
 import sonido as s
 SR, FPS, CLIMAX = s.SR, 24, 52.0; DESDE = 78.25 - CLIMAX  # segundo de la música en que empieza el tráiler
 V = JUEGO / 'public/video'; NEGRO = None
-# Planos seguidos: [hasta qué segundo, de dónde, desde qué segundo del original, segundos de fundido al entrar y al salir]. De los videos solo se usan los planos generados, no los provisorios.
+# Planos seguidos: [hasta qué segundo, de dónde, desde qué segundo del original, segundos de fundido al entrar y al salir]. Todo es juego filmado: de los videos entre capítulos no se usa nada, porque se nota que son generados.
 PLANOS = [
-    (6.0, 'cap1_cap2', .4, 1.2, 0), (9.2, 'intro_musica', 2.2, 0, .5), (11.4, NEGRO, 0, 0, 0), (14.4, 'intro_musica', 40.2, .3, 0),
-    (17.0, 'llegada', 0, 0, 0), (19.6, 'mojado', .1, 0, 0), (21.7, 'nota', 2.25, 0, 0), (27.4, 'caldera', 0, 0, 0), (30.0, 'nota', 9.5, 0, 0),
-    (33.0, 'cap1_cap2', 8.3, 0, 0), (36.0, 'escritorio', 2.8, 0, 0), (37.75, 'final2', 1.7, 0, .3),
+    (4.6, 'apertura', 0, 1.2, 0), (9.2, 'rostro', 4.03, 0, .5), (11.4, NEGRO, 0, 0, 0), (14.4, 'pasillo', .15, .3, 0),
+    (17.0, 'llegada', 0, 0, 0), (19.6, 'mojado', .1, 0, 0), (21.7, 'nota', 2.25, 0, 0), (26.5, 'caldera', 0, 0, 0), (30.0, 'nota', 10.95, 0, 0),
+    (33.0, 'oficina', 4, 0, 0), (36.0, 'escritorio', 2.8, 0, 0), (37.75, 'final2', 1.7, 0, .3),
     (39.3, NEGRO, 0, 0, 0), (41.15, 'sello', 2.6, .2, .2), (42.7, NEGRO, 0, 0, 0), (44.35, 'final2', 41.5, .2, .2), (45.8, 'escritorio', 6, .1, .1), (47.25, 'caldera', 7.2, .1, .1),
     (48.5, NEGRO, 0, 0, 0), (CLIMAX, 'motor', .16, 0, 0),
-    (53.8, 'elevador', 2.9, 0, 0), (54.9, 'ruge', .9, 0, 0), (56.3, 'nota', 7.72, 0, 0), (57.9, 'limusina', 2.2, 0, 0), (59.6, 'limusina', 7, 0, 0), (60.7, 'brindis', 5.0, 0, 0), (62.4, 'brindis', 6.6, 0, 0), (63.6, 'brindis', 12.9, 0, 0), (64.5, 'ruge', 13.1, 0, 0),
+    (53.8, 'elevador', 2.9, 0, 0), (54.9, 'ruge', .9, 0, 0), (56.3, 'nota', 9.15, 0, 0), (57.9, 'limusina', 2.2, 0, 0), (59.6, 'limusina', 7, 0, 0), (60.7, 'brindis', 5.0, 0, 0), (62.4, 'brindis', 6.6, 0, 0), (63.6, 'brindis', 12.9, 0, 0), (64.5, 'ruge', 13.1, 0, 0),
     (66.0, 'brindis', 16.2, 0, 0), (67.4, 'sello', 8, 0, 0), (69.0, 'final2', 14.6, 0, 0), (70.5, 'oficina', 1, 0, 0), (72.0, 'bar', 3, 0, 0),
     (78.2, NEGRO, 0, 0, 0), (86.0, 'apuro', .1, .4, 0), (87.4, NEGRO, 0, 0, 0)]
 CARTELES = [(9.3, 11.4, 'facil'), (14.6, 16.8, 'arriba'), (19.7, 21.6, 'abajo'), (37.75, 39.3, 'dos'), (41.15, 42.7, 'uno'), (47.25, 48.5, 'nunca'), (72.0, 78.1, 'final')]
 VOCES = [(.9, 'ev_deuda'), (17.42, 've_mojado'), (22.03, 'ti_caldera'), (30.2, 'c2_ma_inicio'), (48.55, 'c2_gl_ruge'), (78.5, 'ev_apuro'), (80.6, 've_apuro')]
 G = s.grabado
-EFECTOS = [(0, lambda: s.lluvia(14.4), .06, 0), (12.0, lambda: s.orilla(s.motor(2.2, 60), .6, .5), .35, .3), (12.75, lambda: s.vapor(1.1), .4, -.2), (12.8, lambda: s.golpe(90, .3), .4, 0)] + \
-          [(1.2 + i * .7, G('papel_agarrar'), .10, .2 * (-1) ** i) for i in range(6)] + \
-          [(19.6, lambda: s.vapor(2.4), .16, .3), (22.2, G('fuego'), .25, -.3), (27.5, lambda: s.vapor(2.2), .22, -.3), (36.0, lambda: s.lluvia(1.8), .18, 0), (39.4, G('paso_manny_baldosa'), .3, .1), (40.0, G('paso_manny_baldosa'), .3, .1), (40.6, G('paso_manny_baldosa'), .3, .1)] + \
+EFECTOS = [(0, lambda: s.lluvia(14.4), .06, 0)] + \
+          [(.5 + i, lambda k=i % 2: s.reloj(k), .12, -.2) for i in range(9)] + [(11.7 + i * .46, G('paso_manny_baldosa'), .28, .1) for i in range(4)] + \
+          [(19.6, lambda: s.vapor(2.4), .16, .3), (22.2, G('fuego'), .25, -.3), (26.6, lambda: s.vapor(3), .26, .2), (36.0, lambda: s.lluvia(1.8), .18, 0), (39.4, G('paso_manny_baldosa'), .3, .1), (40.0, G('paso_manny_baldosa'), .3, .1), (40.6, G('paso_manny_baldosa'), .3, .1)] + \
           [(t, lambda: s.trueno(2.6), .35, 0) for t in (37.75, 41.15, 44.35, 47.25)] + [(CLIMAX, lambda: s.trueno(3.4), .7, 0), (CLIMAX, lambda: s.golpe(60, .6), .7, 0), (CLIMAX, lambda: s.motor(1.6, 44), .25, 0)] + \
           [(54.9, lambda: s.vapor(1.3), .25, 0), (67.9, G('sello_golpe'), .8, 0), (67.9, lambda: s.golpe(80, .4), .4, 0), (69.0 - .75, lambda: s.trueno(1.6), .6, 0), (57.9, lambda: s.orilla(s.motor(1.8, 52), .1, .4), .4, -.2), (72.0, lambda: s.trueno(3.4), .6, 0)] + \
           [(78.2, G('amb_pasillo'), .30, 0)] + [(78.4 + i, lambda k=i % 2: s.reloj(k), .16, .25) for i in range(8)] + [(86.02, G('sello_golpe'), .7, 0)]
@@ -66,5 +66,5 @@ def main(W, idiomas):
         (W / f'partes_{i}').mkdir(exist_ok=True)
         with ThreadPoolExecutor(4) as x: partes = list(x.map(lambda n: plano(W, i, n), range(len(PLANOS)))); wav = x.submit(audio, W, i).result()
         lista = W / f'partes_{i}.txt'; lista.write_text(''.join(f"file '{p.as_posix()}'\n" for p in partes))
-        ff('-f', 'concat', '-safe', 0, '-i', lista, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', 48000, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', W / f'trailer_{i}.mp4'); srt(W, i); print(i, 'listo')
+        ff('-f', 'concat', '-safe', 0, '-i', lista, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=.75:level=0', '-ar', 48000, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', W / f'trailer_{i}.mp4'); srt(W, i); print(i, 'listo')
 if __name__ == '__main__': main(Path(sys.argv[1]).resolve(), sys.argv[2:] or ['es', 'en'])

@@ -1,6 +1,6 @@
 # Tráiler de los capítulos 1 y 2
 
-Dos videos con el mismo montaje, uno en español y otro en inglés: 1920 × 1080, 24 cuadros por segundo, 1 minuto 27. La versión en inglés usa las voces en inglés y el juego filmado en inglés. Los videos intermedios no tienen voz en inglés, así que todas las frases salen de los capítulos.
+Dos videos con el mismo montaje, uno en español y otro en inglés: 1920 × 1080, 24 cuadros por segundo, 1 minuto 27. La versión en inglés usa las voces en inglés y el juego filmado en inglés. Todas las frases salen de los capítulos.
 
 Los terminados están en `itchio/trailer/`, con sus subtítulos `.srt`. Los `.mp4` no van a git por el peso (96 MB cada uno).
 
@@ -14,7 +14,7 @@ Desde `juego/arte/trailer/`, con `npm run dev` andando, Playwright y ffmpeg. `<t
 
 - `tomas.mjs`: qué se filma y con qué cámara. `PRUEBA=1` saca una hoja de contactos en vez del video.
 - `montar.py`: el orden de los planos, los carteles, las voces y los sonidos. La música es la del garaje del capítulo 2; su golpe más fuerte cae en el segundo 52.
-- De los videos entre capítulos se usan solo los planos generados (la oficina, la calle, los papeles y la fila), no los provisorios.
+- Es todo juego filmado. De los videos entre capítulos no se usa nada: se nota que son generados.
 
 ## Textos para YouTube
 
