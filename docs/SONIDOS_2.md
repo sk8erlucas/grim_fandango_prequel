@@ -12,13 +12,13 @@ Igual que en el [capítulo 1](SONIDOS.md): cada bloque es un prompt para **Eleve
 2. Dejarlos en una carpeta `sonidos` en la raíz del proyecto con el nombre exacto, por ejemplo `clank.mp3`.
 3. Al integrarlos se copian a `juego/public/sonidos/` y se agregan a `ARCHIVOS` en `juego/src/capitulo2/sonidos.js`: el grabado reemplaza solo al sintetizado del mismo nombre.
 
-**Prioridad:** `clank`, `puerta`, `papel`, `taza`, `reja` y `altavoz`, que son los que más suenan.
+**Prioridad:** `clank`, `puerta`, `taza`, `reja` y `altavoz`, que son los que más suenan.
 
 Los que quedan sintetizados a propósito: `motivo`, `tarareo` y `chispa` son las notas de la melodía del motor, y tienen que sonar afinadas.
 
 ## Oficinas y despacho (Manny)
 
-- [ ] `papel.mp3`: Hojas que se toman, se doblan o se dejan sobre el escritorio.
+- [x] `papel`: Hojas que se toman, se doblan o se dejan sobre el escritorio. Usa `papel_agarrar.mp3`, el del capítulo 1, en los capítulos 2 a 4 y en los videos.
 
 ```text
 Single sheet of paper picked up and folded once, crisp dry paper, close, no room echo

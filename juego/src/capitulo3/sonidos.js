@@ -1,5 +1,5 @@
 // Sonidos del capítulo 3. Usa los grabados que ya tiene el juego (public/sonidos) y sintetiza el resto. `sonar(nombre)` toca cualquiera de los dos.
-const ARCHIVOS = ['amb_pasillo', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto'];
+const ARCHIVOS = ['amb_pasillo', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto', 'papel_agarrar'];
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 /** La melodía de Glottis: la nota de cada cilindro. En orden 1-3-4-2 forma el motivo del capítulo. */
 export const NOTAS = [220, 246.9, 329.6, 293.7];
@@ -21,7 +21,7 @@ export function crearSonidos() {
   const metal = (f, v, desde = 0) => { tono('triangle', f, f * .98, .5, v, desde); tono('sine', f * 1.49, f * 1.47, .4, v * .6, desde); tono('sine', f * 2.71, f * 2.7, .25, v * .35, desde); ruido(.04, v * 3, 5000, desde); };
   const HECHOS = {
     palanca() { ruido(.06, .5, 2500); tono('triangle', 140, 90, .25, .2, .04); }, clank: () => metal(900, .16), caida() { metal(1500, .18); metal(1250, .1, .2); }, tornillo() { for (let i = 0; i < 5; i++) ruido(.03, .3, 3500, i * .09); metal(1900, .06, .5); }, traba() { ruido(.12, .7, 900); tono('square', 120, 90, .2, .08); },
-    quema() { ruido(.5, .3, 6000, 0, 'highpass'); }, trapo() { for (let i = 0; i < 4; i++) ruido(.16, .22, 1800, i * .2); }, papel() { ruido(.14, .3, 4200, 0, 'highpass'); ruido(.1, .2, 3000, .12, 'highpass'); }, rodillo() { for (let i = 0; i < 4; i++) ruido(.35, .16, 1100, i * .42); },
+    quema() { ruido(.5, .3, 6000, 0, 'highpass'); }, trapo() { for (let i = 0; i < 4; i++) ruido(.16, .22, 1800, i * .2); }, rodillo() { for (let i = 0; i < 4; i++) ruido(.35, .16, 1100, i * .42); },
     elevador() { for (let i = 0; i < 14; i++) { tono('sawtooth', 70 + i * 4, 74 + i * 4, .2, .1, i * .19); ruido(.05, .3, 1600, i * .19); } }, zumbido() { tono('sawtooth', 62, 48, 1, .12); }, apagon() { ruido(.08, .8, 5000); tono('sawtooth', 120, 24, 1.1, .16); }, empujar() { for (let i = 0; i < 6; i++) ruido(.2, .22, 700, i * .27); },
     taza() { metal(2600, .07); metal(2900, .05, .12); }, tos() { for (const d of [0, .32, .7]) { ruido(.18, .7, 1100, d); tono('sawtooth', 210, 120, .16, .1, d); } }, desague() { for (let i = 0; i < 9; i++) tono('sine', 320 + Math.random() * 260, 150, .13, .1, i * .1); }, liquido() { for (let i = 0; i < 10; i++) tono('sine', 380 + i * 34, 420 + i * 34, .1, .09, i * .09); }, alcantarilla() { metal(1700, .16, .55); metal(1400, .1, .8); },
     rueda: () => ruido(.025, .5, 3000), manija_no() { ruido(.05, .6, 900); ruido(.05, .6, 900, .12); }, caja() { for (let i = 0; i < 5; i++) ruido(.03, .5, 2200, i * .13); metal(340, .2, .75); tono('sine', 90, 55, .7, .2, .8); }, retrato() { tono('sawtooth', 300, 420, .5, .035); }, puerta() { ruido(.07, .5, 1500); tono('sine', 130, 70, .22, .22, .02); }, campana() { metal(1320, .24); metal(1320, .12, .28); }, reja() { for (let i = 0; i < 10; i++) metal(1100 + i * 30, .03, i * .06); },
@@ -36,7 +36,7 @@ export function crearSonidos() {
   };
   return {
     actualizar(sala) { if (!listo) return; const t = ctx.currentTime, a = (g, v) => g?.gain.setTargetAtTime(v, t, .35); a(bucles.amb_pasillo, sala === 'deposito' ? .5 : 0); a(lluvia, { calle: .16, chatarra: .15, muelle: .14, deposito: .03 }[sala] ?? 0); if (motor) a(motor.g, sala === 'chatarra' || sala === 'calle' ? motor.v : motor.v * .35); },
-    sonar(n, v = 1) { if (!listo) return; if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); } else HECHOS[n]?.(); },
+    sonar(n, v = 1) { if (!listo) return; if (n === 'papel') n = 'papel_agarrar'; if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); } else HECHOS[n]?.(); },
     /** Tema corto. Devuelve cómo cortarlo de golpe. */
     tema(n, v = 1) { if (!listo || !buf[n]) return () => {}; const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = v; s.connect(g).connect(salida); s.start(); return (seg = .05) => { g.gain.setTargetAtTime(0, ctx.currentTime, seg / 3); s.stop(ctx.currentTime + seg * 2); }; },
     /** Nota de un cilindro del motor. */ cilindro(i) { if (listo) { nota(NOTAS[i], 0, .8, .2); HECHOS.chispa(); } },

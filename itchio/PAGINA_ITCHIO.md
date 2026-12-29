@@ -2,7 +2,7 @@
 
 ## Archivo a subir
 
-`itchio/juego_html5.zip` (224 MB, 583 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
+`itchio/juego_html5.zip` (225 MB, 583 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
 
 ## Configuración del proyecto (Edit game)
 
