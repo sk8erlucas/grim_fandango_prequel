@@ -9,9 +9,15 @@ export function aire(s, p) {
   for (const [x0, x1, z0, z1] of s.cajas) { const dx = Math.max(x0 - p.x, p.x - x1), dz = Math.max(z0 - p.z, p.z - z1); a = Math.min(a, dx > 0 && dz > 0 ? Math.hypot(dx, dz) : Math.max(dx, dz)); }
   return a;
 }
-/** Mueve `p` lo que se pide, un eje por vez para resbalar contra los muebles. Un paso solo se frena si acerca el cuerpo a algo: así siempre se puede salir de donde se haya quedado. */
+/** Mueve `p` lo que se pide, un eje por vez para resbalar contra los muebles. Un paso solo se frena si acerca el cuerpo a algo: así siempre se puede salir de donde se haya quedado.
+ *  Quien ya está más apretado que `r` (llegó con un clic a un rincón angosto, como la bombilla del capítulo 2) sale con el radio justo; si no, quedaba encerrado. */
 export function avanzar(s, p, dx, dz, r = JUSTO) {
-  for (const [eje, d] of [['x', dx], ['z', dz]]) { if (!d) continue; const antes = p[eje], a = aire(s, p); p[eje] += d; const b = aire(s, p); if (b < r && b < a - 1e-6) p[eje] = antes; }
+  const { x, z } = p, R = aire(s, p) < r - 1e-6 ? Math.min(r, JUSTO) : r, paso = Math.hypot(dx, dz);
+  for (const [eje, d] of [['x', dx], ['z', dz]]) { if (!d) continue; const antes = p[eje], a = aire(s, p); p[eje] += d; const b = aire(s, p); if (b < R && b < a - 1e-6) p[eje] = antes; }
+  if (r <= JUSTO || !paso || Math.hypot(p.x - x, p.z - z) > paso * .1) return;
+  // con el teclado, clavado contra una esquina: si a menos de 40 cm al costado se puede seguir, la rodea
+  const u = dx / paso, v = dz / paso, lados = [1, -1].map(l => { for (let k = .04; k <= .4; k += .04) { const q = { x: x - v * l * k, z: z + u * l * k }; if (aire(s, q) < Math.min(R, aire(s, p)) - .01) break; if (aire(s, { x: q.x + u * .15, z: q.z + v * .15 }) >= R) return [k, l]; } return [9, l]; }).sort((a, b) => a[0] - b[0])[0];
+  if (lados[0] < 9) { const q = { x: x - v * lados[1] * paso * .7, z: z + u * lados[1] * paso * .7 }; if (aire(s, q) >= Math.min(R, aire(s, { x, z })) - 1e-6) { p.x = q.x; p.z = q.z; } } // nunca más apretado que antes
 }
 /** Camino de `p` hasta (x, z) sin atravesar muebles, como lista de puntos [x, z]. Va derecho si hay lugar; si no, busca en una grilla de 12 cm, prefiriendo pasar con el cuerpo entero libre, y deja solo las esquinas necesarias. */
 export function camino(s, p, x, z, r = JUSTO) {
