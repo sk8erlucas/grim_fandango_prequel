@@ -10,7 +10,7 @@ Cuatro videos cortos que unen los capítulos. Cada uno arranca donde termina el 
 | 3 → 4 | `cap3_cap4.mp4` | 55 s | `[~]` La caja llega. Pasa otro año |
 | Final | `final.mp4` | 40 s | `[~]` Opcional. La mañana siguiente |
 
-`[x]` definitivo · `[~]` provisorio: filmado con el motor del juego, con música sintetizada y sin voces
+`[x]` definitivo · `[~]` provisorio: filmado con el motor del juego, con las voces y la música del juego
 
 **Para generar los definitivos, usar [GUION_VIDEOS.md](GUION_VIDEOS.md)**: tiene cada video partido en clips de 8 segundos o menos, con prompts, cámara, cuadro inicial y final, voces, música y sonidos.
 
@@ -58,10 +58,10 @@ Conviene sacar capturas del juego para los lugares: así el video y el capítulo
 | 1 | 8 | Las manos de Manny sostienen el expediente. Cae una hoja, y otra, y otra. Todas son la deuda | Fija, desde arriba | Papel. **Manny:** «Pensé que lo peor de morirse era la parte de morirse.» |
 | 2 | 7 | Manny levanta la vista. Delante, una fila de esqueletos que se pierde en el fondo de un salón enorme | Se aleja despacio | Murmullo, un reloj. Entra la música |
 | 3 | 8 | **La misma toma, un año en ocho segundos.** La luz de la ventana va y viene. La fila avanza de a un paso. Manny cambia de postura; un vecino junta telarañas | Fija | El reloj se acelera. Sello, sello, sello |
-| 4 | 7 | **Sótano.** Glottis lustra la caldera con cariño. En el caño, el formulario de Manny sigue tapando la fuga, impecable | Avanza hacia el papel | Vapor. **Glottis:** «Un año, y ni una arruga. Ojalá yo.» |
-| 5 | 6 | Le entregan una gorra diminuta de chofer. Se la pone. Sale a ver su vehículo | Lo sigue de atrás | Pasos pesados. **Glottis (aparte):** «¿Con ruedas? ¿Mío?» |
+| 4 | 7 | **Sótano.** Glottis lustra el caño con cariño y se asoma a mirar el formulario de Manny, que sigue tapando la fuga, impecable | Avanza hacia el papel y su cara | Vapor. **Glottis:** «Un año, y ni una arruga. Ojalá yo.» |
+| 5 | 6 | Le entregan una gorra diminuta de chofer. Se la pone. Sale a ver su vehículo | Retrocede delante de él | Pasos pesados. **Glottis (aparte):** «¿Con ruedas? ¿Mío?» |
 | 6 | 5 | El vehículo: un triciclo oxidado. Se le cae un tornillo. Glottis lo abraza | Baja hasta el tornillo | Tin... tin... **Glottis:** «Tiene tres. ¡Una más que una moto!» |
-| 7 | 7 | **Arriba.** Manny llega al frente de la fila. Le dan un escritorio minúsculo mirando a una pared. Se sienta. Toca la campanita | Se aleja y muestra cien escritorios iguales | ¡Ding! La música se corta con la campana. Negro |
+| 7 | 7 | **Arriba.** Manny llega al frente de la fila. Le dan un escritorio minúsculo mirando a una pared. Se sienta. Toca la campanita | De cerca, su cara contra la pared; corte, se aleja y muestra cien escritorios iguales | ¡Ding! La música se corta con la campana. Negro |
 
 **Prompts de imagen**
 
@@ -85,10 +85,10 @@ Conviene sacar capturas del juego para los lugares: así el video y el capítulo
 
 | # | Seg. | Qué se ve | Cámara | Voz y sonido |
 |---|---|---|---|---|
-| 1 | 6 | La cafetería cerrada. Una mano huesuda, con anillo, dobla el folleto en cuatro | Fija, sobre la mesa | Neón que zumba. El papel suena fuerte |
+| 1 | 6 | La cafetería cerrada. El Callado, solo en la mesa del fondo, dobla el folleto y se lo guarda | Avanza apenas | Neón que zumba. El papel suena fuerte |
 | 2 | 6 | El Callado camina por el callejón. Se larga a llover. Un auto negro larguísimo lo espera con el motor en marcha | Lateral, lo acompaña | Lluvia. Entra la música |
-| 3 | 6 | La ventanilla baja tres dedos. Sale humo. El folleto entra | Avanza hacia la ventanilla | **LeMans:** «¿Y vendió el bastón?» **El Callado:** «Rompió una pared.» |
-| 4 | 6 | Interior a oscuras. Un guante blanco alisa el folleto sobre una rodilla. Al lado, una maceta con un brote muy lindo | Baja del guante al brote | **LeMans:** «Un hombre con suerte. Hay que darle trabajo antes de que se dé cuenta.» |
+| 3 | 6 | La ventanilla baja tres dedos. Sale humo. El Callado, de pie junto al auto, pasa el folleto por la rendija | Avanza hacia la ventanilla | **LeMans:** «¿Y vendió el bastón?» **El Callado:** «Rompió una pared.» |
+| 4 | 6 | Interior a oscuras. LeMans, encuadrado del pecho para abajo, alisa el folleto sobre la rodilla con un guante blanco; en la otra mano, el cigarro. Al lado, una maceta con un brote muy lindo | Baja del guante al brote | **LeMans:** «Un hombre con suerte. Hay que darle trabajo antes de que se dé cuenta.» |
 | 5 | 6 | El guante acerca al brote un escarabajo de hueso, de cuerda. El escarabajo se detiene. Le sale una flor | Fija, muy cerca. **No mostrar más** | La cuerda se frena. Silencio |
 | 6 | 7 | **Garaje.** Glottis, de noche, dibuja un auto en la pared con tiza. Le queda larguísimo. Agrega más. Se acaba la pared | Se aleja con el dibujo | Tararea la melodía. **Glottis:** «Le falta un auto alrededor.» |
 | 7 | 6 | Sale a la calle con el carburador bajo un brazo y el bastón en la mano, bajo la lluvia, feliz | Contrapicado, se va calle arriba | Pasos en charcos. Sigue tarareando |
@@ -122,7 +122,7 @@ Conviene sacar capturas del juego para los lugares: así el video y el capítulo
 | 3 | 6 | Una isla con un invernadero encendido, enorme. Adentro, siluetas de flores hasta el techo | El barco entra en cuadro | Trueno lejos. **LeMans (aparte):** «Todo negocio necesita un jardín.» |
 | 4 | 7 | **Fondo del mar.** El auto de Glottis, hundido. Por el parabrisas nada un pez de hueso. Se enciende un faro, un segundo, y se apaga | Sube hacia la superficie | Burbujas. Empieza la guitarra |
 | 5 | 6 | Glottis cuelga el dibujo de tiza, ahora en papel, en la pared del garaje. En la muñeca lleva la media corbata. Le dan un overol que dice algo que no se lee | Fija | **Glottis:** «Mecánico oficial. Tengo tarjeta. La tarjeta es más chica que mi dedo.» |
-| 6 | 6 | Manny pone la otra media corbata en un marco. La cuelga torcida. La endereza. Queda torcida | Avanza despacio | Un clavo. **Manny:** «Mi primer ascenso.» |
+| 6 | 6 | Manny, subido a un banquito, cuelga en un marco la otra media corbata. Queda torcida. La endereza. Queda torcida | Avanza despacio | Un clavo. **Manny:** «Mi primer ascenso.» |
 | 7 | 6 | Por la puerta de Domino entran clientes con abrigos caros. Por la de Manny, uno con una valija atada con piolín | Fija, las dos puertas en el mismo cuadro | Risas y copas de un lado. Silencio del otro |
 | 8 | 6 | La ciudad de noche. Se encienden velas en las ventanas, una por una, hasta el horizonte | Aérea, sube | Marimba |
 | 9 | 6 | Desde la calle, el edificio: una ventana encendida arriba de todo y la rejilla del garaje iluminada abajo de todo. Se apagan las demás | Se aleja | La guitarra queda sola. Fundido a negro |
@@ -157,7 +157,7 @@ En el plano 9 están los dos, pero solo como luces. Es lo más cerca que llegan 
 | 2 | 6 | Los zapatos de Manny, brillantes, cruzan el vestíbulo. En el piso se refleja la guadaña doblada | A la altura del piso, lo sigue | Pasos |
 | 3 | 7 | Glottis, dormido sobre el capó, abraza una llave. Se despierta. Se acomoda la media corbata | Fija | Ronquido. **Glottis:** «¡Estaba escuchando!» |
 | 4 | 7 | El ascensor baja. La flecha marca los pisos. Los zapatos golpean el piso, impacientes | Sube de los zapatos a la flecha | El golpeteo sigue la melodía |
-| 5 | 7 | **Pantalla partida por la puerta.** Desde adentro del ascensor, la mano de Manny en la reja | Avanza hacia la reja | Se oye tararear del otro lado. **Manny:** «Qué raro. Esa la conozco.» |
+| 5 | 7 | **Pantalla partida por la puerta.** Desde adentro del ascensor, Manny de espaldas, con la mano en la reja mientras pasan los pisos | Avanza hacia la reja | Se oye tararear del otro lado. **Manny:** «Qué raro. Esa la conozco.» |
 | 6 | 7 | Desde el garaje, la puerta empieza a abrirse. Entra una línea de luz. Llega a los pies de Glottis, que se da vuelta y sonríe | Fija | ¡Ding! **Negro.** La melodía se completa |
 
 **Prompts de imagen**
@@ -209,7 +209,11 @@ Desde el menú, los capítulos 2 a 4 también empiezan con el video que va antes
 - `juego/src/cine/` y `juego/cine.html`: el estudio que filmó los provisorios. No va en el juego publicado.
 - `juego/arte/videos/`: `prueba.mjs` (hoja de contactos), `filmar.mjs` (filma los planos) y `sonido.py` (une planos, música, efectos y voces).
 
+**Nada de manos sueltas.** Una mano en cuadro sale siempre de un personaje entero, acomodado con `acomodar()` (`src/postura.js`), aunque el resto del cuerpo quede afuera o en sombra. El objeto `mano` del capítulo 3 no se usa en los videos: se le ve la manga cortada.
+
+**La cámara** (`revelar` en `src/cine/estudio.js`) promedia 16 muestras por cuadro: de ahí salen el foco, el movimiento barrido y los bordes limpios. Cada plano la ajusta con `s.lente({ abertura, foco, obturador, resplandor, tono, luz })`. Filma a 24 cuadros.
+
 Para volver a filmar un plano, con `npm run dev` andando y Playwright instalado, desde `juego/arte/videos/`:
 
-    node filmar.mjs cap1_cap2 3
+    GPU=1 node filmar.mjs cap2_cap3 3    # con la placa de video; sin GPU=1 anda igual, pero tarda muchísimo más
     python sonido.py cap1_cap2
