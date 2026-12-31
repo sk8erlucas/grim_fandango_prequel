@@ -6,7 +6,7 @@ import { conFoto, ruta } from '../descargados.js';
 // por las texturas pintadas del juego; el resto usa el color del modelo. Todos los objetos comparten los mismos materiales.
 const NUEVOS = ['cajon_azul', 'cajon_verde', 'cajon_gris', 'cajon_roja', 'raton', 'balanza', 'cinta', 'estanteria_flores', 'repisa', 'monton_petalos', 'farol_calle', 'farol', 'cartel_taxi', 'carrito', 'cabina', 'puesto_juez', 'barrera', 'taxi', 'tuerca_suerte',
   'grua', 'carro_grua', 'iman', 'mando', 'banera', 'heladera', 'prototipo', 'rueda_avion', 'rueda_carretilla', 'rueda_cochecito', 'rueda_piano', 'calza', 'poste', 'casilla', 'termo', 'bajante', 'freno', 'barco', 'torre_reloj', 'bolardo', 'mano',
-  'ramo', 'cinta_ramo', 'papel_azul', 'papel_rojo', 'tabla', 'tabla_piso', 'jabon', 'corbata', 'media_corbata', 'cable'], DEL_2 = ['limusina', 'escritorio', 'baston', 'lata', 'lampara_cafe', 'carburador'];
+  'ramo', 'cinta_ramo', 'tabla', 'tabla_piso', 'jabon', 'corbata', 'media_corbata', 'cable'], DEL_2 = ['limusina', 'escritorio', 'baston', 'lata', 'lampara_cafe', 'carburador'];
 const repetir = m => { for (const k of ['map', 'roughnessMap', 'bumpMap']) { const t = m[k]; t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; } return m; };
 const PINTADOS = { madera: () => madera('#6b4326', 1, 1), madera_oscura: () => madera('#3a2114', 1, 1), madera_clara: () => madera('#a9773f', 1, 1), madera_roja: () => madera('#6f2c1a', 1, 1), chapa_verde: () => chapa('#2f5547', 1, 1), chapa_roja: () => chapa('#8a2f20', 1, 1), chapa_gris: () => chapa('#59615f', 1, 1), oxido: () => chapa('#7a4424', 1, 1), oxido_claro: () => chapa('#a3622f', 1, 1) };
 const listos = {}, originales = {};

@@ -93,7 +93,9 @@ La cinta de desperdicios baja las cajas hasta la balanza. Al encenderla, tambié
 
 **Solución:** la **roja**. La gris coincide en peso y frío, pero la telaraña muestra que lleva ahí mucho tiempo sin afectar a nadie.
 
-Junto a la caja roja hay un ratón de hueso, quieto, cubierto de flores diminutas.
+Se puede elegir cualquier caja. Si no es, Florián lo pone en duda: "No creo que sea esa", y dice por qué. Desde la vista de la balanza se cambia de caja y se lee el manifiesto sin salir.
+
+Recién al elegir la roja aparece un ratón de hueso, quieto, cubierto de flores diminutas. Antes no se ve, para que no la delate.
 
 > **Manny:** Qué bonito. *(Pausa.)* No. No es bonito.
 
@@ -126,6 +128,8 @@ Las únicas ruedas disponibles son de avión, de carretilla, de piano y de coche
 | **Adelante** | Piano | Carretilla |
 | **Atrás** | Cochecito | Avión |
 
+**Cómo se juega:** desde arriba, arrastrando cada rueda con el mouse hasta un eje. No pasan por el inventario; al señalar una, se lee cómo es.
+
 **Pista:** se prueba con un botón de "empujar un poquito". El auto se va hacia un lado o clava la trompa, y Glottis traduce: "Dice que le pesa el hombro derecho". Doña Tuerca vende el dato del peso: la de piano es más liviana que la de cochecito "porque el piano era de juguete".
 
 ### 5. Chispas verdes (Glottis)
@@ -156,9 +160,12 @@ La caja pesa demasiado para cargarla hasta el muelle. Hace falta un taxi, y el t
 | Prueba | Resultado |
 |---|---|
 | Agitar los brazos | Un taxi acelera |
-| Farol amarillo | Los taxis saludan y siguen |
-| Farol + papel rojo de florista | Luz naranja. "Eso es para los tranvías" |
-| **Farol + papel azul de florista** | Luz verde. El taxi para |
+| Farol sin celofán, o amarillo | Los taxis saludan y siguen |
+| Luz naranja | "Eso es para los tranvías" |
+| Luz roja, azul, violeta o marrón | Cada una espanta al taxista a su manera |
+| **Farol + celofán amarillo + celofán azul** | Luz verde. El taxi para |
+
+El carrito tiene cinco celofanes: azul, rojo, amarillo, naranja y violeta. En el farol entran dos y la luz toma el color de la mezcla (`MEZCLAS` en `escenario.js`). Cuando el taxi para, todos los celofanes se van del inventario.
 
 El taxista carga la caja. A los cinco metros, el ramillete de huesos que cuelga del espejo florece.
 
@@ -177,6 +184,8 @@ Manny quiere saber qué lleva. Si rompe el sello, no hay ascenso.
 > **Manny:** Flores para un juez. Donde nací, eso era un gesto. Aquí parece un presupuesto.
 
 No es opcional: el nombre hace falta en el paso siguiente.
+
+Los dos faroles quedan apagados. Después se pueden prender y apagar porque sí.
 
 ### 8. El juez del puerto (Manny)
 
@@ -206,7 +215,7 @@ El auto está listo, menos por un detalle: no frena. El taxi está parado en la 
 **Solución:** en el baúl hay un **freno de repuesto**. El baúl está atado con una cuerda y chirría.
 
 1. **Aceitera** en las bisagras.
-2. Tirar de la cuerda **solo cuando truena**, para que no se oiga. El relámpago avisa dos segundos antes.
+2. Tirar de la cuerda **entre el relámpago y el final del trueno**, para que no se oiga. El rayo ilumina todo el callejón dos segundos antes del trueno. Si se tira apenas se ve, el trueno llega en ese momento.
 3. Dejar algo a cambio: Glottis no roba. Ofrece su **tuerca de la suerte**.
 
 Si falla, el taxista se asoma, no ve a nadie y dice "Las ratas de este barrio usan herramientas". Se puede volver a intentar siempre.
@@ -215,12 +224,11 @@ Si falla, el taxista se asoma, no ve a nadie y dice "Las ratas de este barrio us
 
 ### 10. Nudo de vendedor (Manny)
 
-Faltan doscientos metros. El reloj marca menos cinco. Manny encuentra una **tabla** del carrito de la florista para deslizar la caja, pero se le escapa en la pendiente.
+Faltan doscientos metros. El reloj marca menos cinco. Manny encuentra una **tabla** del carrito de la florista para deslizar la caja, pero se le escapa en la pendiente. La tabla se puede tomar desde el comienzo ("Puede serme útil"), aunque recién sirve acá.
 
 | Para sujetarla | Resultado |
 |---|---|
 | Cinta del ramo | Se corta |
-| Papel de florista | Es papel |
 | **La corbata** | Aguanta |
 
 Necesita dos pasos: **jabón** de la caja azul (Florián se lo cambia por una rima) sobre la tabla, y la **corbata** atada de la caja a su cuello.
@@ -302,17 +310,17 @@ El taxi se queda en el callejón hasta que Glottis consigue el freno. El depósi
 | Ramo | Manny | La voz del auto | Contraseña y soborno del juez |
 | Caja roja | Manny | Depósito | El encargo |
 | Farol | Manny | Calle | Parar el taxi y proyectar la sombra |
-| Papel azul y papel rojo | Manny | Carrito de florista | Cambiar el color del farol |
+| Cinco celofanes | Manny | Carrito de florista | Cambiar el color del farol. Se gastan al parar el taxi |
 | Recibo de Olmedo | Manny | Juez | Se usa en el capítulo 4 |
 | Tabla | Manny | Carrito de florista | Deslizar la caja |
 | Jabón | Manny | Caja azul, por medio de Florián | Untar la tabla |
 | Corbata | Manny → Glottis | La lleva puesta | Sujetar la caja; la mitad queda con Glottis |
 | Carburador y bastón | Glottis | Capítulo 2 | Motor y palanca de cambios |
 | Chasis, bañera, heladera | Glottis | Pila de chatarra | Auto, agua y pago |
-| Cuatro ruedas | Glottis | Chatarrería | Auto |
+| Cuatro ruedas | Glottis | Chatarrería | Auto (no van al inventario) |
 | Cable | Glottis | Poste de teléfono | Motor |
 | Pétalos | Depósito → Glottis | Cinta | Combustible |
-| Aceitera | Glottis | Propia | Bisagras del baúl |
+| Aceitera | Glottis | Propia, la lleva desde el capítulo 2 | Bisagras del baúl |
 | Freno | Glottis | Taxi | Auto |
 
 El ramo se usa dos veces y no se consume en el paso 1. Florián lo huele, estornuda y lo devuelve.
@@ -355,4 +363,4 @@ El cruce se dispara con `cajaAtada && calzasSueltas`.
 
 - Tiene música propia (`capitulo3.mp3`). `sproutella.mp3` suena cada vez que aparece algo florecido. En la cuesta abajo suena `persecucion.mp3`, que se corta con el choque; desde ahí hay silencio hasta el epílogo.
 - Son modelos descargados la cabina de teléfono, la bañera, la heladera y la chatarra (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
-- En la chatarrería no suena el ambiente del taller del capítulo 1, que es la caldera: quedan la lluvia y los motores.
+- En la chatarrería no suena el ambiente del taller del capítulo 1, que es la caldera: quedan la lluvia y los motores. Tampoco suena el del pasillo del capítulo 1, ni en el depósito ni en todo el capítulo 2: cansaba.

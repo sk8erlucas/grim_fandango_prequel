@@ -9,7 +9,7 @@ Funciona igual que [VOCES.md](VOCES.md): cada bloque es una línea, se genera po
 
 `[x]` ya está en el juego · `[ ]` falta generarla
 
-## Manny (91 líneas)
+## Manny (94 líneas)
 
 Voz: `4d6c580e2b8a4a0b84e5bb5b5ef35e33` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)
 
@@ -165,28 +165,10 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 [deadpan] A la madera le salieron brotes. A una madera cortada. Eso no lo hace la primavera.
 ```
 
-- [x] `c3_ma_no_azul.mp3`
+- [x] `c3_ma_esta.mp3`
 
 ```text
-[deadpan] No. El papel la pide fría, y esta está tibia.
-```
-
-- [x] `c3_ma_no_verde.mp3`
-
-```text
-[deadpan] No. No pesa lo que dice el papel.
-```
-
-- [x] `c3_ma_no_gris.mp3`
-
-```text
-[deadpan] Pesa bien y está fría. Pero si hiciera daño a lo que vivió, esa araña no estaría tejiendo.
-```
-
-- [x] `c3_ma_revisar.mp3`
-
-```text
-[deadpan] Antes de llevármela quiero pesarla, tocarla y mirarla bien. En ese orden, por si muerde.
+[deadpan] Esta. Creo.
 ```
 
 - [x] `c3_ma_raton.mp3`
@@ -267,6 +249,48 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ```text
 [deadpan] Celofán rojo. Para cuando el ramo no alcanza y hay que exagerar.
+```
+
+- [x] `c3_ma_rollo_amarillo.mp3`
+
+```text
+[deadpan] Celofán amarillo. Con esto, hasta la lluvia parece una buena idea.
+```
+
+- [x] `c3_ma_rollo_naranja.mp3`
+
+```text
+[deadpan] Celofán naranja. Para los que no se deciden entre el rojo y el amarillo.
+```
+
+- [x] `c3_ma_rollo_violeta.mp3`
+
+```text
+[deadpan] Celofán violeta. El preferido de las viudas y de los obispos.
+```
+
+- [x] `c3_ma_rojo.mp3`
+
+```text
+[deadpan] Luz roja. Frenó, miró para los dos lados y salió disparado. Parece que el rojo es para otro negocio.
+```
+
+- [x] `c3_ma_azul.mp3`
+
+```text
+[deadpan] Luz azul. El taxista escondió algo debajo del asiento y dobló en la esquina.
+```
+
+- [x] `c3_ma_violeta.mp3`
+
+```text
+[deadpan] Luz violeta. Se persignó y aceleró. Pensó que era un velorio.
+```
+
+- [x] `c3_ma_marron.mp3`
+
+```text
+[deadpan] Luz marrón. Acabo de inventar el barro luminoso. Nadie frena por eso.
 ```
 
 - [x] `c3_ma_verde.mp3`
@@ -410,13 +434,13 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 - [x] `c3_ma_tabla.mp3`
 
 ```text
-[deadpan] Una tabla suelta del carrito. La florista no la va a extrañar hasta la primavera.
+[deadpan] Una tabla suelta del carrito. Puede serme útil, y la florista no la va a extrañar hasta la primavera.
 ```
 
-- [x] `c3_ma_tabla_antes.mp3`
+- [x] `c3_ma_tabla_todavia.mp3`
 
 ```text
-[deadpan] Una tabla suelta. Buena madera. Todavía no sé para qué la querría.
+[deadpan] Con la tabla, todavía no. Primero necesito la calle libre hasta el muelle.
 ```
 
 - [x] `c3_ma_en_tabla.mp3`
@@ -453,12 +477,6 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 
 ```text
 [deadpan] La cinta del ramo se cortó. Era fina, como la excusa.
-```
-
-- [x] `c3_ma_es_papel.mp3`
-
-```text
-[deadpan] Es papel. Muy lindo. Papel.
 ```
 
 - [x] `c3_ma_corbata.mp3`
@@ -534,7 +552,7 @@ Seco, cansado y educado. Hace los chistes sin reírse.
 - [x] `c3_pi_taxi.mp3`
 
 ```text
-[deadpan] Verde, pide el cartel. Mi farol es amarillo, y la florista vende papel de colores.
+[deadpan] Verde, pide el cartel. La florista vende papel de todos los colores, menos verde. Habrá que juntar dos.
 ```
 
 - [x] `c3_pi_sombra.mp3`
@@ -844,7 +862,7 @@ Enorme, tierno y entusiasta. Todo motor le parece una persona.
 - [x] `c3_gl_trueno.mp3`
 
 ```text
-[excited] Se oyó todo. Tendría que tirar justo cuando el cielo hace más ruido que yo.
+[excited] Se oyó todo. Cuando el cielo relampaguea, enseguida truena. ¡Ahí tengo que tirar!
 ```
 
 - [x] `c3_gl_abierto.mp3`
@@ -1069,7 +1087,7 @@ Amable. Demasiado. Nunca levanta la voz: no le hace falta.
 [soft, polite] El negocio, señor Calavera.
 ```
 
-## Florián (14 líneas)
+## Florián (17 líneas)
 
 Voz: [`2d177c284e074f768acbe350f6da809a`](https://fish.audio/m/2d177c284e074f768acbe350f6da809a) en Fish Audio, «CLAUDIO» (se genera con `arte/voces/fish.py`)
 
@@ -1125,6 +1143,24 @@ Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.
 
 ```text
 [melancholic] Su caja está arriba, con las otras. La lluvia lavó las etiquetas, como lava la memoria. [humble] Yo solo cuido la puerta.
+```
+
+- [x] `c3_fl_no_azul.mp3`
+
+```text
+[doubtful] No creo que sea esa, caballero. [poetic] Está tibia, y su papel habla de frío.
+```
+
+- [x] `c3_fl_no_verde.mp3`
+
+```text
+[doubtful] No creo que sea esa. [melancholic] Gotea. Llora de noche, y llorando adelgaza.
+```
+
+- [x] `c3_fl_no_gris.mp3`
+
+```text
+[doubtful] No creo que sea esa. [wistful] La araña teje ahí hace años, y nunca le brotó ni un verso.
 ```
 
 - [x] `c3_fl_afuera.mp3`

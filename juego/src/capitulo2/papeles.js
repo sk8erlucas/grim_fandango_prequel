@@ -1,7 +1,7 @@
 // Papeles e íconos del capítulo 2. Los papeles se dibujan por código a 600 × 800; los objetos son fotos de los modelos de Blender (public/inventario/<id>.webp).
 import { tr } from '../idioma.js';
 const W = 600, H = 800, hechos = {}, fotos = {};
-const FOTOS = ['baston', 'zapatos', 'llave_maestra', 'llave_inglesa', 'correa', 'pimienta', 'carburador', 'bombilla', 'trapo', 'lata', 'lata_llena', 'cafetera'];
+const FOTOS = ['baston', 'zapatos', 'llave_maestra', 'llave_inglesa', 'correa', 'pimienta', 'carburador', 'bombilla', 'trapo', 'lata', 'lata_llena', 'cafetera', 'aceitera'];
 const azar = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 function hoja(g, semilla, base, sombra, m = 18) {
   const r = azar(semilla); g.beginPath(); g.roundRect(m, m, W - 2 * m, H - 2 * m, 6); g.fillStyle = base; g.fill(); g.clip();

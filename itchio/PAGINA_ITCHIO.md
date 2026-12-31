@@ -2,7 +2,7 @@
 
 ## Archivo a subir
 
-`itchio/juego_html5.zip` (225 MB, 583 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
+`itchio/juego_html5.zip` (280 MB, 609 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
 
 ## Configuración del proyecto (Edit game)
 
@@ -20,7 +20,7 @@
 | SharedArrayBuffer support | No hace falta |
 | Genre | Adventure |
 | Tags | `point-and-click`, `graphic-adventure`, `3d`, `puzzle`, `noir`, `day-of-the-dead`, `fan-game`, `spanish`, `threejs`, `browser` |
-| Languages | Spanish, English (los videos tienen voz en español y subtítulos en inglés) |
+| Languages | Spanish, English (la introducción y los capítulos tienen voz en inglés; los demás videos, voz en español y subtítulos en inglés) |
 | Inputs | Keyboard, Mouse |
 | Community | Comments |
 | Visibility | Primero **Draft** para probarlo, después **Public** |

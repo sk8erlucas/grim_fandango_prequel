@@ -30,7 +30,7 @@ const NUEVO = () => ({ empezado: false, tieneMercaderia: false, fichaLeida: fals
 const estado = NUEVO();
 const CLAVE = 'capitulo2', FICHAS = { domino: 'Domino', tacio: 'Don Tacio', remedios: 'Remedios', cuna: 'Cuña', callado: 'El Callado' };
 const [pjM, pjG, ...pjs] = await Promise.all([EVARISTO, TIZON, ...Object.entries(FICHAS).map(([archivo, nombre]) => ({ nombre, archivo, malla: MALLAS[archivo] }))].map(f => cargarPersonaje(f, scene)));
-const quienes = { evaristo: { pj: pjM, sala: 'oficinas', inv: [], rumbo: .6, aviso: false }, tizon: { pj: pjG, sala: 'garaje', inv: [], rumbo: 0, aviso: false } };
+const quienes = { evaristo: { pj: pjM, sala: 'oficinas', inv: [], rumbo: .6, aviso: false }, tizon: { pj: pjG, sala: 'garaje', inv: ['aceitera'], rumbo: 0, aviso: false } };
 const npc = Object.fromEntries(Object.keys(FICHAS).map((k, i) => [k, { pj: pjs[i], sala: null, rumbo: 0, clip: 'idle', habla: 'hablar', ruta: null }]));
 let activo = 'evaristo', escena = false, pausa = true, detalle = null, toma = null, viajando = false, cortina = false;
 const yo = () => quienes[activo], otro = () => (activo === 'evaristo' ? 'tizon' : 'evaristo'), libreParaCambiar = () => estado.motorRuge && !estado.terminado;
@@ -308,7 +308,7 @@ function objetivo() {
 }
 // ---- guardar ----
 function guardar() { if (PRUEBA || !estado.empezado || estado.terminado) return; try { localStorage.setItem(CLAVE, JSON.stringify({ estado, activo, quienes: Object.fromEntries(Object.entries(quienes).map(([k, q]) => [k, { sala: q.sala, x: q.pj.obj.position.x, z: q.pj.obj.position.z, inv: q.inv }])) })); } catch { /* sin espacio: se juega igual */ } }
-function cargar(p) { Object.assign(estado, NUEVO(), p.estado); activo = p.activo; for (const k in quienes) { const q = p.quienes[k]; quienes[k].inv = [...q.inv]; poner(quienes[k], q.sala, q.x, q.z); } detalle = toma = null; cam = null; colocar(); encuadrar(); hud(); }
+function cargar(p) { Object.assign(estado, NUEVO(), p.estado); activo = p.activo; for (const k in quienes) { const q = p.quienes[k]; quienes[k].inv = [...q.inv]; poner(quienes[k], q.sala, q.x, q.z); } if (!quienes.tizon.inv.includes('aceitera')) quienes.tizon.inv.unshift('aceitera'); /* las partidas viejas no la tenían */ detalle = toma = null; cam = null; colocar(); encuadrar(); hud(); }
 const guardada = () => { try { const p = JSON.parse(localStorage.getItem(CLAVE)); return p?.estado?.empezado ? p : null; } catch { return null; } };
 
 // ---- mouse ----

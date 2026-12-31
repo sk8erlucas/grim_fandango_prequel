@@ -6,7 +6,7 @@ import { cargarPapeles, imagen, papel } from './papeles.js';
 import { precargarBolsillos } from '../precarga.js';
 import { ponerPelicula } from '../pelicula.js';
 import { crearMusica, BAJO_VOZ } from '../musica.js';
-import { crearEscenario, SALAS, TOMAS, EJES, RUEDAS, RADIO, camaraEn, choca, suelo } from './escenario.js';
+import { crearEscenario, SALAS, TOMAS, MESA, MEZCLAS, RUEDAS, RADIO, camaraEn, choca, suelo } from './escenario.js';
 import { EVARISTO, TIZON, MALLAS, cargarPersonaje } from '../personajes.js';
 import { apertura, callar, decir, hablante, saltar, texto } from './dialogos.js';
 import { crearSonidos } from './sonidos.js';
@@ -24,8 +24,8 @@ const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updatePr
 const sonidos = crearSonidos(), sonar = (n, v) => sonidos.sonar(n, v), espera = s => esc.espera(s); esc.alTronar = n => { if (['calle', 'chatarra', 'muelle'].includes(esc.sala)) sonar(n); };
 
 // ---- estado del capítulo ----
-const NUEVO = () => ({ empezado: false, libroLeido: false, depositoAbierto: false, depositoVisto: false, cintaEncendida: false, enBalanza: null, pesos: { azul: 41, verde: 38, roja: 41, gris: 41 }, revisado: {}, cajaRoja: false, cambioLibre: false,
-  tieneAzul: false, tieneRojo: false, tieneFarol: false, taxiEnCallejon: false, apagados: [false, false], nivelSombra: 0, sombraVista: false, olmedoVisto: false, barreraAbierta: false, tieneTabla: false, tablaPuesta: false, tieneJabon: false, jabonPuesto: false, cajaAtada: false,
+const NUEVO = () => ({ empezado: false, libroLeido: false, depositoAbierto: false, depositoVisto: false, cintaEncendida: false, enBalanza: null, pesos: { azul: 41, verde: 38, roja: 41, gris: 41 }, cajaRoja: false, cambioLibre: false,
+  tieneAzul: false, tieneRojo: false, tieneAmarillo: false, tieneNaranja: false, tieneVioleta: false, celofanes: [], tieneFarol: false, taxiEnCallejon: false, apagados: [false, false], nivelSombra: 0, sombraVista: false, olmedoVisto: false, barreraAbierta: false, tieneTabla: false, tablaPuesta: false, tieneJabon: false, jabonPuesto: false, cajaAtada: false,
   llego: false, pilas: { pila: ['chasis', 'heladera', 'banera'], patio: [], plataforma: [], cano: [] }, movidas: 0, chasisListo: false, tieneRuedas: false, ruedas: { dd: null, td: null, di: null, ti: null }, pruebas: 0, ruedasListas: false, carburadorPuesto: false, cablePuesto: false, telefonoCortado: false, motorVerde: false,
   frenoPedido: false, baulAceitado: false, baulAbierto: false, tieneFreno: false, frenoPuesto: false, taxiSeFue: false, baneraLlena: false, calzasSueltas: false, autoListo: false, terminado: false });
 const estado = NUEVO();
@@ -41,7 +41,7 @@ const poner = (q, sala, x, z, rumbo, y = 0) => { q.sala = sala; q.alza = y; if (
 const vista = () => toma?.[0] ?? detalle?.[0] ?? yo().sala;
 /** Qué juego de luces corresponde a un lugar: en la calle y en la chatarrería hay uno por cámara. */
 const luzDe = (sala, x) => Math.max(0, SALAS[sala].camaras.findIndex(c => x >= c.x[0] && x < c.x[1]));
-function mostrar() { const v = vista(), t = toma ?? detalle; for (const k in quienes) quienes[k].pj.obj.visible = k === activo && (toma || !detalle) && !(toma && toma.sin) && quienes[k].sala === v; for (const k in npc) npc[k].pj.obj.visible = !!npc[k].sala; esc.ver(v, t ? luzDe(v, t[2][0]) : Math.max(0, SALAS[v].camaras.indexOf(cam))); document.body.classList.toggle('cine', cortina || estado.terminado || (escena && !!toma)); }
+function mostrar() { const v = vista(), t = toma ?? detalle; for (const k in quienes) quienes[k].pj.obj.visible = k === activo && (toma || !detalle) && !(toma && toma.sin) && quienes[k].sala === v; for (const k in npc) npc[k].pj.obj.visible = !!npc[k].sala; esc.ver(v, t ? luzDe(v, t[2][0]) : Math.max(0, SALAS[v].camaras.indexOf(cam))); esc.mesa(!toma && detalle?.nombre === 'ruedas', estado); document.body.classList.toggle('cine', cortina || estado.terminado || (escena && !!toma)); }
 
 // ---- cámaras ----
 const mira = new THREE.Vector3(); let cam = null;
@@ -95,7 +95,7 @@ function colocar() {
 }
 
 // ---- interacciones ----
-const quitar = o => { for (const k in quienes) { const i = quienes[k].inv.indexOf(o); if (i >= 0) quienes[k].inv.splice(i, 1); } }, dar = (...o) => { yo().inv.push(...o); hud(); };
+const quitar = (...cosas) => { for (const o of cosas) for (const k in quienes) { const i = quienes[k].inv.indexOf(o); if (i >= 0) quienes[k].inv.splice(i, 1); } }, dar = (...o) => { yo().inv.push(...o); hud(); };
 const mirar = (...ids) => decir(...ids);
 let fondo = 1; /* cuánta música de fondo */ const temita = (n, v) => (musica?.estado().si ? sonidos.tema(n, v) : () => {}); let conversando = false; const charlar = async (...ids) => { conversando = true; try { await decir(...ids); } finally { conversando = false; } };
 /** Muestra un papel grande para leerlo. */
@@ -105,9 +105,9 @@ $('lectura').onclick = () => cerrarLectura?.();
 let nivel = 0; async function enEscena(f) { nivel++; escena = true; hud(); try { return await f(); } finally { if (!--nivel) { escena = false; guardar(); } hud(); } }
 const tomar = (id, frase, al) => enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto: al }); await decir(frase); });
 const abrirDetalle = n => { soltarGesto(); detalle = TOMA(n); cam = null; encuadrar(); hud(); };
-function cerrarDetalle() { if (!detalle || escena) return; detalle = null; enMano = null; cam = null; encuadrar(); hud(); }
+function cerrarDetalle() { if (!detalle || escena) return; detalle = null; arrastre = null; enMano = null; cam = null; encuadrar(); hud(); }
 
-const tiene = o => yo().inv.includes(o), GRANDES = ['rueda_avion', 'rueda_carretilla'], CAJAS = ['azul', 'verde', 'roja', 'gris'], LX = { azul: 1.0, verde: 1.95, roja: 2.9, gris: 3.85 };
+const tiene = o => yo().inv.includes(o), GRANDES = ['rueda_avion', 'rueda_carretilla'], CELOFANES = ['azul', 'rojo', 'amarillo', 'naranja', 'violeta'], CAJAS = ['azul', 'verde', 'roja', 'gris'], LX = { azul: 1.0, verde: 1.95, roja: 2.9, gris: 3.85 };
 const abrirCon = (n, ...objetos) => Object.fromEntries(objetos.map(o => [o, () => { abrirDetalle(n); enMano = o; hud(); }]));
 
 const PUNTOS = [
@@ -115,48 +115,45 @@ const PUNTOS = [
   { id: 'p_arriba', sala: 'calle', cursor: 'mirar', x: -9.1, z: .8, zona: [.3, 3, 3, -11, 1.6, 1], alcance: 3, usar: () => mirar('c3_ma_arriba') },
   { id: 'p_deposito', sala: 'calle', x: -7.45, z: -.75, zona: [1.05, 2.3, .2, -7.45, 1.15, -1.5], usar: llamarPuerta, con: { ramo: llamarPuerta } },
   { id: 'p_cartel', sala: 'calle', cursor: 'mirar', x: -5.2, z: -.3, zona: [.86, .56, .12, -5.2, 1.98, -.8], usar: () => mirar('c3_ma_cartel') },
-  { id: 'p_farol', sala: 'calle', x: -4.95, z: -.35, zona: [.3, .5, .3, -4.92, 1.28, -.86], si: () => !estado.tieneFarol, usar: usarFarol, con: { papel_azul: () => usarFarol('verde'), papel_rojo: () => usarFarol('naranja') } },
+  { id: 'p_farol', sala: 'calle', x: -4.95, z: -.35, zona: [.3, .5, .3, -4.92, 1.28, -.86], si: () => !estado.tieneFarol, usar: usarFarol, con: Object.fromEntries(CELOFANES.map(c => [`papel_${c}`, () => { if (!estado.motorVerde) return usarFarol(); abrirDetalle('farol'); ponerCelofan(c, true); }])) },
   { id: 'p_calle', sala: 'calle', x: -4.0, z: .5, haciaZ: 2, zona: [2.6, .06, .7, -3.6, .03, 1.1], si: () => estado.motorVerde && !estado.taxiEnCallejon, usar: () => enEscena(async () => { plano('parada'); hacer('saludar'); await espera(.5); await pasaTaxi(); plano(null); await decir('c3_ma_brazos'); }) },
   { id: 'p_librito', sala: 'calle', cursor: 'mirar', x: -2.65, z: -.25, zona: [.34, .22, .36, -2.65, .87, -1.28], alcance: 2.4, usar() { estado.libroLeido = true; return leer('librito', 'c3_ma_librito'); } },
-  ...[['azul', -2.89, 'tieneAzul'], ['rojo', -2.77, 'tieneRojo']].map(([c, x, t]) => ({ id: `p_rollo_${c}`, sala: 'calle', x: -2.8, z: -.25, zona: [.11, .46, .2, x, 1.05, -1.28], alcance: 2.4, si: () => !estado[t], usar: () => tomar(`papel_${c}`, `c3_ma_rollo_${c}`, () => { sonar('papel'); estado[t] = true; dar(`papel_${c}`); }) })),
-  { id: 'p_tabla', sala: 'calle', x: -2.05, z: -.25, zona: [.4, 1.05, .2, -2.23, .55, -1.42], alcance: 2.4, si: () => !estado.tieneTabla, usar: () => !estado.barreraAbierta ? mirar('c3_ma_tabla_antes') : tomar('tabla', 'c3_ma_tabla', () => { sonar('trapo'); esc.E.tablaCarrito.visible = false; estado.tieneTabla = true; dar('tabla'); }) },
+  ...[['violeta', -3.01, 'tieneVioleta'], ['azul', -2.89, 'tieneAzul'], ['rojo', -2.77, 'tieneRojo'], ['amarillo', -2.65, 'tieneAmarillo'], ['naranja', -2.53, 'tieneNaranja']].map(([c, x, t]) => ({ id: `p_rollo_${c}`, sala: 'calle', x: -2.8, z: -.25, zona: [.11, .46, .2, x, 1.05, -1.28], alcance: 2.4, si: () => !estado[t] && !estado.taxiEnCallejon, usar: () => tomar(`papel_${c}`, `c3_ma_rollo_${c}`, () => { sonar('papel'); estado[t] = true; dar(`papel_${c}`); }) })),
+  { id: 'p_tabla', sala: 'calle', x: -2.05, z: -.25, zona: [.4, 1.05, .2, -2.23, .55, -1.42], alcance: 2.4, si: () => !estado.tieneTabla, usar: () => tomar('tabla', 'c3_ma_tabla', () => { sonar('trapo'); esc.E.tablaCarrito.visible = false; estado.tieneTabla = true; dar('tabla'); }) },
   { id: 'p_carrito', sala: 'calle', cursor: 'mirar', x: -3.5, z: -.25, zona: [1.6, .74, .7, -3.45, .37, -1.1], alcance: 2.4, usar: () => mirar('c3_ma_carrito') },
   { id: 'p_cabina', sala: 'calle', x: -.05, z: -.2, zona: [1, 2.3, 1, -.05, 1.15, -1.1], alcance: 2.4, usar: () => enEscena(async () => { await hacer('alcanzar', { contacto() { sonar(estado.telefonoCortado ? 'muertoTel' : 'telefono'); } }); if (estado.telefonoCortado) return decir('c3_ma_muerto'); await decir('c3_ma_espera'); if (estado.cajaRoja) avisar('tizon'); }) },
-  ...[[1, 1.45], [2, 5.35]].map(([n, x]) => ({ id: `p_farola${n}`, sala: 'calle', x: x + (n === 1 ? .35 : -.35), z: -.35, zona: [.4, 3.2, .4, x, 1.6, -.82], alcance: 2.4, si: () => !estado.apagados[n - 1], usar: () => !estado.taxiEnCallejon || estado.sombraVista ? mirar('c3_ma_farola_no') : enEscena(async () => { await hacer('alcanzar', { contacto() { sonar('llave'); estado.apagados[n - 1] = true; esc.encender(n - 1, false); } }); await decir(estado.apagados.every(Boolean) ? 'c3_ma_apagar2' : 'c3_ma_apagar'); }) })),
+  ...[[1, 1.45], [2, 5.35]].map(([n, x]) => ({ id: `p_farola${n}`, sala: 'calle', x: x + (n === 1 ? .35 : -.35), z: -.35, zona: [.4, 3.2, .4, x, 1.6, -.82], alcance: 2.4, usar: () => !estado.taxiEnCallejon ? mirar('c3_ma_farola_no') : estado.nivelSombra ? mirar('c3_ma_mucha_luz') : enEscena(async () => { const apaga = !estado.apagados[n - 1]; await hacer('alcanzar', { contacto() { sonar('llave'); estado.apagados[n - 1] = apaga; esc.encender(n - 1, !apaga); } }); if (apaga && !estado.sombraVista) await decir(estado.apagados.every(Boolean) ? 'c3_ma_apagar2' : 'c3_ma_apagar'); }) })),
   { id: 'p_pared', sala: 'calle', cursor: 'mirar', x: 3.2, z: -.5, quieto: true, zona: [2.7, 1.6, .1, 3.4, 2.2, -1.56], alcance: 3, usar: () => mirar('c3_ma_pared') },
-  ...[[-6.1, -.35, () => !estado.taxiEnCallejon], [3.3, .2, () => estado.taxiEnCallejon && !estado.barreraAbierta], [8.8, .2, () => estado.barreraAbierta && !estado.jabonPuesto], [9.5, .2, () => estado.jabonPuesto]].map(([x, z, si]) => ({ id: 'p_caja', sala: 'calle', x: x + .1, z: z + .72, haciaX: x, zona: [.72, .75, .72, x, .36, z], si: () => estado.cajaRoja && si(), usar: usarCaja, con: { farol: ponerFarol, tabla: ponerTabla, jabon: enjabonar, corbata: () => sujetar('corbata'), cinta_ramo: () => sujetar('cinta_ramo'), papel_azul: () => sujetar('papel'), papel_rojo: () => sujetar('papel') } })),
+  ...[[-6.1, -.35, () => !estado.taxiEnCallejon], [3.3, .2, () => estado.taxiEnCallejon && !estado.barreraAbierta], [8.8, .2, () => estado.barreraAbierta && !estado.jabonPuesto], [9.5, .2, () => estado.jabonPuesto]].map(([x, z, si]) => ({ id: 'p_caja', sala: 'calle', x: x + .1, z: z + .72, haciaX: x, zona: [.72, .75, .72, x, .36, z], si: () => estado.cajaRoja && si(), usar: usarCaja, con: { farol: ponerFarol, tabla: ponerTabla, jabon: enjabonar, corbata: () => sujetar('corbata'), cinta_ramo: () => sujetar('cinta_ramo') } })),
   { id: 'p_farol_piso', sala: 'calle', detalle: 'sombra', zona: [.5, .6, .8, 3.3, .3, 1.0], si: () => estado.nivelSombra > 0, usar: acercarFarol }, { id: 'p_pared', sala: 'calle', detalle: 'sombra', cursor: 'mirar', zona: [2.9, 2.6, .1, 3.4, 1.7, -1.56], usar: () => mirar('c3_ma_tallos') },
   { id: 'p_olmedo', sala: 'calle', cursor: 'hablar', x: 6.5, z: .1, haciaX: 6.75, zona: [1.4, 1.9, .8, 6.75, 1.0, -.9], alcance: 2.4, usar: hablarOlmedo, con: { ramo: () => estado.sombraVista ? sobornar() : mirar('c3_ma_flores_que'), cinta_ramo: () => charlar('c3_ol_circule') } },
   { id: 'p_barrera', sala: 'calle', cursor: 'mirar', x: 7.4, z: .5, zona: [.3, .5, 3, 8, .95, .5], si: () => !estado.barreraAbierta, usar: () => mirar('c3_ma_barrera') },
   { id: 'p_muelle', sala: 'calle', x: 11.4, z: .4, zona: [.4, 2.2, 3.2, 12.7, 1.1, .4], alcance: 3, si: () => estado.barreraAbierta, usar: () => estado.cajaAtada ? usarCaja() : mirar('c3_ma_no_sin_caja') },
   // ======== depósito de flores (Manny) ========
   { id: 'p_salir', sala: 'deposito', x: -4.4, z: -.7, zona: [1.05, 2.3, .2, -4.4, 1.15, -1.5], usar: () => enEscena(() => pasar('calle', -7.45, -.6, 0)) },
-  { id: 'p_manifiesto', sala: 'deposito', cursor: 'mirar', x: -3.3, z: -.3, zona: [.5, .2, .45, -3.25, .72, -1.0], usar: () => leer('manifiesto', 'c3_ma_manifiesto') },
+  { id: 'p_manifiesto', sala: 'deposito', cursor: 'mirar', x: -3.3, z: -.3, zona: [.5, .2, .45, -3.25, .72, -1.0], usar: () => leer('manifiesto', 'c3_ma_manifiesto') }, { id: 'p_manifiesto', sala: 'deposito', detalle: 'balanza', cursor: 'mirar', zona: [.5, .2, .45, -3.25, .72, -1.0], usar: () => leer('manifiesto') },
   { id: 'p_florian', sala: 'deposito', cursor: 'hablar', x: -1.35, z: .1, haciaX: -1.0, zona: [.55, 1.8, .5, -1.0, .9, -.72], usar: hablarFlorian },
   { id: 'p_palanca', sala: 'deposito', x: .55, z: -.45, zona: [.55, 1.2, .5, .62, .65, -.98], usar: () => estado.cintaEncendida ? mirar('c3_ma_cinta_ya') : enEscena(async () => { await hacer('alcanzar', { contacto() { sonar('palanca'); sonar('cintaAnda'); esc.encenderCinta(); } }); estado.cintaEncendida = true; await decir('c3_ma_cinta'); }) },
   { id: 'p_petalos', sala: 'deposito', cursor: 'mirar', x: 3.6, z: .5, zona: [2.6, .8, .9, 4.1, .5, -.42], usar: () => mirar('c3_ma_petalos') },
   ...CAJAS.map(c => ({ id: `p_c_${c}`, sala: 'deposito', x: .9, z: -.3, quieto: true, haciaX: LX[c], haciaZ: -1.2, zona: [.66, .66, .66, LX[c], 2.74, -1.18], alcance: 9, si: () => estado.enBalanza !== c && !estado.cajaRoja, usar: () => bajar(c) })),
-  { id: 'p_balanza', sala: 'deposito', x: -2.1, z: -.2, zona: [1.0, 1.9, .9, -2.1, .95, -1.1], usar: () => estado.enBalanza && !estado.cajaRoja ? abrirDetalle('balanza') : mirar('c3_ma_balanza') },
-  { id: 'p_dial', sala: 'deposito', detalle: 'balanza', cursor: 'mirar', zona: [.62, .62, .12, -2.1, 1.62, -.86], usar() { estado.revisado[estado.enBalanza + '_peso'] = true; return mirar(estado.enBalanza === 'verde' ? 'c3_ma_38' : 'c3_ma_41'); } },
-  { id: 'p_tocar', sala: 'deposito', detalle: 'balanza', zona: [.64, .14, .6, -2.1, 1.19, -1.12], usar() { estado.revisado[estado.enBalanza + '_frio'] = true; return mirar(estado.enBalanza === 'azul' ? 'c3_ma_tibia' : 'c3_ma_fria'); } },
-  { id: 'p_mirar', sala: 'deposito', detalle: 'balanza', cursor: 'mirar', zona: [.62, .54, .3, -2.1, .84, -.96], usar() { estado.revisado[estado.enBalanza + '_madera'] = true; return mirar('c3_ma_d_' + estado.enBalanza); } },
-  { id: 'p_raton', sala: 'deposito', detalle: 'balanza', cursor: 'mirar', zona: [.26, .14, .14, -1.74, .60, -.78], si: () => estado.enBalanza === 'roja', usar: () => enEscena(() => decir('c3_ma_raton')) },
-  { id: 'p_llevar', sala: 'deposito', detalle: 'balanza', zona: [1.0, .22, .3, -2.1, .42, -.72], usar: elegirCaja },
+  { id: 'p_balanza', sala: 'deposito', x: -2.1, z: -.2, zona: [1.0, 1.9, .9, -2.1, .95, -1.1], usar: () => estado.cintaEncendida && !estado.cajaRoja ? abrirDetalle('balanza') : mirar('c3_ma_balanza') },
+  { id: 'p_dial', sala: 'deposito', detalle: 'balanza', cursor: 'mirar', zona: [.62, .62, .12, -2.1, 1.62, -.86], si: () => !!estado.enBalanza, usar: () => mirar(estado.enBalanza === 'verde' ? 'c3_ma_38' : 'c3_ma_41') },
+  { id: 'p_tocar', sala: 'deposito', detalle: 'balanza', zona: [.64, .14, .6, -2.1, 1.19, -1.12], si: () => !!estado.enBalanza, usar: () => mirar(estado.enBalanza === 'azul' ? 'c3_ma_tibia' : 'c3_ma_fria') },
+  { id: 'p_mirar', sala: 'deposito', detalle: 'balanza', cursor: 'mirar', zona: [.62, .54, .3, -2.1, .84, -.96], si: () => !!estado.enBalanza, usar: () => mirar('c3_ma_d_' + estado.enBalanza) },
+  { id: 'p_llevar', sala: 'deposito', detalle: 'balanza', zona: [1.0, .22, .3, -2.1, .42, -.72], si: () => !!estado.enBalanza, usar: elegirCaja },
   // ======== callejón de los chatarros (Glottis) ========
   { id: 'p_cinta', sala: 'chatarra', x: -10.3, z: -.2, haciaX: -10.8, zona: [1.3, .9, 2.4, -10.8, .45, -1.6], alcance: 2.6, usar() { if (!estado.cintaEncendida) { avisar('evaristo'); return mirar('c3_gl_sin_petalos'); } if (tiene('petalos') || estado.motorVerde) return mirar(estado.motorVerde ? 'c3_gl_no_gusto' : 'c3_gl_petalos_ya'); return enEscena(async () => { await hacer('agacharse', { contacto() { sonar('papel'); } }); dar('petalos'); await decir('c3_gl_petalos'); }); } },
   { id: 'p_termo', sala: 'chatarra', x: -8.7, z: -.5, zona: [.26, .4, .3, -8.75, 1.12, -1.6], alcance: 2.6, si: () => !quienes.tizon.inv.includes('cafe') && !estado.motorVerde, usar: () => enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('clank'); esc.E.termo.visible = false; } }); dar('cafe'); await charlar('c3_tu_termo'); }) },
   { id: 'p_tuerca', sala: 'chatarra', cursor: 'hablar', x: -7.9, z: -.45, haciaX: -8.0, zona: [.9, 1.0, .6, -8.0, 1.35, -1.9], alcance: 2.8, usar: hablarTuerca },
   { id: 'p_barril', sala: 'chatarra', x: -6.05, z: -.3, zona: [.6, .8, .6, -6.05, .4, -.95], usar: () => tiene('agua') ? mirar('c3_gl_barril_ya') : enEscena(async () => { await hacer('agacharse', { contacto() { sonar('liquido'); } }); dar('agua'); await decir('c3_gl_barril'); }) },
-  { id: 'p_ruedas', sala: 'chatarra', x: -4.85, z: -.45, zona: [2.0, .9, .4, -4.85, .45, -.98], si: () => !estado.tieneRuedas, usar: () => enEscena(async () => { await hacer('agacharse', { contacto() { sonar('caida'); esc.E.ruedasSueltas.forEach(o => { o.visible = false; }); } }); estado.tieneRuedas = true; dar(...RUEDAS); await decir('c3_gl_ruedas'); if (estado.chasisListo) await decir('c3_tu_calle', 'c3_tu_peso'); }) },
+  { id: 'p_ruedas', sala: 'chatarra', x: -4.85, z: -.45, zona: [2.0, .9, .4, -4.85, .45, -.98], si: () => !estado.tieneRuedas, usar: () => enEscena(async () => { await hacer('agacharse', { contacto() { sonar('caida'); esc.E.ruedasSueltas.forEach(o => { o.visible = false; }); } }); estado.tieneRuedas = true; await decir('c3_gl_ruedas'); if (estado.chasisListo) await decir('c3_tu_calle', 'c3_tu_peso'); }) },
   { id: 'p_grua', sala: 'chatarra', x: -3.3, z: -.55, zona: [.55, 1.3, .5, -3.3, .65, -1.25], usar: () => enEscena(async () => { if (estado.pilas.cano.length) return decir('c3_gl_grua_ya'); if (!estado.movidas) await decir('c3_gl_grua', 'c3_gl_chasis_abajo'); await hacer('alcanzar', { contacto() { sonar('palanca'); esc.moverPalanca(); } }); }).then(() => { if (!estado.pilas.cano.length) abrirDetalle('grua'); }) },
   ...[['pila', 2.0], ['patio', 1.7], ['plataforma', 3.4], ['cano', 1.4]].map(([l, w]) => ({ id: `p_l_${l}`, sala: 'chatarra', detalle: 'grua', zona: [w, 4.4, 1.4, l === 'pila' ? -4.7 : l === 'patio' ? -2.3 : l === 'cano' ? -.3 : 2.2, 2.1, -1.8], si: () => l !== 'cano' || estado.chasisListo, usar: () => usarGrua(l) })),
   { id: 'p_banera', sala: 'chatarra', x: -2.3, z: -.6, zona: [1.6, .7, .9, -2.3, .4, -1.8], alcance: 2.4, si: () => estado.chasisListo && estado.pilas.patio.includes('banera'), usar: () => mirar('c3_gl_banera_patio') },
   { id: 'p_banera', sala: 'chatarra', x: -.3, z: -.6, zona: [1.6, .7, .9, -.3, .4, -1.8], alcance: 2.4, si: () => estado.pilas.cano.includes('banera') && !estado.calzasSueltas, usar: volcar },
   { id: 'p_cano', sala: 'chatarra', cursor: 'mirar', x: -.3, z: -.6, zona: [.8, 2.2, 1.4, -.3, 1.9, -2.3], alcance: 2.6, usar: () => mirar('c3_gl_canio') },
   { id: 'p_calzas', sala: 'chatarra', cursor: 'mirar', x: 3.7, z: -.55, zona: [.6, .34, .4, 3.62, .15, -1.05], si: () => estado.ruedasListas && !estado.calzasSueltas, usar: () => mirar('c3_gl_calzas', 'c3_gl_canaleta') },
-  { id: 'p_auto', sala: 'chatarra', x: 2.4, z: -.55, zona: [3.2, 1.6, 1.3, 2.2, .8, -1.75], alcance: 2.6, si: () => estado.chasisListo, usar: usarAuto, con: { ...abrirCon('ruedas', ...RUEDAS), ...abrirCon('motor', 'carburador', 'cable', 'petalos', 'agua', 'cafe'), freno: ponerFreno, baston: ponerBaston } },
-  ...Object.entries(EJES).map(([e, [x, z]]) => ({ id: `p_eje_${e}`, sala: 'chatarra', detalle: 'ruedas', zona: [.62, .7, .34, 2.2 + x, .36, -1.7 + z], si: () => !estado.ruedasListas, usar: () => girarEje(e), con: Object.fromEntries(RUEDAS.map(n => [n, () => calzar(e, n)])) })),
-  { id: 'p_empujar', sala: 'chatarra', detalle: 'ruedas', zona: [1.7, .8, .8, 2.0, 1.15, -1.7], si: () => !estado.ruedasListas, usar: empujar },
+  { id: 'p_auto', sala: 'chatarra', x: 2.4, z: -.55, zona: [3.2, 1.6, 1.3, 2.2, .8, -1.75], alcance: 2.6, si: () => estado.chasisListo, usar: usarAuto, con: { ...abrirCon('motor', 'carburador', 'cable', 'petalos', 'agua', 'cafe'), freno: ponerFreno, baston: ponerBaston } },
   { id: 'p_m_carburador', sala: 'chatarra', detalle: 'motor', zona: [.36, .34, .34, 3.18, 1.04, -1.7], si: () => !estado.carburadorPuesto, usar: () => mirar('c3_gl_motor'), con: { carburador: () => enEscena(async () => { quitar('carburador'); sonar('clank'); sonar('tornillo'); esc.E.carburador.visible = true; estado.carburadorPuesto = true; hud(); await decir('c3_gl_carburador'); }) } },
   { id: 'p_m_cable', sala: 'chatarra', detalle: 'motor', zona: [.7, .32, .2, 3.18, .72, -1.45], si: () => !estado.cablePuesto, usar: () => mirar('c3_gl_motor'), con: { cable: () => enEscena(async () => { quitar('cable'); sonar('chispa'); esc.E.cableAuto.visible = true; esc.chispas('chatarra', 3.18, .85, -1.4, 10, '#bfe0ff'); estado.cablePuesto = true; hud(); await decir('c3_gl_cable'); }) } },
   { id: 'p_m_tanque', sala: 'chatarra', detalle: 'motor', zona: [.38, .46, .34, 2.64, .84, -1.43], usar: () => mirar('c3_gl_tanque'), con: { agua: () => cargar_('agua'), cafe: () => cargar_('cafe'), petalos: () => cargar_('petalos') } },
@@ -171,26 +168,27 @@ const PUNTOS = [
 
 // ---- paso 1 ----
 async function llamarPuerta() {
-  if (estado.depositoAbierto) return enEscena(async () => { await pasar('deposito', -4.4, -.55, .6); });
+  if (estado.depositoAbierto) return enEscena(async () => { plano('puerta', true); sonar('puerta'); await esc.abrirPuerta(true); await pasar('deposito', -4.4, -.55, .6); colocar(); });
   return enEscena(async () => {
     plano('puerta'); await hacer('alcanzar', { contacto() { sonar('portazo', .4); } }); sonar('mirilla'); await esc.mirilla(true); await decir('c3_fl_contrasena');
     if (!estado.libroLeido) { await charlar('c3_ma_flores'); await decir('c3_fl_hablan', 'c3_ma_no_hablo'); } else {
       await decir('c3_fl_una_por_una'); const dicho = []; let quedan = ['o_amor', 'o_silencio', 'o_suegra', 'o_deuda', 'o_paciencia', 'o_nose']; for (let i = 0; i < 3; i++) { const o = await preguntar(quedan); dicho.push(o); quedan = quedan.filter(q => q !== o); sonar('mirilla', .5); await espera(.2); }
       const d = dicho.join(); if (d === 'o_silencio,o_deuda,o_paciencia') {
-        await decir('c3_fl_bien'); await esc.mirilla(false); sonar('puerta'); estado.depositoAbierto = true; colocar(); await esc.abrirPuerta(true); plano(null); await pasar('deposito', -2.6, .2, .9); npc.florian.meta = -1; hacer('entregar', { papel: 'ramo' }); sonar('estornudo'); await decir('c3_fl_estornudo'); esc.E.puertaDeposito.rotation.y = 0; await decir('c3_ma_deposito', 'c3_fl_deposito'); npc.florian.meta = .1; return;
+        await decir('c3_fl_bien'); await esc.mirilla(false); sonar('puerta'); estado.depositoAbierto = true; colocar(); await esc.abrirPuerta(true); await espera(.7); await pasar('deposito', -2.6, .2, .9); npc.florian.meta = -1; hacer('entregar', { papel: 'ramo' }); sonar('estornudo'); await decir('c3_fl_estornudo'); await decir('c3_ma_deposito', 'c3_fl_deposito'); npc.florian.meta = .1; return;
       } await decir(d === 'o_amor,o_suegra,o_nose' ? 'c3_fl_divorcio' : 'c3_fl_mal');
     } sonar('mirilla'); await esc.mirilla(false); plano(null);
   });
 }
 // ---- paso 2 ----
 function bajar(c) {
-  const e = estado; if (!e.cintaEncendida) return mirar('c3_ma_repisa');
-  return enEscena(async () => { sonar('cintaAnda'); const vieja = e.enBalanza; if (vieja) { esc.pesar(0); await esc.bajarCaja(vieja, false); } e.enBalanza = c; const baja = esc.bajarCaja(c); await acercarse({ x: -2.1, z: -.15, zona: [0, 0, 0, -2.1, 1, -1.1] }); await baja; sonar('clank'); await esc.pesar(e.pesos[c]); }).then(() => abrirDetalle('balanza'));
+  const e = estado, cerca = !!detalle; if (!e.cintaEncendida) return mirar('c3_ma_repisa'); if (e.enBalanza === c) return;
+  return enEscena(async () => { callar(); sonar('cintaAnda'); const vieja = e.enBalanza, prisa = cerca ? .55 : 1; if (vieja) { esc.pesar(0); await esc.bajarCaja(vieja, false, prisa); } e.enBalanza = c; hud(); const baja = esc.bajarCaja(c, true, prisa); if (!cerca) await acercarse({ x: -2.1, z: -.15, zona: [0, 0, 0, -2.1, 1, -1.1] }); await baja; sonar('clank'); await esc.pesar(e.pesos[c]); }).then(() => { if (!cerca) abrirDetalle('balanza'); });
 }
+/** Se puede elegir cualquiera. Si no es, Florián lo pone en duda y dice por qué. */
 function elegirCaja() {
-  const e = estado, c = e.enBalanza, r = e.revisado; if (!r[c + '_peso'] || !r[c + '_frio'] || !r[c + '_madera']) return mirar('c3_ma_revisar'); if (c !== 'roja') return mirar('c3_ma_no_' + c);
+  const e = estado, c = e.enBalanza; if (c !== 'roja') return enEscena(() => charlar('c3_ma_esta', 'c3_fl_no_' + c));
   return enEscena(async () => {
-    await decir('c3_ma_roja'); detalle = null; fondo = 0; plano('raton', true); sonar('plink'); temita('sproutella'); await espera(1.2); await decir('c3_ma_raton'); await espera(1.1); await decir('c3_ma_no_bonito'); await espera(.4); plano(null); fondo = 1; npc.florian.meta = -.9; await charlar('c3_fl_afuera'); e.cajaRoja = true; e.enBalanza = null; await pasar('calle', -7.0, .5, 1.2); colocar(); await decir('c3_ma_caja');
+    await decir('c3_ma_roja'); detalle = null; fondo = 0; esc.E.raton.visible = true; plano('raton', true); sonar('plink'); temita('sproutella'); await espera(1.2); await decir('c3_ma_raton'); await espera(1.1); await decir('c3_ma_no_bonito'); await espera(.4); plano(null); fondo = 1; npc.florian.meta = -.9; await charlar('c3_fl_afuera'); e.cajaRoja = true; e.enBalanza = null; await pasar('calle', -7.0, .5, 1.2); colocar(); await decir('c3_ma_caja');
     e.cambioLibre = true; await cambiar(); await llegada(); novedad(texto('tab_libre'));
   });
 }
@@ -219,16 +217,21 @@ function usarAuto() {
   const e = estado; if (!e.ruedasListas) { if (!e.tieneRuedas) return mirar('c3_gl_faltan'); abrirDetalle('ruedas'); return Object.values(e.ruedas).some(Boolean) ? undefined : decir('c3_gl_ejes'); }
   if (!e.motorVerde) { abrirDetalle('motor'); return decir('c3_gl_motor'); } if (!e.frenoPuesto) return mirar('c3_gl_frenar'); if (!e.calzasSueltas) return mirar('c3_gl_calzas', 'c3_gl_canaleta'); if (!e.autoListo) return mirar('c3_gl_volante'); return e.cajaAtada ? cruce() : enEscena(async () => { await decir('c3_gl_calentando'); avisar('evaristo'); });
 }
-function calzar(e, n) { const r = estado.ruedas; if (r[e]) quienes.tizon.inv.push(r[e]); quitar(n); r[e] = n; sonar('tornillo'); esc.calzarRuedas(r); hud(); }
-/** Un clic en un eje pone la primera rueda libre, o la cambia por la siguiente. Si no queda ninguna libre, la saca. */
-function girarEje(e) { const r = estado.ruedas, i = RUEDAS.indexOf(r[e]), libres = n => quienes.tizon.inv.includes(n); for (let k = 1; k <= 4; k++) { const n = RUEDAS[(i + k + 4) % 4]; if (libres(n)) return calzar(e, n); } if (r[e]) { quienes.tizon.inv.push(r[e]); r[e] = null; sonar('clank'); esc.calzarRuedas(r); hud(); } }
+/** Las ruedas se arrastran con el mouse, vistas desde arriba: de abajo a un eje, de un eje a otro (se cambian de lugar) o de vuelta abajo. */
+let arrastre = null, nota = 'b_ruedas'; const piso = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.25), punta = new THREE.Vector3(), enMesa = () => detalle?.nombre === 'ruedas' && !toma;
+const senalar = () => { rayo.setFromCamera(new THREE.Vector2(raton.x / innerWidth * 2 - 1, 1 - raton.y / innerHeight * 2), camera); rayo.ray.intersectPlane(piso, punta); punta.x -= SALAS.chatarra.o[0]; return punta; };
+const cerca = (p, x, z) => Math.hypot(p.x - x, p.z - z), rueda3 = n => esc.E.ruedasSueltas[RUEDAS.indexOf(n)].position;
+const ruedaEn = p => RUEDAS.filter(n => cerca(p, rueda3(n).x, rueda3(n).z) < Math.max(.26, RADIO[n] + .05)).sort((a, b) => cerca(p, rueda3(a).x, rueda3(a).z) - cerca(p, rueda3(b).x, rueda3(b).z))[0] ?? null, ejeEn = p => Object.keys(MESA).find(e => cerca(p, ...MESA[e]) < .7) ?? null;
+function soltarRueda(n, eje) { const r = estado.ruedas, de = Object.keys(r).find(e => r[e] === n), otra = eje && r[eje]; if (de) r[de] = null; if (eje) { r[eje] = n; if (de && otra && otra !== n) r[de] = otra; } sonar(eje ? 'tornillo' : 'clank'); esc.mesa(true, estado); hud(); guardar(); }
+/** Qué hay bajo el mouse en la vista de las ruedas: el nombre para la etiqueta, y abajo el detalle de la rueda. */
+function apuntarMesa() { const p = senalar(); if (arrastre) rueda3(arrastre).set(p.x, .5, p.z); const n = arrastre ?? ruedaEn(p), eje = ejeEn(p), id = n ? 'd_' + n : 'b_ruedas'; if (id !== nota) { nota = id; hud(); } return [n, arrastre && eje ? `${texto(n)} → ${texto('p_eje_' + eje)}` : n ? texto(n) : eje ? texto('p_eje_' + eje) : '']; }
 /** Glottis empuja el auto desde atrás. */
 let postura = null; function empujando() { const a = esc.E.auto, g = quienes.tizon, o = g.pj.obj; a.updateWorldMatrix(true, true); g.rumbo = o.rotation.y = Math.PI / 2; o.position.set(a.position.x - 2.35, 0, a.position.z); acomodar(g.pj, { inclina: .26, manos: [-.32, .32].map(z => a.localToWorld(new THREE.Vector3(-1.5, .95, z))) }); } empujando.clip = 'walk';
 function empujar() {
   const e = estado, r = e.ruedas; if (!Object.values(r).every(Boolean)) return mirar('c3_gl_faltan');
   return enEscena(async () => {
     const falla = !GRANDES.includes(r.dd) || !GRANDES.includes(r.td) ? 'lado' : r.dd !== 'rueda_carretilla' || r.di !== 'rueda_piano' ? 'trompa' : null; postura = empujando; plano('prueba'); sonar('empujar'); await esc.empujar(falla); postura = null; poner(yo(), 'chatarra', 2.4, -.55, Math.PI); plano(null); if (falla) { e.pruebas++; await decir(falla === 'lado' ? 'c3_gl_lado' : 'c3_gl_trompa'); if (e.pruebas % 4 === 0) await decir('c3_tu_consejo_ruedas'); return; }
-    detalle = null; e.ruedasListas = true; colocar(); cam = null; encuadrar(); await decir('c3_gl_derecho');
+    detalle = null; arrastre = null; e.ruedasListas = true; colocar(); cam = null; encuadrar(); await decir('c3_gl_derecho');
   });
 }
 // ---- paso 5 ----
@@ -243,12 +246,19 @@ function cargar_(que) {
 }
 // ---- paso 6 ----
 async function pasaTaxi() { sonar('autoPasa'); setTimeout(() => sonar('bocina'), 500); await esc.pasarAuto('taxiCalle', -15, 17, 2.6, .9, k => k); esc.E.taxiCalle.visible = false; }
-function usarFarol(color) {
-  const e = estado; if (!e.motorVerde) return mirar('c3_ma_farol_antes'); if (e.taxiEnCallejon) return tomar('farol', 'c3_ma_farol_tomar', () => { esc.E.farol.visible = false; e.tieneFarol = true; dar('farol'); });
+function usarFarol() {
+  const e = estado; if (!e.motorVerde) return mirar('c3_ma_farol_antes'); if (e.taxiEnCallejon) return tomar('farol', 'c3_ma_farol_tomar', () => { esc.E.farol.visible = false; e.tieneFarol = true; esc.iluminar(); dar('farol'); });
+  abrirDetalle('farol');
+}
+const mezcla = () => [...estado.celofanes].sort().join('+');
+/** Pone o saca un celofán. Entran dos: el tercero reemplaza al que lleva más tiempo. */
+function ponerCelofan(c, solo) { const e = estado, ya = e.celofanes.includes(c); if (ya && solo) return; e.celofanes = ya ? e.celofanes.filter(q => q !== c) : [...e.celofanes, c].slice(-2); sonar('papel'); esc.tenir(mezcla()); hud(); guardar(); }
+function hacerSenas() {
+  const e = estado, luz = MEZCLAS[mezcla()][1]; callar();
   return enEscena(async () => {
-    await hacer('alcanzar', { papel: color === 'verde' ? 'papel_azul' : color ? 'papel_rojo' : null, contacto() { if (color) { sonar('papel'); esc.tenir(color); } } }); plano('parada'); if (color !== 'verde') { hacer('saludar'); await espera(.6); await pasaTaxi(); plano(null); await decir(color ? 'c3_ma_naranja' : 'c3_ma_amarillo'); esc.tenir('amarillo'); return; }
-    await decir('c3_ma_verde'); sonar('autoPasa'); await esc.pasarAuto('taxiCalle', -15, -4.2, 2.6, .9, k => 1 - (1 - k) ** 2.4); sonar('frenada', .5); await espera(.4); await decir('c3_tx_sube'); await telon(true); esc.E.cajaCalle.visible = false; esc.cajaEn(-6.1); poner(yo(), 'calle', 2.0, 1.2, -1.2); plano('florece', true); await telon(false); sonar('autoPasa');
-    await esc.pasarAuto('taxiCalle', -4.6, .5, 2.2, .1); sonar('plink'); temita('sproutella', .7); esc.soplar('calle', 1.1, 1.1, .5, { n: 14, color: '#d9708c', tam: .07, fuerza: .6, op: 1, vida: 2 }); esc.soplar('calle', 1.1, 1.1, .5, { n: 10, color: '#efe9dc', tam: .06, fuerza: .7, op: 1, vida: 2 }); await decir('c3_tx_espejo', 'c3_tx_que_lleva', 'c3_ma_un_ascenso', 'c3_tx_bajese'); await telon(true); e.taxiEnCallejon = true; colocar(); esc.E.taxiCalle.visible = true; poner(yo(), 'calle', 3.0, 1.3, -1.6); plano('despide'); await telon(false);
+    plano('parada'); if (luz !== 'verde') { hacer('saludar'); await espera(.6); await pasaTaxi(); plano(null); return decir('c3_ma_' + luz); }
+    detalle = null; await decir('c3_ma_verde'); quitar(...CELOFANES.map(c => 'papel_' + c)); sonar('autoPasa'); await esc.pasarAuto('taxiCalle', -15, -4.2, 2.6, .9, k => 1 - (1 - k) ** 2.4); sonar('frenada', .5); await espera(.4); await decir('c3_tx_sube'); await telon(true); esc.E.cajaCalle.visible = false; esc.cajaEn(-6.1); poner(yo(), 'calle', 2.0, 1.2, -1.2); plano('florece', true); await telon(false); sonar('autoPasa');
+    await esc.pasarAuto('taxiCalle', -4.6, .5, 2.2, .1); sonar('plink'); temita('sproutella', .7); esc.soplar('calle', 1.1, 1.1, .5, { n: 14, color: '#d9708c', tam: .07, fuerza: .6, op: 1, vida: 2 }); esc.soplar('calle', 1.1, 1.1, .5, { n: 10, color: '#efe9dc', tam: .06, fuerza: .7, op: 1, vida: 2 }); await decir('c3_tx_espejo', 'c3_tx_que_lleva', 'c3_ma_un_ascenso', 'c3_tx_bajese'); await telon(true); e.taxiEnCallejon = true; e.celofanes = []; colocar(); esc.E.taxiCalle.visible = true; poner(yo(), 'calle', 3.0, 1.3, -1.6); plano('despide'); await telon(false);
     esc.chispas('calle', -7, 3, -.4, 24); await decir('c3_tx_pasajero'); sonar('autoPasa'); await esc.pasarAuto('taxiCalle', .5, -15, 2.4, .1, k => k * k); esc.E.taxiCalle.visible = false; plano(null); await decir('c3_ma_a_pie'); avisar('tizon');
   });
 }
@@ -262,7 +272,7 @@ function ponerFarol() {
   return enEscena(async () => { await hacer('agacharse', { papel: 'farol', mitad: 'primera' }); quitar('farol'); e.nivelSombra = 1; esc.sombra(1); abrirDetalle('sombra'); await decir('c3_ma_tallos'); });
 }
 function acercarFarol() {
-  const e = estado; return enEscena(async () => { e.nivelSombra++; sonar('clank', .6); esc.sombra(e.nivelSombra); await espera(.5); if (e.nivelSombra < 3) return decir('c3_ma_crece'); sonar('tension'); await decir('c3_ma_lista', 'c3_ma_presupuesto'); e.sombraVista = true; e.nivelSombra = 0; e.apagados = [false, false]; dar('farol'); detalle = null; colocar(); cam = null; encuadrar(); });
+  const e = estado; return enEscena(async () => { e.nivelSombra++; sonar('clank', .6); esc.sombra(e.nivelSombra); await espera(.5); if (e.nivelSombra < 3) return decir('c3_ma_crece'); sonar('tension'); await decir('c3_ma_lista', 'c3_ma_presupuesto'); e.sombraVista = true; e.nivelSombra = 0; dar('farol'); detalle = null; colocar(); cam = null; encuadrar(); });
 }
 // ---- paso 8 ----
 function hablarOlmedo() {
@@ -276,20 +286,20 @@ function sobornar() {
 // ---- paso 9 ----
 async function ratas(id) { gestoNpc('taxista', 'susto', .8); plano('taxista', true); npc.taxista.meta = 1.3; await espera(.4); await decir('c3_tx_ratas'); npc.taxista.meta = -1.4; plano(null); await decir(id); }
 function tirarCuerda() {
-  const trueno = esc.tronando, e = estado; return enEscena(async () => {
+  const trueno = esc.tormentaEncima, e = estado; return enEscena(async () => {
     sonar('soga'); if (!trueno || !e.baulAceitado) { if (!e.baulAceitado) sonar('chirrido'); await esc.chirriar(); return ratas(e.baulAceitado ? 'c3_gl_trueno' : trueno ? 'c3_gl_chirrido' : 'c3_gl_baul'); }
-    await esc.abrirBaul(); e.baulAbierto = true; await decir('c3_gl_abierto', 'c3_gl_freno_ver');
+    esc.tronarYa(); sonar('baul'); await esc.abrirBaul(); await espera(.5); e.baulAbierto = true; await decir('c3_gl_abierto', 'c3_gl_freno_ver');
   });
 }
 function cambiarFreno() {
-  const e = estado; return enEscena(async () => { sonar('clank'); esc.E.frenoTaxi.visible = false; esc.E.tuercaTaxi.visible = true; quitar('tuerca_suerte'); e.tieneFreno = true; dar('freno'); await decir('c3_gl_cambio'); await telon(true); detalle = null; poner(npc.taxista, 'chatarra', 5.2, -.3, 2.3); plano('entrada', true); await telon(false); await espera(.4); await decir('c3_tx_se_va'); npc.taxista.sala = null; mostrar(); sonar('puerta'); sonar('autoPasa'); await esc.taxiSeVa(); e.taxiSeFue = true; plano(null); colocar(); });
+  const e = estado; return enEscena(async () => { sonar('clank'); esc.E.frenoTaxi.visible = false; esc.E.tuercaTaxi.visible = true; quitar('tuerca_suerte'); e.tieneFreno = true; dar('freno'); await decir('c3_gl_cambio'); await telon(true); detalle = null; poner(npc.taxista, 'chatarra', 5.2, -.3, 2.3); plano('entrada', true); await telon(false); await espera(.4); await decir('c3_tx_se_va'); npc.taxista.sala = null; mostrar(); sonar('puerta'); sonar('autoPasa'); plano('seva', true); await esc.taxiSeVa(); e.taxiSeFue = true; plano(null); colocar(); });
 }
 function ponerFreno() { return enEscena(async () => { await hacer('agacharse', { papel: 'freno', mitad: 'primera', contacto() { sonar('tornillo'); esc.E.frenoAuto.visible = true; } }); quitar('freno'); estado.frenoPuesto = true; await decir('c3_gl_freno_puesto', 'c3_gl_calzas'); }); }
 // ---- paso 10 ----
-function ponerTabla() { const e = estado; return enEscena(async () => { await hacer('agacharse', { papel: 'tabla', mitad: 'primera', contacto() { sonar('empujar'); } }); quitar('tabla'); e.tablaPuesta = true; esc.E.tablaCaja.visible = true; esc.E.cajaRoja.position.y = .05; await esc.resbalar(8.8, 8.95, .5); await decir('c3_ma_en_tabla', 'c3_ma_jabon_hace_falta'); esc.cajaEn(8.8); }); }
+function ponerTabla() { const e = estado; if (!e.barreraAbierta) return mirar('c3_ma_tabla_todavia'); return enEscena(async () => { await hacer('agacharse', { papel: 'tabla', mitad: 'primera', contacto() { sonar('empujar'); } }); quitar('tabla'); e.tablaPuesta = true; esc.E.tablaCaja.visible = true; esc.E.cajaRoja.position.y = .05; await esc.resbalar(8.8, 8.95, .5); await decir('c3_ma_en_tabla', 'c3_ma_jabon_hace_falta'); esc.cajaEn(8.8); }); }
 function enjabonar() { const e = estado; if (!e.tablaPuesta) return mirar('c3_ma_empujar'); return enEscena(async () => { sonar('jabon'); const di = decir('c3_ma_enjabonar'); await hacer('agacharse', { papel: 'jabon' }); await di; quitar('jabon'); plano('resbala'); sonar('trapo'); const c = esc.resbalar(8.8, 9.5, .9); await acercarse({ x: 10.25, z: .2, haciaX: 9.5, haciaZ: .2, zona: [0, 0, 0, 9.5, .4, .2] }); await c; e.jabonPuesto = true; await decir('c3_ma_resbala'); plano(null); }); }
 function sujetar(que) {
-  const e = estado; if (!e.jabonPuesto || e.cajaAtada) return mirar('c3_ma_no'); if (que === 'papel') return mirar('c3_ma_es_papel'); if (que === 'cinta_ramo') return enEscena(async () => { sonar('soga'); await hacer('alcanzar', { papel: 'cinta_ramo', mitad: 'primera', contacto() { sonar('rasga'); quitar('cinta_ramo'); } }); await decir('c3_ma_cinta_corta'); });
+  const e = estado; if (!e.jabonPuesto || e.cajaAtada) return mirar('c3_ma_no'); if (que === 'cinta_ramo') return enEscena(async () => { sonar('soga'); await hacer('alcanzar', { papel: 'cinta_ramo', mitad: 'primera', contacto() { sonar('rasga'); quitar('cinta_ramo'); } }); await decir('c3_ma_cinta_corta'); });
   return enEscena(async () => { sonar('soga'); hacer('agacharse', { papel: 'corbata' }); await decir('c3_ma_corbata'); quitar('corbata'); e.cajaAtada = true; hud(); await decir('c3_ma_atada'); if (e.autoListo) return cruce(); await decir('c3_ma_espera_atada'); avisar('tizon'); });
 }
 function hablarFlorian() {
@@ -336,7 +346,9 @@ const PISTAS = { ob_puerta: 'c3_pi_puerta', ob_caja: 'c3_pi_caja', ob_taxi: 'c3_
 function pista(dt) { const o = objetivo(); if (o !== meta) { meta = o; demora = 0; } demora += dt; if (demora < 180 || !libre() || hablante()) return; demora = 0; if (o === 'ob_taxi' && !estado.motorVerde) return avisar('tizon'); if (o === 'ob_motor' && !estado.cintaEncendida || o === 'ob_freno' && !estado.taxiEnCallejon) return avisar('evaristo'); if (PISTAS[o]) decir(PISTAS[o]); }
 // ---- guardar ----
 function guardar() { if (PRUEBA || !estado.empezado || estado.terminado) return; try { localStorage.setItem(CLAVE, JSON.stringify({ estado, activo, quienes: Object.fromEntries(Object.entries(quienes).map(([k, q]) => [k, { sala: q.sala, x: q.pj.obj.position.x, z: q.pj.obj.position.z, inv: q.inv }])) })); } catch { /* sin espacio: se juega igual */ } }
-function cargar(p) { Object.assign(estado, NUEVO(), p.estado); activo = p.activo; for (const k in quienes) { const q = p.quienes[k]; quienes[k].inv = [...q.inv]; poner(quienes[k], q.sala, q.x, q.z); } detalle = toma = null; cam = null; gancho = null; colocar(); encuadrar(); hud(); }
+function cargar(p) { Object.assign(estado, NUEVO(), p.estado); activo = p.activo; for (const k in quienes) { const q = p.quienes[k]; quienes[k].inv = [...q.inv]; poner(quienes[k], q.sala, q.x, q.z); } detalle = toma = null; cam = null; gancho = null; arrastre = null;
+  // partidas guardadas antes de que las ruedas dejaran el inventario y los celofanes se gastaran
+  quitar(...RUEDAS); if (estado.taxiEnCallejon) quitar(...CELOFANES.map(c => 'papel_' + c)); colocar(); encuadrar(); hud(); }
 const guardada = () => { try { const p = JSON.parse(localStorage.getItem(CLAVE)); return p?.estado?.empezado ? p : null; } catch { return null; } };
 
 // ---- mouse ----
@@ -347,6 +359,7 @@ const alcanzable = q => { const p = yo().pj.obj.position; return q.quieto || Mat
 let apuntado = null, alcanza = false, enMano = null, ultimoCursor = ''; const libre = () => !pausa && !escena && !viajando && $('mochila').hidden && $('opciones').hidden && $('lectura').hidden;
 const disponible = q => q.sala === vista() && (q.detalle ?? null) === (detalle?.nombre ?? null) && (!q.si || q.si());
 function apuntar() {
+  if (enMesa()) { apuntado = null; const [n, t] = raton.dentro && libre() ? apuntarMesa() : [null, ''], c = cursor(n ? 'usar' : 'flecha', false, imagen); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c; const e = $('etiqueta'); e.hidden = !t; e.textContent = t; e.style.left = Math.min(raton.x + 26, innerWidth - e.offsetWidth - 12) + 'px'; e.style.top = Math.min(raton.y + 22, innerHeight - e.offsetHeight - 12) + 'px'; return; }
   apuntado = null; if (raton.dentro && libre()) { rayo.setFromCamera(new THREE.Vector2(raton.x / innerWidth * 2 - 1, 1 - raton.y / innerHeight * 2), camera); apuntado = rayo.intersectObjects(zonas.filter(o => disponible(o.userData.punto))).map(i => i.object.userData.punto)[0] ?? null; }
   const p = yo().pj.obj.position; alcanza = !!apuntado; const c = cursor(enMano ?? (apuntado ? apuntado.cursor ?? 'usar' : 'flecha'), false, imagen); if (c !== ultimoCursor) renderer.domElement.style.cursor = ultimoCursor = c;
   const e = $('etiqueta'); e.hidden = !apuntado; if (!apuntado) return; const n = texto(apuntado.id); e.textContent = enMano ? `${texto('usar')} ${texto(enMano)} → ${n}` : n; e.style.left = Math.min(raton.x + 26, innerWidth - e.offsetWidth - 12) + 'px'; e.style.top = Math.min(raton.y + 22, innerHeight - e.offsetHeight - 12) + 'px';
@@ -354,6 +367,8 @@ function apuntar() {
 /** Usa un punto, con lo que haya en la mano. */
 async function usar(q) { const llevaba = enMano, f = llevaba ? q.con?.[llevaba] : () => q.usar(); enMano = null; if (!f) { hud(); return mirar(activo === 'evaristo' ? 'c3_ma_no' : 'c3_gl_no'); } callar(); if (!detalle) { await enEscena(() => acercarse(q)); if (!alcanzable(q)) return mirar(activo === 'evaristo' ? 'c3_ma_lejos' : 'c3_gl_lejos'); } await f(); if (!escena) guardar(); }
 const seguir = e => { raton.x = e.clientX; raton.y = e.clientY; raton.dentro = true; };
+renderer.domElement.addEventListener('pointerdown', e => { seguir(e); if (e.button || !enMesa() || !libre() || !(arrastre = ruedaEn(senalar()))) return; renderer.domElement.setPointerCapture(e.pointerId); sonar('rueda'); });
+for (const t of ['pointerup', 'pointercancel']) renderer.domElement.addEventListener(t, e => { if (!arrastre) return; seguir(e); const n = arrastre; arrastre = null; if (enMesa()) soltarRueda(n, t === 'pointerup' ? ejeEn(senalar()) : null); });
 renderer.domElement.addEventListener('pointermove', seguir); renderer.domElement.addEventListener('pointerleave', () => { raton.dentro = false; });
 renderer.domElement.addEventListener('click', e => { seguir(e); apuntar(); if (apuntado && alcanza) usar(apuntado); });
 addEventListener('contextmenu', e => { e.preventDefault(); if (enMano) { enMano = null; hud(); } else cerrarDetalle(); }); $('volver').onclick = () => cerrarDetalle();
@@ -364,7 +379,17 @@ function cerrarInventario() { sonar('inventario_cerrar'); $('mochila').hidden = 
 
 // ---- interfaz ----
 function hud() {
-  $('inv').textContent = `${texto(activo)} · ` + (enMano ? `${texto('en_mano')}: ${texto(enMano)} (${texto('guardar')})` : texto('abrir_inv') + (libreParaCambiar() ? ' · ' + texto('tecla_tab') : '')); $('objetivo').textContent = `${texto('objetivo')}: ${texto(objetivo())}`; $('aviso').hidden = !quienes[otro()].aviso || viajando; $('aviso').lastChild.textContent = texto(libreParaCambiar() ? 'aviso' : 'aviso_solo'); $('volver').hidden = !detalle || escena; document.body.classList.toggle('cine', cortina || estado.terminado || (escena && !!toma));
+  $('inv').textContent = `${texto(activo)} · ` + (enMano ? `${texto('en_mano')}: ${texto(enMano)} (${texto('guardar')})` : texto('abrir_inv') + (libreParaCambiar() ? ' · ' + texto('tecla_tab') : '')); $('objetivo').textContent = `${texto('objetivo')}: ${texto(objetivo())}`; $('aviso').hidden = !quienes[otro()].aviso || viajando; $('aviso').lastChild.textContent = texto(libreParaCambiar() ? 'aviso' : 'aviso_solo'); $('volver').hidden = !detalle || escena; pintarControles(); document.body.classList.toggle('cine', cortina || estado.terminado || (escena && !!toma));
+}
+/** Botones de los primeros planos: todo lo que se puede hacer ahí sin salir. Cada uno: [texto, qué hace, si está puesto]; un texto solo es un rótulo. */
+const CONTROLES = {
+  balanza: () => [[texto('b_manifiesto'), () => leer('manifiesto')], texto('b_bajar'), ...CAJAS.map(c => [texto(c), () => bajar(c), estado.enBalanza === c]), ...(estado.enBalanza ? [[texto('b_llevar'), elegirCaja]] : [])],
+  farol: () => { const hay = CELOFANES.filter(c => tiene('papel_' + c)); return [texto(hay.length ? 'b_celofan' : 'b_sin_celofan'), ...hay.map(c => [texto(c), () => ponerCelofan(c), estado.celofanes.includes(c)]), [texto('b_senas'), hacerSenas]]; },
+  ruedas: () => [texto(nota), ...(Object.values(estado.ruedas).every(Boolean) ? [[texto('b_empujar'), empujar]] : [])],
+}; let pintado = '';
+function pintarControles() {
+  const l = detalle && !escena && !viajando && $('lectura').hidden && $('mochila').hidden && CONTROLES[detalle.nombre]?.() || [], firma = JSON.stringify(l); if (firma === pintado) return; pintado = firma; $('controles').hidden = !l.length;
+  $('controles').replaceChildren(...l.map(q => { if (typeof q === 'string') { const p = document.createElement('p'); p.textContent = q; return p; } const [t, f, puesto] = q, b = document.createElement('button'); b.textContent = t; if (puesto !== undefined) b.setAttribute('aria-pressed', puesto); b.onpointerenter = () => sonar('menu_pasar'); b.onclick = () => { b.blur(); if (libre()) f(); }; return b; }));
 }
 const parrafos = l => $('ptexto').replaceChildren(...l.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
 function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo').textContent = titulo; parrafos(textos); for (const [id, [t, f]] of [['seguir', a], ['salir', b]]) { $(id).textContent = t; $(id).onclick = f; } $('panel').hidden = false; $('seguir').focus(); }
@@ -412,6 +437,6 @@ const comenzar = () => { reanudar(); estado.empezado = true; return enEscena(asy
 }); };
 musica = crearMusica('audio/capitulo3.mp3', () => {}, .4);
 { const p = guardada(); if (p) panel(texto('titulo'), [texto('intro')], [texto('continuar'), () => { cargar(p); reanudar(); }], [texto('empezar'), () => { localStorage.removeItem(CLAVE); comenzar(); }]); else panel(texto('titulo'), [texto('intro'), texto('teclas')], [texto('capitulo') + tr(': empezar', ': start'), comenzar], [texto('menu'), alMenu]); }
-if (import.meta.env.DEV) window.__cap3 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, RADIO, choca, plano, colocar, cargar, NUEVO, BOLSILLOS, usar, preguntar, disponible, saltar, cerrarDetalle, abrirDetalle, cambiar, poner, cruce, decir, leer, objetivo, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta,
+if (import.meta.env.DEV) window.__cap3 = { estado, quienes, npc, esc, scene, camera, renderer, PUNTOS, TOMAS, SALAS, MESA, RADIO, choca, plano, colocar, cargar, NUEVO, BOLSILLOS, usar, preguntar, disponible, saltar, cerrarDetalle, abrirDetalle, cambiar, poner, cruce, decir, leer, objetivo, prisa(n) { prisa = n; }, enMano(x) { enMano = x; hud(); }, lectura: () => cerrarLectura, ruta,
   /** Para probar: un píxel desde el que se puede tocar el punto `id`, o null si no se ve. */
   tocable(id) { camera.updateMatrixWorld(); const r = []; for (let y = .98; y > 0; y -= .02) for (let x = .01; x < 1; x += .0125) { rayo.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camera); if (rayo.intersectObjects(zonas.filter(o => disponible(o.userData.punto)))[0]?.object.userData.punto.id === id) r.push([x * innerWidth, y * innerHeight]); } return r[r.length >> 1] ?? null; }, get activo() { return activo; }, set activo(v) { activo = v; cam = null; }, get escena() { return escena; }, get detalle() { return detalle?.nombre ?? null; }, get toma() { return toma?.nombre ?? null; }, get viajando() { return viajando; }, get pausa() { return pausa; } };

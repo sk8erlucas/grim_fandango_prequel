@@ -291,6 +291,7 @@ Desde el paso 7 hay dos ramas abiertas: 8-9-11 con Manny y 10 con Glottis. Desde
 | Papel carbón | Manny | Papelera de Domino | Copiar la lista |
 | Correa | Glottis | Ventilador del garaje | Unir triciclo y elevador |
 | Llave maestra | Domino → Glottis | Alcantarilla | Destornillador |
+| Aceitera | Glottis | La trae puesta | Todavía nada: se usa en el capítulo 3 |
 | Carburador | Glottis | Limusina | Lo guarda para el capítulo 3 |
 | Cafetera italiana | Glottis | Estante | Reemplaza al carburador |
 | Embudo y lata | Glottis | Banco de trabajo | Juntar el café |
