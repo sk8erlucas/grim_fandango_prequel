@@ -90,7 +90,7 @@ async function gestoNpc(k, clip, seg) { npc[k].gesto = clip; await espera(seg ??
 const parar = (k, sala, x, z, r, y) => { poner(npc[k], sala, x, z, r, y); Object.assign(npc[k], { clip: 'idle', habla: 'hablar', ruta: null, meta: undefined }); };
 function colocar() {
   const e = estado; for (const k in npc) { npc[k].sala = null; npc[k].gesto = null; }
-  if (e.depositoAbierto) parar('florian', 'deposito', -1.0, -.72, .1); parar('tuerca', 'chatarra', -8.0, -2.12, .15); npc.tuerca.clip = 'limpiar'; parar('olmedo', 'calle', 6.75, -1.27, 0, .22); if (e.taxiEnCallejon && !e.taxiSeFue) parar('taxista', 'chatarra', -5.4, .2, -1.4);
+  if (e.depositoAbierto) parar('florian', 'deposito', -1.0, -.72, .1); parar('tuerca', 'chatarra', -8.0, -2.12, .15, .16); npc.tuerca.clip = 'limpiar'; parar('olmedo', 'calle', 6.75, -1.27, 0, .22); if (e.taxiEnCallejon && !e.taxiSeFue) parar('taxista', 'chatarra', -5.4, .2, -1.4);
   esc.aplicar(e); mostrar();
 }
 

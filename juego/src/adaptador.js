@@ -61,8 +61,18 @@ function aLaLinea(x, y, linea, H) {
   return Math.abs(x) - (b + (d - b) * t) * H;
 }
 
+/** Las puntas de dedo o pliegues que el corte dejó sueltos, de menos de `minimo` triángulos, pasan al otro lado: si no, quedan flotando cuando el brazo se mueve. */
+function devolverRestos({ pos, parte }, minimo = 60) {
+  const ids = new Map(), padre = [], raiz = i => { while (padre[i] !== i) i = padre[i] = padre[padre[i]]; return i; }, de = [];
+  for (let v = 0; v < parte.length; v++) { const k = [parte[v], ...[0, 1, 2].map(e => Math.round(pos[v * 3 + e] * 2e4))].join(); let i = ids.get(k); if (i === undefined) { ids.set(k, i = padre.length); padre.push(i); } de.push(i); }
+  for (let v = 0; v < de.length; v += 3) { const a = raiz(de[v]); padre[raiz(de[v + 1])] = a; padre[raiz(de[v + 2])] = raiz(a); }
+  const cuantos = new Map(), cruza = new Set(); for (let v = 0; v < de.length; v += 3) { const a = raiz(de[v]); cuantos.set(a, (cuantos.get(a) ?? 0) + 1); }
+  for (const [k, i] of ids) if (ids.has((k[0] === '1' ? '0' : '1') + k.slice(1))) cruza.add(raiz(i)); // solo las que tocan el corte: los botones no
+  for (let v = 0; v < de.length; v++) { const a = raiz(de[v]); if (cruza.has(a) && cuantos.get(a) < minimo) parte[v] = 1 - parte[v]; }
+}
+
 /** Corta la malla por la línea brazo/torso, tapa los dos lados y anota en `parte` (1 brazo, 0 torso) a cuál pertenece cada vértice. */
-function separarBrazos(geo, H, { hombro, linea }) {
+function separarBrazos(geo, H, { hombro, linea, tapas = true }) {
   const { position: P, normal: N, uv: U } = geo.attributes, sal = { pos: [], nor: [], uv: [], parte: [] }, bordes = { 1: [], '-1': [] };
   const leer = i => { const p = [P.getX(i), P.getY(i), P.getZ(i)]; return { p, n: [N.getX(i), N.getY(i), N.getZ(i)], u: [U.getX(i), U.getY(i)], d: aLaLinea(p[0], p[1], linea, H) }; };
   const mezcla = (a, b) => { const t = a.d / (a.d - b.d), m = k => a[k].map((v, i) => v + (b[k][i] - v) * t); return { p: m('p'), n: m('n'), u: m('u'), d: 0 }; };
@@ -74,7 +84,7 @@ function separarBrazos(geo, H, { hombro, linea }) {
     tri([a, ab, ac], solo); tri([ab, b, c], 1 - solo); tri([ab, c, ac], 1 - solo);
     if (Math.min(ab.p[1], ac.p[1]) < hombro * H) bordes[Math.sign(a.p[0])].push([ab, ac]);
   }
-  for (const s of [1, -1]) { // tapas: abanico desde el centro del corte
+  if (tapas) for (const s of [1, -1]) { // tapas: abanico desde el centro del corte. Sobran si el brazo ya venía separado y apenas roza la ropa
     const b = bordes[s]; if (!b.length) continue;
     const c = [0, 1, 2].map(i => b.reduce((a, [p, q]) => a + p.p[i] + q.p[i], 0) / b.length / 2);
     const arriba = b.flat().filter(v => v.p[1] > (hombro - .012) * H).sort((p, q) => p.p[2] - q.p[2]);
@@ -84,6 +94,7 @@ function separarBrazos(geo, H, { hombro, linea }) {
       tri(cruz * n[0] > 0 ? t : t.reverse(), parte);
     }
   }
+  if (!tapas) devolverRestos(sal);
   const g = new THREE.BufferGeometry();
   for (const [k, a, n] of [['position', sal.pos, 3], ['normal', sal.nor, 3], ['uv', sal.uv, 2], ['parte', sal.parte, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
   g.computeBoundingBox(); return g;
@@ -274,7 +285,7 @@ function alturaLabio(linea, H) {
 /** Parte los triángulos que cruzan la línea de la boca, para que abra con un borde limpio. Con `esDiente` corta solo esos y anota en `lado` a qué mandíbula van (1 arriba, -1 abajo, 0 el resto). */
 function cortarBoca(geo, labio, esDiente) {
   const { position: P, normal: N, uv: U } = geo.attributes, sal = { position: [], normal: [], uv: [] }, lado = [];
-  const leer = i => [P.getX(i), P.getY(i), P.getZ(i), N.getX(i), N.getY(i), N.getZ(i), U.getX(i), U.getY(i)], alto = v => v[1] - labio(v[0]);
+  const leer = i => [P.getX(i), P.getY(i), P.getZ(i), N.getX(i), N.getY(i), N.getZ(i), U.getX(i), U.getY(i)], alto = v => v[1] - labio(v[0], v[2]);
   const tri = (l, ...vs) => { for (const v of vs) { sal.position.push(...v.slice(0, 3)); sal.normal.push(...v.slice(3, 6)); sal.uv.push(...v.slice(6)); lado.push(l); } };
   const cruce = (a, b) => { const t = alto(a) / (alto(a) - alto(b)); return a.map((v, i) => v + (b[i] - v) * t); };
   for (let i = 0; i < P.count; i += 3) {
@@ -287,6 +298,9 @@ function cortarBoca(geo, labio, esDiente) {
   if (esDiente) g.setAttribute('lado', new THREE.Float32BufferAttribute(lado, 1));
   g.computeBoundingBox(); return g;
 }
+
+/** Altura, en metros, de un perfil visto de costado: [[z, y], ...] de atrás hacia adelante, en fracciones de la altura. */
+const perfil = (puntos, H) => { const f = alturaLabio(puntos, H); return (x, z) => f(z); };
 
 /** Reconoce por el color de la textura los dientes que vienen pegados arriba con abajo, dentro de las franjas `fundidos` [[x0, x1], ...]. */
 function buscarDientes(imagen, H, { fundidos = [], bisagra }) {
@@ -312,6 +326,21 @@ function hacerMandibula(geo, H, { linea, menton, bisagra, abre = .2, borde = .00
     d[i * 3 + 1] = (dy * c + dz * s - dy) * w; d[i * 3 + 2] = (-dy * s + dz * c - dz) * w;
   }
   geo.deleteAttribute('lado'); geo.morphAttributes.position = [new THREE.Float32BufferAttribute(d, 3)]; geo.morphTargetsRelative = true;
+}
+
+/**
+ * Mandíbula entera de una calavera, con la rama que sube hasta el pómulo: gira rígida sobre su articulación, como la de verdad.
+ * `corte` y `bajo` son los perfiles de arriba y de abajo (ver perfil): el corte sigue los dientes, pasa por el hueco de la mejilla y sube por detrás hasta la articulación;
+ * `bajo` deja afuera el cuello y la ropa. `bisagra` es [z, y]. No mueve nada que esté detrás del primer punto de `corte` ni a más de `ancho` del centro.
+ */
+function hacerQuijada(geo, H, { quijada: { corte, bajo, bisagra }, ancho = .07, abre = .22 }) {
+  const P = geo.attributes.position, d = new Float32Array(P.count * 3), arriba = perfil(corte, H), abajo = perfil(bajo, H), [zh, yh] = bisagra.map(v => v * H), c = Math.cos(-abre), s = Math.sin(-abre);
+  for (let t = 0; t < P.count; t += 3) { // por triángulo entero, como en hacerBoca
+    let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k++) { x += P.getX(t + k) / 3; y += P.getY(t + k) / 3; z += P.getZ(t + k) / 3; }
+    if (z < corte[0][0] * H || Math.abs(x) > ancho * H || y > arriba(x, z) || y < abajo(x, z)) continue;
+    for (let i = t; i < t + 3; i++) { const dy = P.getY(i) - yh, dz = P.getZ(i) - zh; d[i * 3 + 1] = dy * c + dz * s - dy; d[i * 3 + 2] = -dy * s + dz * c - dz; }
+  }
+  geo.morphAttributes.position = [new THREE.Float32BufferAttribute(d, 3)]; geo.morphTargetsRelative = true;
 }
 
 /** Levanta las comisuras `sonrisa` (fracción de la altura) y devuelve la línea de los labios corregida. */
@@ -423,13 +452,13 @@ function hacerBoca(geo, J, H, { linea, menton, ancho = .1, fondo = .6, abre = .3
 export async function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste, boca } = {}) {
   const raiz = gltf.scene, hueso = {}, viejas = []; raiz.updateMatrixWorld(true);
   raiz.traverse(o => { if (o.isBone) hueso[o.name] = o; else if (o.isMesh) viejas.push(o); });
-  let geo = unir(objeto, altura); const curva = Array.isArray(boca?.linea);
+  let geo = unir(objeto, altura); const curva = Array.isArray(boca?.linea), quijada = boca?.quijada; if (quijada) boca = { ...boca, menton: Math.min(...quijada.bajo.map(q => q[1])) };
   if (boca?.sonrisa) boca = { ...boca, linea: sonreir(geo, altura, boca) };
-  if (boca) geo = cortarBoca(geo, alturaLabio(boca.linea, altura), curva && (boca.cerrada ? () => true : buscarDientes(material.map.image, altura, boca)));
+  if (boca) geo = cortarBoca(geo, quijada ? perfil(quijada.corte, altura) : alturaLabio(boca.linea, altura), curva && (boca.cerrada ? () => true : buscarDientes(material.map.image, altura, boca)));
   if (ajuste?.corte) geo = separarBrazos(geo, altura, ajuste.corte);
   await respiro(); const vx = voxelizar(geo, altura); await respiro(); const J = await medir(geo, vx, altura, ajuste), nombres = await pesar(geo, vx, J, altura, ajuste); geo.deleteAttribute('parte');
   for (const n of nombres) if (!hueso[n]) throw new Error(`el esqueleto base no tiene el hueso "${n}"`);
-  const hueco = boca && (curva ? hacerMandibula(geo, altura, boca) : hacerBoca(geo, J, altura, boca));
+  const hueco = boca && (quijada ? hacerQuijada(geo, altura, boca) : curva ? hacerMandibula(geo, altura, boca) : hacerBoca(geo, J, altura, boca));
 
   // reposo original
   const P = n => hueso[n].getWorldPosition(new THREE.Vector3()), base = {}, giro = {}, caderaAntes = hueso.hips.position.clone();
@@ -452,8 +481,8 @@ export async function adaptar(gltf, { objeto, material }, { altura = 1.5, ajuste
   if (boca?.cerrada) { pintarInterior(geo, altura, boca); material.vertexColors = true; }
   const malla = new THREE.SkinnedMesh(geo, material); malla.name = 'MallaAdaptada'; raiz.add(malla);
   malla.bind(new THREE.Skeleton(nombres.map(n => hueso[n])), new THREE.Matrix4());
-  if (curva || boca?.tapas) {
-    const o = new THREE.SkinnedMesh(curva ? interiorOscuro(geo, altura, boca) : taparBoca(geo, boca.linea * altura), new THREE.MeshBasicMaterial({ color: '#120806', side: curva ? THREE.BackSide : THREE.DoubleSide, polygonOffset: curva, polygonOffsetFactor: 4, polygonOffsetUnits: 4 }));
+  if (curva || quijada || boca?.tapas) {
+    const dentro = curva || !!quijada, o = new THREE.SkinnedMesh(dentro ? interiorOscuro(geo, altura, boca) : taparBoca(geo, boca.linea * altura), new THREE.MeshBasicMaterial({ color: '#120806', side: dentro ? THREE.BackSide : THREE.DoubleSide, polygonOffset: dentro, polygonOffsetFactor: 4, polygonOffsetUnits: 4 }));
     o.name = 'InteriorBoca'; raiz.add(o); o.bind(malla.skeleton, new THREE.Matrix4());
   } else if (hueco) { const o = new THREE.Mesh(new THREE.SphereGeometry(hueco.r, 16, 12), new THREE.MeshBasicMaterial({ color: '#120806' })); o.name = 'InteriorBoca'; hueso.head.add(o); o.position.copy(hueso.head.worldToLocal(hueco.centro.clone())); }
   if (boca?.dientes) {

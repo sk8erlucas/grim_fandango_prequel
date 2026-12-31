@@ -8,7 +8,7 @@ Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
 Las tandas 1 a 4 son del capítulo 1. Los [personajes](#capítulos-2-3-y-4-personajes) y los [objetos](#capítulos-2-3-y-4-objetos) de los otros capítulos están más abajo.
 
-**Próximos, en este orden:** `eva` (cap. 4), `tuerca` y `olmedo` (cap. 3) y `valvula` (cap. 1), que todavía es geometría provisoria y se ve de cerca en los pasos 4 y 5. `escritorio`, `maquina_escribir` y `balde` ya no hacen falta: en el capítulo 1 se usan modelos descargados (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
+**Próximos, en este orden:** `eva` (cap. 4), `olmedo` (cap. 3) y `valvula` (cap. 1), que todavía es geometría provisoria y se ve de cerca en los pasos 4 y 5. `escritorio`, `maquina_escribir` y `balde` ya no hacen falta: en el capítulo 1 se usan modelos descargados (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
 
 ## Cómo entregarlos
 
@@ -102,7 +102,7 @@ Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétri
 
 Los doce ya están en el juego, pero hechos por código: son lisos y sin texturas. Con Meshy quedarían al nivel de Manny y Glottis. Mientras no lleguen, el juego sigue usando los actuales, así que se pueden reemplazar de a uno.
 
-**Orden sugerido**, por tiempo en pantalla: `domino` (capítulos 2 y 4), `eva`, `remedios`, `tuerca`, `olmedo`, `alma`, `florian`, `tacio`, `taxista`, `cuna`, `callado`, `marinero`.
+**Orden sugerido**, por tiempo en pantalla: `domino` (capítulos 2 y 4), `eva`, `remedios`, `tuerca`, `olmedo`, `alma`, `florian`, `tacio`, `taxista`, `cuna`, `callado`, `marinero`. Faltan `eva`, `olmedo`, `alma`, `taxista` y `marinero`.
 
 Reglas, además de las de la Tanda 3:
 
@@ -126,16 +126,16 @@ Al final de cada prompt va el estilo común y esto:
   > sturdy cheerful café owner woman, dark hair bun with two pencils stuck in it, painted flower petals around the eye sockets, hoop earrings, raspberry red knee-length dress with short sleeves, cream apron, orange waistband, ankle socks and shoes
 - [x] **`tacio`**: el cliente que ahorra. Alto 1,42 m. Ya está: `personajes/tacio/malla`, rebajado a 24.000 triángulos y a 1,75 m, porque el modelo salió derecho y no encorvado.
   > very short stooped old man, wide flat skull, green beret, round glasses mended with tape, patched brown coat to mid-thigh, frayed green scarf, small coin purse with padlock on the belt
-- [ ] **`cuna`**: uno de los dos grandotes. Alto 1,8 m. Ya hay un dibujo de referencia para generarlo: `juego/arte/personajes/cuna_referencia.jpeg`.
+- [x] **`cuna`**: uno de los dos grandotes. Alto 1,8 m. Ya está: `personajes/cuna/malla`, rebajado de 89.688 a 24.000 triángulos. La mandíbula gira entera desde la articulación (`quijada` en `MALLAS`). El dibujo de referencia es `juego/arte/personajes/cuna_referencia.jpeg`.
   > broad thug with wedge-shaped skull wider at the jaw, tall narrow black hat, slate grey tight jacket, very wide shoulders, short rust red tie, scar over one eye socket
-- [ ] **`callado`**: el otro, el que no habla. Alto 1,99 m.
+- [x] **`callado`**: el otro, el que no habla. Alto 1,99 m. Ya está: `personajes/callado/malla`, rebajado de 104.126 a 24.000 triángulos. No mueve la boca porque se la tapa el cuello del abrigo.
   > tall silent henchman, long skull, high stiff collar covering the mouth, dark bowler hat with green band, black double-breasted coat to the knee, black gloves
 
 ### Capítulo 3
 
-- [ ] **`florian`**: guardia del depósito de flores y poeta. Alto 1,81 m.
+- [x] **`florian`**: guardia del depósito de flores y poeta. Alto 1,81 m. Ya está: `personajes/florian/malla`, rebajado de 116.942 a 24.000 triángulos, con mandíbula.
   > thin melancholic night watchman, long skull, dark wavy hair under a peaked guard cap with a small lilac flower, pointed moustache, dark green uniform jacket with brass buttons, loose lilac poet scarf, ring of keys on the belt
-- [ ] **`tuerca`**: Doña Tuerca, la de la chatarrería. Alto 1,53 m.
+- [x] **`tuerca`**: Doña Tuerca, la de la chatarrería. Alto 1,53 m. Ya está: `personajes/tuerca/malla`, rebajado de 207.204 a 24.000 triángulos, con mandíbula.
   > short stout old junkyard owner woman, mustard polka dot headscarf, welding goggles on the forehead, hex nut earrings, rust orange work shirt, grey blue overalls, leather tool belt, heavy boots
 - [ ] **`taxista`**: supersticioso. Alto 1,63 m.
   > nervous night taxi driver, tired eye sockets with dark bags, flat cap with yellow and black checkered band, small moustache, olive knitted vest, yellow scarf, string of lucky charms across the chest

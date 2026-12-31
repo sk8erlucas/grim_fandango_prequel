@@ -8,6 +8,7 @@ import { adaptar, cargarMalla } from './adaptador.js';
 //   en fracciones de la altura, para corregir lo que se estime mal; ajuste.corte separa mangas pegadas al cuerpo. Con ?huesos en la URL se ve el esqueleto.
 //   boca: dónde está la mandíbula, para que se mueva al hablar (ver hacerBoca en adaptador.js);
 //   `sonrisa` levanta las comisuras, `dientes` agrega dos filas de colmillos, que solo se ven con la boca abierta;
+//   en las calaveras con la mandíbula bien modelada conviene `quijada`, que la gira entera (ver hacerQuijada);
 //   si `linea` es una curva, la mandíbula gira sobre las comisuras; `cerrada` si los labios vienen juntos (ver hacerMandibula).
 export const EVARISTO = { nombre: 'Manny', archivo: 'evaristo', zancada: { walk: 1.6, run: 1.3 }, malla: {
   carpeta: 'personajes/evaristo/malla', altura: 1.5, giro: 0, liviano: true,
@@ -36,6 +37,18 @@ export const MALLAS = {
   domino: { carpeta: 'personajes/domino/malla', altura: 1.9, giro: 0, liviano: true, boca: { linea: .906, menton: .889, ancho: .06, fondo: 1, abre: .3, tapas: true } },
   remedios: { carpeta: 'personajes/remedios/malla', altura: 1.67, giro: 0, liviano: true, boca: { linea: .825, menton: .806, ancho: .04, fondo: 1, abre: .3, tapas: true } },
   tacio: { carpeta: 'personajes/tacio/malla', altura: 1.75, giro: 0, liviano: true, boca: { linea: .826, menton: .806, ancho: .07, fondo: 1, abre: .3, tapas: true } },
+  cuna: { carpeta: 'personajes/cuna/malla', altura: 1.8, giro: 0, liviano: true, ajuste: { huesos: { upperarmL: [.15, .76, -.02], upperarmR: [-.15, .76, -.02] } },
+    boca: { ancho: .06, abre: .24, quijada: { corte: [[.001, .893], [.027, .893], [.032, .8665], [.072, .8665]], bajo: [[.003, .855], [.025, .84], [.045, .83], [.07, .824]], bisagra: [.006, .893] } } },
+  callado: { carpeta: 'personajes/callado/malla', altura: 1.99, giro: 0, liviano: true, ajuste: { entrepierna: .45, // el cuello del abrigo le tapa la boca: no hace falta moverla
+    huesos: { upperarmL: [.115, .755, -.035], forearmL: [.127, .61, -.032], handL: [.127, .465, .008], dedosL: [.112, .405, .035], upperarmR: [-.115, .755, -.035], forearmR: [-.127, .61, -.032], handR: [-.127, .465, .008], dedosR: [-.112, .405, .035] },
+    corte: { hombro: .65, tapas: false, linea: [[.392, .3], [.394, .1025], [.41, .1012], [.43, .0994], [.44, .1], [.46, .101], [.47, .099], [.51, .098], [.53, .0985], [.55, .0935], [.58, .09], [.63, .092], [.68, .1], [.75, .108]] } } },
+  florian: { carpeta: 'personajes/florian/malla', altura: 1.81, giro: 0, liviano: true, ajuste: {
+    huesos: { upperarmL: [.098, .755, -.045], forearmL: [.118, .61, -.067], handL: [.121, .47, -.025], dedosL: [.107, .4, 0], upperarmR: [-.098, .755, -.045], forearmR: [-.118, .61, -.067], handR: [-.121, .47, -.025], dedosR: [-.107, .4, 0] },
+    corte: { hombro: .66, tapas: false, linea: { L: [[.381, .3], [.383, .086], [.39, .086], [.41, .1], [.43, .104], [.44, .1015], [.46, .1025], [.47, .0975], [.49, .0945], [.51, .0925], [.53, .09], [.56, .0855], [.6, .081], [.65, .0795], [.7, .089], [.74, .1]],
+      R: [[.381, .3], [.383, .086], [.39, .086], [.4, .093], [.41, .095], [.44, .087], [.45, .089], [.46, .091], [.47, .095], [.49, .093], [.53, .089], [.56, .0855], [.6, .081], [.65, .0795], [.7, .089], [.74, .1]] } } }, // del lado izquierdo, las llaves
+    boca: { ancho: .06, abre: .26, quijada: { corte: [[.013, .887], [.036, .884], [.047, .85], [.079, .8415]], bajo: [[.012, .835], [.03, .826], [.07, .81]], bisagra: [.026, .885] } } },
+  tuerca: { carpeta: 'personajes/tuerca/malla', altura: 1.53, giro: 0, liviano: true,
+    boca: { ancho: .075, abre: .19, quijada: { corte: [[.017, .827], [.052, .827], [.078, .7955], [.137, .794]], bajo: [[.018, .766], [.06, .757], [.137, .746]], bisagra: [.034, .826] } } },
 };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO, SECRETARIA,
