@@ -23,6 +23,8 @@ Las 19 líneas de los cinco videos. Cada bloque es una línea: se copia entero, 
 
 Video: `intro.mp4`. Es el diálogo que ya se oye en el video. Las dos líneas de La Parca quedan como están; las cuatro de Manny son nuevas y tapan a las del video. La intro no pasa por `sonido.py`: las pone `python intro_voces.py`, desde `juego/arte/musica/`. Los segundos son los del video entero, y el máximo es lo que hay hasta la línea o el corte siguiente. Los subtítulos están en `juego/src/capitulo1/intro.js`.
 
+En inglés la intro es otro archivo, `intro_musica_en.mp4`, con las seis líneas grabadas de nuevo. Las genera `python fish.py intro en`, desde `juego/arte/voces/`, en `juego/arte/videos/voces/en/`, y las pone `python intro_voces.py en`. La Parca es «Demon» [`2d090a8535794b70bc1a237d2d249b98`](https://fish.audio/m/2d090a8535794b70bc1a237d2d249b98), de la propia Fish Audio: la primera línea lleva una capa más grave y eco de cripta, y la segunda va seca y relajada. Manny tiene la misma voz inglesa que en los capítulos.
+
 - [x] `vi_pa_pecados.mp3` · **La Parca** · plano 1, segundo 1,6 (ya está en el video): «Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.»
 
 ```text

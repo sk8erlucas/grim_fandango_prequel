@@ -1071,98 +1071,98 @@ Amable. Demasiado. Nunca levanta la voz: no le hace falta.
 
 ## Florián (14 líneas)
 
-Voz: `2lj4aExF052KSi14NJCI` (tipo caricatura)
+Voz: [`2d177c284e074f768acbe350f6da809a`](https://fish.audio/m/2d177c284e074f768acbe350f6da809a) en Fish Audio, «CLAUDIO» (se genera con `arte/voces/fish.py`)
 
 Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.
 
 ### 1. dígalo con flores
 
-- [ ] `c3_fl_contrasena.mp3`
+- [x] `c3_fl_contrasena.mp3`
 
 ```text
-[dramatic] ¿Contraseña?
+[whispering, dramatic] ¿Contraseña?
 ```
 
-- [ ] `c3_fl_hablan.mp3`
+- [x] `c3_fl_hablan.mp3`
 
 ```text
-[dramatic] Las flores hablan, caballero. ¿Qué dicen las suyas?
+[dreamy, theatrical] Las flores hablan, caballero. [curious] ¿Qué dicen las suyas?
 ```
 
-- [ ] `c3_fl_una_por_una.mp3`
+- [x] `c3_fl_una_por_una.mp3`
 
 ```text
-[dramatic] En orden, por favor. La poesía sin orden es un accidente.
+[fussy] En orden, por favor. [solemn] La poesía sin orden es un accidente.
 ```
 
-- [ ] `c3_fl_mal.mp3`
+- [x] `c3_fl_mal.mp3`
 
 ```text
-[dramatic] Hermoso, pero no es la contraseña. Es una carta de alguien que bebió.
+[moved] Hermoso, pero no es la contraseña. [dry] Es una carta de alguien que bebió.
 ```
 
-- [ ] `c3_fl_divorcio.mp3`
+- [x] `c3_fl_divorcio.mp3`
 
 ```text
-[dramatic] Amor, suegra, no lo sé... Eso no es una contraseña. Eso es mi divorcio.
+[reading aloud] Amor, suegra, no lo sé... [offended] Eso no es una contraseña. [voice breaking] Eso es mi divorcio.
 ```
 
-- [ ] `c3_fl_bien.mp3`
+- [x] `c3_fl_bien.mp3`
 
 ```text
-[dramatic] Silencio, deuda, paciencia. ¡Qué verso! Qué verso tan triste. Pase.
+[savoring each word] Silencio, deuda, paciencia. [amazed] ¡Qué verso! [voice breaking] Qué verso tan triste. [resigned] Pase.
 ```
 
-- [ ] `c3_fl_estornudo.mp3`
+- [x] `c3_fl_estornudo.mp3`
 
 ```text
-[dramatic] ¿Puedo olerlo? Ah... ¡AH-CHÍS! Tómelo de vuelta. La belleza me da alergia.
+[delighted] ¿Puedo olerlo? [inhaling] Ah... [sneezing] ¡AH-CHÍS! [offended] Tómelo de vuelta. La belleza me da alergia.
 ```
 
 ### 2. no regar, no oler, no preguntar
 
-- [ ] `c3_fl_deposito.mp3`
+- [x] `c3_fl_deposito.mp3`
 
 ```text
-[dramatic] Su caja está arriba, con las otras. La lluvia lavó las etiquetas, como lava la memoria. Yo solo cuido la puerta.
+[melancholic] Su caja está arriba, con las otras. La lluvia lavó las etiquetas, como lava la memoria. [humble] Yo solo cuido la puerta.
 ```
 
-- [ ] `c3_fl_afuera.mp3`
+- [x] `c3_fl_afuera.mp3`
 
 ```text
-[dramatic] Se la dejo en la puerta. Con guantes. Las cosas bellas se cargan con guantes.
+[solemn] Se la dejo en la puerta. Con guantes. [dreamy] Las cosas bellas se cargan con guantes.
 ```
 
 ### 10. nudo de vendedor
 
-- [ ] `c3_fl_jabon.mp3`
+- [x] `c3_fl_jabon.mp3`
 
 ```text
-[dramatic] ¿Jabón de la caja azul? Tal vez. Pero antes, ayúdeme: me falta un verso.
+[mysterious] ¿Jabón de la caja azul? Tal vez. [desperate] Pero antes, ayúdeme: me falta un verso.
 ```
 
-- [ ] `c3_fl_verso.mp3`
+- [x] `c3_fl_verso.mp3`
 
 ```text
-[dramatic] «Bajo la lluvia, la noche se cierra...» ¿Y después? ¡No me sale el después!
+[reciting poetry, theatrical] «Bajo la lluvia, la noche se cierra...» [anxious] ¿Y después? [desperate, shouting] ¡No me sale el después!
 ```
 
-- [ ] `c3_fl_no_rima.mp3`
+- [x] `c3_fl_no_rima.mp3`
 
 ```text
-[dramatic] No rima. Ni con lluvia, ni con noche, ni conmigo.
+[disappointed] No rima. [sighs] Ni con lluvia, ni con noche, ni conmigo.
 ```
 
-- [ ] `c3_fl_rima.mp3`
+- [x] `c3_fl_rima.mp3`
 
 ```text
-[dramatic] ¡Tierra! ¡Cierra! Me tiembla la gorra. Tome el jabón. Tómelo antes de que llore.
+[ecstatic] ¡Tierra! ¡Cierra! [trembling voice] Me tiembla la gorra. Tome el jabón. [holding back tears] Tómelo antes de que llore.
 ```
 
-- [ ] `c3_fl_charla.mp3`
+- [x] `c3_fl_charla.mp3`
 
 ```text
-[dramatic] La noche es una puerta, caballero. Y yo, que cuido puertas, nunca vi la noche.
+[melancholic, poetic] La noche es una puerta, caballero. [wistful] Y yo, que cuido puertas, nunca vi la noche.
 ```
 
 ## Doña Tuerca (10 líneas)

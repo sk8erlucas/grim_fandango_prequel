@@ -21,7 +21,7 @@ Las de Fish Audio, salvo Manny y Glottis, son de su biblioteca: figuran con lice
 | El Callado | 2 | ElevenLabs | «Adrian» [`bf322df2096a46f18c579d0baa36f41d`](https://fish.audio/m/bf322df2096a46f18c579d0baa36f41d) |
 | Don Copal | 2 y 4 | ElevenLabs (cap. 4 pendiente) | «Jordan» [`79d0bd3e4e5444b18f7b6d89b5927bf1`](https://fish.audio/m/79d0bd3e4e5444b18f7b6d89b5927bf1) |
 | LeMans | 3 y videos | «GABRIEL VO» [`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) | «Callum 5» [`38a25223299e4a439c352c4335fbb709`](https://fish.audio/m/38a25223299e4a439c352c4335fbb709) |
-| Florián | 3 | ElevenLabs (pendiente) | «Andy» [`5221ebea09ab4d4a82b3030a345c65a8`](https://fish.audio/m/5221ebea09ab4d4a82b3030a345c65a8) |
+| Florián | 3 | «CLAUDIO» [`2d177c284e074f768acbe350f6da809a`](https://fish.audio/m/2d177c284e074f768acbe350f6da809a) | «Andy» [`5221ebea09ab4d4a82b3030a345c65a8`](https://fish.audio/m/5221ebea09ab4d4a82b3030a345c65a8) |
 | Doña Tuerca | 3 | «Akene» [`dea300cd22d74bcebb2ab2e0e50636e2`](https://fish.audio/m/dea300cd22d74bcebb2ab2e0e50636e2) | la misma |
 | El taxista | 3 | «Mateo Relajado» [`35baa16dda644e90b9fd5d199e3a7f91`](https://fish.audio/m/35baa16dda644e90b9fd5d199e3a7f91) | «Dave» [`a754ca8729d642d9a918a42b5b6a77d1`](https://fish.audio/m/a754ca8729d642d9a918a42b5b6a77d1) |
 | Juez Olmedo | 3 | «BRIAN» [`f40c5dc43e7e4e3ba641b6e8b53ad7c2`](https://fish.audio/m/f40c5dc43e7e4e3ba641b6e8b53ad7c2) | «A Calm Reflective Narrator» [`8924018e63db4937a53c90b1d944caec`](https://fish.audio/m/8924018e63db4937a53c90b1d944caec) |

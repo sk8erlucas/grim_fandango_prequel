@@ -23,7 +23,7 @@
   - `inventario/`: papeles (`formulario`, `duplicado`) y fondos del inventario (`bolsillo_<personaje>`).
   - `afiches/`: afiches del pasillo.
   - `voces/<idioma>/`: una por línea de diálogo. `voces.json` guarda el texto con que se grabó cada una: si el texto cambia, esa voz se deja de usar.
-  - `video/intro.mp4`: el video original, sin tocar. `video/intro_musica.mp4` es una copia con las voces nuevas de Manny y la música de `arte/musica/intro.py` mezclada debajo (la arma `intro_voces.py`): es la que se ve al tocar Jugar, mientras carga el capítulo. Para actualizarlo, reemplazar `intro.mp4`, volver a generar la copia (ver abajo) y volver a sacar `menu/fondo.jpg` de su primer cuadro.
+  - `video/intro.mp4`: el video original, sin tocar. `video/intro_musica.mp4` es una copia con las voces nuevas de Manny y la música de `arte/musica/intro.py` mezclada debajo (la arma `intro_voces.py`): es la que se ve al tocar Jugar, mientras carga el capítulo. `video/intro_musica_en.mp4` es la versión en inglés, con las voces de La Parca y de Manny en inglés. Para actualizarlo, reemplazar `intro.mp4`, volver a generar la copia (ver abajo) y volver a sacar `menu/fondo.jpg` de su primer cuadro.
   - `video/cap1_cap2.mp4`, `cap2_cap3.mp4`, `cap3_cap4.mp4` y `final.mp4`: los videos entre capítulos (ver `docs/VIDEOS.md`).
   - `menu/`: imágenes del menú (ver `docs/IMAGENES.md`).
   - `fuentes/`: Limelight, con su licencia.
@@ -38,5 +38,6 @@ Para regenerar, desde la carpeta de cada script:
     python temas.py
     python intro.py intro.wav   # y se guarda como intro.mp3
     python intro_voces.py       # voces de Manny y música en public/video/intro_musica.mp4
+    python intro_voces.py en    # lo mismo en inglés, con La Parca también, en public/video/intro_musica_en.mp4
     blender -b --factory-startup -P objetos.py -- ../../.. ../../public/objetos
     blender -b --factory-startup -P mallas.py -- <carpeta de la descarga de Meshy> ../../public/personajes/tizon/malla

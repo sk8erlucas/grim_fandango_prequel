@@ -14,11 +14,31 @@ VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'evaristo': ('Manny', '`4d6c580e2b8a4a0b84e5bb5b5ef35e33` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Seco, cansado y educado. Hace los chistes sin reírse.', 'deadpan'),
     'tizon': ('Glottis', '`6b8f322b2db84aae9c9be74b089658ce` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'lemans': ('La voz del auto', '[`53ac6dc4ad314fed88aa28732ad9c87d`](https://fish.audio/m/53ac6dc4ad314fed88aa28732ad9c87d) en Fish Audio, «GABRIEL VO» (se genera con `arte/voces/fish.py`)', 'Amable. Demasiado. Nunca levanta la voz: no le hace falta.', 'soft, polite'),
-    'florian': ('Florián', '`2lj4aExF052KSi14NJCI` (tipo caricatura)', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
+    'florian': ('Florián', '[`2d177c284e074f768acbe350f6da809a`](https://fish.audio/m/2d177c284e074f768acbe350f6da809a) en Fish Audio, «CLAUDIO» (se genera con `arte/voces/fish.py`)', 'Guardia y aprendiz de poeta. Todo le tiembla un poco, sobre todo las metáforas.', 'dramatic'),
     'tuerca': ('Doña Tuerca', '[`dea300cd22d74bcebb2ab2e0e50636e2`](https://fish.audio/m/dea300cd22d74bcebb2ab2e0e50636e2) en Fish Audio, «Akene», la misma del inglés (se genera con `arte/voces/fish.py`)', 'Vieja comerciante de chatarra. Pone precio hasta a las pausas.', 'gruff'),
     'taxista': ('El taxista', '[`35baa16dda644e90b9fd5d199e3a7f91`](https://fish.audio/m/35baa16dda644e90b9fd5d199e3a7f91) en Fish Audio, «Mateo Relajado» (se genera con `arte/voces/fish.py`)', 'Supersticioso y nervioso. Trabaja de noche para no ver a los pasajeros.', 'nervous'),
     'olmedo': ('Juez Olmedo', '[`f40c5dc43e7e4e3ba641b6e8b53ad7c2`](https://fish.audio/m/f40c5dc43e7e4e3ba641b6e8b53ad7c2) en Fish Audio, «BRIAN» (se genera con `arte/voces/fish.py`)', 'Voz de tribunal, bolsillos de feria.', 'pompous'),
 }
+ACTUA = {  # líneas con su propia actuación; las palabras son las de textos.js
+    'c3_fl_contrasena': '[whispering, dramatic] ¿Contraseña?',
+    'c3_fl_hablan': '[dreamy, theatrical] Las flores hablan, caballero. [curious] ¿Qué dicen las suyas?',
+    'c3_fl_una_por_una': '[fussy] En orden, por favor. [solemn] La poesía sin orden es un accidente.',
+    'c3_fl_mal': '[moved] Hermoso, pero no es la contraseña. [dry] Es una carta de alguien que bebió.',
+    'c3_fl_divorcio': '[reading aloud] Amor, suegra, no lo sé... [offended] Eso no es una contraseña. [voice breaking] Eso es mi divorcio.',
+    'c3_fl_bien': '[savoring each word] Silencio, deuda, paciencia. [amazed] ¡Qué verso! [voice breaking] Qué verso tan triste. [resigned] Pase.',
+    'c3_fl_estornudo': '[delighted] ¿Puedo olerlo? [inhaling] Ah... [sneezing] ¡AH-CHÍS! [offended] Tómelo de vuelta. La belleza me da alergia.',
+    'c3_fl_deposito': '[melancholic] Su caja está arriba, con las otras. La lluvia lavó las etiquetas, como lava la memoria. [humble] Yo solo cuido la puerta.',
+    'c3_fl_afuera': '[solemn] Se la dejo en la puerta. Con guantes. [dreamy] Las cosas bellas se cargan con guantes.',
+    'c3_fl_jabon': '[mysterious] ¿Jabón de la caja azul? Tal vez. [desperate] Pero antes, ayúdeme: me falta un verso.',
+    'c3_fl_verso': '[reciting poetry, theatrical] «Bajo la lluvia, la noche se cierra...» [anxious] ¿Y después? [desperate, shouting] ¡No me sale el después!',
+    'c3_fl_no_rima': '[disappointed] No rima. [sighs] Ni con lluvia, ni con noche, ni conmigo.',
+    'c3_fl_rima': '[ecstatic] ¡Tierra! ¡Cierra! [trembling voice] Me tiembla la gorra. Tome el jabón. [holding back tears] Tómelo antes de que llore.',
+    'c3_fl_charla': '[melancholic, poetic] La noche es una puerta, caballero. [wistful] Y yo, que cuido puertas, nunca vi la noche.',
+}
+def actuada(i, tag):
+    """La línea con su actuación propia, o con la del personaje si no tiene o si el texto cambió."""
+    limpia = lambda t: ' '.join(re.sub(r'\[[^\]]*\]', '', t).split()); propia = ACTUA.get(i, ''); es = lineas[i]['es']
+    return propia if propia and limpia(propia) == limpia(es) else f'[{tag}] {es}'
 def lista():
     paso = {}; actual = ''
     for r in fuente.splitlines():
@@ -32,7 +52,7 @@ def lista():
         suyas = [i for i, l in lineas.items() if l['quien'] == q and re.search(r'\w', l['es'])]; s += [f'## {nombre} ({len(suyas)} líneas)', '', f'Voz: {voz}', '', tono, '']; antes = None
         for i in suyas:
             if paso[i] != antes: antes = paso[i]; s += ['### ' + antes[0].upper() + antes[1:], '']
-            s += [f"- [{'x' if i in al_dia else ' '}] `{i}.mp3`", '', '```text', f"[{tag}] {lineas[i]['es']}", '```', '']
+            s += [f"- [{'x' if i in al_dia else ' '}] `{i}.mp3`", '', '```text', actuada(i, tag), '```', '']
     (raiz/'docs/VOCES_3.md').write_text('\n'.join(s), 'utf8'); print('docs/VOCES_3.md:', len(lineas), 'líneas,', len(al_dia), 'grabadas')
 if '--lista' in sys.argv: lista(); sys.exit()
 

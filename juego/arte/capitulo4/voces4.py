@@ -15,10 +15,34 @@ VOZ = {  # nombre, voz de ElevenLabs, cómo habla, actuación por defecto
     'tizon': ('Glottis', '`6b8f322b2db84aae9c9be74b089658ce` en Fish Audio, la misma del capítulo 1 (se genera con `arte/voces/fish.py`)', 'Enorme, tierno y entusiasta. Todo motor le parece una persona.', 'excited'),
     'eva': ('Eva', '[`db7db8ac290d4b3d8936127e632dbb7d`](https://fish.audio/m/db7db8ac290d4b3d8936127e632dbb7d) en Fish Audio, «Lucía Narrativa Serena» (se genera con `arte/voces/fish.py`)', 'Más despierta que todo el edificio junto. Habla sin levantar la vista de la novela.', 'dry, unimpressed'),
     'alma': ('Alma Buendía', '[`d132ab8294a04dd0abc596d35627c58c`](https://fish.audio/m/d132ab8294a04dd0abc596d35627c58c) en Fish Audio, «Calm Reflective female», la misma del inglés (se genera con `arte/voces/fish.py`)', 'Maestra rural. Corrige con dulzura, pero corrige.', 'warm'),
-    'domino': ('Domino Hurley', '(la misma del capítulo 2)', 'Vendedor estrella. Sonríe hasta con la voz.', 'smug'),
+    'domino': ('Domino Hurley', '`syjZiIvIUSwKREBfMpKZ` (la misma del capítulo 2)', 'Vendedor estrella. Sonríe hasta con la voz.', 'smug'),
     'copal': ('Don Copal', '`9TcPbUAhHnAV8mzFDAWU` (la misma del capítulo 2)', 'Siempre detrás de una puerta o de un intercomunicador: conviene que suene a parlante viejo.', 'shouting, irritated'),
     'maquina': ('La lustradora', '[`52f28d67f67543f7b8d8c875261d4643`](https://fish.audio/m/52f28d67f67543f7b8d8c875261d4643) en Fish Audio, «Dea Delia», la misma del inglés (se genera con `arte/voces/fish.py`)', 'Grabación de feria, alegre y sin piedad.', 'cheerful announcer'),
 }
+ACTUA = {  # líneas con su propia actuación; las palabras son las de textos.js
+    'c4_do_cancele': '[smug] ¿Mañana, campeón? Vi tu nombre en la bandeja de Eva. [mock sympathy] No. [cheerful] Mañana salgo yo. Cancelé tu turno.',
+    'c4_do_permiso': '[smug] Con el que me doy yo. [chuckles] Es más rápido.',
+    'c4_do_pagan': '[smug] Yo también. [condescending] Por eso me pagan más.',
+    'c4_do_juez': '[amused] ¿A quién? ¿Al juez? [laughing] ¡Al juez! [sighs, amused] Ay, Calavera. Esa la cuento en la fiesta.',
+    'c4_do_noche': '[condescending, generous] Una noche, Calavera. Te regalo una noche.',
+    'c4_do_quema': '[smug] Y esto me lo quedo. [quietly, threatening] Los papeles viejos se incendian solos, ¿sabías?',
+    'c4_do_fiesta': '[cheerful, loud] ¡Calavera! Primera clase, treinta boletos esta semana. [mock sympathy] Te invitaría, pero es una fiesta de triunfadores.',
+    'c4_do_insiste': '[cold, smug] Tu turno es mío, campeón. [challenging] ¿O tienes algo más que decir?',
+    'c4_do_disfruta': '[smug] Disfruta tu noche. [pleased] Yo tengo música.',
+    'c4_do_suben': '[pretending not to hear] ¿Más bajo? [shouting, cheerful] ¡Claro! ¡Suban eso!',
+    'c4_do_discos': '[smug] ¿Buscas otro? Tengo cuarenta. [proud] Todos dedicados a mí.',
+    'c4_do_mirando': '[warning] Las manos donde las vea, campeón. [boasting] Esa corneta es de oro. [clears throat] Bueno, dorada.',
+    'c4_do_que': '[furious, shouting] ¿QUÉ? ¿Qué dijo? ¡Repítemelo en la cara, lata!',
+    'c4_do_discute': '[furious, shouting] ¡Treinta boletos! ¡Treinta! [outraged] ¡Quiero hablar con tu encargado!',
+    'c4_co_urgente': '[shouting, irritated] ¡Eva! No firmo nada que no sea urgente.',
+    'c4_co_ronca': '[snoring, asleep] Zzz... ggghhh... [mumbling] firmo... [snoring] zzz...',
+    'c4_co_nofirmo': '[waking up, shouting] ¿Qué es ese escándalo? ¡No firmo nada! [falling asleep, snoring] ... zzz...',
+    'c4_co_despierta': '[startled, shouting] ¡URGENTE! ¡QUE ALGUIEN FIRME ESO!',
+}
+def actuada(i, tag):
+    """La línea con su actuación propia, o con la del personaje si no tiene o si el texto cambió."""
+    limpia = lambda t: ' '.join(re.sub(r'\[[^\]]*\]', '', t).split()); propia = ACTUA.get(i, ''); es = lineas[i]['es']
+    return propia if propia and limpia(propia) == limpia(es) else f'[{tag}] {es}'
 def lista():
     paso = {}; actual = ''
     for r in fuente.splitlines():
@@ -32,7 +56,7 @@ def lista():
         suyas = [i for i, l in lineas.items() if l['quien'] == q and re.search(r'\w', l['es'])]; s += [f'## {nombre} ({len(suyas)} líneas)', '', f'Voz: {voz}', '', tono, '']; antes = None
         for i in suyas:
             if paso[i] != antes: antes = paso[i]; s += ['### ' + antes[0].upper() + antes[1:], '']
-            s += [f"- [{'x' if i in al_dia else ' '}] `{i}.mp3`", '', '```text', f"[{tag}] {lineas[i]['es']}", '```', '']
+            s += [f"- [{'x' if i in al_dia else ' '}] `{i}.mp3`", '', '```text', actuada(i, tag), '```', '']
     (raiz/'docs/VOCES_4.md').write_text('\n'.join(s), 'utf8'); print('docs/VOCES_4.md:', len(lineas), 'líneas,', len(al_dia), 'grabadas')
 if '--lista' in sys.argv: lista(); sys.exit()
 

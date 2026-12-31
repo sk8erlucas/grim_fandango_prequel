@@ -1309,96 +1309,96 @@ Maestra rural. Corrige con dulzura, pero corrige.
 
 ## Domino Hurley (14 líneas)
 
-Voz: (la misma del capítulo 2)
+Voz: `syjZiIvIUSwKREBfMpKZ` (la misma del capítulo 2)
 
 Vendedor estrella. Sonríe hasta con la voz.
 
 ### 8. el recibo
 
-- [ ] `c4_do_cancele.mp3`
+- [x] `c4_do_cancele.mp3`
 
 ```text
-[smug] ¿Mañana, campeón? Vi tu nombre en la bandeja de Eva. No. Mañana salgo yo. Cancelé tu turno.
+[smug] ¿Mañana, campeón? Vi tu nombre en la bandeja de Eva. [mock sympathy] No. [cheerful] Mañana salgo yo. Cancelé tu turno.
 ```
 
-- [ ] `c4_do_permiso.mp3`
+- [x] `c4_do_permiso.mp3`
 
 ```text
-[smug] Con el que me doy yo. Es más rápido.
+[smug] Con el que me doy yo. [chuckles] Es más rápido.
 ```
 
-- [ ] `c4_do_pagan.mp3`
+- [x] `c4_do_pagan.mp3`
 
 ```text
-[smug] Yo también. Por eso me pagan más.
+[smug] Yo también. [condescending] Por eso me pagan más.
 ```
 
-- [ ] `c4_do_juez.mp3`
+- [x] `c4_do_juez.mp3`
 
 ```text
-[smug] ¿A quién? ¿Al juez? ¡Al juez! Ay, Calavera. Esa la cuento en la fiesta.
+[amused] ¿A quién? ¿Al juez? [laughing] ¡Al juez! [sighs, amused] Ay, Calavera. Esa la cuento en la fiesta.
 ```
 
-- [ ] `c4_do_noche.mp3`
+- [x] `c4_do_noche.mp3`
 
 ```text
-[smug] Una noche, Calavera. Te regalo una noche.
+[condescending, generous] Una noche, Calavera. Te regalo una noche.
 ```
 
-- [ ] `c4_do_quema.mp3`
+- [x] `c4_do_quema.mp3`
 
 ```text
-[smug] Y esto me lo quedo. Los papeles viejos se incendian solos, ¿sabías?
+[smug] Y esto me lo quedo. [quietly, threatening] Los papeles viejos se incendian solos, ¿sabías?
 ```
 
-- [ ] `c4_do_fiesta.mp3`
+- [x] `c4_do_fiesta.mp3`
 
 ```text
-[smug] ¡Calavera! Primera clase, treinta boletos esta semana. Te invitaría, pero es una fiesta de triunfadores.
+[cheerful, loud] ¡Calavera! Primera clase, treinta boletos esta semana. [mock sympathy] Te invitaría, pero es una fiesta de triunfadores.
 ```
 
-- [ ] `c4_do_insiste.mp3`
+- [x] `c4_do_insiste.mp3`
 
 ```text
-[smug] Tu turno es mío, campeón. ¿O tienes algo más que decir?
+[cold, smug] Tu turno es mío, campeón. [challenging] ¿O tienes algo más que decir?
 ```
 
-- [ ] `c4_do_disfruta.mp3`
+- [x] `c4_do_disfruta.mp3`
 
 ```text
-[smug] Disfruta tu noche. Yo tengo música.
+[smug] Disfruta tu noche. [pleased] Yo tengo música.
 ```
 
 ### 10. se acabó la fiesta
 
-- [ ] `c4_do_suben.mp3`
+- [x] `c4_do_suben.mp3`
 
 ```text
-[smug] ¿Más bajo? ¡Claro! ¡Suban eso!
+[pretending not to hear] ¿Más bajo? [shouting, cheerful] ¡Claro! ¡Suban eso!
 ```
 
-- [ ] `c4_do_discos.mp3`
+- [x] `c4_do_discos.mp3`
 
 ```text
-[smug] ¿Buscas otro? Tengo cuarenta. Todos dedicados a mí.
+[smug] ¿Buscas otro? Tengo cuarenta. [proud] Todos dedicados a mí.
 ```
 
-- [ ] `c4_do_mirando.mp3`
+- [x] `c4_do_mirando.mp3`
 
 ```text
-[smug] Las manos donde las vea, campeón. Esa corneta es de oro. Bueno, dorada.
+[warning] Las manos donde las vea, campeón. [boasting] Esa corneta es de oro. [clears throat] Bueno, dorada.
 ```
 
-- [ ] `c4_do_que.mp3`
+- [x] `c4_do_que.mp3`
 
 ```text
-[smug] ¿QUÉ? ¿Qué dijo? ¡Repítemelo en la cara, lata!
+[furious, shouting] ¿QUÉ? ¿Qué dijo? ¡Repítemelo en la cara, lata!
 ```
 
-- [ ] `c4_do_discute.mp3`
+- [x] `c4_do_discute.mp3`
 
 ```text
-[smug] ¡Treinta boletos! ¡Treinta! ¡Quiero hablar con tu encargado!
+[furious, shouting] ¡Treinta boletos! ¡Treinta! [outraged] ¡Quiero hablar con tu encargado!
 ```
 
 ## Don Copal (4 líneas)
@@ -1409,32 +1409,32 @@ Siempre detrás de una puerta o de un intercomunicador: conviene que suene a par
 
 ### 7. la bandeja de los urgentes
 
-- [ ] `c4_co_urgente.mp3`
+- [x] `c4_co_urgente.mp3`
 
 ```text
 [shouting, irritated] ¡Eva! No firmo nada que no sea urgente.
 ```
 
-- [ ] `c4_co_ronca.mp3`
+- [x] `c4_co_ronca.mp3`
 
 ```text
-[shouting, irritated] Zzz... ggghhh... firmo... zzz...
+[snoring, asleep] Zzz... ggghhh... [mumbling] firmo... [snoring] zzz...
 ```
 
 ### 10. se acabó la fiesta
 
-- [ ] `c4_co_nofirmo.mp3`
+- [x] `c4_co_nofirmo.mp3`
 
 ```text
-[shouting, irritated] ¿Qué es ese escándalo? ¡No firmo nada! ... zzz...
+[waking up, shouting] ¿Qué es ese escándalo? ¡No firmo nada! [falling asleep, snoring] ... zzz...
 ```
 
 ### 12. la convergencia
 
-- [ ] `c4_co_despierta.mp3`
+- [x] `c4_co_despierta.mp3`
 
 ```text
-[shouting, irritated] ¡URGENTE! ¡QUE ALGUIEN FIRME ESO!
+[startled, shouting] ¡URGENTE! ¡QUE ALGUIEN FIRME ESO!
 ```
 
 ## La lustradora (3 líneas)

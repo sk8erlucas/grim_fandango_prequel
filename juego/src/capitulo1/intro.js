@@ -6,10 +6,10 @@ saltar.textContent = tr('Saltar (Espacio)', 'Skip (Space)'); ver.textContent = t
 document.getElementById('cargando').textContent = tr('Cargando…', 'Loading…'); document.title = tr(document.title, document.title.replace('Capítulo', 'Chapter'));
 // Los subtítulos: [segundo en que entra, en que sale, quién, texto]. Los tiempos salen de las voces, que se ponen con arte/musica/intro_voces.py: si se cambian, hay que corregirlos. Cada línea cae en un solo plano.
 const PARCA = tr('La Parca', 'The Reaper'), LINEAS = [
-  [1.5, 7.9, PARCA, tr('Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.', 'You led a life full of sin, and you shall pay for everything you did.')],
+  [tr(1.5, 1.2), tr(7.9, 8), PARCA, tr('Tuviste una vida llena de pecados, y deberás pagar por todo lo que hiciste.', 'You led a life full of sin... and you shall pay for everything you did.')],
   [9.1, 14.9, 'Manny', tr('¿Pagar? Oiga, espere, ¿y de cuánto dinero estamos hablando?', 'Pay? Hey, wait, how much money are we talking about?')],
-  [16.6, 19.8, PARCA, tr('No, no, dinero no, solo trabajo, lo normal,', 'No, no, not money, just work, the usual:')],
-  [19.8, 23.6, PARCA, tr('de lunes a viernes, de 9 a 5, dos sábados al mes.', 'Monday to Friday, 9 to 5, two Saturdays a month.')],
+  [tr(16.6, 15.7), tr(19.8, 19.1), PARCA, tr('No, no, dinero no, solo trabajo, lo normal,', 'No, no, not money. Just work:')],
+  [tr(19.8, 19.1), 23.6, PARCA, tr('de lunes a viernes, de 9 a 5, dos sábados al mes.', 'Monday to Friday, 9 to 5, two Saturdays a month.')],
   [24.7, 26.7, 'Manny', tr('¿Sábados y domingos?', 'Saturdays and Sundays?')],
   [26.9, 30.8, 'Manny', tr('Pensé que el infierno al menos tenía mejores prestaciones.', 'I thought hell would at least have better benefits.')],
   [32.6, 37, 'Manny', tr('Bueno, ¿y qué pasó con el que en paz descanse?', 'So, what happened to "rest in peace"?')],
@@ -36,7 +36,7 @@ function cerrar() {
 function tecla(e) { if (!e.repeat && ['Space', 'Enter', 'Escape'].includes(e.code)) { e.preventDefault(); ver.hidden ? cerrar() : ver.click(); } }
 
 if (new URLSearchParams(location.search).has('intro')) {
-  video.src = 'video/intro_musica.mp4'; // copia con la música de arte/musica/intro.py; intro.mp4 queda sin tocar
+  video.src = tr('video/intro_musica.mp4', 'video/intro_musica_en.mp4'); // una por idioma: copias con las voces y la música de arte/musica/intro.py; intro.mp4 queda sin tocar
   video.onended = cerrar; video.onerror = () => { if (video.getAttribute('src')) cerrar(); };
   saltar.onclick = cerrar; addEventListener('keydown', tecla); subtitular();
   let cuadros = 0; const contar = () => ++cuadros < 4 ? video.requestVideoFrameCallback(contar) : arrancar();
