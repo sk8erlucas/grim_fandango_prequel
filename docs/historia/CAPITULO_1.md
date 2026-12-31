@@ -2,7 +2,7 @@
 
 Diseño jugable. Duración objetivo: 20 minutos. Contiene todas las soluciones.
 
-Los protagonistas son Manny, arriba, y Glottis, en el sótano. En el código y en los archivos conservan sus nombres internos: `evaristo` y `tizon` ([assets](ASSETS_MESHY.md)).
+Los protagonistas son Manny, arriba, y Glottis, en el sótano. En el código y en los archivos conservan sus nombres internos: `evaristo` y `tizon` ([assets](../ASSETS_MESHY.md)).
 
 ## Resumen
 

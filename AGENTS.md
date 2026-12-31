@@ -4,7 +4,7 @@ Guía para agentes de código (Claude, Codex, etc.) que trabajen en este reposit
 
 ## Qué es
 
-Aventura gráfica 3D para navegador, en español, hecha por fans y sin fines de lucro. Usa Three.js y Vite, y el código está en `juego/`. La historia y el diseño están en `docs/`: empezar por [README.md](README.md), [docs/HISTORIA.md](docs/HISTORIA.md) y [docs/CAPITULO_1.md](docs/CAPITULO_1.md).
+Aventura gráfica 3D para navegador, en español, hecha por fans y sin fines de lucro. Usa Three.js y Vite, y el código está en `juego/`. La historia y el diseño están en `docs/`: empezar por [README.md](README.md), [docs/historia/HISTORIA.md](docs/historia/HISTORIA.md) y [docs/historia/CAPITULO_1.md](docs/historia/CAPITULO_1.md).
 
 ## Cómo correrlo
 
@@ -36,13 +36,20 @@ No hay tests automáticos. Para probar, abrir `capitulo1.html` en el navegador. 
 
 En el código y en los archivos, Manny es `evaristo` y Glottis es `tizon`.
 
+## Documentos
+
+- `docs/PENDIENTES.md`: lo único que lista lo que falta conseguir (música, objetos, personajes, sonidos y clips). Cuando algo llega y queda puesto, se borra de ahí.
+- `docs/historia/`: la historia y el diseño de cada capítulo.
+- `docs/videos/`: un guion por video, y `LEEME.md` con cómo se arman.
+- El resto de `docs/` son catálogos de lo que ya está en el juego.
+
 ## Convenciones
 
 - Código y comentarios en español, en el estilo denso que ya tienen los archivos. Hay que respetar el formato de cada archivo: los finales de línea (algunos usan CRLF) y la indentación.
 - Los textos del juego van en **español neutro, sin voseo** ("acércate", no "acercate"). Los documentos de `docs/` sí pueden tener voseo.
 - Nunca aparecen los dos protagonistas en el mismo plano (`mostrar()` en `main.js`). Ninguno sabe que el otro existe.
 - Los objetivos del HUD dicen la meta, no cómo resolverla.
-- Cualquier cambio de diseño del capítulo se anota también en `docs/CAPITULO_1.md`.
+- Cualquier cambio de diseño del capítulo se anota también en su archivo de `docs/historia/` (`CAPITULO_1.md` a `CAPITULO_4.md`).
 - El contenido tiene que ser propio: no se usan archivos, textos, música ni arte del juego original.
 
 ## Assets
@@ -56,8 +63,8 @@ En el código y en los archivos, Manny es `evaristo` y Glottis es `tizon`.
 - **Voces:** el usuario deja los mp3 en `juego/arte/voces/es/` con el id de la línea como nombre. Después, desde `juego/arte/voces/`, se corre `python voces.py`. Las de los capítulos 2 a 4 van en `juego/arte/capituloN/voces/es/` y se procesan con `python vocesN.py` desde `juego/arte/capituloN/`. Con la API de Fish Audio las genera `juego/arte/voces/fish.py` (`en` para el inglés); la clave va en `FISH_API_KEY`, nunca en un archivo. Al compilar, `vite.config.js` junta las voces en paquetes (`voces/<idioma>/*.bin`). Una voz se usa solo si su texto en `public/voces/voces.json` coincide con el de `textos.js`: si se cambia una línea, hay que volver a grabarla. Cada línea nueva se agrega a `docs/VOCES.md`, y las que ya están en el juego se marcan con `[x]`.
 - **Íconos del inventario:** `public/inventario/<id>.webp`, de 600 × 800 y con fondo transparente. Los originales van en `juego/arte/imagenes/`.
 - **Retratos de los subtítulos:** `public/retratos/<quien>.webp`, y el personaje se agrega a `RETRATOS` en `dialogos.js`. Los de personajes con malla de Meshy los saca `node retratos.mjs <nombre>` desde `juego/arte/personajes/`, con `npm run dev` andando.
-- **Videos:** el guion de producción está en `docs/GUION_VIDEOS.md`. Los clips, voces y música del usuario van en `juego/arte/videos/{clips,voces,musica}/` y se arman con `python sonido.py <video>` desde `juego/arte/videos/`.
-- **Tráiler:** se filma el juego y se monta desde `juego/arte/trailer/` (ver `docs/TRAILER.md`).
+- **Videos:** hay un guion por video en `docs/videos/`. Los clips del usuario van en `recursos/videos/` (una toma nueva se agrega con `_b`, `_c`… y se usa la última); las voces y la música, en `juego/arte/videos/{voces,musica}/`, y se arman con `python sonido.py <video>` desde `juego/arte/videos/`.
+- **Tráiler:** ya está publicado. Se filma el juego y se monta desde `juego/arte/trailer/` (ver `juego/arte/LEEME.md`).
 - **Sonidos:** ver `docs/SONIDOS.md` y `juego/src/capitulo1/sonidos.js`. Los que todavía no están grabados se sintetizan con `sonar()` en `main.js`.
 
 Blender 5.3 y ffmpeg se usan desde la línea de comandos. No se borra nada de la raíz que haya dejado el usuario sin preguntar antes. Lo ya procesado se puede mover a `juego/arte/`.

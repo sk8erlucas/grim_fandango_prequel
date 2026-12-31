@@ -11,20 +11,19 @@ Proyecto fan-made: una aventura gráfica 3D para navegador, en español, pensada
 
 Dos personajes trabajan en el mismo edificio, siempre a dos metros de distancia, y nunca llegan a verse. Cada puzle que resuelve uno le arregla o le arruina el día al otro.
 
-- [Historia completa](docs/HISTORIA.md) (contiene spoilers)
-- [Diseño del Capítulo 1](docs/CAPITULO_1.md) (contiene las soluciones)
-- [Assets del Capítulo 1](docs/ASSETS_MESHY.md)
-- [Imágenes para generar](docs/IMAGENES.md)
-- [Voces para generar](docs/VOCES.md)
-- [Sonidos para conseguir](docs/SONIDOS.md)
-- [Guion de producción de los videos](docs/GUION_VIDEOS.md)
+- [Historia completa](docs/historia/HISTORIA.md) (contiene spoilers)
+- [Diseño de cada capítulo, empezando por el 1](docs/historia/CAPITULO_1.md) (contiene las soluciones)
+- [Qué falta conseguir](docs/PENDIENTES.md)
+- [Modelos 3D](docs/ASSETS_MESHY.md)
+- [Imágenes](docs/IMAGENES.md)
+- [Voces](docs/VOCES.md)
+- [Sonidos](docs/SONIDOS.md)
+- [Videos entre capítulos](docs/videos/LEEME.md)
 - [Organización del arte](juego/arte/LEEME.md)
 
 ## Estado
 
-Prototipo temprano: un pueblo nocturno para recorrer, con cuatro personajes para probar, cámaras fijas y música. Del Capítulo 1 hay jugables los cinco primeros pasos: el formulario, la fuga, el duplicado, el artículo 12 y la nota perfecta. El cambio de personaje ocurre solo, en los momentos de la historia. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
-
-**Meta de idiomas:** voces y subtítulos en español e inglés. Por ahora hay subtítulos en español y las primeras voces de Manny.
+Los cuatro capítulos se juegan de principio a fin, con voces y subtítulos en español y en inglés, y videos entre capítulos. Parte de los videos y de los sonidos es provisoria. Se maneja con WASD para caminar, el mouse para mirar y usar cosas, e I para el inventario.
 
 ## Cómo probarlo
 

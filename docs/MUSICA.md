@@ -1,8 +1,8 @@
 # Música para conseguir
 
-`[x]` ya está en el juego · `[ ]` falta conseguirla
+`[x]` ya está en el juego
 
-Solo falta `video_3_4`: ese video sigue con la música sintetizada.
+Lo que falta está en [PENDIENTES.md](PENDIENTES.md): el tema del video 3 → 4 y los créditos de ocho temas.
 
 Los originales van en `juego/arte/musica/original/`. `juego/arte/musica/temas.py` corta cada tema, empalma los bucles y empareja el volumen (`python temas.py [nombre]`). Los de los videos quedan en `juego/arte/videos/musica/` y se mezclan con `sonido.py`.
 
@@ -90,7 +90,7 @@ Emotional finale, begins with a lone whistle and a soft hummed melody in A minor
 
 ## Videos entre capítulos
 
-Cada una dura lo mismo que su video. Por ahora suena una versión provisoria, sintetizada por `juego/arte/videos/sonido.py`. En [GUION_VIDEOS.md](GUION_VIDEOS.md) están los prompts con los momentos exactos de cada video, incluida la intro, y dónde dejar los archivos.
+Cada una dura lo mismo que su video. Por ahora suena una versión provisoria, sintetizada por `juego/arte/videos/sonido.py`. En [el guion de cada video](videos/LEEME.md) están los prompts con los momentos exactos de cada video, incluida la intro, y dónde dejar los archivos.
 
 - [x] `video_1_2.mp3`: 45 s. La fila eterna.
 
@@ -102,12 +102,6 @@ Playful ticking office waltz, pizzicato strings, typewriter percussion and clari
 
 ```text
 Slow menacing noir, low bass clarinet, upright bass, single piano notes, distant thunder, elegant and threatening, builds to one held muted trumpet note, 50 seconds, instrumental
-```
-
-- [ ] `video_3_4.mp3` ♪: 55 s. La caja viaja y pasa un año.
-
-```text
-Dark sea atmosphere with low cello and slow ship bell, then turning into a tender nylon guitar and marimba melody with candlelight warmth, 55 seconds, instrumental
 ```
 
 - [x] `video_final.mp3`: usa los primeros 40 segundos de `tema_final`. No hace falta otra.

@@ -4,7 +4,7 @@ import { mezcla, tramo } from './estudio.js';
 import { HIERRO, HUESO, NEGRO, adoquines, bola, box, brillo, ciudadAerea, escena, flor, foco, halo, humo, lamina, letra, dibujo, luz, mar, mat, pon, superficie, tallo } from './decorados.js';
 import { EJES } from '../capitulo3/escenario.js';
 import { cieloTorre, paredSeda, paredTorre, pisoTorre } from '../capitulo2/escenografia.js';
-// Video 3 → 4: la caja llega, y pasa otro año. El libreto está en docs/VIDEOS.md.
+// Video 3 → 4: la caja llega, y pasa otro año. El libreto está en docs/videos/3_cap3_cap4.md.
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 export default [
   // 1. El barco, chiquito, en un mar negro

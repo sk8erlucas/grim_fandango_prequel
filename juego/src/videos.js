@@ -1,10 +1,10 @@
 // Los videos entre capítulos. Es la única fuente de tiempos y subtítulos: la usan el reproductor (src/video.js), el estudio que los filma (src/cine/) y el que los sonoriza (arte/videos/sonido.py).
 // `planos`: segundos de cada plano. `lineas`: [plano (desde 1), segundo dentro del plano, duración, quién, id de la voz, texto, subtítulo en inglés].
-// `cortes`: planos que por dentro tienen un corte, con los segundos de cada parte (a y b). Los libretos están en docs/VIDEOS.md y el guion para generar cada clip, en docs/GUION_VIDEOS.md.
+// `cortes`: planos que por dentro tienen un corte, con los segundos de cada parte (a y b). `enteros`: clips más largos que su plano que se aceleran para que entren completos, en vez de recortarse. El libreto y el guion de cada video están en docs/videos/.
 export const VIDEOS = {
-  cap1_cap2: { titulo: 'Un año de fila', en: 'A Year in Line', siguiente: 'capitulo2.html', planos: [8, 7, 8, 7, 6, 5, 7], cortes: { 5: [3, 3], 6: [2, 3] }, lineas: [
-    [1, 1.6, 6.2, 'evaristo', 'v12_ma_morirse', 'Pensé que lo peor de morirse era la parte de morirse.', 'I thought the worst part of dying was the dying part.'],
-    [4, 2.5, 4.5, 'tizon', 'v12_gl_arruga', 'Un año, y ni una arruga. Ojalá yo.', 'A year, and not a single wrinkle. I wish I could say the same.'],
+  cap1_cap2: { titulo: 'Un año de fila', en: 'A Year in Line', siguiente: 'capitulo2.html', planos: [8, 7, 7, 8, 6, 5, 7], cortes: { 5: [3, 3], 6: [2, 3] }, enteros: [3], lineas: [
+    [1, .35, 6.4, 'evaristo', 'v12_ma_morirse', 'Pensé que lo peor de morirse era la parte de morirse.', 'I thought the worst part of dying was the dying part.'],
+    [4, 3.4, 4.5, 'tizon', 'v12_gl_arruga', 'Un año, y ni una arruga. Ojalá yo.', 'A year, and not a single wrinkle. I wish I could say the same.'],
     [5, 3.2, 2.4, 'tizon', 'v12_gl_ruedas', '¿Con ruedas? ¿Mío?', 'With wheels? Mine?'],
     [6, 1.6, 3.4, 'tizon', 'v12_gl_tres', 'Tiene tres. ¡Una más que una moto!', 'It’s got three. One more than a motorcycle!'],
   ] },

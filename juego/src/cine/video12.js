@@ -3,7 +3,7 @@ import { acomodar } from '../postura.js';
 import { mezcla, tramo } from './estudio.js';
 import { BRONCE, NEGRO, bola, box, brillo, dibujo, escena, foco, gorra, hojaDeuda, humo, instanciar, lamina, letra, lugar, luz, madera, mat, pon, postal, salon, vestir } from './decorados.js';
 import { hormigon, paredTorre, pisoTorre } from '../capitulo2/escenografia.js';
-// Video 1 → 2: un año de fila. El libreto está en docs/VIDEOS.md.
+// Video 1 → 2: un año de fila. El libreto está en docs/videos/1_cap1_cap2.md.
 const v = (x, y, z) => new THREE.Vector3(x, y, z), GENTE = ['tacio', 'eva', 'cuna', 'florian', 'remedios', 'taxista', 'alma', 'marinero', 'tuerca', 'callado', 'olmedo', 'domino'];
 const sombrero = () => { const g = new THREE.Group(), m = mat('#3a2a20', { roughness: .8 }); pon(g, new THREE.CylinderGeometry(.21, .22, .02, 28), m); pon(g, new THREE.CylinderGeometry(.11, .125, .13, 24), m, 0, .07, 0); pon(g, new THREE.CylinderGeometry(.127, .127, .03, 24), NEGRO, 0, .025, 0); return g; };
 /** La fila: los de adelante son personajes, los del fondo son siluetas. Avanza `paso` lugares. */

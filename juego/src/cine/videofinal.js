@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { acomodar } from '../postura.js';
 import { mezcla, tramo } from './estudio.js';
 import { box, brillo, ciudadAerea, foco, humo, lamina, luz, mat, pon } from './decorados.js';
-// Final: la mañana siguiente. El libreto está en docs/VIDEOS.md.
+// Final: la mañana siguiente. El libreto está en docs/videos/4_final.md.
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 /** Media corbata atada a la muñeca izquierda. */
 const muneca = (cor, pj, o) => { const a = pj.obj.getObjectByName('forearmL').getWorldPosition(v(0, 0, 0)).lerp(pj.obj.getObjectByName('handL').getWorldPosition(v(0, 0, 0)), .82), r = pj.obj.rotation.y; cor.position.set(a.x - o[0] + Math.sin(r) * .09, a.y - o[1] - .32, a.z + Math.cos(r) * .09); cor.rotation.y = r; };

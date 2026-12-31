@@ -11,7 +11,8 @@
   - `objetos/`: script que optimiza los objetos descargados de Meshy.
   - `descargados/`: los objetos de Sketchfab y Poly Haven (`original/`) y `modelos.py`, que los adapta (ver `docs/ASSETS_DESCARGADOS.md`).
   - `personajes/`: `mallas.py`, que optimiza la malla de un personaje descargada de Meshy (`modelo.glb` y texturas `.jpg`).
-  - `videos/`: los videos entre capítulos. `filmar.mjs` filma los provisorios y `sonido.py` arma cada video con los clips, las voces y la música que haya (ver `docs/GUION_VIDEOS.md`).
+  - `videos/`: los videos entre capítulos. `filmar.mjs` filma los provisorios y `sonido.py` arma cada video con los clips, las voces y la música que haya (ver `docs/videos/`).
+  - `trailer/`: el tráiler de los capítulos 1 y 2, ya publicado; los terminados están en `itchio/trailer/`. Para rehacerlo, con `npm run dev` andando: `IDIOMA=es node filmar.mjs <trabajo>/tomas_es` (y lo mismo con `en`), `node carteles.mjs <trabajo>/carteles` y `python montar.py <trabajo>`.
 - `public/`: lo que carga el juego.
   - `personajes/<nombre>/`: `<nombre>.glb` (esqueleto y animaciones) y `<nombre>.json` (velocidades).
   - `personajes/evaristo/malla/`: modelo y texturas de Manny (`modelo.glb` y texturas `.jpg`): son los de `arte/evaristo/meshy_original/` sin perder triángulos, con `color_gris.png` como color.
@@ -24,7 +25,7 @@
   - `afiches/`: afiches del pasillo.
   - `voces/<idioma>/`: una por línea de diálogo. `voces.json` guarda el texto con que se grabó cada una: si el texto cambia, esa voz se deja de usar.
   - `video/intro.mp4`: el video original, sin tocar. `video/intro_musica.mp4` es una copia con las voces nuevas de Manny y la música de `arte/musica/intro.py` mezclada debajo (la arma `intro_voces.py`): es la que se ve al tocar Jugar, mientras carga el capítulo. `video/intro_musica_en.mp4` es la versión en inglés, con las voces de La Parca y de Manny en inglés. Para actualizarlo, reemplazar `intro.mp4`, volver a generar la copia (ver abajo) y volver a sacar `menu/fondo.jpg` de su primer cuadro.
-  - `video/cap1_cap2.mp4`, `cap2_cap3.mp4`, `cap3_cap4.mp4` y `final.mp4`: los videos entre capítulos (ver `docs/VIDEOS.md`).
+  - `video/cap1_cap2.mp4`, `cap2_cap3.mp4`, `cap3_cap4.mp4` y `final.mp4`: los videos entre capítulos (ver `docs/videos/`).
   - `menu/`: imágenes del menú (ver `docs/IMAGENES.md`).
   - `fuentes/`: Limelight, con su licencia.
 

@@ -1,8 +1,8 @@
-# Sonidos del Capítulo 1
+# Sonidos grabados
 
-`[x]` ya está en el juego · `[ ]` falta conseguirlo
+`[x]` ya está en el juego
 
-Los del capítulo 2 y los de los videos están en [SONIDOS_2.md](SONIDOS_2.md).
+Los que siguen sintetizados, de los cuatro capítulos y los videos, están en [PENDIENTES.md](PENDIENTES.md). El de papel de los capítulos 2 a 4 es `papel_agarrar`.
 
 ## Cómo conseguirlos
 
@@ -62,12 +62,6 @@ Single footstep of a dress shoe on a tiled floor, light and dry, with a tiny bon
 
 ```text
 Single heavy footstep of a large clumsy creature in work boots on a concrete floor, deep thud, close
-```
-
-- [ ] `paso_ventanillero.mp3`: Por si alguna vez sale de la ventanilla. Pixabay: «Footsteps, Rug, Slippers, Slow Pace», de SpliceSound (73912). Todavía no suena en el juego.
-
-```text
-Single slow shuffling footstep of an old man in slippers on a wooden floor, close
 ```
 
 ## Acciones
@@ -138,12 +132,6 @@ Single thick drop of oil falling into a small oil puddle, dull viscous plip
 
 ```text
 Single water drop falling into a small puddle on a tiled floor, clear plink
-```
-
-- [ ] `puerta_recepcion.mp3`: Por si se abre la puerta de recepción. Pixabay: «Old Door Creak», de Alex_Jauk (202546). Todavía no suena en el juego.
-
-```text
-Old wooden office door with frosted glass opening, creaky hinge and glass rattle
 ```
 
 ## El conducto y el cambio de personaje

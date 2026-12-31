@@ -345,7 +345,7 @@ El cruce se dispara con `cajaAtada && calzasSueltas`.
 | `juego/src/capitulo3/escenografia.js` | Superficies: adoquines, fachadas, azulejos, barro, chapas, tablones y mar |
 | `juego/src/capitulo3/textos.js`, `papeles.js`, `sonidos.js` | Diálogos, papeles que se leen y sonidos |
 | `juego/arte/capitulo3/gente.py`, `modelos.py` | Generan con Blender los personajes y los objetos, con las herramientas del capítulo 2 |
-| `juego/arte/capitulo3/voces3.py` | Prepara las voces. La lista para grabar es [VOCES_3.md](VOCES_3.md) |
+| `juego/arte/capitulo3/voces3.py` | Prepara las voces. La lista para grabar es [VOCES_3.md](../VOCES_3.md) |
 
 **Cambios respecto del guion**
 
@@ -362,5 +362,5 @@ El cruce se dispara con `cajaAtada && calzasSueltas`.
 ## Cambios de música y escenario
 
 - Tiene música propia (`capitulo3.mp3`). `sproutella.mp3` suena cada vez que aparece algo florecido. En la cuesta abajo suena `persecucion.mp3`, que se corta con el choque; desde ahí hay silencio hasta el epílogo.
-- Son modelos descargados la cabina de teléfono, la bañera, la heladera y la chatarra (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
+- Son modelos descargados la cabina de teléfono, la bañera, la heladera y la chatarra (ver [ASSETS_DESCARGADOS.md](../ASSETS_DESCARGADOS.md)).
 - En la chatarrería no suena el ambiente del taller del capítulo 1, que es la caldera: quedan la lluvia y los motores. Tampoco suena el del pasillo del capítulo 1, ni en el depósito ni en todo el capítulo 2: cansaba.

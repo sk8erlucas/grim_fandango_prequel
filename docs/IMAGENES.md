@@ -1,6 +1,6 @@
-# Imágenes para generar
+# Imágenes del juego
 
-`[x]` ya está en el juego · `[ ]` falta generarla
+`[x]` ya está en el juego. Hoy no falta ninguna.
 
 Los prompts están en inglés. Al final de cada uno, agregar el estilo común.
 
@@ -49,7 +49,7 @@ Los dos papeles: verticales, **3:4** (900 × 1200), **de frente y bien derechos*
 
 ### Objetos del bolsillo
 
-Los de ahora son fotos de modelos simples hechos por código y se ven lisos, sin textura. Hay que regenerar los que están sin marcar. Quedan bien como están `aceitera`, `sello`, `formulario` y `duplicado`.
+Los de ahora son fotos de modelos simples hechos por código y se ven lisos, sin textura. Quedan bien como están `aceitera`, `sello`, `formulario` y `duplicado`.
 
 Todos verticales, **3:4** (900 × 1200), con **fondo transparente**, el objeto entero, centrado y ocupando casi todo el cuadro. Dejarlos en la raíz con el nombre de la lista. No importa si vienen con fondo gris o blanco liso: el original va a `juego/arte/imagenes/<nombre>.jpeg` y `python iconos.py <nombre>`, desde esa carpeta, lo recorta y lo deja en `juego/public/inventario/<nombre>.webp`, a 600 × 800, en lugar del actual.
 

@@ -3,7 +3,7 @@ import { acomodar } from '../postura.js';
 import { mezcla, tramo } from './estudio.js';
 import { BRONCE, HUESO, NEGRO, bola, box, brillo, escena, flor, foco, garajeVacio, humo, lamina, luz, madera, mat, pon, superficie, tallo, vestir } from './decorados.js';
 import { hormigon } from '../capitulo2/escenografia.js';
-// Video 2 → 3: un folleto cambia de manos. El libreto está en docs/VIDEOS.md.
+// Video 2 → 3: un folleto cambia de manos. El libreto está en docs/videos/2_cap2_cap3.md.
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 /** El folleto, con el dibujo del juego. */
 const folleto = (m, w = .24, h = .32, n = 6) => { const t = new THREE.CanvasTexture(m.papel('folleto')); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.Mesh(new THREE.PlaneGeometry(w, h, n, n), mat('#fff', { map: t, side: THREE.DoubleSide, roughness: .7, alphaTest: .4 })); };

@@ -317,7 +317,7 @@ En la caja fuerte, al tercer intento fallido, Manny recuerda la nota o la pizarr
 | `juego/src/capitulo2/escenografia.js` | Superficies: mármol, seda, parqué, hormigón, piedra, ciudad y papel picado |
 | `juego/src/capitulo2/textos.js`, `papeles.js`, `sonidos.js` | Diálogos, papeles que se leen y sonidos |
 | `juego/arte/capitulo2/gente.py`, `modelos.py` | Generan con Blender los personajes y los objetos. El uso está arriba de cada archivo |
-| `juego/arte/capitulo2/voces2.py` | Prepara las voces. La lista para grabar es [VOCES_2.md](VOCES_2.md) |
+| `juego/arte/capitulo2/voces2.py` | Prepara las voces. La lista para grabar es [VOCES_2.md](../VOCES_2.md) |
 
 En desarrollo, `window.__cap2` permite manejar el capítulo desde la consola: `estado`, `cargar`, `plano(toma)`, `enMano(id)`, `prisa(n)` y otros.
 
@@ -337,7 +337,7 @@ El cruce se dispara con `faroPuesto && copiaEscondida`. La partida se guarda sol
 
 ## Cambios de escenario
 
-- Son modelos descargados la cafetera del bar, la gramola, el sillón, los percheros, la máquina de escribir y los tachos y cajones del callejón (ver [ASSETS_DESCARGADOS.md](ASSETS_DESCARGADOS.md)).
+- Son modelos descargados la cafetera del bar, la gramola, el sillón, los percheros, la máquina de escribir y los tachos y cajones del callejón (ver [ASSETS_DESCARGADOS.md](../ASSETS_DESCARGADOS.md)).
 - La limusina tiene parabrisas partido, con limpiaparabrisas (`limusina` en `modelos.py`).
 - Las tazas largan un hilo de humo (`humear` en `escenario.js`) y el mármol es menos espejado, para que no haga destellos.
 - En el garaje no hay sonido de ambiente: el del taller del capítulo 1 es la caldera.
