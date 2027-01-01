@@ -51,7 +51,8 @@
 > - El **Capítulo 1** completo: el sótano y la ventanilla.
 > - El **Capítulo 2** completo: el nacimiento del negocio.
 > - Video de introducción y videos entre capítulos.
-> - Los capítulos 3 y 4 están en desarrollo.
+> - El **Capítulo 3** completo: el primer encargo de LeMans.
+> - El capítulo 4 está en desarrollo.
 >
 > ### Controles
 > | Tecla | Acción |

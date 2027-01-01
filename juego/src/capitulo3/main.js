@@ -1,4 +1,4 @@
-import { marcarProgreso } from '../completo.js';
+import { abierto, marcarProgreso } from '../completo.js';
 import * as THREE from 'three';
 import { cursor } from '../capitulo1/iconos.js';
 import { cuidarFluidez, repartirSombras } from '../rendimiento.js';
@@ -396,7 +396,9 @@ function panel(titulo, textos, a, b) { pausa = true; teclas.clear(); $('ptitulo'
 const reanudar = () => { $('panel').hidden = true; pausa = false; reloj.update(); }, alMenu = () => { location.href = 'index.html'; };
 const abrirPanel = () => panel(texto('titulo'), [`${texto('objetivo')}: ${texto(objetivo())}`, texto('teclas'), ...(libreParaCambiar() ? [texto('tecla_tab')] : [])], [texto('seguir'), reanudar], [texto('menu'), alMenu]);
 /** El resumen del capítulo y, de ahí, el video que lleva al siguiente (public/video/cap3_cap4.mp4). */
-function terminar() { marcarProgreso(4); panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap3_cap4'; }], [texto('menu'), alMenu]); }
+function terminar() {
+  marcarProgreso(4); if (!abierto(4)) return panel(texto('fin_titulo'), [texto('fin_texto'), texto('fin_pronto')], [texto('menu'), alMenu], [texto('empezar'), () => location.reload()]);   // el capítulo 4 todavía no está listo
+  panel(texto('fin_titulo'), [texto('fin_texto')], [texto('fin_seguir'), () => { location.href = 'video.html?v=cap3_cap4'; }], [texto('menu'), alMenu]); }
 
 // ---- controles ----
 const teclas = new Set(), DIR = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] }; let musica;

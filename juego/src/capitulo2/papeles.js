@@ -1,4 +1,5 @@
 // Papeles e íconos del capítulo 2. Los papeles se dibujan por código a 600 × 800; los objetos son fotos de los modelos de Blender (public/inventario/<id>.webp).
+import { cargarFoto, paquete } from '../fotos.js';
 import { tr } from '../idioma.js';
 const W = 600, H = 800, hechos = {}, fotos = {};
 const FOTOS = ['baston', 'zapatos', 'llave_maestra', 'llave_inglesa', 'correa', 'pimienta', 'carburador', 'bombilla', 'trapo', 'lata', 'lata_llena', 'cafetera', 'aceitera'];
@@ -24,6 +25,7 @@ function lista(g, tinta, a) {
 }
 /** La foto de Manny: su retrato, movido y virado a sepia. Se achica y se vuelve a agrandar para desenfocarlo (`filter` no anda en todos los navegadores). */
 function fotoCarnet(g, x, y, w, h) {
+  if (!fotos.retrato) { g.fillStyle = '#a08a5c'; g.fillRect(x, y, w, h); return; }
   const c = document.createElement('canvas'), k = c.getContext('2d'), a = c.width = 44, b = c.height = Math.round(44 * h / w), r = fotos.retrato, l = r.width * .86, d = k.createLinearGradient(0, 0, 0, b); d.addColorStop(0, '#b9a67a'); d.addColorStop(1, '#7d6840'); k.fillStyle = d; k.fillRect(0, 0, a, b);
   k.imageSmoothingQuality = 'high'; k.drawImage(r, (r.width - l) / 2, r.height - l * b / a, l, l * b / a, 0, 0, a, b); k.globalCompositeOperation = 'color'; k.fillStyle = '#a8874c'; k.fillRect(0, 0, a, b);
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(c, x - 2, y - 2, w + 4, h + 4); g.globalAlpha = .3; g.drawImage(c, x + 5, y - 1, w + 4, h + 4); g.globalAlpha = 1; g.fillStyle = '#d9c08a26'; g.fillRect(x, y, w, h); g.restore();
@@ -49,9 +51,9 @@ const DIBUJOS = {
   placa(g) { g.beginPath(); g.roundRect(20, 170, 560, 460, 16); const d = g.createLinearGradient(0, 170, 600, 630); d.addColorStop(0, '#8a6426'); d.addColorStop(.45, '#e6c276'); d.addColorStop(1, '#7a5520'); g.fillStyle = d; g.fill(); g.strokeStyle = '#4a3010'; g.lineWidth = 4; g.strokeRect(40, 190, 520, 420); g.fillStyle = '#33200a'; letra(g, tr('ORDEN DE ENCENDIDO', 'FIRING ORDER'), 300, 246, 36, 'bold', 'center');
     [1, 2, 3, 4].forEach((n, i) => { const x = 108 + i * 128; g.lineWidth = 5; g.beginPath(); g.arc(x, 350, 44, 0, 7); g.stroke(); letra(g, String(n), x, 368, 50, 'bold', 'center'); }); const X = n => 108 + (n - 1) * 128, fl = (a, b, y) => { g.lineWidth = 6; g.beginPath(); g.moveTo(X(a), 402); g.bezierCurveTo(X(a), y, X(b), y, X(b), 406); g.stroke(); const s = 10; g.beginPath(); g.moveTo(X(b), 400); g.lineTo(X(b) - s, 420); g.lineTo(X(b) + s, 420); g.fill(); }; fl(1, 3, 500); fl(3, 4, 452); g.strokeStyle = '#7a1f14'; fl(4, 2, 540); letra(g, '1 · 3 · 4 · 2', 300, 580, 40, 'bold', 'center'); },
 };
-export const cargarPapeles = () => Promise.all([...FOTOS.map(id => [id, `inventario/${id}.webp`]), ['retrato', 'retratos/evaristo.webp']].map(async ([id, src]) => { const i = new Image(); i.src = src; await i.decode(); fotos[id] = i; }));
+export const cargarPapeles = () => Promise.all([...FOTOS.map(id => [id, `inventario/${id}.webp`]), ['retrato', 'retratos/evaristo.webp']].map(async ([id, src]) => { fotos[id] = await cargarFoto(src); }));
 /** Lienzo con el papel o el objeto pedido (se prepara una sola vez). */
-export function papel(id) { if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (fotos[id]) g.drawImage(fotos[id], 0, 0, W, H); else DIBUJOS[id](g); g.restore(); } return hechos[id]; }
+export function papel(id) { if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (fotos[id]) g.drawImage(fotos[id], 0, 0, W, H); else (DIBUJOS[id] ?? paquete)(g); g.restore(); } return hechos[id]; }
 export const esPapel = id => !!DIBUJOS[id];
 /** El mismo dibujo como PNG, reducido a `alto` píxeles y opcionalmente transparente. */
 export function imagen(id, alto, opacidad = 1) { const c = document.createElement('canvas'); c.height = alto; c.width = Math.round(alto * W / H); const g = c.getContext('2d'); g.globalAlpha = opacidad; g.imageSmoothingQuality = 'high'; g.drawImage(papel(id), 0, 0, c.width, c.height); return c.toDataURL(); }

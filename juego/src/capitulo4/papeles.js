@@ -1,4 +1,5 @@
 // Papeles e íconos del capítulo 4. Los papeles se dibujan por código a 600 × 800; los objetos son imágenes de public/inventario/<id>.webp, recortadas por arte/imagenes/iconos.py.
+import { cargarFoto, paquete } from '../fotos.js';
 import { tr } from '../idioma.js';
 const W = 600, H = 800, hechos = {}, fotos = {};
 const FOTOS = ['capsula', 'betun', 'bufanda', 'bufanda_manchada', 'reglamento', 'bujia', 'cinta_roja', 'corneta', 'llave_armario', 'cera', 'aceite_tibio', 'hollin', 'destornillador', 'pera_goma', 'bocina_armada', 'llave_inglesa', 'trapo'];
@@ -42,8 +43,8 @@ const DIBUJOS = {
   dorso(g) { hoja(g, 88, '#dfe3d6', '#4a5a50'); g.fillStyle = '#26262c'; mano(g, tr('¿Tiene bujías?', 'Got any spark plugs?'), 300, 200, 58, 480, 'center'); bujiaDibujada(g, 290, 440, 1.75); g.fillStyle = '#0a0a0c55'; for (const [x, y, r] of [[470, 660, 44], [500, 610, 20], [120, 690, 30], [86, 560, 14]]) { g.beginPath(); g.ellipse(x, y, r, r * 1.3, .4, 0, 7); g.fill(); } g.fillStyle = '#26262c'; mano(g, tr('Gracias por el poema.', 'Thanks for the poem.'), 300, 730, 26, 400, 'center'); },
   auto_huesos(g) { g.fillStyle = '#d8c9a0'; g.fillRect(0, 200, 600, 400); g.strokeStyle = '#2a221c'; g.lineWidth = 5; g.lineJoin = g.lineCap = 'round'; const p = q => { g.beginPath(); q.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.stroke(); }; p([[40, 470], [60, 430], [190, 418], [230, 352], [330, 350], [372, 416], [540, 424], [566, 462], [560, 480]]); for (let i = 0; i < 11; i++) { g.beginPath(); g.ellipse(80 + i * 13, 452, 5, 22, .15, 0, 7); g.stroke(); } for (let i = 0; i < 12; i++) { g.beginPath(); g.ellipse(392 + i * 13, 452, 5, 22, -.15, 0, 7); g.stroke(); } for (const x of [132, 470]) for (const r of [44, 28, 8]) { g.beginPath(); g.arc(x, 498, r, 0, 7); g.stroke(); } p([[176, 500], [426, 500]]); for (let i = 0; i < 6; i++) p([[250 + i * 20, 356], [246 + i * 21, 412]]); g.fillStyle = '#2a221c'; mano(g, tr('algún día', 'someday'), 420, 270, 38, 200, 'center'); g.lineWidth = 3; for (let i = 0; i < 5; i++) p([[30 - i * 4, 380 + i * 22], [4, 384 + i * 22]]); },
 };
-export const cargarPapeles = () => Promise.all(FOTOS.map(async id => { const i = new Image(); i.src = `inventario/${id}.webp`; await i.decode(); fotos[id] = i; }));
+export const cargarPapeles = () => Promise.all(FOTOS.map(async id => { fotos[id] = await cargarFoto(`inventario/${id}.webp`); }));
 /** Lienzo con el papel o el objeto pedido (se prepara una sola vez). */
-export function papel(id) { if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (fotos[id]) g.drawImage(fotos[id], 0, 0, W, H); else DIBUJOS[id](g); g.restore(); } return hechos[id]; }
+export function papel(id) { if (!hechos[id]) { const c = hechos[id] = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.save(); if (fotos[id]) g.drawImage(fotos[id], 0, 0, W, H); else (DIBUJOS[id] ?? paquete)(g); g.restore(); } return hechos[id]; }
 /** El mismo dibujo como PNG, reducido a `alto` píxeles. */
 export function imagen(id, alto) { const c = document.createElement('canvas'); c.height = alto; c.width = Math.round(alto * W / H); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(papel(id), 0, 0, c.width, c.height); return c.toDataURL(); }

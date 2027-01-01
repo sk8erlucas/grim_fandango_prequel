@@ -1,6 +1,6 @@
-// Los capítulos 1 y 2 están abiertos para todos y se juegan seguidos. Con la contraseña de los créditos (modo debug) también se abren el 3 y el 4. Sin ella, el capítulo 2 termina en su panel.
+// Los capítulos 1 a 3 están abiertos para todos y se juegan seguidos. Con la contraseña de los créditos (modo debug) también se abre el 4. Sin ella, el capítulo 3 termina en su panel.
 const CLAVE = 'juego_completo';
-export const LISTOS = 2;   // hasta qué capítulo se juega sin contraseña
+export const LISTOS = 3;   // hasta qué capítulo se juega sin contraseña
 export const completo = () => localStorage.getItem(CLAVE) === 'si';
 export const activarCompleto = si => (si ? localStorage.setItem(CLAVE, 'si') : localStorage.removeItem(CLAVE));
 /** Si un capítulo se puede jugar. */

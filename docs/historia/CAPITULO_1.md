@@ -204,9 +204,9 @@ El cruce final se dispara con `firmado && selloColgado`.
 
 ## Capítulos abiertos y modo debug
 
-Los capítulos 1 y 2 están abiertos para todos (`LISTOS` en `src/completo.js`; cuando el 3 esté listo, se sube ese número). Al terminar el 1, el panel ofrece «Seguir al capítulo 2», que lleva al video `cap1_cap2`. El 2 termina en su panel.
+Los capítulos 1 a 3 están abiertos para todos (`LISTOS` en `src/completo.js`; cuando el 4 esté listo, se sube ese número). Al terminar el 1, el panel ofrece «Seguir al capítulo 2», que lleva al video `cap1_cap2`. El 2 sigue igual con el 3, y el 3 termina en su panel.
 
-En los créditos del menú hay un botón **Modo debug** que pide una contraseña (`grimfa`, a la vista en el repo). Con ella también se abren los capítulos 3 y 4, y cada uno sigue con el siguiente hasta el final. Queda guardado en `localStorage` (`juego_completo`), y el mismo botón lo desactiva. El código está en `src/completo.js`.
+En los créditos del menú hay un botón **Modo debug** que pide una contraseña (`grimfa`, a la vista en el repo). Con ella también se abre el capítulo 4, y el 3 sigue con él hasta el final. Queda guardado en `localStorage` (`juego_completo`), y el mismo botón lo desactiva. El código está en `src/completo.js`.
 
 ## Idiomas
 

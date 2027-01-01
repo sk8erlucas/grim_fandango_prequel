@@ -2,7 +2,7 @@
 
 Guion y diseño jugable. Año -2. Duración objetivo: 40 minutos, 11 puzles y un cruce. Contiene todas las soluciones.
 
-**Cómo se juega:** en `/capitulo3`. No hay enlace desde el menú: por ahora es solo para el equipo. En desarrollo, `/capitulo3?prueba` no guarda la partida. Está en español y en inglés.
+**Cómo se juega:** en `/capitulo3`. Está abierto para todos desde el menú. Al terminarlo, el 4 sigue cerrado salvo en modo debug. En desarrollo, `/capitulo3?prueba` no guarda la partida. Está en español y en inglés.
 
 **Tono:** intriga, lluvia y faroles amarillos. Es el capítulo más oscuro: los chistes siguen, pero Manny empieza a reírse menos.
 
