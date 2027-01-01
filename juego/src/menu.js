@@ -18,6 +18,8 @@ const INGLES = {
   'Voces': 'Voices', 'generadas con IA': 'AI-generated, in Spanish', 'Imágenes': 'Images', 'Generadas con IA': 'AI-generated',
   'título, papeles, inventario, retratos, afiches y pantalla de carga': 'title, papers, inventory, portraits, posters and loading screen',
   'Música': 'Music', 'de lnplusmusic, en': 'by lnplusmusic, on', 'de aurec, en': 'by aurec, on', 'de softsuicide, en': 'by softsuicide, on', 'de StockTune, en': 'by StockTune, on', 'de freesound_community, en': 'by freesound_community, on',
+  'de Surprising_Media (IA), en': 'by Surprising_Media (AI), on', 'de leberch, en': 'by leberch, on', 'de kaazoom (IA), en': 'by kaazoom (AI), on', 'de JuliusH, en': 'by JuliusH, on', 'de Moonpub (IA), en': 'by Moonpub (AI), on', 'de Universfield, en': 'by Universfield, on', 'de JuliusH (IA), en': 'by JuliusH (AI), on', 'de Sonican, en': 'by Sonican, on', 'de Dream-Protocol, en': 'by Dream-Protocol, on', 'de Sojan, en': 'by Sojan, on', 'de Lillycue, en': 'by Lillycue, on',
+  'modificados para el juego, con licencia Creative Commons Attribution': 'modified for the game, licensed under Creative Commons Attribution', 'y sonidos CC0 de Kenney, OpenGameArt y Freesound': 'and CC0 sounds from Kenney, OpenGameArt and Freesound',
   'Sonidos': 'Sounds', 'ambientes, pasos, fuego y aire; papel, reloj, trapo, sello y tostada de freesound_community, Universfield, AudioPapkin y squareal':
     'ambience, footsteps, fire and air; paper, clock, rag, stamp and toast by freesound_community, Universfield, AudioPapkin and squareal',
   'Tipografía': 'Typeface', 'licencia SIL Open Font': 'SIL Open Font License', 'Hecho con': 'Made with', 'Código': 'Code',

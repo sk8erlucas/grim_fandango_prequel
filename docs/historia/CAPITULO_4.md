@@ -27,7 +27,7 @@ Durante todo el capítulo se ayudan por correo sin saberlo.
 
 | Lugar | Personaje | Lo importante | Cámaras fijas |
 |---|---|---|---|
-| Oficina de Manny | Manny | Escritorio, tubo neumático, ventilador, media corbata en un marco | Desde la ventana, con la ciudad detrás; picada sobre el escritorio |
+| Oficina de Manny | Manny | Paredes berenjena con zócalo de nogal, piso en damero, faroles de papel, sillón mostaza y un banco con sarape (`oficina.js`). Escritorio, tubo neumático, ventilador, media corbata en un marco | Desde la ventana, con la ciudad detrás; picada sobre el escritorio |
 | Recepción de Eva | Manny | Escritorio, máquina de escribir, bandeja de firmas, puerta de Copal | Frontal simétrica |
 | Pasillo de Domino | Manny | Puerta entreabierta, gramófono, máquina lustradora | Larga, con luces de fiesta al fondo |
 | Garaje | Glottis | Auto de la empresa, compresor, radio, boca del tubo, armarios, espejo | General ancha; a la altura del motor |

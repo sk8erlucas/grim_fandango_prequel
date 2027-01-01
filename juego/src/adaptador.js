@@ -220,7 +220,7 @@ async function medir(geo, vx, H, ajuste = {}) {
 }
 
 /** Cuatro huesos por vértice según la distancia por dentro del cuerpo. */
-async function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
+async function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon, pollera } = {}) {
   const { h, o, n: [nx, ny, nz], solido, id, celda, distancias } = vx, m = (a, b, t) => J[a].clone().lerp(J[b], t);
   const tramos = {
     hips: [[J.hips, J.spine], [J.thighL, J.thighR]], spine: [[J.spine, J.chest]],
@@ -262,6 +262,11 @@ async function pesar(geo, vx, J, H, { corte, suavizar = 0, faldon } = {}) {
       : D.map((d, i) => [i, ajeno(nombres[i]) ? 0 : 1 / (esq.reduce((a, [c, f]) => a + d[c] * f, 0) / st + h * .5) ** 4]);
     if (faldon) { // por encima de esta franja las piernas ya no arrastran la ropa
       const k = 1 - suave((y / H - faldon[0]) / (faldon[1] - faldon[0])); for (const e of crudo) if (/^(thigh|shin|foot)/.test(nombres[e[0]])) e[1] *= k;
+    }
+    if (pollera && y < pollera[0] * H && y > pollera[1] * H && !geo.attributes.parte?.getX(v)) { // pollera ancha, de la cintura al borde: va entera con los muslos, que si no la atraviesan al sentarse
+      const k = suave((pollera[0] - y / H) / .07), l = suave(.5 + (x - vx.cx) / (.07 * H)), total = crudo.reduce((a, e) => a + e[1], 0);
+      const b = .9 * suave((pollera[0] - .07 - y / H) / (pollera[0] - .07 - pollera[1])), va = { thighL: l * (1 - b), thighR: (1 - l) * (1 - b), shinL: l * b, shinR: (1 - l) * b }; // hacia el borde sigue a la pantorrilla, y cae sobre las rodillas
+      for (const e of crudo) e[1] = e[1] / total * (1 - k) + k * (va[nombres[e[0]]] ?? 0) + 1e-9;
     }
     if (corte) { // brazo y torso se pesan por separado; solo se funden, gradualmente, en el hombro
       const d = aLaLinea(x, y, corte.linea, H), junto = suave(.5 + d / (.1 * H)), a = junto + (geo.attributes.parte.getX(v) - junto) * suave((corte.hombro * H - y) / (.05 * H));

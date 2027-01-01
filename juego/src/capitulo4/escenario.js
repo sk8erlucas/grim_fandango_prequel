@@ -5,13 +5,14 @@ import { cartel, letra, madera, superficie, vetear } from '../capitulo1/texturas
 import { cieloTorre, ciudad, hormigon, papelPicado, paredSeda, paredTorre, parque, pisoGaraje, pisoTorre, vidrioBloque } from '../capitulo2/escenografia.js';
 import { cargarObjeto } from '../objetos.js';
 import { cargarModelos, objeto, pieza, repintar } from './modelos.js';
+import { amoblar, paredOficina, pisoOficina, techoOficina } from './oficina.js';
 import { papel as dibujo } from './papeles.js';
 import { tr } from '../idioma.js';
 // Los cuatro ambientes del capítulo 4. Igual que en los anteriores: cada uno es un grupo con sus coordenadas, solo se dibuja el que se mira y las luces se mudan.
 // Lo nuevo: el tubo neumático (`mandar`, `recibir`), los ruidos que se ven como ondas y la escena final, donde de Manny solo queda la sombra (`modoSombra`).
 const cam = (a, b, pos, mira) => ({ x: [a, b], pos, mira });
 export const SALAS = {
-  oficina: { o: [0, 0, 0], x: [-4.4, 4.4], z: [-.95, 1.5], cajas: [[-.1, 1.6, -1.6, -.15], [-1.05, -.5, -.8, -.2], [-4.75, -4.05, -.22, 1.42], [-4.25, -3.8, -1.6, -1], [1.6, 2.2, -1.6, -.95]],
+  oficina: { o: [0, 0, 0], x: [-4.4, 4.4], z: [-.95, 1.5], cajas: [[-.14, 1.64, -1.6, -.15], [-1.05, -.5, -.8, -.2], [-4.75, -4.05, -.22, 1.42], [-4.25, -3.8, -1.6, -1], [1.6, 2.2, -1.6, -.95], [-3.45, -2.55, -1.6, -.93], [4.32, 4.75, -.35, 1.2]],
     camaras: [cam(-99, -.9, [-.7, 1.75, 4.1], [-2.35, 1.2, -1.1]), cam(-.9, 99, [.35, 1.85, 4.2], [1.65, 1.15, -1.1])] },
   recepcion: { o: [0, 20, 0], x: [-4.6, 4.6], z: [-1.75, 1.5], cajas: [[-1.0, 1.0, -2.4, -.3], [-2.25, -.9, -2.4, -1.45], [1.2, 2.1, -2.4, -1.5]], camaras: [cam(-99, 99, [0, 1.8, 4.5], [0, 1.25, -1.5])] },
   pasillo: { o: [0, 40, 0], x: [-6.4, 6.4], z: [-.95, 1.5], cajas: [[-3.3, -2.5, -1.6, -.92], [1.2, 1.75, -1.6, -.95], [-4.85, -4.4, -1.6, -.9], [-3.95, -3.35, -1.6, -.85]],
@@ -28,7 +29,7 @@ export const TOMAS = {
   bocinazo: ['garaje', [-3.6, 1.6, .9], [-5.0, 1.35, -2.1]], luz: ['garaje', [5.3, .75, .9], [7.6, .25, -1.9]], guante: ['garaje', [-2.45, 1.35, -1.35], [-3.1, .92, -2.8]], espejo: ['garaje', [4.95, 1.5, -1.15], [4.95, 1.45, -3.2]], agachado: ['garaje', [2.15, 1.25, 2.1], [2.55, .95, -1.3]], final: ['garaje', [5.2, 1.7, 2.6], [2.9, 1.0, -1.2]],
 };
 const LUCES = { // [color, intensidad, alcance, x, y, z]; las dos primeras y el reflector dan sombra. El garaje tiene un juego por cámara y otro para la escena final
-  oficina: { a: [['#ffcf8e', 12, 8, .2, 2.55, .5], ['#ffb870', 7, 6, 2.9, 2.5, .6]], b: [['#ffd9a0', 1.8, 2.2, .15, 1.15, -.35], ['#ff9c4a', 2.6, 2.4, -2.2, 1.4, -1.2], ['#5a86e6', 11, 7, -3.4, 2.0, 1.6], ['#7cf2b0', .8, 1.4, 2.5, 1.5, -1.2], ['#6f9cf0', 5, 4, -2.2, 2.2, -.6]], s: ['#a9c6ff', 75, 12, -4.2, 3.2, 4.0, -.6, .9, -1.2] },
+  oficina: { a: [['#ffcf8e', 8.5, 8, .2, 2.75, .55], ['#ffb870', 5.5, 7, 2.9, 2.6, .6]], b: [['#ffd9a0', 1.9, 2.4, .15, 1.06, -.4], ['#ff9c4a', 2.6, 2.4, -2.2, 1.4, -1.2], ['#5a86e6', 11, 7, -3.4, 2.0, 1.6], ['#7cf2b0', .8, 1.4, 2.5, 1.5, -1.2], ['#6f9cf0', 5, 4, -2.2, 2.2, -.6]], s: ['#a9c6ff', 75, 12, -4.2, 3.2, 4.0, -.6, .9, -1.2] },
   recepcion: { a: [['#ffdcae', 13, 9, -2.5, 2.7, .5], ['#ffdcae', 13, 9, 2.5, 2.7, .5]], b: [['#ffd9a0', 2.2, 2.4, -.6, 1.2, -.7], ['#ff9c4a', 3.4, 3, -1.55, 1.3, -1.5], ['#6f9cf0', 7, 5, -2.9, 2.0, -1.4], ['#ff5030', .8, 1.6, 0, .2, -2.0], ['#7cf2b0', .8, 1.4, 3.1, 1.5, -2.0]], s: ['#d6e6ff', 50, 13, 0, 3.5, 4.4, 0, .8, -1.6] },
   pasillo: { a: [['#ffd6a2', 12, 9, -4.0, 2.6, .5], ['#ffc27a', 10, 8, 3.9, 2.6, .7]], b: [['#ff4fa0', 7, 5, 2.7, 1.9, -2.2], ['#38c8ff', 5, 5, 3.6, 2.2, -1.9], ['#ffd08a', 2, 2.4, -2.9, 1.6, -.6], ['#a06aff', 5, 6, 2.6, 1.0, .3], ['#5f8fe6', 5, 6, -.6, 2.2, 2.4]], s: ['#ffd9b0', 40, 12, .6, 3.3, 4.2, -.4, .8, -1.2] },
   garaje: [
@@ -97,9 +98,9 @@ export async function crearEscenario(scene, renderer) {
   function ordenarPila(e) { const orden = e.carpetaUrgente ? ['gris', 'azul', 'amarilla', 'roja', 'copal'] : ['copal', 'gris', 'azul', 'amarilla', 'roja']; orden.forEach((c, i) => { carpetas[c].position.set((i % 2 ? .012 : -.008), .024 + i * .0225, (i % 3) * .008); carpetas[c].rotation.set(0, (i % 2 ? .05 : -.04), 0); }); carpetas.copal.cinta.visible = !!e.carpetaUrgente; if (e.carpetaEnRepisa) { pila.position.set(2.3, 1.135, -2.16); pila.rotation.y = 0; } else { pila.position.set(.53, .79, -.72); pila.rotation.y = -.12; } }
 
   // ======== oficina de Manny ========
-  { const p = g.oficina, F = -1.6, W = 9.4, H = 3.5, D = 6.2; cuarto(p, W, H, D, F, { pared: paredTorre(W, H), lateral: paredTorre(D, H), piso: parque(W, D), techo: cieloTorre(W, D) });
-    for (const x of [-3.55, -.72, 1.95, 4.5]) objeto('columna_torre', p, x, 0, F + .11, 0, .945); arana(p, .4, H, .6, .85); arana(p, -2.9, H, .6, .85); E.velasOficina = ventana(p, -2.15, 1.95, F + .01, 2.2, 1.7, { luna: .74, velas: 2 }); guirnalda(p, -4.6, -.3, 3.12, -.2, 9); guirnalda(p, -.3, 4.6, 3.12, -.2, 10);
-    const me = E.mesa = new THREE.Group(); me.position.set(.75, 0, -.55); p.add(me); objeto('escritorio', me); const c = objeto('cosas_escritorio', me); for (const n of ['maquina', 'campana', 'ficha']) pieza(c, n).visible = false; objeto('silla_sola', p, .75, 0, -1.2); objeto('silla_sola', p, -.78, 0, -.5, Math.PI / 2);
+  { const p = g.oficina, F = -1.6, W = 9.4, H = 3.5, D = 6.2; cuarto(p, W, H, D, F, { pared: paredOficina(W, H), lateral: paredOficina(D, H), piso: pisoOficina(W, D), techo: techoOficina(W, D) });
+    const me = E.mesa = amoblar(p, { pon, box, cano, mat, objeto }, { F, W, H, D }); E.velasOficina = ventana(p, -2.15, 1.95, F + .01, 2.2, 1.7, { luna: .74, velas: 2 }); guirnalda(p, -4.6, -.3, 3.12, -.2, 9); guirnalda(p, -.3, 4.6, 3.12, -.2, 10);
+    const c = objeto('cosas_escritorio', me); for (const n of ['maquina', 'campana', 'ficha', 'lampara']) pieza(c, n).visible = false;
     E.papelesMesa = [['ficha', -.26, .06], ['meritos', .0, -.05], ['copia', .26, .09]].map(([n, x, r]) => { const o = lamina(me, .225, .30, texto(n), x, .7925, .14, 'piso'); o.rotation.z = r; return o; }); E.lapiz = cano(me, .008, .17, mat('#d9a32a', { roughness: .5 }), .47, .80, .14, 'z'); E.lapiz.rotation.z = .5; E.reglamento = objeto('reglamento', p, -.10, 0, -.36, .25); E.reglamento.scale.y = .8;
     objeto('marco', p, .75, 1.98, F + .03); objeto('media_corbata', p, .75, 1.86, F + .05, 0, 1.15); lamina(p, .25, .056, cartel(.25, .056, { fondo: '#c79a4c', tinta: '#2a1710', ppm: 1400 }, (q, w, h) => letra(q, tr('Mi primer ascenso', 'My first promotion'), w / 2, h * .55, h * .62, { max: w * .92 })), .75, 1.725, F + .058);
     tubo(p, 'oficina'); rotulo(p, .62, .2, tr('CORREO', 'MAIL'), 3.02, 1.9, F + .03, { k: .5, sub: tr('no meter los dedos', 'keep your fingers out') }); puerta(p, 3.72, F, tr('RECEPCIÓN', 'RECEPTION'), { vidrio: G.tibio }); { const v = objeto('ventilador_pared', p, -4.1, 2.45, F + .05); E.aspas = pieza(v, 'aspas'); pieza(v, 'correa_puesta').visible = false; } objeto('archivadores', p, -4.36, 0, .6, Math.PI / 2); objeto('perchero', p, -4.0, 0, -1.2); objeto('palmera', p, 1.75, 0, -1.28, 0, .9); }

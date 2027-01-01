@@ -2,7 +2,7 @@
 
 `[x]` ya está en el juego
 
-Los que siguen sintetizados, de los cuatro capítulos y los videos, están en [PENDIENTES.md](PENDIENTES.md). El de papel de los capítulos 2 a 4 es `papel_agarrar`.
+Los 70 de los capítulos 2 a 4 y los videos también están grabados: los originales y de dónde salió cada uno están en [juego/arte/sonidos/CREDITOS.md](../juego/arte/sonidos/CREDITOS.md). Si uno no carga, suena su versión sintetizada. El de papel de los capítulos 2 a 4 es `papel_agarrar`.
 
 ## Cómo conseguirlos
 
@@ -184,7 +184,7 @@ Short low muted wooden thud, gentle negative UI sound
 
 ## Pasos 6 a 8: la firma, el sello caliente y el cruce
 
-Los que faltan están hechos por código con `sonar()` en `main.js`. Cuando lleguen, se cambian por los grabados. Las tomas largas se recortan en `RECORTE` de `juego/arte/sonidos/sonidos.py`.
+Las tomas largas se recortan en `RECORTE` de `juego/arte/sonidos/sonidos.py`.
 
 - [x] `tos.mp3`: La secretaria tose detrás del humo, tres golpes secos.
 

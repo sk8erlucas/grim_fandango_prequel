@@ -2,7 +2,7 @@
 
 ## Archivo a subir
 
-`itchio/juego_html5.zip` (281 MB, 609 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
+`itchio/juego_html5.zip` (286 MB, 699 archivos; itch.io admite hasta 1000, por eso al compilar las voces se juntan en paquetes). Se genera desde `juego/dist` después de `npx vite build` (el video `intro.mp4` sin música queda afuera porque el juego no lo usa).
 
 ## Configuración del proyecto (Edit game)
 
@@ -74,8 +74,8 @@
 > - Objetos de Poly Haven (CC0): Metal Toolbox, Metal Trash Can, Old Military Compressor y Painted Wooden Bench.
 > - Título, papeles, inventario y afiches: imágenes generadas con IA.
 > - Voces: generadas con ElevenLabs y Fish Audio.
-> - Música del menú: "Jazz", de lnplusmusic (Pixabay). Música del Capítulo 1: "Cool Jazz", de aurec (Pixabay). Capítulo 2: "Dark Bar", de softsuicide (Pixabay); "Tears In Minor Keys" y "City Lights Saxophone Groove", de StockTune. Video del capítulo 1 al 2: "Short Pizzicato Song", de freesound_community (Pixabay).
-> - Sonidos: Pixabay.
+> - Música del menú: "Jazz", de lnplusmusic (Pixabay). Música del Capítulo 1: "Cool Jazz", de aurec (Pixabay). Capítulo 2: "Dark Bar", de softsuicide (Pixabay); "Tears In Minor Keys" y "City Lights Saxophone Groove", de StockTune. Video del capítulo 1 al 2: "Short Pizzicato Song", de freesound_community (Pixabay). De Pixabay también: "Shadows in the Rain 2", de Surprising_Media (IA); "Piano Melancholic", de leberch; "Swing Baby Swing - 1930s Upbeat Swing Music", de kaazoom (IA); "Bolero Ranchero Mexicano" y "Corazón de Mariachi" (IA), de JuliusH; "Energetic fast bigband swing", de Moonpub (IA); "Spooky Music Box (30s)", de Universfield; "Suspenseful Jazz - Film Noir Music", de Sonican; "Stone Castles (Moody Ambient Cello)", de Dream-Protocol; "Ship Bell Single Ring", de Sojan; y "Melancholic Classical Guitar", de Lillycue.
+> - Sonidos: Pixabay, y sonidos CC0 de Kenney, OpenGameArt y Freesound. De Freesound, con licencia Creative Commons Attribution y modificados para el juego: "Chrysler Start and Idle", de lonemonk (https://freesound.org/people/lonemonk/sounds/240671/); "claxon.wav", de han1 (https://freesound.org/people/han1/sounds/19026/); y "sea_water_passing_through_pier_hole_01", de aesqe (https://freesound.org/people/aesqe/sounds/39901/).
 > - Tipografía: Limelight (SIL Open Font License).
 > - Hecho con Three.js y Vite.
 >

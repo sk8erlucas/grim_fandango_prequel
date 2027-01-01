@@ -186,7 +186,7 @@ const PUNTOS = [
     return enEscena(async () => { await hacer('agacharse', { mitad: 'segunda', contacto() { edificio.levantarSello(); } }); estado.selloEnPiso = false; yo().inv.push('sello'); hud(); await decir('ti_sello'); });
   } },
   { id: 'valvula', sala: 'taller', cursor: 'usar', frente: true, x: -1.45, z: -1.5, zona: [.8, .6, .5, -1.75, 2.4, -2.05], usar() {
-    if (estado.notaPerfecta && estado.selloEnValvula) return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('chispa'); } }); hacer('susto', { libre: true }); await decir('ti_quema'); });
+    if (estado.notaPerfecta && estado.selloEnValvula) return enEscena(async () => { await hacer('alcanzar', { mitad: 'primera', contacto() { sonar('quema'); } }); hacer('susto', { libre: true }); await decir('ti_quema'); });
     return mirar(estado.notaPerfecta ? 'ti_valvula_sola' : estado.selloEnValvula ? 'ti_valvula_lista' : 'ti_valvula');
   }, con: {
     sello: () => enEscena(async () => {
@@ -194,7 +194,7 @@ const PUNTOS = [
     }),
     // paso 7: el sello quedó al rojo; seco el trapo se prende, mojado sirve de agarradera
     trapo: () => !estado.notaPerfecta || !estado.selloEnValvula ? mirar('ti_no') : enEscena(async () => {
-      await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.quemarTrapo(); sonar('chispa'); } }); quitar('trapo'); hud(); hacer('susto', { libre: true }); await decir('ti_trapo_seco');
+      await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.quemarTrapo(); sonar('quema'); } }); quitar('trapo'); hud(); hacer('susto', { libre: true }); await decir('ti_trapo_seco');
     }),
     trapo_humedo: () => !estado.notaPerfecta || !estado.selloEnValvula ? mirar('ti_no') : enEscena(async () => {
       await hacer('alcanzar', { mitad: 'primera', contacto() { edificio.sacarSelloValvula(); sonidos.tocar('sello_chirria'); } }); quitar('trapo_humedo'); yo().inv.push('sello_rojo'); estado.selloEnValvula = false; hud(); await decir('ti_sacar_sello');
@@ -324,8 +324,9 @@ function tostar() {
     await decir(['ti_tostadora', 'ti_tostada2', 'ti_tostada3'][vez]);
   });
 }
-/** Ruidos chicos hechos con el sintetizador, para cosas que todavía no tienen sonido grabado. */
+/** Ruidos chicos hechos con el sintetizador, para lo que no tiene sonido grabado (o mientras se carga). */
 function sonar(cual) {
+  const g0 = cual === 'tiro' ? 'clank' : cual; if (sonidos.tiene(g0)) return sonidos.tocar(g0);
   if (!audio) return; const t = audio.currentTime, g = audio.createGain(); g.gain.value = 1.1; g.connect(audio.destination);
   const tono = (tipo, f0, f1, dur, v, desde = 0) => { const o = audio.createOscillator(), e = audio.createGain(); o.type = tipo; o.frequency.setValueAtTime(f0, t + desde); o.frequency.exponentialRampToValueAtTime(f1, t + desde + dur); e.gain.setValueAtTime(v, t + desde); e.gain.exponentialRampToValueAtTime(.0001, t + desde + dur); o.connect(e).connect(g); o.start(t + desde); o.stop(t + desde + dur); };
   const ruido = (dur, v, filtro, desde = 0) => { const b = audio.createBuffer(1, audio.sampleRate * dur, audio.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; const s = audio.createBufferSource(), f = audio.createBiquadFilter(), e = audio.createGain(); f.frequency.value = filtro; e.gain.value = v; s.buffer = b; s.connect(f).connect(e).connect(g); s.start(t + desde); };
@@ -344,7 +345,7 @@ function sonar(cual) {
   if (cual === 'vapor') { ruido(1.8, .5, 6000); ruido(1.2, .4, 2500, .3); }
   // ---- pasos 6 a 8 ----
   if (cual === 'agua') { for (let i = 0; i < 6; i++) tono('sine', 500 + Math.random() * 600, 1400 + Math.random() * 600, .07, .05, i * .09); ruido(.6, .25, 2500); }
-  if (cual === 'chispa') { ruido(1.2, .4, 8000); ruido(.3, .5, 3000); }
+  if (cual === 'chispa' || cual === 'quema') { ruido(1.2, .4, 8000); ruido(.3, .5, 3000); }
   // ---- la caldera cantando ----
   const zumbido = (fs, dur, v, tipo = 'sawtooth') => fs.forEach(f => tono(tipo, f, f * 1.003, dur, v));
   if (cual === 'desafina') { zumbido([440, 466], 1.6, .08); zumbido([220, 233], 1.6, .06, 'triangle'); }

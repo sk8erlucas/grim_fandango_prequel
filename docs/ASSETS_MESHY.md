@@ -59,7 +59,7 @@ Para que el adaptador les ponga huesos y animaciones: humanoide de pie, simétri
 
 ## Capítulos 2, 3 y 4: personajes
 
-Siete de los doce ya son de Meshy. Los otros cinco (`eva`, `olmedo`, `alma`, `taxista` y `marinero`) siguen hechos por código.
+Once de los doce ya son de Meshy, con 24.000 triángulos y la mandíbula que sigue la voz. Solo `taxista` sigue hecho por código.
 
 Reglas, además de las de la Tanda 3:
 

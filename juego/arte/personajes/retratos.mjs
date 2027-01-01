@@ -11,7 +11,7 @@ for (const n of process.argv.slice(2)) {
     for (const [c, i, ...q] of [['#fff0d8', 3, 1.5, 1.6, 3], ['#ffb060', 3, -3, 1, -1.5], ['#7fa8ff', 2.4, 3, 1.5, -2.5]]) { const l = new THREE.DirectionalLight(c, i); l.position.set(...q); e.add(l); }
     const pj = await cargarPersonaje({ nombre: n, archivo: n, malla: MALLAS[n] }, e); pj.actualizar(.1); pj.obj.updateMatrixWorld(true);
     // encuadre: de un poco debajo del mentón a la punta del sombrero
-    const c = pj.obj.getObjectByName('head').getWorldPosition(new THREE.Vector3()), H = MALLAS[n].altura, techo = H * 1.0, piso = c.y - .085 * H, alto = (techo - piso) * 1.1, k = new THREE.PerspectiveCamera(14, 1, .05, 50), d = alto / 2 / Math.tan(7 * Math.PI / 180), y = (techo + piso) / 2;
+    const c = pj.obj.getObjectByName('head').getWorldPosition(new THREE.Vector3()), H = MALLAS[n].altura, techo = H * ({ eva: .95 }[n] ?? 1), piso = c.y - .085 * H, alto = (techo - piso) * 1.1, k = new THREE.PerspectiveCamera(14, 1, .05, 50), d = alto / 2 / Math.tan(7 * Math.PI / 180), y = (techo + piso) / 2;
     k.position.set(c.x + Math.sin(.32) * d, y, c.z + Math.cos(.32) * d); k.lookAt(c.x, y, c.z + .02 * H); R.render(e, k); return R.domElement.toDataURL('image/png');
   }, n);
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', '-', '-vf', 'scale=256:256:flags=lanczos', '-quality', '90', fileURLToPath(new URL(`../../public/retratos/${n}.webp`, import.meta.url))], { input: Buffer.from(png.split(',')[1], 'base64') }); console.log('listo', n);

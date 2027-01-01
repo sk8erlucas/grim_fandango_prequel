@@ -4,6 +4,9 @@ const ARCHIVOS = ['amb_pasillo', 'amb_taller', 'fuego', 'rejilla_aire', 'paso_ma
   'cajon_abrir', 'cajon_cerrar', 'gota_aceite', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto',
   'tos', 'firma_pluma', 'puerta_batiente', 'golpe_conducto', 'papel_agarrar', 'parche_fuga',
   'papel_cae', 'papel_aterriza', 'papel_mojado', 'reloj', 'objeto_no', 'trapo_balde', 'sello_chirria', 'golpe_papel', 'tostada_quemada'];
+/** Los efectos grabados. Se cargan después que los de arriba, sin hacerlos esperar: mientras llegan, o si alguno falta, suena el sintetizado. */
+const EFECTOS = [
+  'aceite', 'caida', 'chirrido', 'chispa', 'clank', 'palanca', 'quema', 'traba'];
 const BUCLES = { amb_pasillo: 'pasillo', amb_taller: 'taller', fuego: 'taller', rejilla_aire: 'pasillo', reloj: 'pasillo' };
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 
@@ -17,12 +20,13 @@ export function crearSonidos() {
     for (const n in BUCLES) if (buf[n]) {
       const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(0, Math.random() * buf[n].duration); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g;
     }
-    listo = true;
+    listo = true; for (const n of EFECTOS) fetch(`sonidos/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { buf[n] = b; }).catch(e => console.warn('Sin sonido', n, e));
   }
   for (const e of ['pointerup', 'keydown']) addEventListener(e, iniciar, { once: true });
   document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
   let paso = 0;
   return {
+    /** Si ya está cargado. */ tiene: n => listo && !!buf[n],
     /** Una vez por cuadro. `cerca`: 0 a 1 según la distancia a la caldera, a la rejilla y al reloj. */
     actualizar(sala, { caldera = 0, rejilla = 0, reloj = 0 }) {
       if (!listo) return; const t = ctx.currentTime, a = (n, v) => bucles[n]?.gain.setTargetAtTime(v, t, .35);

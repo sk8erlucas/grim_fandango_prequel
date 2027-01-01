@@ -2,6 +2,10 @@
 const ARCHIVOS = ['amb_pasillo', 'paso_manny_baldosa', 'paso_glottis_cemento', 'cajon_abrir', 'cajon_cerrar', 'gota_agua', 'inventario_abrir', 'inventario_cerrar', 'menu_pasar', 'menu_elegir', 'sello_golpe', 'timbre', 'viaje_conducto', 'papel_agarrar'];
 /** Los temas que salen de un aparato: suenan en bucle con el volumen de `oye`. Fuera del pasillo, la fiesta de Domino llega apagada por la pared. */
 const APARATOS = { fiesta: ['gramofono_domino', .95], radio: ['radio_garaje', .75] };
+/** Los efectos grabados. Se cargan después que los de arriba, sin hacerlos esperar: mientras llegan, o si alguno falta, suena el sintetizado. */
+const EFECTOS = [
+  'aire', 'arranca', 'bocinazo', 'boton', 'cadena', 'caida', 'chirrido', 'clank', 'cuac', 'ding', 'fosforo', 'frota', 'golpecito', 'golpellave', 'liquido', 'llave', 'llega',
+  'pagina', 'palanca', 'protesta', 'puerta', 'rebote', 'retrato', 'trapo', 'vacia', 'vuela'];
 const PASOS = { evaristo: 'paso_manny_baldosa', tizon: 'paso_glottis_cemento' };
 /** La melodía de Glottis: la nota de cada cilindro. En orden 1-3-4-2 forma el motivo del capítulo. */
 export const NOTAS = [220, 246.9, 329.6, 293.7];
@@ -11,7 +15,7 @@ export function crearSonidos() {
     if (ctx) return ctx.resume(); ctx = new AudioContext(); salida = ctx.createGain(); salida.gain.value = .55; salida.connect(ctx.destination);
     await Promise.all(ARCHIVOS.map(async n => { try { buf[n] = await ctx.decodeAudioData(await (await fetch(`sonidos/${n}.mp3`)).arrayBuffer()); } catch (e) { console.warn('Sin sonido', n, e); } }));
     for (const n of ['amb_pasillo']) if (buf[n]) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; s.loop = true; s.start(); g.gain.value = 0; s.connect(g).connect(salida); bucles[n] = g; }
-    listo = true;
+    listo = true; for (const n of EFECTOS) fetch(`sonidos/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { buf[n] = b; }).catch(e => console.warn('Sin sonido', n, e));
     for (const [q, [n]] of Object.entries(APARATOS)) fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; s.loop = true; f.frequency.value = 9000; g.gain.value = 0; s.connect(f).connect(g).connect(salida); s.start(); aparatos[q] = { g, f }; }).catch(e => console.warn('Sin sonido', n, e));
   }
   for (const e of ['pointerup', 'keydown']) addEventListener(e, iniciar, { once: true });

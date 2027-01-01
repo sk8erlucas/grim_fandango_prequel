@@ -49,6 +49,16 @@ export const MALLAS = {
     boca: { ancho: .06, abre: .26, quijada: { corte: [[.013, .887], [.036, .884], [.047, .85], [.079, .8415]], bajo: [[.012, .835], [.03, .826], [.07, .81]], bisagra: [.026, .885] } } },
   tuerca: { carpeta: 'personajes/tuerca/malla', altura: 1.53, giro: 0, liviano: true,
     boca: { ancho: .075, abre: .19, quijada: { corte: [[.017, .827], [.052, .827], [.078, .7955], [.137, .794]], bajo: [[.018, .766], [.06, .757], [.137, .746]], bisagra: [.034, .826] } } },
+  eva: { carpeta: 'personajes/eva/malla', altura: 1.92, giro: 0, liviano: true, ajuste: { entrepierna: .46 }, // entrepierna a mano: si no, toma el borde de la pollera. Altura con el copete; hasta el cráneo mide 1,75
+    boca: { ancho: .05, abre: .2, quijada: { corte: [[.014, .812], [.028, .8], [.045, .789], [.08, .789]], bajo: [[.014, .785], [.025, .768], [.04, .76], [.08, .755]], bisagra: [.02, .812] } } },
+  olmedo: { carpeta: 'personajes/olmedo/malla', altura: 1.7, giro: 0, liviano: true, ajuste: { entrepierna: .46 },
+    boca: { ancho: .05, abre: .2, quijada: { corte: [[.018, .872], [.045, .872], [.053, .851], [.09, .851]], bajo: [[.018, .842], [.03, .834], [.05, .824], [.09, .812]], bisagra: [.025, .872] } } },
+  alma: { carpeta: 'personajes/alma/malla', altura: 1.57, giro: 0, liviano: true, ajuste: { entrepierna: .46, pollera: [.5, .275],
+    huesos: { upperarmL: [.095, .755, -.03], forearmL: [.15, .625, -.005], handL: [.185, .54, .025], dedosL: [.21, .46, .035], upperarmR: [-.095, .755, -.03], forearmR: [-.15, .625, -.005], handR: [-.185, .54, .025], dedosR: [-.21, .46, .035] },
+    corte: { hombro: .68, tapas: false, linea: [[.43, .3], [.44, .145], [.5, .138], [.55, .122], [.6, .104], [.65, .09], [.7, .086], [.76, .1]] } }, // la pollera es ancha y roza las manos
+    boca: { ancho: .05, abre: .2, quijada: { corte: [[.016, .888], [.038, .887], [.046, .868], [.08, .868]], bajo: [[.016, .85], [.04, .845], [.08, .838]], bisagra: [.022, .888] } } },
+  marinero: { carpeta: 'personajes/marinero/malla', altura: 1.69, giro: 0, liviano: true, // la boca se abre entre el bigote y la barba
+    boca: { ancho: .05, abre: .2, quijada: { corte: [[.013, .893], [.032, .886], [.044, .868], [.088, .865]], bajo: [[.013, .85], [.03, .835], [.05, .82], [.09, .805]], bisagra: [.02, .89] } } },
 };
 export const PERSONAJES = [
   EVARISTO, TIZON, VENTANILLERO, SECRETARIA,

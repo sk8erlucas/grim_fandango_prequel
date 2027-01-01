@@ -7,7 +7,7 @@ Un archivo por video. Cada uno tiene qué falta, el libreto, el montaje y los pr
 | [Intro: Vuelva seco](0_intro.md) | 48 s | ya está en el juego | Nada. El guion por clips queda por si algún día se rehace |
 | [Capítulo 1 → 2: Un año de fila](1_cap1_cap2.md) | 48 s | 4 de 7 | 3 clips |
 | [Capítulo 2 → 3: Un folleto cambia de manos](2_cap2_cap3.md) | 50 s | 0 de 8 | 8 clips |
-| [Capítulo 3 → 4: La caja llega](3_cap3_cap4.md) | 55 s | 0 de 9 | 9 clips y la música |
+| [Capítulo 3 → 4: La caja llega](3_cap3_cap4.md) | 55 s | 0 de 9 | 9 clips y un tema a medida (suena uno provisorio) |
 | [Final: La mañana siguiente](4_final.md) | 40 s | 0 de 6 | 6 clips |
 
 Los planos que faltan se ven igual en el juego, en versión provisoria: filmados con el motor. Se pueden reemplazar de a uno.

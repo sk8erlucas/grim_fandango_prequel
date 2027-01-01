@@ -21,7 +21,7 @@ document.fonts.load('400 128px Limelight'); await Promise.all([precargarBolsillo
 const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; document.body.prepend(renderer.domElement); ponerPelicula(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, 1, .05, 80), esc = await crearEscenario(scene, renderer);
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }; addEventListener('resize', resize); resize();
-const sonidos = crearSonidos(), sonar = (n, v) => sonidos.sonar(n, v), espera = s => esc.espera(s); esc.alTronar = n => { if (['calle', 'chatarra', 'muelle'].includes(esc.sala)) sonar(n); };
+const sonidos = crearSonidos(), sonar = (n, v) => sonidos.sonar(n, v), espera = s => esc.espera(s); esc.alTronar = n => { if (['calle', 'chatarra', 'muelle'].includes(esc.sala)) sonar(n, n === 'rayo' ? .45 : .7); };
 
 // ---- estado del capítulo ----
 const NUEVO = () => ({ empezado: false, libroLeido: false, depositoAbierto: false, depositoVisto: false, cintaEncendida: false, enBalanza: null, pesos: { azul: 41, verde: 38, roja: 41, gris: 41 }, cajaRoja: false, cambioLibre: false,
@@ -320,7 +320,7 @@ async function cruce() { return enEscena(async () => {
   if (activo === 'tizon') await cambiar(); sonidos.motor(0); esc.rugir(0); const m = quienes.evaristo, g = quienes.tizon, y = suelo('calle', 10.4); await telon(true); poner(m, 'calle', 10.4, .25, -1.4); poner(g, 'chatarra', 1.2, .4, 0); plano('cruce'); esc.atar([10.32, y + 1.12, .3]); esc.hora(.35); await telon(false); await espera(.4); setTimeout(() => sonar('motivo'), 700); await decir('c3_ma_nudo');
   // solo se ven faros, humo y chispas verdes
   fondo = 0; sonidos.motor(1); m.rumbo = -1.5; const llega = esc.embestir(2.3); await espera(1.3); hacer('susto'); esc.temblarTodo(1.6); await llega; sonar('soga'); sonar('autoPasa'); esc.soplar('calle', 9.4, y + .7, .4, { n: 26, tam: 1.2, color: '#d6dce6', abre: 1, op: .7 }); esc.atar(null); soltarGesto(); m.sala = null; esc.E.cajaCalle.visible = false; esc.E.embestida.visible = false; plano('aire', true); await espera(.3); await esc.papelAlAire(); await espera(.2);
-  plano('reloj', true); esc.hora(.17); sonar('rueda'); await espera(.7); sonar('rueda'); await espera(.7); sonar('rueda'); await espera(.4);
+  plano('reloj', true); esc.hora(.17); sonar('boton'); await espera(.7); sonar('boton'); await espera(.7); sonar('boton'); await espera(.4);
   // diez segundos cuesta abajo, desde la caja
   plano('cruce', true); npc.olmedo.clip = 'susto'; let grito = null; const corta = temita('persecucion', .65); sonidos.motor(1); await esc.bajar(6.4, (x, yy, k) => { if (x > 1.5) grito ??= decir('c3_ol_ojos'); camera.position.set(x, yy + 1.0 + Math.sin(k * 90) * .03, .45 + Math.sin(k * 14) * .35); camera.lookAt(x + 5, yy - .65 + .75, .1 + Math.sin(k * 14 + .6) * .4); camera.rotation.z += Math.sin(k * 11) * .06; if (Math.random() < .25) esc.soplar('calle', x + .8, yy + .3, 1.0, { tam: .3, color: '#7cff6a', op: .3 }); }); callar(); corta();
   sonar('frenada'); await humo(1, .25); sonidos.motor(0); esc.hora(0); poner(m, 'muelle', .55, .5, .2); m.sala = 'muelle'; esc.E.cajaMuelle.visible = true; plano('solo', true); await espera(1); sonar('campanada'); await espera(1.4); await decir('c3_ma_oiga'); sonar('campanada'); await espera(.5);

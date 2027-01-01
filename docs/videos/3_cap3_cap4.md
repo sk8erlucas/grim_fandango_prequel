@@ -26,7 +26,7 @@ Dark sea atmosphere with solo low cello, 60 bpm, A minor, distant ship bell, one
 
 ## Qué falta
 
-- [ ] Música: `juego/arte/videos/musica/cap3_cap4.mp3`
+- [ ] Música: `juego/arte/videos/musica/cap3_cap4.mp3`. Suena un armado provisorio de tres piezas de Pixabay y una marimba hecha por código
 - [ ] `cap3_cap4_1.mp4`: El barco
 - [ ] `cap3_cap4_2.mp4`: La ranura
 - [ ] `cap3_cap4_3.mp4`: El invernadero · voces: `v34_le_jardin`

@@ -5,8 +5,11 @@ dist/
 .env*
 # descargas de Meshy sin revisar
 /Meshy_AI_*/
+/Meshy_AI_*.zip
 # el zip de itch.io pesa más de 100 MB (límite de GitHub): se rearma desde juego/dist
 itchio/*.zip
 # lo intermedio que arma sonido.py
 juego/arte/videos/mezcla/
 itchio/trailer/*.mp4
+# la licencia de Pixabay no deja repartir los MP3 sueltos
+juego/arte/musica/original/

@@ -2,9 +2,9 @@
 
 `[x]` ya está en el juego
 
-Lo que falta está en [PENDIENTES.md](PENDIENTES.md): el tema del video 3 → 4 y los créditos de ocho temas.
+Lo que falta está en [PENDIENTES.md](PENDIENTES.md): un tema a medida para el video 3 → 4.
 
-Los originales van en `juego/arte/musica/original/`. `juego/arte/musica/temas.py` corta cada tema, empalma los bucles y empareja el volumen (`python temas.py [nombre]`). Los de los videos quedan en `juego/arte/videos/musica/` y se mezclan con `sonido.py`.
+Los originales van en `juego/arte/musica/original/`. Esa carpeta no está en git, porque la licencia de Pixabay no deja repartir los MP3 sueltos: hay que guardarle una copia aparte. `juego/arte/musica/temas.py` corta cada tema, empalma los bucles y empareja el volumen (`python temas.py [nombre]`). Los de los videos quedan en `juego/arte/videos/musica/` y se mezclan con `sonido.py`.
 
 ## La melodía de Glottis
 
@@ -104,6 +104,8 @@ Playful ticking office waltz, pizzicato strings, typewriter percussion and clari
 Slow menacing noir, low bass clarinet, upright bass, single piano notes, distant thunder, elegant and threatening, builds to one held muted trumpet note, 50 seconds, instrumental
 ```
 
+- [ ] `cap3_cap4.mp3`: 55 s. La caja llega. Suena un armado provisorio: chelo, campana y guitarra de Pixabay, más una marimba hecha por código (`la_caja()` en `temas.py`).
+
 - [x] `video_final.mp3`: usa los primeros 40 segundos de `tema_final`. No hace falta otra.
 
 ## Créditos
@@ -116,4 +118,16 @@ Completar al conseguir cada una, para pasarla al menú.
 | `bar.mp3` | City Lights Saxophone Groove | StockTune | StockTune |
 | `noir.mp3` | Tears In Minor Keys | StockTune | StockTune |
 | `video_1_2` | Short Pizzicato Song | freesound_community | Pixabay |
-| `capitulo3`, `capitulo4`, `gramofono_domino`, `radio_garaje`, `persecucion`, `sproutella`, `tema_final`, `video_2_3` | **falta anotar** | **falta anotar** | **falta anotar** |
+| `capitulo3.mp3` | Shadows in the Rain 2 | Surprising_Media (IA) | [Pixabay](https://pixabay.com/music/traditional-jazz-shadows-in-the-rain-2-425058/) |
+| `capitulo4.mp3` | Piano Melancholic | leberch | [Pixabay](https://pixabay.com/music/solo-piano-piano-melancholic-611634/) |
+| `gramofono_domino.mp3` | Swing Baby Swing - 1930s Upbeat Swing Music | kaazoom (IA) | [Pixabay](https://pixabay.com/music/traditional-jazz-swing-baby-swing-1930s-upbeat-swing-music-482670/) |
+| `radio_garaje.mp3` | Bolero Ranchero Mexicano | JuliusH | [Pixabay](https://pixabay.com/music/world-bolero-ranchero-mexicano-mexican-mariachi-music-1735/) |
+| `persecucion.mp3` | Energetic fast bigband swing | Moonpub (IA) | [Pixabay](https://pixabay.com/music/traditional-jazz-energetic-fast-bigband-swing-463959/) |
+| `sproutella.mp3` | Spooky Music Box (30s) | Universfield | [Pixabay](https://pixabay.com/music/horror-scene-spooky-music-box-30s-421551/) |
+| `tema_final.mp3` | Corazón de Mariachi | JuliusH (IA) | [Pixabay](https://pixabay.com/music/urban-latin-coraz%C3%B3n-de-mariachi-traditional-melancholic-mexican-folk-music-524999/) |
+| `video_2_3.mp3` | Suspenseful Jazz - Film Noir Music | Sonican | [Pixabay](https://pixabay.com/music/suspense-suspenseful-jazz-film-noir-music-579923/) |
+| `cap3_cap4` (chelo) | Stone Castles (Moody Ambient Cello) | Dream-Protocol | Pixabay, 111674 |
+| `cap3_cap4` (campana) | Ship Bell Single Ring | Sojan, por freesound_community | Pixabay, 81833 |
+| `cap3_cap4` (guitarra) | Melancholic Classical Guitar | Lillycue | Pixabay, 155429 |
+
+Los ocho primeros enlaces de Pixabay se encontraron comparando la duración, no de oído. `capitulo4`, `video_2_3` y el chelo de `cap3_cap4` están en Content ID: un video del juego en YouTube puede recibir un reclamo. La licencia de Pixabay no exige crédito, pero no deja repartir los MP3 sueltos.
